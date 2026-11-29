@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 那句「来了」，只在没人应你时管用</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Stall &amp; Spark · 人与社会 / 文化 / 地方生活 / 社会心理</div>
+  <h1>那句「来了」，只在没人应你时管用</h1>
+  <div class="deck">A pre-registered twenty-one-day diary study found that small talk with people we barely know predicts daily happiness only on the days when our closest relationships feel least responsive — which makes the vegetable stall a safety net rather than a cure.</div>
+  <div class="byline"><span><b>来源</b> Journal of Happiness Studies（2025）/ Theory and Society（2026）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-11-29</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 526 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-11-29.jpg" alt="写实场景：清晨的社区菜市场，一位系围裙的中年菜摊摊主坐在成筐的青菜与香菜后面，抬头向站在摊前的顾客点头招呼，湿漉漉的水泥地上反着晨光，远处还有别的摊位与人影">
+    <figcaption>配图：抬头的那半秒钟。摊主没有问「要什么」，顾客也没有说——九年的重复把这句话省掉了（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>早上七点，一个女人在她光顾了九年的菜摊前停下。摊主没等她开口，抬头说了句「来了」，顺手抓起一把香菜。这次相遇两秒钟，信息量为零。</p>
+    <p>但《幸福研究杂志》2025 年那项 <b>21 天</b>日记研究给出了一个反直觉的结果：把「亲近者的回应」和「微互动次数」放进同一个模型，<b>只有前者显著预测当天的快乐</b>，微互动次数不显著。</p>
+    <p>真正有意思的是探索性分析：在<b>「亲近的人比平时更不回应」</b>的那些天，只要发生过<b>至少一次</b>微互动，快乐就明显更高；平常日子里，这个差距消失了。门槛不是每天十次，是<b>一次</b>。</p>
+    <p>本期重点熟词僻义：<b>tie</b>（关系纽带，不是领带）、<b>register</b>（被注意到，不是登记）、<b>produce</b>（农产品，不是生产）、<b>land</b>（奏效／适得其反，不是着陆）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-11-29.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="11.971">At seven in the morning a woman stops at the vegetable stall she has used for nine years, and the <b class="kw" data-tip="n. 摊主、小贩：街上或市场里摆摊卖东西的人，比 seller 具体，比 shopkeeper 小。常见义 n. 卖方、供应商（software vendor）；v. 出售（罕用）。">vendor</b> looks up before she speaks: 'Here you are,' he says, and reaches for the coriander without being asked.</span> <span class="s" data-t="11.971" data-e="19.724">Money and two seconds of eye contact change hands, and by any reasonable measure the encounter carries no information at all.</span></span></div>
+      <p class="para-tr">早上七点，一个女人在她光顾了九年的那个菜摊前停下，摊主在她开口之前就抬起头：「来了。」他说着，顺手就去拿香菜，不用她吩咐。钱和两秒钟的目光在两人之间过手；按任何说得通的标准，这次相遇不包含任何信息。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="19.724" data-e="31.761">Sociologists call this a weak <b class="kw" data-tip="n. 关系、纽带：weak tie 指「弱关系」——熟人、常去的店主、叫得出名字的邻居，是社会学家格兰诺维特 1973 年的概念。常见义 n. 领带（wear a tie）；n. 平局（the match ended in a tie）；v. 系、绑（tie a knot）；v. 受制于（be tied to）。">tie</b>, the thin, repeated, unremarkable contact that Mark Granovetter separated from friendship in 1973 and that most of us file under noise.</span> <span class="s" data-t="31.761" data-e="41.816">Asked to predict how pleasant such exchanges would be, people in a Turkish diary study underestimated them every time, for acquaintances and strangers alike.</span></span></div>
+      <p class="para-tr">社会学家把这种关系叫「弱关系」——那种稀薄、重复、毫不起眼的接触，马克·格拉诺维特 1973 年把它与友谊区分开来，而我们大多数人把它归进「噪音」那一栏。一项土耳其的日记研究请人们预测这类交谈会有多愉快，结果他们每一次都低估了，对熟人和对陌生人都是如此。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="41.816" data-e="47.75">The research that should have settled the question refused, at first, to support the slogan.</span> <span class="s" data-t="47.75" data-e="62.539">Esra Ascigil and her colleagues at a Turkish university ran a pre-registered twenty-one-day diary study, asking adults each night how responsive their close relationships had felt and how many fleeting exchanges they had had with people they barely knew.</span> <span class="s" data-t="62.539" data-e="70.408">Modelled together, only the <b class="kw" data-tip="n. 回应性、有回应：指对方是否「接住了」你的情绪与需要——心理学里的 responsiveness 是一个可测量的关系质量指标。常见义 adj. responsive 反应快的、响应的（a responsive government）；n. response 回答、反应。">responsiveness</b> of close others predicted daily happiness; the number of small encounters did not.</span></span></div>
+      <p class="para-tr">那项本该一锤定音的研究，起初并不支持这句口号。埃斯拉·阿斯基吉尔和她在土耳其一所大学的同事做了一个预注册的日记研究，为期二十一天：每晚让成年人记录当天「亲近的人有多大回应」，以及「和几乎不认识的人有过几次短暂交流」。两个变量放进同一个模型，只有「亲近者的回应」能预测当天的快乐；短暂交流的次数不能。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="70.408" data-e="76.671">What the pooled model hid, and what the authors' exploratory analysis recovered, was a condition.</span> <span class="s" data-t="76.671" data-e="88.158">On days when close others felt less responsive than usual, at least one minimal interaction was linked to greater happiness than none; on ordinary days the gap vanished, and the threshold is one.</span></span></div>
+      <p class="para-tr">汇总模型掩藏起来的，是一个条件——作者们的探索性分析把它找了回来。在「亲近的人比平时更不回应」的那些天，只要发生过至少一次微互动，快乐就高于一次都没有；而在平常的日子里，这个差距消失了。换句话说，门槛只有一次。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="88.158" data-e="93.539">That suggests the value lies not in the conversation but in being <b class="kw" data-tip="v. 被注意到、留下印象：register with sb 指「被对方接收到、被记住」，不是「登记」。常见义 n. 登记簿、名册（the school register）；n. 收银机（a cash register）；v. 登记、注册（register a company）；v. 表达（register a protest）。">registered</b> at all.</span> <span class="s" data-t="93.539" data-e="105.447">The sociologist Joseph Hermanowicz, writing in Theory and Society in August, names it <b class="kw" data-tip="adj. 转瞬即逝的、很快消散的：evanescent interaction 是赫尔马诺维奇 2026 年提出的概念，指陌生人之间一次性的、几乎没有内容的善意交换。常见义 adj. 短暂的、易逝的（evanescent fame）；近义词 fleeting、transient。">evanescent</b> interaction and reads its message as: you noticed me, you confirmed that I exist here.</span> <span class="s" data-t="105.447" data-e="112.0">Its purpose is not intimacy but the absence of fear, which is why a stranger can perform it perfectly.</span></span></div>
+      <p class="para-tr">这说明价值不在对话里，而在「被登记」这件事本身。社会学家约瑟夫·赫尔马诺维奇今年八月在《理论与社会》上给这个瞬间起了名字——转瞬即逝的互动——并把它传递的信息读成一句话：你注意到了我，你确认了我在这里。它的目的不是亲密，而是「没有恐惧」；也正因为如此，一个对你一无所知的人反而能把它做得完美。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="112.0" data-e="124.526">Such moments need a place that repeats: the same stall, the same hour, the same face; a supermarket can supply the <b class="kw" data-tip="n. 农产品、生鲜：重音在前（PRO-duce），指蔬菜水果等农产品，是不可数名词。常见义 v. 生产、制造（重音在后，pro-DUCE）；v. 引起、产生（produce results）；n. 作品、产物。">produce</b> without ever supplying the second visit, which is where recognition begins.</span> <span class="s" data-t="124.526" data-e="134.763">This is the quiet argument for the wet market, the barber, the noodle shop downstairs: they are the last cheap infrastructure a city has for turning strangers into <b class="kw" data-tip="n. 常客、老主顾：a regular 指固定光顾某家店的人，酒吧、理发店、早餐铺都这么说。常见义 adj. 规律的、定期的（regular exercise）；adj. 普通的（a regular guy）；adj. 标准的（regular size）。">regulars</b>.</span></span></div>
+      <p class="para-tr">这样的时刻需要一个会重复的场所：同一个摊、同一个钟点、同一张脸。超市能供应农产品，甚至可以供应价格，却供应不了「第二次来」——而「第二次来」正是「被认出来」开始的地方。这就是菜市场、理发店、楼下那家面馆的隐秘理由：它们是城市里最后一批廉价的基础设施，专门把陌生人变成熟客。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="134.763" data-e="143.395">And that infrastructure is being deleted, politely, one interface at a time, for a <b class="kw" data-tip="n. 账簿、账本：本文指记账时只算一栏取舍的「账」，引申为「记账口径」。常见义 n. 分类账（the company ledger）；n. 总账；v. 记账。">ledger</b> that records a single column: minutes.</span> <span class="s" data-t="143.395" data-e="152.132">Self-checkout, the QR code on the table, the locker that holds your dinner: each removes a step, and the step removed is the exchange.</span></span></div>
+      <p class="para-tr">而这套基础设施正在被删除，很有礼貌地，一个界面接一个界面，为的是一本只记一栏的账：分钟。自助收银、桌上的二维码、替你保管晚饭的取餐柜——每一个都省掉一步，而被省掉的那一步，正是交流。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="152.132" data-e="168.893">Two limits should be stated before this hardens into a prescription: Hermanowicz is writing theory rather than measurement, with no sample and no effect size, and he warns that such moments are <b class="kw" data-tip="adj. 稀疏的、零落分布的：强调「少而散」，不是「短缺」。常见义 adj. 稀少的（sparse vegetation）；adj. 稀疏矩阵（数学）；反义 dense 稠密的。">sparse</b>, cannot hold a society together, and can land badly across a gap in status.</span></span></div>
+      <p class="para-tr">在它固化成一副药方之前，有两条边界必须先说清：赫尔马诺维奇写的是理论，不是测量——没有样本，没有效应量——而且他自己提醒，这样的时刻很稀疏，撑不起一个社会；跨越身份落差的善意，也可能适得其反。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="168.893" data-e="176.342">So the honest version is narrower than the slogan and more useful: a city does not cure loneliness at the vegetable stall.</span> <span class="s" data-t="176.342" data-e="181.408">It keeps a door open on the days when the people who love you are too tired to answer.</span> <span class="s" data-t="181.408" data-e="192.932">What is being optimised away is not a pleasant inefficiency but the cheapest form of being seen we have built; a city cools not when the last building goes up, but when the vendor stops looking up.</span></span></div>
+      <p class="para-tr">所以诚实的版本比口号窄，也比口号有用：城市并不在菜摊上治好孤独。它只是在你爱的人累到答不上话的那些天，替你留着一扇门。于是被优化掉的，不是一种可爱的低效，而是我们造过的最便宜的「被看见」；一座城市变凉，不是从最后一栋楼盖起来开始，而是从摊主不再抬头开始。</p>
+
+    </section>
+
+<aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">vendor</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈvendə/ · 美 /ˈvendər/</div>
+          <div class="wc-pos"><b>n.</b> <b>摊主、小贩</b>：在街上或市场里摆摊卖东西的人；比 seller 具体，比 shopkeeper 小。<br>常见义：<b>n.</b> 卖方、供应商（software vendor／a street vendor）；<b>v.</b> 出售（罕用，多见于法律文本）。<br>搭配：street vendor／market vendor／vendor stall／a licensed vendor。<br>为什么本文选它而不是 seller：vendor 自带「有固定位置」这层含义——文章要论证的正是「位置会重复」这件事，一个词就把论点的一半说了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>vendor</b> looks up before she speaks</div>
+          <div class="wc-tr">摊主在她开口之前就抬起头。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">tie</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /taɪ/ · 美 /taɪ/</div>
+          <div class="wc-pos"><b>n.</b> <b>关系、纽带</b>：weak tie 指「弱关系」——熟人、常去的店主、叫得出名字的邻居，社会学家格兰诺维特 1973 年的概念。<br>常见义：<b>n.</b> 领带（wear a tie）；<b>n.</b> 平局（the match ended in a tie）；<b>v.</b> 系、绑（tie a knot）；<b>v.</b> 使受制于（be tied to a schedule）。<br>搭配：weak／strong ties／family ties／tie the knot（结婚）／tie in with。<br>为什么这层意思最要紧：中文里「关系」几乎只能指人脉，而 tie 在英文里可以指任何「连着的东西」——一根绳、一段婚姻、一次点头。文章正是要把最后这一种也算进来。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Sociologists call this a weak <b>tie</b></div>
+          <div class="wc-tr">社会学家把这种关系叫作弱关系。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">unremarkable</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌʌnrɪˈmɑːkəbl/ · 美 /ˌʌnrɪˈmɑːrkəbl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>毫不起眼的、平平无奇的</b>：un- + remark（注意到）+ -able，字面是「不值得被注意的」。<br>常见义：<b>adj.</b> 普通的、寻常的（an unremarkable day／an unremarkable man）。<br>搭配：an unremarkable face／utterly unremarkable／pass unremarked（无人注意地过去）。<br>为什么这个词是全篇的靶子：文章要说的是「正因为不值得被注意，它才被我们系统性地低估」——unremarkable 不是中性描述，它本身就是一个判断，而作者接下来要推翻这个判断。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the thin, repeated, <b>unremarkable</b> contact</div>
+          <div class="wc-tr">那种稀薄、重复、毫不起眼的接触。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">fleeting</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈfliːtɪŋ/ · 美 /ˈfliːtɪŋ/</div>
+          <div class="wc-pos"><b>adj.</b> <b>短暂的、一闪而过的</b>：短到几乎抓不住，常带一点惋惜的意味。<br>常见义：<b>adj.</b> 飞逝的（a fleeting glimpse／a fleeting moment）；<b>n.</b> fleet 舰队、车队；<b>v.</b> fleet（古）飞逝。<br>搭配：a fleeting visit／fleeting impression／for a fleeting second。<br>为什么它比 short 准确：short 只说长度，fleeting 还说「它本来就没打算留下」——正好对应本文「没有信息量、没有后续、却仍然起作用」的那种接触。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>how many <b>fleeting</b> exchanges they had had</div>
+          <div class="wc-tr">他们有过多少次短暂的交流。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">responsiveness</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /rɪˈspɒnsɪvnəs/ · 美 /rɪˈspɑːnsɪvnəs/</div>
+          <div class="wc-pos"><b>n.</b> <b>回应性、有回应</b>：对方是否「接住了」你的情绪与需要；在关系心理学里，它是一个可以打分的关系质量指标，而不只是一种态度。<br>常见义：<b>adj.</b> responsive 反应快的、乐于回应的（a responsive government）；<b>n.</b> response 回答、反应；<b>n.</b> responder 应答者。<br>搭配：perceived responsiveness／emotional responsiveness／be responsive to sb's needs。<br>为什么全文的主语是它：主模型里唯一显著的就是这个词——不是「你认识多少人」，而是「你觉得身边的人接没接住你」。这也解释了为什么弱关系只能在强关系失灵的日子补位。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>only the <b>responsiveness</b> of close others predicted daily happiness</div>
+          <div class="wc-tr">只有亲近者的回应能预测当天的快乐。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">pre-registered</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌpriː ˈredʒɪstəd/ · 美 /ˌpriː ˈredʒɪstərd/</div>
+          <div class="wc-pos"><b>adj.</b> <b>预注册的</b>：在做实验、收数据之前，先把假设与分析方案公开登记，事后再改就要说明理由。这是心理科学 2015 年之后最重要的一项自我约束。<br>常见义：<b>v.</b> pre-register 预先登记、预先注册（pre-register a trial）；<b>n.</b> pre-registration 预注册。<br>搭配：a pre-registered study／pre-registered analysis plan／pre-registration platform（OSF）。<br>为什么本文要强调它：整篇文章的结论都建立在「主模型没显著、探索性分析才显著」这种微妙差别上。正因为分析方案事先登记过，作者才有资格把后者标成「探索性」而不是「结论」——这个词是全文可信度的地基。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>ran a <b>pre-registered</b> twenty-one-day diary study</div>
+          <div class="wc-tr">做了一个预注册的二十一天日记研究。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">register</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈredʒɪstə/ · 美 /ˈredʒɪstər/</div>
+          <div class="wc-pos"><b>v.</b> <b>被注意到、让人接收到</b>：register with sb 指「被对方看见、记住、留下印象」，不是「登记」。<br>常见义：<b>n.</b> 登记簿、名册（the school register）；<b>n.</b> 收银机（a cash register）；<b>v.</b> 登记、注册（register a company）；<b>v.</b> 表达（register a protest）；<b>n.</b> 语域（formal register）。<br>搭配：register on sb's face（在脸上显出来）／barely register（几乎没反应过来）／register a hit。<br>为什么结尾这句离不开它：being registered 不是「被登记在册」，而是「被对方的存在感知到了」。中文没有对应的一个词，只能拆成「被看见」——这也正是本文要说清的那件事。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the value lies not in the conversation but in being <b>registered</b> at all</div>
+          <div class="wc-tr">价值不在对话里，而在「被登记」这件事本身。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">evanescent</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌiːvəˈnesnt/ · 美 /ˌevəˈnesnt/</div>
+          <div class="wc-pos"><b>adj.</b> <b>转瞬即逝的、很快消散的</b>：像雾气一样，刚看清就没了。<br>常见义：<b>adj.</b> 短暂的、易逝的（evanescent fame／evanescent pleasure）；<b>v.</b> evanesce 消散、渐渐消失；<b>n.</b> evanescence 消逝。<br>搭配：evanescent interaction／an evanescent glow／evanescent beauty。<br>为什么作者要造这个词：因为英语里已有 fleeting、transient，但那些词都在说「短」；他要说的是「短，却留下了东西」。所以他在 2026 年那篇论文里专门造了这个概念——命名本身就是一次论证。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>names it <b>evanescent</b> interaction</div>
+          <div class="wc-tr">把它命名为「转瞬即逝的互动」。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">intimacy</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈɪntɪməsi/ · 美 /ˈɪntɪməsi/</div>
+          <div class="wc-pos"><b>n.</b> <b>亲密、亲近</b>：一种「彼此知道对方底细」的关系深度，与熟悉度不是一回事。<br>常见义：<b>adj.</b> intimate 亲密的、私密的（an intimate friend）；<b>adj.</b> 精通的（intimate knowledge of）；<b>v.</b> intimate 暗示（近义 hint）。<br>搭配：emotional intimacy／fear of intimacy／the intimacy of a small room。<br>为什么这句要否定它：作者特意说 its purpose is not intimacy——因为读者最容易把「被看见」误读成「变亲近」。恰恰相反，正因为它不要求亲近，陌生人才做得到，也才便宜。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Its purpose is not <b>intimacy</b> but the absence of fear</div>
+          <div class="wc-tr">它的目的不是亲密，而是「没有恐惧」。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">produce</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈprɒdjuːs/ · 美 /ˈproʊduːs/</div>
+          <div class="wc-pos"><b>n.</b> <b>农产品、生鲜</b>：重音在前，不可数，指蔬菜水果这一类东西；超市里的 produce section 就是生鲜区。<br>常见义：<b>v.</b> 生产、制造（重音在后，pro-DUCE：produce steel）；<b>v.</b> 引起、产生（produce results）；<b>n.</b> 作品、产物（a literary production）。<br>搭配：fresh produce／the produce aisle／locally grown produce／produce a receipt（出示）。<br>为什么这句要用它：文章说的是「超市能供应 produce，却供应不了第二次来」——用一个具体的物类，把「有货」和「有回头客」分开；换成 goods 或 food，这层对比就糊了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a supermarket can supply the <b>produce</b></div>
+          <div class="wc-tr">超市能供应农产品。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">regulars</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈreɡjələz/ · 美 /ˈreɡjələrz/</div>
+          <div class="wc-pos"><b>n.</b> <b>常客、老主顾</b>：固定光顾某家店的人；酒吧、理发店、早餐铺都这么称呼。<br>常见义：<b>adj.</b> 规律的、定期的（regular exercise）；<b>adj.</b> 普通的（a regular guy）；<b>adj.</b> 标准尺寸的（regular size）；<b>n.</b> 正规兵。<br>搭配：a regular at the café／the regulars' table／become a regular。<br>为什么它是本文的目标物：regular 不只是「来得多」，它意味着「被认出来」。所以英文里说 become a regular，中文却只能译成「成了熟客」——熟的不是店，是人。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>turning strangers into <b>regulars</b></div>
+          <div class="wc-tr">把陌生人变成熟客。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ledger</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈledʒə/ · 美 /ˈledʒər/</div>
+          <div class="wc-pos"><b>n.</b> <b>账簿、分类账</b>：逐笔记录金钱出入的本子；引申为「记账的口径」——只记哪一栏，就等于只承认哪种代价。<br>常见义：<b>n.</b> 总账（the general ledger）；<b>v.</b> 记账；<b>n.</b> 墓石横板（建筑，罕用）。<br>搭配：on the ledger／balance the ledger／a ledger of costs and benefits。<br>为什么这个词撑起了第 7 段：作者不说「效率的代价」，而说 the ledger has one column——账本只开了一栏。批评的效率不在形容词里，在这个名词里。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>for a <b>ledger</b> that records a single column</div>
+          <div class="wc-tr">为的是一本只记一栏的账。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">sparse</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /spɑːs/ · 美 /spɑːrs/</div>
+          <div class="wc-pos"><b>adj.</b> <b>稀疏的、零落分布的</b>：强调「少而散」，不是「短缺」。<br>常见义：<b>adj.</b> 稀少的（sparse vegetation／a sparse crowd）；<b>adj.</b> 稀疏的（数学：a sparse matrix）。<br>搭配：sparse data／sparsely populated（人口稀少）／sparse attendance。<br>为什么这个形容词是一次自我限制：作者本可以把这种互动说得无比重要，但他用 sparse 承认「它很少」。承认稀少，反而让「它仍然重要」这句更有分量。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>he warns that such moments are <b>sparse</b></div>
+          <div class="wc-tr">他提醒，这样的时刻很稀疏。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">land</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /lænd/ · 美 /lænd/</div>
+          <div class="wc-pos"><b>v.</b> <b>（话、玩笑、举动）奏效、被接受</b>：land badly 指「适得其反、被误解」，land well 指「正合对方心意」。<br>常见义：<b>v.</b> 着陆、降落（the plane landed）；<b>n.</b> 土地、国土（fertile land）；<b>v.</b> 得到（land a job）；<b>v.</b> 使陷入（land sb in trouble）。<br>搭配：land badly／land a joke／land on its feet（安然脱身）／land a blow。<br>为什么这句非用它不可：善意不是发出就完事，它得「落地」。用 land 就把责任从「我说了什么」挪到「对方接到了什么」——这正是跨身份互动最容易失败的地方。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>and can <b>land</b> badly across a gap in status</div>
+          <div class="wc-tr">跨越身份落差的善意也可能适得其反。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">prescription</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /prɪˈskrɪpʃn/ · 美 /prɪˈskrɪpʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>处方、药方</b>；引申为「（被开出来的）一套解决方案」。<br>常见义：<b>n.</b> 规定、指示（a policy prescription）；<b>n.</b> 开处方（on prescription）；<b>v.</b> prescribe 开药、规定。<br>搭配：prescribe sth for sb／a prescription for reform／hardens into a prescription。<br>为什么用它而不用 advice：prescription 暗示「有剂量、有疗程、照着做就行」。作者说「在它变成处方之前」——是在拒绝把一篇社会学论文降格成一句建议。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>before this hardens into a <b>prescription</b></div>
+          <div class="wc-tr">在它固化成一副药方之前。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">infrastructure</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈɪnfrəstrʌktʃə/ · 美 /ˈɪnfrəstrʌktʃər/</div>
+          <div class="wc-pos"><b>n.</b> <b>基础设施</b>：社会运转所依赖的那一层「底下的东西」——路、水、电，以及本文说的「重复的场所」。<br>常见义：<b>n.</b> 基础设施（transport infrastructure）；<b>n.</b> 基础体系（the research infrastructure）。<br>搭配：public infrastructure／hard and soft infrastructure／infrastructure spending。<br>为什么这个比喻有杀伤力：把菜市场说成 infrastructure，等于把它从「怀旧」挪进了「公共投入」的账本——既然是基础设施，拆它就不是效率问题，而是预算问题。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the last cheap <b>infrastructure</b> a city has</div>
+          <div class="wc-tr">城市最后一批廉价的基础设施。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">underestimate</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌʌndərˈestɪmeɪt/ · 美 /ˌʌndərˈestɪmeɪt/</div>
+          <div class="wc-pos"><b>v.</b> <b>低估</b>：把某个东西的价值、难度或影响算小了。<br>常见义：<b>v.</b> 估计不足（underestimate the cost）；<b>n.</b> 低估（a serious underestimate）。<br>搭配：underestimate the importance of／grossly underestimate／never underestimate。<br>为什么它是本文的起点：如果只是「弱关系有用」，那不过是一条冷知识；真正的机制是「我们低估它，所以我们回避它」——低估本身会改变行为，这才让后面的公共政策讨论成立。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>people in a Turkish diary study <b>underestimated</b> them every time</div>
+          <div class="wc-tr">一项土耳其日记研究里，人们每一次都低估了它们。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">exploratory</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪkˈsplɒrətri/ · 美 /ɪkˈsplɔːrətɔːri/</div>
+          <div class="wc-pos"><b>adj.</b> <b>探索性的</b>：事先没有定好假设、先从数据里找线索的分析，用来提方向，不用来下结论。<br>常见义：<b>v.</b> explore 探索、勘探（explore a cave／explore an idea）；<b>n.</b> exploration 勘探、探究。<br>搭配：exploratory analysis／exploratory study／for exploratory purposes。<br>为什么这个词在本文是刹车：作者用它把最强的那个发现（弱关系补位）标记为「仅供参考」。学术写作里，一个形容词就能决定读者该信几分。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the authors' <b>exploratory</b> analysis recovered</div>
+          <div class="wc-tr">作者们的探索性分析找了回来。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">exchange</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ɪksˈtʃeɪndʒ/ · 美 /ɪksˈtʃeɪndʒ/</div>
+          <div class="wc-pos"><b>n./v.</b> <b>交换、交流</b>：一来一往，双方各给出一点什么。<br>常见义：<b>n.</b> 交换（an exchange of views）；<b>n.</b> 交易所（the stock exchange）；<b>n.</b> 汇兑、兑换率（the exchange rate）；<b>v.</b> 调换（exchange seats）。<br>搭配：in exchange for／an exchange of glances／exchange a few words with sb。<br>为什么本文反复用它：文章最后说「被省掉的那一步，正是交流」——exchange 既是「交换」，也是「交谈」，一词双关，正好把「买卖」和「说话」缝在同一件事上。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>each removes a step, and the step removed is the <b>exchange</b></div>
+          <div class="wc-tr">每一个都省掉一步，而被省掉的那一步正是交流。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ordinary</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈɔːdnri/ · 美 /ˈɔːrdneri/</div>
+          <div class="wc-pos"><b>adj.</b> <b>平常的、普通的</b>：没有任何特殊标记的日子或事物。<br>常见义：<b>adj.</b> 平凡的（an ordinary life）；<b>adj.</b> 平庸的（out of the ordinary 反义）；<b>n.</b> 普通（above the ordinary）。<br>搭配：on ordinary days／out of the ordinary／an ordinary citizen。<br>为什么这个对比是全文的骨架：效果只在「不平常的日子」出现。也就是说，这条规律只有在生活出了故障时才显形——这正是它长期被忽略的原因。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>on <b>ordinary</b> days the gap vanished</div>
+          <div class="wc-tr">而在平常的日子里，这个差距消失了。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">cure</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /kjʊə/ · 美 /kjʊr/</div>
+          <div class="wc-pos"><b>v.</b> <b>治愈、根治</b>：把病从根上除掉，而不只是缓解症状。<br>常见义：<b>n.</b> 疗法、药（a cure for cancer）；<b>n.</b> 解决办法（a cure for inflation）；<b>v.</b> 腌制、熏制（cured meat）。<br>搭配：cure sb of sth／there is no cure for／prevention is better than cure。<br>为什么结尾要否定它：全文的结论是「城市并不在菜摊上治好孤独」——用 cure 而不用 help，是为了把期待值一次压到位。否定得越干脆，后面那句「留着一扇门」才显得珍贵。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a city does not <b>cure</b> loneliness at the vegetable stall</div>
+          <div class="wc-tr">城市并不在菜摊上治好孤独。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、重点短语</h3>
+        <ul class="phrases">
+          <li><span class="en">stops at the vegetable stall she has used for nine years</span><span class="zh">在她光顾了九年的菜摊前停下</span></li>
+          <li><span class="en">looks up before she speaks</span><span class="zh">在她开口之前就抬起头</span></li>
+          <li><span class="en">reaches for the coriander without being asked</span><span class="zh">不用吩咐就去拿香菜</span></li>
+          <li><span class="en">money and two seconds of eye contact change hands</span><span class="zh">钱和两秒钟的目光在两人之间过手</span></li>
+          <li><span class="en">by any reasonable measure</span><span class="zh">按任何说得通的标准</span></li>
+          <li><span class="en">carries no information at all</span><span class="zh">不包含任何信息</span></li>
+          <li><span class="en">a weak tie</span><span class="zh">弱关系</span></li>
+          <li><span class="en">the thin, repeated, unremarkable contact</span><span class="zh">稀薄、重复、毫不起眼的接触</span></li>
+          <li><span class="en">separated from friendship in 1973</span><span class="zh">1973 年把它与友谊区分开来</span></li>
+          <li><span class="en">file under noise</span><span class="zh">归进「噪音」那一栏</span></li>
+          <li><span class="en">for acquaintances and strangers alike</span><span class="zh">对熟人和对陌生人都是如此</span></li>
+          <li><span class="en">refused, at first, to support the slogan</span><span class="zh">起初并不支持这句口号</span></li>
+          <li><span class="en">a pre-registered twenty-one-day diary study</span><span class="zh">一项预注册的二十一天日记研究</span></li>
+          <li><span class="en">how responsive their close relationships had felt</span><span class="zh">亲近的人有多大回应</span></li>
+          <li><span class="en">people they barely knew</span><span class="zh">几乎不认识的人</span></li>
+          <li><span class="en">modelled together</span><span class="zh">放进同一个模型</span></li>
+          <li><span class="en">predicted daily happiness</span><span class="zh">预测当天的快乐</span></li>
+          <li><span class="en">what the pooled model hid</span><span class="zh">汇总模型掩藏起来的东西</span></li>
+          <li><span class="en">the exploratory analysis recovered</span><span class="zh">探索性分析找了回来</span></li>
+          <li><span class="en">less responsive than usual</span><span class="zh">比平时更不回应</span></li>
+          <li><span class="en">at least one minimal interaction</span><span class="zh">至少一次微互动</span></li>
+          <li><span class="en">was linked to greater happiness than none</span><span class="zh">快乐高于一次都没有</span></li>
+          <li><span class="en">the gap vanished</span><span class="zh">这个差距消失了</span></li>
+          <li><span class="en">the threshold is one</span><span class="zh">门槛只有一次</span></li>
+          <li><span class="en">the value lies not in ... but in ...</span><span class="zh">价值不在……而在……</span></li>
+          <li><span class="en">being registered at all</span><span class="zh">「被注意到」这件事本身</span></li>
+          <li><span class="en">writing in Theory and Society in August</span><span class="zh">今年八月在《理论与社会》上撰文</span></li>
+          <li><span class="en">reads its message as</span><span class="zh">把它传递的信息读成</span></li>
+          <li><span class="en">you confirmed that I exist here</span><span class="zh">你确认了我在这里</span></li>
+          <li><span class="en">the absence of fear</span><span class="zh">「没有恐惧」</span></li>
+          <li><span class="en">a stranger can perform it perfectly</span><span class="zh">一个陌生人反而能做得完美</span></li>
+          <li><span class="en">a place that repeats</span><span class="zh">一个会重复的场所</span></li>
+          <li><span class="en">the same stall, the same hour, the same face</span><span class="zh">同一个摊、同一个钟点、同一张脸</span></li>
+          <li><span class="en">supply the produce without supplying the second visit</span><span class="zh">供应农产品，却供应不了第二次来</span></li>
+          <li><span class="en">which is where recognition begins</span><span class="zh">正是「被认出来」开始的地方</span></li>
+          <li><span class="en">the quiet argument for the wet market</span><span class="zh">菜市场的隐秘理由</span></li>
+          <li><span class="en">the last cheap infrastructure a city has</span><span class="zh">城市最后一批廉价的基础设施</span></li>
+          <li><span class="en">turning strangers into regulars</span><span class="zh">把陌生人变成熟客</span></li>
+          <li><span class="en">being deleted, politely, one interface at a time</span><span class="zh">被很有礼貌地、一个界面一个界面地删除</span></li>
+          <li><span class="en">a ledger that records a single column</span><span class="zh">只记一栏的账</span></li>
+          <li><span class="en">the locker that holds your dinner</span><span class="zh">替你保管晚饭的取餐柜</span></li>
+          <li><span class="en">each removes a step</span><span class="zh">每一个都省掉一步</span></li>
+          <li><span class="en">before this hardens into a prescription</span><span class="zh">在它固化成一副药方之前</span></li>
+          <li><span class="en">theory rather than measurement</span><span class="zh">理论，而非测量</span></li>
+          <li><span class="en">no sample and no effect size</span><span class="zh">没有样本，没有效应量</span></li>
+          <li><span class="en">cannot hold a society together</span><span class="zh">撑不起一个社会</span></li>
+          <li><span class="en">land badly across a gap in status</span><span class="zh">跨越身份落差时适得其反</span></li>
+          <li><span class="en">narrower than the slogan and more useful</span><span class="zh">比口号窄，也比口号有用</span></li>
+          <li><span class="en">keeps a door open</span><span class="zh">留着一扇门</span></li>
+          <li><span class="en">too tired to answer</span><span class="zh">累到答不上话</span></li>
+          <li><span class="en">a pleasant inefficiency</span><span class="zh">一种可爱的低效</span></li>
+          <li><span class="en">the cheapest form of being seen</span><span class="zh">最便宜的「被看见」</span></li>
+          <li><span class="en">not when the last building goes up, but when ...</span><span class="zh">不是从最后一栋楼盖起来，而是从……</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——九年，同一个菜摊，一句「来了」，零信息量。</li>
+          <li>第 2 段：命名——社会学的「弱关系」；我们把它归为噪音，还系统性低估它。</li>
+          <li>第 3 段：研究——21 天预注册日记；主模型里只有「亲近者的回应」显著。</li>
+          <li>第 4 段：翻面——只在「强关系失灵」的日子起作用，门槛是一次。</li>
+          <li>第 5 段：机制——不是被理解，是被看见；目的不是亲密，是没有恐惧。</li>
+          <li>第 6 段：场所——需要重复的地方；超市供得了菜，供不了第二次来。</li>
+          <li>第 7 段：反面——正在被界面一个个删掉，账本只记一栏：分钟。</li>
+          <li>第 8 段：边界——理论不是测量；稀疏、易误读、撑不起社会。</li>
+          <li>第 9 段：落点——不是治愈，是留一扇门；城市从摊主不再抬头开始变凉。</li>
+        </ol>
+      </div>
+    </aside>
+
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Esra Ascigil and her colleagues at a Turkish university ran a pre-registered twenty-one-day diary study, asking adults each night how responsive their close relationships had felt and how many fleeting exchanges they had had with people they barely knew.</div>
+        <div class="row"><b>主干：</b>Esra Ascigil and her colleagues ... ran a ... diary study（阿斯基吉尔和同事做了一个日记研究）——主谓宾一句话说完，后面全部挂在分词上。</div>
+        <div class="row"><b>难点：</b>① <b>twenty-one-day</b> 是「数词 + 名词 + 连字符」构成的<b>复合形容词</b>，day 必须用单数，且中间必须有连字符——写成 twenty-one days diary 是常见错；② 逗号后的 <b>asking ...</b> 是现在分词作<b>伴随状语</b>，逻辑主语就是前面的研究者，等于 and asked，但它比并列句更省，也更像"方法说明"而不是"又一个动作"；③ 两个 <b>how 引导的宾语从句</b>并列作 asking 的宾语，第二个 how 不能省，否则读者会以为并列的是两个动作；④ how responsive their close relationships had felt 用了<b>过去完成时</b>——因为"感觉"发生在当晚回忆之前，时态在这里是有信息的；⑤ <b>had had</b> 连续两个 had：前一个助动词，后一个实义动词（有过），这是英语里最容易读糊的地方，遇到时先把第一个划掉；⑥ people they barely knew 是<b>省略了关系词的定语从句</b>（whom they barely knew），口语化，放在句尾起"降调"作用；⑦ 全句 39 词，一个主句 + 一个分词短语 + 两个宾语从句 + 一个定从，是本站"极难"档研究句的标配密度。</div>
+        <div class="row tr"><b>译文：</b>埃斯拉·阿斯基吉尔和她在土耳其一所大学的同事做了一个预注册的日记研究，为期二十一天：每晚让成年人记录当天「亲近的人有多大回应」，以及「和几乎不认识的人有过几次短暂交流」。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">On days when close others felt less responsive than usual, at least one minimal interaction was linked to greater happiness than none; on ordinary days the gap vanished, and the threshold is one.</div>
+        <div class="row"><b>主干：</b>at least one minimal interaction was linked to greater happiness ...; the gap vanished（至少一次微互动与更高的快乐相关；差距消失了）——分号把"例外的一天"和"平常的一天"切成两半。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>On days when ...</b> 是时间状语前置，when 引导定语从句修饰 days，不是同位语从句（days 不是抽象名词）；② <b>less responsive than usual</b> 是"比较级 + than"的<b>自身比较</b>——比的是"这个人自己的平常水平"，不是跟别人比，这是日记研究的标准口径；③ <b>than none</b> 是极简的省略式比较，完整形式是 than to days with none，none 指"零次微互动"；④ 分号后 <b>on ordinary days</b> 与句首结构对称，形成"条件—反条件"的对照；⑤ 结尾 <b>and the threshold is one</b> 用 and 引出一个"结论式判断"，语法人人都会，但位置极关键——它把前面一长串统计语言，压成一个阿拉伯数字；⑥ 全句 33 词，一处前置状语、一处省略比较、一处分号对照，读的时候先找分号，再找 none。</div>
+        <div class="row tr"><b>译文：</b>在「亲近的人比平时更不回应」的那些天，只要发生过至少一次微互动，快乐就高于一次都没有；而在平常的日子里，这个差距消失了，门槛只有一次。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Such moments need a place that repeats: the same stall, the same hour, the same face; a supermarket can supply the produce without ever supplying the second visit, which is where recognition begins.</div>
+        <div class="row"><b>主干：</b>Such moments need a place ...; a supermarket can supply the produce（这样的时刻需要一个场所；超市能供应农产品）——两个分句，前一句立论，后一句反证。</div>
+        <div class="row"><b>难点：</b>① <b>a place that repeats</b> 里的 repeat 是<b>不及物用法</b>——不是"重复某物"，而是"自身会重演"，中文只能译成"会重复的场所"，不能译成"重复的场所"（后者像"又一次的场所"）；② 冒号后 <b>the same ..., the same ..., the same ...</b> 是三拍<b>排比</b>，全部是名词短语、全部不作句子成分，只给前面的 place 举例；③ 分号在这里比句号好：它让"反证"仍然属于同一个论证单元；④ <b>without ever supplying</b> 的 ever 是<b>强化否定</b>——"一次也没有"，去掉 ever 语气立刻变平；⑤ <b>which is where recognition begins</b> 是<b>非限制性定语从句</b>，which 指的不是 the second visit 这个动作，而是"第二次来"这件事所处的<b>位置/情境</b>，所以后面用 where 而不是 when；⑥ 全句 33 词，冒号、分号、排比、非限定从句各一处，是英文评论最典型的"三层递进"写法。</div>
+        <div class="row tr"><b>译文：</b>这样的时刻需要一个会重复的场所：同一个摊、同一个钟点、同一张脸；超市能供应农产品，却供应不了「第二次来」——而「第二次来」正是「被认出来」开始的地方。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Self-checkout, the QR code on the table, the locker that holds your dinner: each removes a step, and the step removed is the exchange.</div>
+        <div class="row"><b>主干：</b>each removes a step, and the step removed is the exchange（每一个都省掉一步，而被省掉的那一步是交流）——两个并列分句，主语 each 指代冒号前那一串。</div>
+        <div class="row"><b>难点：</b>① 冒号前是三个<b>名词短语的并列</b>，全部没有谓语，是英语里很高级的一种"清单式主语"——读者先看见三样东西，再看见一句判决；② <b>each</b> 作主语时谓语用<b>单数</b>（removes），学生最常错成 remove；③ <b>the step removed</b> 是<b>过去分词后置定语</b>（= the step that was removed），比定语从句短，也让"被省掉的"这层被动一直留在句子里；④ 结尾 <b>is the exchange</b> 用系动词把一个具体动作（省步骤）直接等同到一个抽象名词（交流），这是修辞上的"归位"——不加任何形容词，判断却最重；⑤ 全句仅 24 词，却完成"列举—归因—命名"三步，是全文最值得背的一句。</div>
+        <div class="row tr"><b>译文：</b>自助收银、桌上的二维码、替你保管晚饭的取餐柜：每一个都省掉一步，而被省掉的那一步，正是交流。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">What is being optimised away is not a pleasant inefficiency but the cheapest form of being seen we have built; a city cools not when the last building goes up, but when the vendor stops looking up.</div>
+        <div class="row"><b>主干：</b>What is being optimised away is not ... but ...; a city cools not when ..., but when ...（被优化掉的不是……而是……；城市变凉不是当……而是当……）——两个分句共用同一个"not ... but ..."骨架，前后互相加固。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>What is being optimised away</b> 是<b>主语从句</b>，同时用<b>现在进行时的被动</b>，暗示"正在发生、还没停"；② <b>optimise away</b> 是动词 + 副词构成的<b>短语动词</b>，"优化掉"——中文里没有现成说法，但意思很准：不是摧毁，是在改进的名义下消失；③ <b>the cheapest form of being seen we have built</b> 里省略了关系词（that we have built），且 being seen 是<b>动名词被动式</b>，作 of 的宾语；④ 分号后 <b>not when ..., but when ...</b> 是<b>两个时间状语从句的对照</b>，not 否定的是"那一刻"，不是"变凉"这件事；⑤ <b>the last building goes up</b> 的 go up 不是"上去"，是"被建起来"，与结尾 <b>stops looking up</b> 的 look up 形成<b>同词异义</b>的呼应——一个 up 是钢筋往上，一个 up 是目光往上；⑥ 全句 37 词，两个 not...but...、一处主语从句、一处短语动词，是全篇的收束句，也是最适合整句背下来的一句。</div>
+        <div class="row tr"><b>译文：</b>于是被优化掉的，不是一种可爱的低效，而是我们造过的最便宜的「被看见」；一座城市变凉，不是从最后一栋楼盖起来开始，而是从摊主不再抬头开始。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个几乎没有内容的瞬间开始。</b>早上七点，一个女人在她光顾了九年的菜摊前停下。摊主没等她开口就抬起头，说了句「来了」，顺手抓起一把香菜。钱和两秒钟的目光过手，交易完成。按任何说得通的标准，这次相遇不包含任何信息：她要什么，他知道；他要多少，她知道；没有讨价，没有介绍，没有一句多余的话。</p>
+      <p class="zh-sum"><b>社会学家给这种关系起过一个名字：弱关系。</b>1973 年，马克·格拉诺维特把人与人之间的连接分成两类——强关系是家人、挚友，靠频繁往来和深厚情感维系；弱关系是熟人、常去的店主、叫得出名字的邻居，靠的是偶尔、短促、几乎没有义务的接触。他的原意是解释人们怎么找到工作：真正带来机会的，往往不是最亲的那几个人，而是那些"点头之交"。可我们大多数人对弱关系的处理方式，是把它归进"噪音"那一栏。</p>
+      <p class="zh-sum"><b>更麻烦的是，我们不仅低估它，还低估得很有系统性。</b>一项土耳其的日记研究请人们预测：接下来和熟人、和陌生人的交谈会有多愉快。结果是，人们每一次都猜低了，对熟人和对陌生人都是如此。这一层很重要：如果只是"弱关系有用"，那不过是一条冷知识；真正的问题是"我们低估它，所以我们回避它"——低估本身会改变行为，于是一个本来免费的东西，被我们自己先删掉了一半。</p>
+      <p class="zh-sum"><b>那么弱关系到底有多有用？</b>这正是 2025 年那篇论文要回答的。埃斯拉·阿斯基吉尔和同事做了一个预注册的日记研究，持续二十一天：每晚让参与者回答两个问题——今天亲近的人对你有多大回应？今天你和几乎不认识的人有过几次短暂交流？然后把两个变量放进同一个模型。结果出人意料：只有"亲近者的回应"能显著预测当天的快乐，短暂交流的次数不能。也就是说，在主模型里，那句「来了」并不显著。</p>
+      <p class="zh-sum"><b>文章真正的转折在下一层。</b>作者们做了一组探索性分析，把"次数"换成一个更粗的二分：今天有没有至少一次微互动。这一换，东西就出来了——在「亲近的人比平时更不回应」的那些天，有至少一次微互动的人，快乐显著高于一次都没有的人；而在平常的日子里，这个差距消失了。换句话说，弱关系不是日常幸福的主要来源，它是一张安全网：只在主绳松了的时候才吃上力。而且门槛低得惊人——不是十次，是一次。</p>
+      <p class="zh-sum"><b>为什么一次就够？</b>因为这类互动的功能不是"被理解"，而是"被看见"。社会学家约瑟夫·赫尔马诺维奇今年八月在《理论与社会》上发表了一篇论文，给这个瞬间造了一个词：evanescent interaction，转瞬即逝的互动。他把它传递的信息读成一句话——你注意到了我，你确认了我在这里，我属于这里。它的目的不是亲密，而是"没有恐惧"；也正因为不要求亲密，一个对你一无所知的人反而能把它做得完美。你不需要向菜摊摊主解释你的生活，他只要抬头。</p>
+      <p class="zh-sum"><b>而"抬头"需要一个条件：场所要重复。</b>同一个摊、同一个钟点、同一张脸——重复是"被认出来"的唯一原材料。这就是为什么超市替代不了菜市场：超市能供应农产品，甚至可以供应更便宜的价格，却供应不了"第二次来"。而"第二次来"正是熟客开始的地方。所以菜市场、理发店、楼下那家面馆，其实是城市里最后一批廉价的基础设施：它们不需要预约、不需要付费、不需要自我介绍，就能把陌生人变成熟客。</p>
+      <p class="zh-sum"><b>这套基础设施正在被删除，而且删得很有礼貌。</b>自助收银、桌上的二维码、替你保管晚饭的取餐柜——每一个都省掉一步。效率是真的，没有人怀念排队。但那本账只开了一栏：分钟。省下来的时间记在借方，被省掉的那句「来了」记在贷方，而贷方那一栏是空的，因为从来没有人要求填。作者的说法很准：被优化掉的不是一种可爱的低效，而是我们造过的最便宜的一种"被看见"。</p>
+      <p class="zh-sum"><b>必须说清两条边界，否则这段话会变成鸡汤。</b>第一，赫尔马诺维奇那篇是理论文章，不是实证研究：没有样本，没有效应量，也没有随访，它提供的是概念，不是证据。第二，他自己就提醒，这样的时刻很稀疏，撑不起一个社会；而且跨越身份落差的善意极容易失败——一句在上级看来是关心的问话，在对方听来可能是另一种意思。所以正确的结论不是"多和人打招呼就会幸福"，而是"这是一种成本极低、但极其脆弱的资源，值得被保护，不值得被当成处方"。</p>
+      <p class="zh-sum"><b>于是落点落在一个不太讨喜的位置。</b>城市并不在菜摊上治好孤独——用 cure 而不用 help，是为了把期待值一次压到位。它只是在你爱的人累到答不上话的那些天，替你留着一扇门。这个区别很重要：治愈是一个疗程，留门是一种随时可用。而一旦我们承认这一点，那些"效率提升"就有了价格——一座城市变凉，不是从最后一栋楼盖起来开始，而是从摊主不再抬头开始。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. Small talk with shopkeepers and strangers is the single strongest predictor of daily happiness, and the twenty-one-day diary study proves that the more minimal interactions a person has, the happier that person will be.<br>B. A pre-registered diary study found that the sheer number of brief encounters did not predict daily happiness once the responsiveness of close relationships was taken into account, but that at least one such encounter did help on days when close others felt least responsive — so weak ties work as a safety net rather than a substitute, and the repeated places that produce them are being quietly optimised away.<br>C. Because the diary study failed to find a main effect for minimal interactions, cities should stop worrying about the decline of wet markets and invest instead in stronger neighbourhood ties.<br>D. Hermanowicz's theory of evanescent interaction has been confirmed by a twenty-one-day diary study, which shows that strangers can provide the intimacy that close friends cannot.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>全文链条是「场景：九年、同一个菜摊、一句『来了』（第 1 段）→ 命名：弱关系，以及我们系统性的低估（第 2 段）→ 研究：21 天预注册日记，主模型里只有亲近者的回应显著（第 3 段）→ 翻面：探索性分析显示，只在强关系失灵的日子起作用，门槛是一次（第 4 段）→ 机制：不是被理解，是被看见；不是亲密，是没有恐惧（第 5 段）→ 场所：重复才产生熟客，超市供不了第二次来（第 6 段）→ 反面：这套基础设施正被界面一个个删掉（第 7 段）→ 边界：理论非测量、稀疏、易误读（第 8 段）→ 落点：不是治愈，是留一扇门（第 9 段）」。B 同时保住了「条件性」与「正在消失」两面。A 把条件效应读成主效应，与第 3 段的模型结果直接冲突。C 走得太远：作者明确说这是「廉价的基础设施」，主张的是保护，不是放弃。D 把方向说反了——第 5 段特意否定 intimacy，第 8 段也说明那篇是理论文章，没有被这项日记研究「证实」。</div>
+
+      <div class="q"><b>2. What does the author imply by saying that 'the threshold is one'?<br>A. That a person needs at least one close friend before minimal interactions can have any effect at all.<br>B. That the study set an arbitrary cut-off of one interaction per day, and that the results would change if the cut-off were raised to two or three.<br>C. That the useful unit is not frequency but occurrence — a single greeting is enough to mark a day on which close relationships have gone quiet, which is why the loss of small everyday exchanges matters more than their apparent triviality suggests.<br>D. That one interaction a day is the minimum doctors should prescribe for people living alone.<br></b><br><b>答案：C</b><br>
+        <b>解析：</b>「门槛是一次」这句话出现在第 4 段末尾，紧接着的是"有至少一次高于一次都没有"这个二分对比——它描述的是一次<b>发生与否</b>，不是频率高低。C 抓住的就是这一层：单位从"次数"换成"有没有"，正好对应第 7 段"被省掉的那一步"为什么严重——因为少一次不是少一点，是少了一整类。A 偷换了对象：门槛说的是微互动，不是密友。B 把统计上的分组方式读成了人为设定，原文并未讨论不同切点。D 把描述读成了处方，而第 8 段恰恰在反对把这件事当处方。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>本文最容易被读错的一步，是把「弱关系有用」当成「弱关系很重要」：主模型里它并不显著，只在强关系失灵的日子才补位。也就是说，它的价值是<b>条件性的</b>，而条件性的东西在平均数上永远显得不重要。请你就身边一个「只在出问题时才显形」的资源（例如：楼道里的应急灯、班里那个总借你橡皮的同学、手机里的离线地图、家里的备用钥匙），写一段 150 字以内的说明：① 它在什么条件下才起作用？② 如果按"日常使用频率"来评估，它会被打几分？③ 为什么这个评分方式是错的？最后一句请用「它不值 ______，但它值 ______」的句式收束。</div>
+      <div class="q"><b>仿写：</b>本文第 7 段只用了两句就把整段批评说完：先一句 And that infrastructure is being deleted, politely, one interface at a time, for a ledger that records a single column: minutes 把"删除"这件事写成一个会计动作，再一句 Self-checkout, the QR code on the table, the locker that holds your dinner: each removes a step, and the step removed is the exchange 用三个具体物件坐实它。骨架是：<i>And that ______ is being ______, ______, for a ______ that records a single ______: ______. ______, ______, ______: each ______, and the ______ ______ is the ______.</i> 注意三件事：① 冒号前的三个名词短语必须<b>具体到能看见</b>（自助收银、二维码、取餐柜），一抽象，批评就变成抱怨；② politely 这个副词是全段的刀——它不指责谁恶意，只指出这件事"很有礼貌地"发生了；③ 结尾用 is the exchange 这种"系动词 + 抽象名词"的归位句，不要加任何形容词，判断才重。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 9 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 9 段）</text>
+
+          <rect x="60" y="42" width="600" height="40" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="67" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：九年、同一个菜摊、一句「来了」，零信息量</text>
+          <rect x="60" y="94" width="600" height="40" rx="8" fill="#eef6ee" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="119" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">② 命名：弱关系；我们把它归为噪音，且系统性低估</text>
+          <rect x="60" y="146" width="600" height="40" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="171" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">③ 研究：21 天预注册日记；主模型只有「亲近者回应」显著</text>
+          <rect x="60" y="198" width="600" height="40" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="223" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">④ 翻面：只在强关系失灵的日子起作用，门槛是一次</text>
+          <rect x="60" y="250" width="600" height="40" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="275" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">⑤ 机制：不是被理解，是被看见；不是亲密，是没有恐惧</text>
+          <rect x="60" y="302" width="600" height="40" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="327" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">⑥ 场所：重复才产生熟客；超市供不了「第二次来」</text>
+          <rect x="60" y="354" width="600" height="40" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="379" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑦ 反面：正被界面一个个删掉，账本只记一栏：分钟</text>
+          <rect x="60" y="406" width="600" height="40" rx="8" fill="#fdf7ec" stroke="#9c2f16"/>
+          <text x="360" y="431" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">⑧ 边界：理论非测量；稀疏、易误读、撑不起社会</text>
+          <rect x="60" y="458" width="600" height="40" rx="8" fill="#eef3f8" stroke="#1f3a5f" stroke-width="2"/>
+          <text x="360" y="483" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1f3a5f">⑨ 落点：不是治愈，是留一扇门；从摊主不再抬头开始变凉</text>
+
+          <rect x="60" y="564" width="600" height="46" rx="8" fill="#fbeeea" stroke="#9c2f16"/>
+          <text x="360" y="584" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#9c2f16">全文张力：微互动在平均值上不显著，只在强关系失灵时补位</text>
+          <text x="360" y="601" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">——条件性的东西，在平均数上永远显得不重要</text>
+
+          <text x="360" y="646" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#8a8278">第 1、2 段绿色：场景与命名——先把一个够小的动作立稳</text>
+          <text x="360" y="668" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#8a8278">第 3、4、7 段橙红：主模型、条件效应与反证——同一组数据的三次改写</text>
+        </svg>
+        <figcaption>结构图解：全文走的是一条「先说清楚它没那么灵、再说清楚它在什么时候最灵」的路。第 1 段把话题压到一个具体动作上：摊主抬头，说一句「来了」；第 2 段给出社会学的名字——弱关系，并点出我们系统性地低估它；第 3 段抛出那项 21 天的预注册日记研究，主模型里只有「亲近者的回应」显著，微互动的次数不显著，这一句是全篇最反直觉的地方；第 4 段翻面，探索性分析把「次数」换成「有没有」，条件效应就浮出来了——只在强关系失灵的日子起作用，门槛是一次；第 5 段给机制，不是被理解而是被看见，不是亲密而是没有恐惧；第 6 段把机制落到空间上，重复才产生熟客，超市供得了菜、供不了「第二次来」；第 7 段是反证，这套基础设施正被界面一个个删掉，而账本只记一栏：分钟；第 8 段划边界，理论不是测量、时刻稀疏、跨身份易误读；第 9 段收束为一句判断：城市不在菜摊上治好孤独，只是替你留着一扇门。全文真正想说的是：<b>条件性的资源，在平均数上永远显得不重要</b>——所以评估一件事之前，先问它是在什么条件下才起作用。</figcaption>
+      </figure>
+    </section>
+
+
+  <footer>
+    素材来源：Ascigil, Ozer, Soyalan, Gunaydın &amp; Selçuk，21 天预注册日记研究，<i>Journal of Happiness Studies</i> 2025, 26(8)；Ozer 等，「低估」的预测偏差研究，<i>The Journal of Positive Psychology</i> 2026；Hermanowicz，<i>Theory and Society</i> 2026, 55(4): 72（理论文章，无实证数据）｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+
+<script>
+(function(){
+  // 1) 词汇级别色块：根据 .lvl 文本自动为 .wc 卡片着色
+  document.querySelectorAll('.wc').forEach(function(card){
+    var lvl = card.querySelector('.lvl');
+    if(!lvl) return;
+    var t = lvl.textContent.trim();
+    var cls = t === 'CET4' ? 'lv-cet4' : t === 'CET6' ? 'lv-cet6' : t === '超纲' ? 'lv-chao' : 'lv-shuci';
+    card.classList.add(cls);
+  });
+
+  // 2) 播放同步高亮：句子已用 <span class="s" data-t data-e> 包好
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
