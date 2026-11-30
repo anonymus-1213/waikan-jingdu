@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 先搭骨架的人，学得更快</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Frame &amp; Order · 人与自我 / 教育与学习方式 / 学习科学 / 认知神经科学</div>
+  <h1>先搭骨架的人，学得更快</h1>
+  <div class="deck">Two behavioural experiments and a scanning study found that when the same pictures arrived at the same frequencies for the same length of time, and only their order was changed, people learned the underlying network faster — hubs first, details later.</div>
+  <div class="byline"><span><b>来源</b> Nature Communications（2026）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-11-30</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 531 词 / 10 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-11-30.jpg" alt="写实场景：夜晚书桌上摊开的几十张手写记忆卡片，一名学生的手正把其中一张移到最前面，台灯光落在纸面和笔迹上，旁边是摊开的笔记本与半杯水">
+    <figcaption>配图：一整桌卡片，先拿起哪一张。材料一样、次数一样、时间一样，唯一被改动的是顺序——而顺序不是中立的（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>四十六张卡片摊在桌上，学生从第一张背到最后一张，一张不落，每张都背了同样的遍数。这套方法看起来最公平：没有偏爱，没有跳过，没有任何一张被特殊对待。</p>
+    <p>今年七月《自然·通讯》上的一项研究说，问题恰恰出在这份「公平」上。北京大学罗欢、方方、李阿明团队的实验里，被试看到的图片、图片出现的频率、总学习时长<b>全都相同</b>，唯一改动的只有<b>呈现顺序</b>——结果成绩明显分层。</p>
+    <p>更反直觉的是方向：赢的不是「由易到难」，而是<b>先枢纽、后边缘</b>。先看几张连接最多的图，再扩展出去，成绩最高；先看边缘再走向中心，反而落在最后。而且这份优势不只体现在枢纽上，连边缘节点之间的判断也一并变好。</p>
+    <p>本期重点熟词僻义：<b>degree</b>（连接数，不是程度）、<b>trial</b>（试次，不是审判）、<b>order</b>（顺序，不是命令）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-11-30.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="9.129">Forty-six flashcards lie across a desk, and the student works through them in the order they were written, top to bottom, without <b class="kw" data-tip="v. 跳过、略过：skip a card 指「这一张先不看」，是复习时最常见的动作。常见义 v. 跳、蹦（skip rope）；v. 缺席（skip class）；n. 跳跃。">skipping</b> a single one.</span> <span class="s" data-t="9.129" data-e="19.605">The method feels scrupulously neutral, since nothing has been chosen: no card is favoured, none is repeated, and every <b class="kw" data-tip="n. 项目、条目：指清单、试卷、库存里的一项，比 thing 正式，比 entry 中性。常见义 n. 一件商品（an item on the menu）；n. 一则（a news item）。">item</b> appears exactly as often as the rest.</span></span></div>
+      <p class="para-tr">四十六张记忆卡片摊在桌上，学生按写下来的次序，从上到下过一遍，一张也不跳。这套方法显得极其中立，因为没有任何东西被挑选过：没有哪一张被偏爱，没有哪一张被重复，每一条出现的次数都与其余完全相同。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="19.605" data-e="26.539">That neutrality, a study published in Nature Communications in July argues, is precisely the problem.</span> <span class="s" data-t="26.539" data-e="38.105">A team at Peking University let volunteers meet the same sixteen pictures, in the same proportions, for the same number of <b class="kw" data-tip="n. 顺序、次序：the order in which 指「先后关系」，是本文的核心变量。常见义 n. 命令（an order to retreat）；n. 订单（place an order）；n. 秩序（keep order）；v. 命令、订购。">trials</b>, and changed only the order in which the material arrived.</span></span></div>
+      <p class="para-tr">今年七月发表于《自然·通讯》的一项研究认为，恰恰是这份中立出了问题。北京大学的一个团队让志愿者接触同样的十六张图片，比例相同、试次数量相同，唯一改动的是材料抵达的先后次序。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="38.105" data-e="51.447">In the first of two behavioural experiments, 160 participants each learned one of four artificial networks built from the same sixteen images, where the chance that one picture followed another stood for the link between them.</span> <span class="s" data-t="51.447" data-e="60.329">The four networks were matched on nodes, edges and average <b class="kw" data-tip="n. 度、连接数：图论里指一个节点连着几条边，degree distribution 就是「连接数的分布」。常见义 n. 程度（to some degree）；n. 学位（a master's degree）；n. 度数（90 degrees）。">degree</b>, so the only property that varied was how unevenly the connections were spread.</span></span></div>
+      <p class="para-tr">在两项行为实验的第一项里，160 名被试各自学习四个由同样十六张图片构成的人工网络；在这些网络中，「一张图接着另一张图出现的概率」代表两者之间的连接。四个网络在节点数、边数和平均度数上完全对齐，因此唯一变化的是连接的分布有多不均匀。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="60.329" data-e="68.789">Learning went fastest in the <b class="kw" data-tip="adj. 无标度的：scale-free network 指少数节点拥有大量连接、多数节点只有少量连接的网络，名字来自「尺度无关」——放大或缩小，形状都差不多。常见义 n. 规模（on a large scale）；v. 攀登（scale a wall）；n. 秤。">scale-free</b> network, where a few hubs absorb most of the links and the rest of the nodes trail away into leaves.</span> <span class="s" data-t="68.789" data-e="78.355">The authors had predicted this from a measure of compressibility: the more lopsided the distribution of links, the smaller the loss when the network is compressed.</span></span></div>
+      <p class="para-tr">学得最快的是无标度网络——少数几个枢纽吸纳了大部分连接，其余节点渐次没入边缘。作者们事先就从这个网络的「可压缩性」预测到了这一点：连接分布越偏斜，网络被压缩时的损失就越小。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="78.355" data-e="85.658">The second experiment asked whether that hidden structure could be handed to learners in advance, rather than discovered by them.</span> <span class="s" data-t="85.658" data-e="97.605">With 240 participants, the team built three pre-learning <b class="kw" data-tip="n. 轨迹、路径：原指抛射体的路线，心理学里指学习或注意随时间走过的路径。常见义 n. 轨道（the trajectory of a rocket）；n. 发展轨迹（a career trajectory）。">trajectories</b> from one two-hundred-step sequence — hubs first, leaves first, untouched — matched on every picture's frequency.</span> <span class="s" data-t="97.605" data-e="103.447">Only afterwards did all three groups begin the same eight hundred <b class="kw" data-tip="n. 试次：实验里「呈现一次刺激、要求一次反应」算一个 trial，中文心理学文献固定译作「试次」，不是「审判」。常见义 n. 审判（stand trial）；n. 试验（clinical trials）；v. 试用。">trials</b> of unstructured learning.</span></span></div>
+      <p class="para-tr">第二项实验要问的是：这种隐藏的结构，能不能事先交到学习者手里，而不是留给他们自己去发现。团队用 240 名被试，从同一条两百步的序列里造出三条预学习路径——先枢纽、先边缘、原样不动——每张图片的出现频率完全对齐。直到这之后，三组才开始完全相同的八百个试次的无结构学习。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="103.447" data-e="111.579">The groups began level and then separated, with the hub-first learners finishing highest and the gap widening as the trials went on.</span> <span class="s" data-t="111.579" data-e="122.461">Their advantage was not confined to the hubs: it showed up on pairs of leaves too, which makes it a claim about the network rather than about a memorised shortlist of important items.</span></span></div>
+      <p class="para-tr">三组起点相当，随后便分开，先看枢纽的那一组最终成绩最高。这份优势并不局限于枢纽本身：连边缘与边缘之间的判断也一并变好——这就使它成为关于整张网络的结论，而不是关于「背下了一份重点名单」的结论。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="122.461" data-e="132.682">Forty further volunteers repeated the comparison in a scanner that records magnetic fields rather than blood flow, and so can resolve the second after a cue vanishes.</span> <span class="s" data-t="132.682" data-e="144.961">There, the hub-first group held a stable <b class="kw" data-tip="n. 表征、表示：认知科学里指大脑内部对某个外界结构的「内部对应物」，可测量、可比较。常见义 n. 代表（a trade representation）；n. 描绘、表现（an accurate representation）；n. 陈述、抗议（make representations to）。">representation</b> of the network's geometry while the leaves-first group's faded, and the difference sat in the dorsal anterior cingulate cortex rather than in the hippocampus.</span></span></div>
+      <p class="para-tr">另外四十名志愿者在一台记录磁场、而非血流变化的扫描仪里重复了这项比较——正因如此，它能分辨提示消失后那一秒钟内发生的事。在那里，先枢纽组的被试维持着对网络几何结构的稳定表征，先边缘组的表征则逐渐褪去；差异落在背侧前扣带皮层，而不是海马。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="144.961" data-e="151.421">A two-stage model fits the behaviour better than any account that ignores the network's high-order structure.</span> <span class="s" data-t="151.421" data-e="160.618">On this reading, the pre-learning installs a <b class="kw" data-tip="n. 骨架、框架：原指人或动物的骨骼，引申为「支撑起众多细节的那几根主干」。常见义 n. 骨骼（the human skeleton）；n. 梗概（the skeleton of a plan）；adj. skeletal 骨瘦如柴的。">skeleton</b>, and later experience is absorbed into that skeleton instead of rebuilding the map from zero.</span></span></div>
+      <p class="para-tr">一个两阶段模型比任何忽略网络高阶结构的解释都更好地拟合了这些行为。按照这种读法，预学习装上的是一副骨架，此后的经验被吸纳进这副骨架，而不是从零重建整张地图。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="160.618" data-e="165.408">Three cautions belong here, because the result is easy to over-sell.</span> <span class="s" data-t="165.408" data-e="180.053">The scanning study found no reliable behavioural difference between its groups; 'compression' is offered as a description rather than as a measured quantity; and the four networks may differ in more than unevenness, for instance in how tightly their nodes cluster.</span></span></div>
+      <p class="para-tr">这里必须放三条提醒，因为这个结果很容易被过度推销。扫描实验在两组之间没有发现可靠的行为差异；「压缩」是被当作一种描述提出来的，而不是一个被测量出来的量；四个网络之间的差别也可能不止于不均匀，比如节点聚集的紧密程度。</p>
+
+      <div class="para"><span class="idx">【10】</span><span class="en"><span class="s" data-t="180.053" data-e="189.368">What survives is narrower than a study tip and more useful: knowledge is not a pile of items but a shape, and the shape can be taught before the items are.</span> <span class="s" data-t="189.368" data-e="198.934">Whether a <b class="kw" data-tip="n. 教学大纲、课程纲要：一门课要教哪些内容、按什么次序教，都写在这份文件里。常见义 n. 摘要（罕用）；adj. syllabic 音节的。">syllabus</b> should therefore run from the centre outwards remains an open question, but that the order of identical material is not neutral no longer does.</span></span></div>
+      <p class="para-tr">留下来的结论比一条学习技巧更窄，也更有用：知识不是一堆条目，而是一个形状；而这个形状，可以先于条目被教。因此，一份教学大纲是否应当从中心向外铺开，仍然是个开放问题；但「同样的材料、换一个顺序并非无关紧要」这件事，已经不是了。</p>
+
+    </section>
+
+<aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">skip</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /skɪp/ · 美 /skɪp/</div>
+          <div class="wc-pos"><b>v.</b> <b>跳过、略过</b>：该做的一步没做，直接到下一步；本文指复习时「这一张先不看」。<br>常见义：<b>v.</b> 蹦跳（children skipping in the yard）；<b>v.</b> 逃课、缺席（skip class）；<b>n.</b> 跳跃。<br>搭配：skip a step／skip breakfast／skip over the details／skip to the end。<br>为什么第 1 段非用它不可：文章要建立的第一个印象是「一张都没漏」，而英语里表达这个意思最自然的动词就是 skip——它既是动作，也是一种隐含的筛选。作者先说「没有 skip 任何一张」，第 2 段才好拆掉这句安全感。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>without <b>skipping</b> a single one</div>
+          <div class="wc-tr">一张也不跳。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">item</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈaɪtəm/ · 美 /ˈaɪtəm/</div>
+          <div class="wc-pos"><b>n.</b> <b>条目、项目</b>：清单、试卷、库存里的一项，可数，比 thing 正式。<br>常见义：<b>n.</b> 一件商品（an item on the menu）；<b>n.</b> 一则新闻（a news item）；<b>adv.</b> 同样地（item，古用法，仅见于法律文本）。<br>搭配：a single item／item by item／line item／an item of clothing。<br>为什么结尾要用它：最后一句说 knowledge is not a pile of items but a shape——item 是「可以被一条一条数」的最小单位，用它来当被否定的对象，比用 fact 或 point 更精确，因为「数得清」正是这篇文章要反驳的那种错觉。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>every <b>item</b> appears exactly as often as the rest</div>
+          <div class="wc-tr">每一条出现的次数都与其余完全相同。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">neutral</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈnjuːtrəl/ · 美 /ˈnuːtrəl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>中立的、不偏不倚的</b>：不站在任何一方，也不对任何一方施加影响；用在方法上，指「没有做过任何选择」。<br>常见义：<b>adj.</b> 中性的（neutral colour）；<b>adj.</b> 空挡的（in neutral）；<b>n.</b> 中立国、中立者。<br>搭配：remain neutral／a neutral tone／neutral ground／value-neutral。<br>为什么它是全文的靶心：作者不是说「不中立」，而是说「你以为的中立并不存在」——只要材料有先后，就已经做了选择。所以 neutral 在这里不是褒义词，而是一种需要被拆穿的错觉。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The method feels scrupulously <b>neutral</b></div>
+          <div class="wc-tr">这套方法显得极其中立。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">proportion</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /prəˈpɔːʃn/ · 美 /prəˈpɔːrʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>比例、份额</b>：一部分在整体里占的份量；in the same proportions 指「各部分的占比完全一致」。<br>常见义：<b>n.</b> 大小、规模（a crisis of enormous proportions）；<b>n.</b> 均衡、协调（a sense of proportion）；<b>v.</b> 使成比例。<br>搭配：in proportion to／out of proportion／a high proportion of／directly proportional。<br>为什么实验必须交代它：只让被试「看同样的图片」是不够的，如果某几张出现得更频繁，成绩差异就能用暴露次数解释掉。作者把「比例」写进来，等于提前封掉了这条替代解释——这也是读实验设计时要盯的第一个位置。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>in the same <b>proportions</b></div>
+          <div class="wc-tr">以相同的比例。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">favour</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈfeɪvə/ · 美 /ˈfeɪvər/</div>
+          <div class="wc-pos"><b>v.</b> <b>偏爱、偏向</b>：在几个选项中系统性地更常选择某一个；被动 be favoured 指「被特别照顾」。<br>常见义：<b>n.</b> 恩惠、帮忙（do me a favour）；<b>n.</b> 赞同、支持（in favour of）；<b>v.</b> 有利于（the weather favoured us）。<br>搭配：favour one option over another／be favoured by／in favour of／curry favour。<br>为什么第 1 段非用它不可：文章要论证「没有挑选过」，而 favour 恰好是「挑选」的动词形式。一句 no card is favoured，把"公平"写得像事实，第 2 段才好把这层事实翻过来。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>no card is <b>favoured</b></div>
+          <div class="wc-tr">没有哪一张被偏爱。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">degree</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /dɪˈɡriː/ · 美 /dɪˈɡriː/</div>
+          <div class="wc-pos"><b>n.</b> <b>（图论）度、连接数</b>：一个节点连着几条边；degree distribution 就是「连接数的分布」，是判断网络是否无标度的关键指标。<br>常见义：<b>n.</b> 程度（to some degree）；<b>n.</b> 学位（a master's degree）；<b>n.</b> 度数（90 degrees）；<b>n.</b> 等级（a third-degree burn）。<br>搭配：average degree／degree distribution／high-degree node／by degrees（逐渐地）。<br>为什么这层意思必须点出：全文的实验设计就建立在「四个网络的平均 degree 相同」上——只有把这个词读成「连接数」，读者才能明白作者是怎么把其他变量摁住的。读成「程度」这句就完全不通。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>matched on nodes, edges and average <b>degree</b></div>
+          <div class="wc-tr">在节点、边和平均度数上完全对齐。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">unevenly</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ʌnˈiːvnli/ · 美 /ʌnˈiːvnli/</div>
+          <div class="wc-pos"><b>adv.</b> <b>不均匀地、偏斜地</b>：分布得一边多一边少；本文指连接集中在少数节点上。<br>常见义：<b>adj.</b> uneven 不平的（uneven ground）；<b>adj.</b> 不均衡的（an uneven contest）；<b>adj.</b> 不稳定的（uneven performance）。<br>搭配：spread unevenly／unevenly distributed／an uneven match。<br>为什么不用 unequal：unequal 说的是「不相等」，而这里要的是「分布的形状偏斜」——总数可以相等，形状仍然一边倒。一个副词之差，正好是这篇文章的全部论点。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>how <b>unevenly</b> the connections were spread</div>
+          <div class="wc-tr">连接的分布有多不均匀。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">scale-free</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌskeɪl ˈfriː/ · 美 /ˌskeɪl ˈfriː/</div>
+          <div class="wc-pos"><b>adj.</b> <b>无标度的</b>：指少数节点拥有极多连接、多数节点只有极少连接的网络；名字来自「放大或缩小，形状看起来差不多」。<br>常见义：<b>n.</b> scale 规模（on a large scale）；<b>n.</b> 刻度（the scale on a map）；<b>v.</b> 攀登（scale a wall）；<b>n.</b> 天平。<br>搭配：a scale-free network／scale-free topology／power-law distribution（常常一起出现）。<br>为什么本文离不开它：维基百科的词条链接、科研合作网、语义网络都属于这一类。作者正是靠「现实里的知识网络大多无标度」这一步，把实验室里的十六张图片推到了真实学习上。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Learning went fastest in the <b>scale-free</b> network</div>
+          <div class="wc-tr">学得最快的是无标度网络。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">hub</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /hʌb/ · 美 /hʌb/</div>
+          <div class="wc-pos"><b>n.</b> <b>枢纽、中心节点</b>：连接最多的那几个点；引申为交通、信息的集散中心。<br>常见义：<b>n.</b> 轮毂（the hub of a wheel）；<b>n.</b> 枢纽机场（a hub airport）；<b>n.</b> 活动中心（the hub of the community）。<br>搭配：a hub of activity／hub-and-spoke（轮辐式结构）／transport hub／the hub of the network。<br>为什么它比 centre 准：centre 只说位置在中间，hub 说「连接都从这里过」——一个词就把「度很高」这件事说完了，而全文的操纵变量正是度。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a few <b>hubs</b> absorb most of the links</div>
+          <div class="wc-tr">少数几个枢纽吸纳了大部分连接。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">lopsided</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌlɒpˈsaɪdɪd/ · 美 /ˌlɑːpˈsaɪdɪd/</div>
+          <div class="wc-pos"><b>adj.</b> <b>一边倒的、偏斜失衡的</b>：字面是「一边垂下去」，形容重量或数量严重偏向一侧。<br>常见义：<b>adj.</b> 不平衡的（a lopsided score）；<b>adj.</b> 歪斜的（a lopsided grin）。<br>搭配：a lopsided distribution／a lopsided victory／lopsided growth。<br>为什么作者选这个口语词：前面刚讲完 SVD、压缩损失这些术语，紧接着用一个几乎带画面的词，读者立刻明白「偏斜」是什么样子。学术写作里这种「术语—白话」的交替，是控制难度的手艺。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the more <b>lopsided</b> the distribution of links</div>
+          <div class="wc-tr">连接分布越偏斜。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">compress</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /kəmˈpres/ · 美 /kəmˈpres/</div>
+          <div class="wc-pos"><b>v.</b> <b>压缩</b>：把大量信息装进更小的表示里，同时尽量不丢失结构；本文的 compressive learning 就取这层意思。<br>常见义：<b>v.</b> 压紧（compress a file）；<b>v.</b> 精简（compress a report into two pages）；<b>n.</b> 敷布（a cold compress）。<br>搭配：compress data／compress a file／compressed air／lossy compression（有损压缩）。<br>为什么这个词撑起整篇：作者的意思不是「学得少一点」，而是「用一副更小的架子装下同样的关系」。压缩的反面不是遗忘，而是把每一条都单独存一遍。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the smaller the loss when the network is <b>compressed</b></div>
+          <div class="wc-tr">网络被压缩时的损失就越小。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">trajectory</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /trəˈdʒektəri/ · 美 /trəˈdʒektəri/</div>
+          <div class="wc-pos"><b>n.</b> <b>轨迹、路径</b>：原指抛射体飞过的路线；心理学里指学习、注意或发展随时间走过的路径。<br>常见义：<b>n.</b> 弹道（the trajectory of a missile）；<b>n.</b> 发展轨迹（a career trajectory）。<br>搭配：a learning trajectory／on a downward trajectory／follow a trajectory。<br>为什么这里必须用「路径」而不是「顺序」：三条预学习路径用的是同一批图片、同一批步数，差别只在于走过的路线；trajectory 同时包含「经过哪些点」和「按什么方向」，正好对上这个设计。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>three pre-learning <b>trajectories</b></div>
+          <div class="wc-tr">三条预学习路径。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">trial</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈtraɪəl/ · 美 /ˈtraɪəl/</div>
+          <div class="wc-pos"><b>n.</b> <b>（实验）试次</b>：呈现一次刺激、要求一次反应，算一个 trial；中文心理学文献固定译作「试次」。<br>常见义：<b>n.</b> 审判（stand trial）；<b>n.</b> 试验、临床试验（clinical trials）；<b>n.</b> 考验（a trial of patience）；<b>v.</b> 试用。<br>搭配：a trial of 800 trials（同词两义，注意区分）／on trial／trial and error／field trial。<br>为什么这个词最容易读错：本段既有「八百个试次」，又有「同数量的试次」，全是实验义；而新闻里 trial 九成是「审判」。判据很简单——后面跟数字、跟 by 的时候，基本是试次。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the same eight hundred <b>trials</b> of unstructured learning</div>
+          <div class="wc-tr">完全相同的八百个试次的无结构学习。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">unstructured</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌʌnˈstrʌktʃəd/ · 美 /ˌʌnˈstrʌktʃərd/</div>
+          <div class="wc-pos"><b>adj.</b> <b>无结构的、未加组织的</b>：没有事先安排好的框架，按原始顺序推进。<br>常见义：<b>n.</b> structure 结构（the structure of DNA）；<b>v.</b> structure 组织、安排（structure an essay）；<b>adj.</b> structured 有结构的。<br>搭配：unstructured data／unstructured play／unstructured interview。<br>为什么它出现在关键句里：三组被试的正式学习阶段是「无结构」的，也就是说，任何成绩差异都不可能来自正式阶段——只能来自此前那段被安排过的预学习。这个词是整条因果链的封口。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>eight hundred trials of <b>unstructured</b> learning</div>
+          <div class="wc-tr">八百个试次的无结构学习。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">absorb</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əbˈzɔːb/ · 美 /əbˈzɔːrb/</div>
+          <div class="wc-pos"><b>v.</b> <b>吸纳、吸收</b>：把外部的东西收进自己内部，并成为自己的一部分；用于网络，指「大部分连接都汇进这几个点」。<br>常见义：<b>v.</b> 吸收（plants absorb water）；<b>v.</b> 理解、消化（absorb a lecture）；<b>v.</b> 缓冲（absorb the shock）；<b>adj.</b> absorbed in 全神贯注于。<br>搭配：absorb information／absorb the cost／be absorbed into／absorb the impact。<br>为什么第 4 段要用它：hub 说的是「位置」，absorb 说的是「流量」。少数几个点把大部分连接吸过去——一句话同时交代了结构（少数 vs 多数）和后果（其余节点只能退成边缘）。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a few hubs <b>absorb</b> most of the links</div>
+          <div class="wc-tr">少数几个枢纽吸纳了大部分连接。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">vanish</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈvænɪʃ/ · 美 /ˈvænɪʃ/</div>
+          <div class="wc-pos"><b>v.</b> <b>消失、突然不见</b>：强调「彻底不见了」，比 disappear 更有画面感，常用于抽象事物。<br>常见义：<b>v.</b> 消逝（the smile vanished）；<b>v.</b> 归零（profits vanished）；<b>n.</b> vanishing point 消失点。<br>搭配：vanish without a trace／vanish from sight／vanish into thin air。<br>为什么第 7 段要靠它卡时间：脑磁图记录的是毫秒级的磁场变化，而"提示消失"是一个精确的时间零点。作者把这个零点写成 a cue vanishes，等于给读者一个秒表——后面那一秒钟的差异才有地方可落。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the second after a cue <b>vanishes</b></div>
+          <div class="wc-tr">在提示消失之后的那一秒钟。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">representation</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌreprɪzenˈteɪʃn/ · 美 /ˌreprɪzenˈteɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>表征、内部表示</b>：认知科学里指大脑内部对外界结构的一份「对应物」，可以测量、可以比较相似度。<br>常见义：<b>n.</b> 代表（legal representation）；<b>n.</b> 描绘、表现（an accurate representation）；<b>n.</b> 陈述、抗议（make representations to the council）。<br>搭配：neural representation／mental representation／a representation of／proportional representation。<br>为什么不能译成「代表」：神经表征不是「派一个代表去开会」，而是「脑子里有一份与世界同构的地图」。译错，整段 MEG 结果就读不懂了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a stable <b>representation</b> of the network's geometry</div>
+          <div class="wc-tr">对网络几何结构的稳定表征。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">geometry</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /dʒiˈɒmətri/ · 美 /dʒiˈɑːmətri/</div>
+          <div class="wc-pos"><b>n.</b> <b>几何形状、空间结构</b>：本文借指节点之间的相对位置关系，而不是具体的角度和边长。<br>常见义：<b>n.</b> 几何学（a geometry lesson）；<b>adj.</b> geometric 几何的、成倍增长的（geometric growth）。<br>搭配：the geometry of a network／fractal geometry／the geometry of the city。<br>为什么用这个比喻：网络不是画在纸上的图，但它的连接关系有「形状」——哪些点挨得近、哪些点绕远。说 geometry，等于说这份形状是可以被大脑整体把握的。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a stable representation of the network's <b>geometry</b></div>
+          <div class="wc-tr">对网络几何结构的表征。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">hippocampus</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌhɪpəˈkæmpəs/ · 美 /ˌhɪpəˈkæmpəs/</div>
+          <div class="wc-pos"><b>n.</b> <b>海马体</b>：大脑深处一个形似海马的结构，主管情景记忆与空间导航，是「记地点、记事件」的老牌主角。<br>常见义：<b>adj.</b> hippocampal 海马体的；复数 hippocampi。<br>搭配：the hippocampus／hippocampal activity／spatial memory。<br>为什么文章要特意说「不是海马」：读者最容易的猜测就是「记地图当然靠海马」。作者把海马排除掉，等于告诉读者：这里发生的不是「多记了几条路」，而是「换了一种组织方式」。一句话省掉一整段辩解。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>rather than in the <b>hippocampus</b></div>
+          <div class="wc-tr">而不是在海马。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">skeleton</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈskelɪtn/ · 美 /ˈskelɪtn/</div>
+          <div class="wc-pos"><b>n.</b> <b>骨架、框架</b>：支撑起众多细节的那几根主干；本文指由高阶结构定义的网络支架。<br>常见义：<b>n.</b> 骨骼（the human skeleton）；<b>n.</b> 梗概（the skeleton of a plan）；<b>adj.</b> skeletal 骨瘦如柴的、梗概的。<br>搭配：a skeleton key（万能钥匙）／skeleton staff（值班骨干）／the skeleton of an argument／in the skeleton。<br>为什么这个比喻是全篇的枢纽：骨架的特点是「先立起来，肉再长上去」——顺序天然，而且承重。用它替换 framework，读者立刻明白为什么「先教结构」不是偷懒，而是唯一可行的次序。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the pre-learning installs a <b>skeleton</b></div>
+          <div class="wc-tr">预学习装上的是一副骨架。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">syllabus</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈsɪləbəs/ · 美 /ˈsɪləbəs/</div>
+          <div class="wc-pos"><b>n.</b> <b>教学大纲、课程纲要</b>：一门课教什么、按什么次序教，都写在这份文件里。<br>常见义：<b>n.</b> 课程（英式常用复数 syllabuses／syllabi）；<b>adj.</b> syllabic 音节的。<br>搭配：on the syllabus／design a syllabus／the national syllabus／course syllabus。<br>为什么结尾非用它不可：这篇文章最后要落到「教学次序」上，而 syllabus 恰好是「次序」被正式写下来的那份文件。换成 curriculum 会太宽（那是整个课程体系），换成 textbook 又太具体。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Whether a <b>syllabus</b> should therefore run from the centre outwards</div>
+          <div class="wc-tr">一份教学大纲是否因此应当从中心向外铺开。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">cluster</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈklʌstə/ · 美 /ˈklʌstər/</div>
+          <div class="wc-pos"><b>v.</b> <b>聚集、扎堆</b>：一群人、一堆点在空间上紧挨着；图论里指节点彼此抱团，clustering coefficient 就是衡量抱团程度的指标。<br>常见义：<b>n.</b> 串、束（a cluster of grapes）；<b>n.</b> 群（a cluster of cases）；<b>v.</b> 使成群。<br>搭配：cluster around／cluster together／a cluster of／cluster analysis。<br>为什么第 9 段要提它：这是全文最专业的一处保留。四个网络在度数上对齐了，但"抱团"程度并没有——如果某个网络恰好更容易抱团，读者就分不清成绩差异来自不均匀还是来自抱团。承认这一点，比多给一个显著性数字更可信。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>how tightly their nodes <b>cluster</b></div>
+          <div class="wc-tr">节点聚集得有多紧。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">order</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈɔːdə/ · 美 /ˈɔːrdər/</div>
+          <div class="wc-pos"><b>n.</b> <b>顺序、次序</b>：the order in which 指「先后的排列」，是本文唯一的自变量。<br>常见义：<b>n.</b> 命令（an order to retreat）；<b>n.</b> 订单（place an order）；<b>n.</b> 秩序（keep order）；<b>n.</b> 修会、勋位；<b>v.</b> 命令、订购。<br>搭配：in order／out of order／in the order of／order of events／reverse order。<br>为什么这个词值得单列：中文「顺序」只有一个词，英文 order 却同时是「命令」和「秩序」——三者共享一个底层意思：谁先谁后由谁定。文章的论点其实就藏在这层同源里：排列本身就是一种权力。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>changed only the <b>order</b> in which the material arrived</div>
+          <div class="wc-tr">唯一改动的是材料抵达的先后次序。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、重点短语</h3>
+        <ul class="phrases">
+          <li><span class="en">lie across a desk</span><span class="zh">摊在桌上</span></li>
+          <li><span class="en">work through them in the order they were written</span><span class="zh">按写下来的次序过一遍</span></li>
+          <li><span class="en">top to bottom</span><span class="zh">从上到下</span></li>
+          <li><span class="en">without skipping a single one</span><span class="zh">一张也不跳</span></li>
+          <li><span class="en">feel scrupulously neutral</span><span class="zh">显得极其中立</span></li>
+          <li><span class="en">no card is favoured</span><span class="zh">没有哪一张被偏爱</span></li>
+          <li><span class="en">appear exactly as often as the rest</span><span class="zh">出现的次数与其余完全相同</span></li>
+          <li><span class="en">is precisely the problem</span><span class="zh">恰恰是问题所在</span></li>
+          <li><span class="en">in the same proportions</span><span class="zh">以相同的比例</span></li>
+          <li><span class="en">for the same number of trials</span><span class="zh">试次数量相同</span></li>
+          <li><span class="en">the order in which the material arrived</span><span class="zh">材料抵达的先后次序</span></li>
+          <li><span class="en">the first of two behavioural experiments</span><span class="zh">两项行为实验中的第一项</span></li>
+          <li><span class="en">artificial networks built from the same sixteen images</span><span class="zh">由同样十六张图片构成的人工网络</span></li>
+          <li><span class="en">stand for the link between them</span><span class="zh">代表两者之间的连接</span></li>
+          <li><span class="en">be matched on nodes, edges and average degree</span><span class="zh">在节点、边和平均度数上完全对齐</span></li>
+          <li><span class="en">the only property that varied</span><span class="zh">唯一变化的属性</span></li>
+          <li><span class="en">how unevenly the connections were spread</span><span class="zh">连接的分布有多不均匀</span></li>
+          <li><span class="en">learning went fastest</span><span class="zh">学得最快</span></li>
+          <li><span class="en">a few hubs absorb most of the links</span><span class="zh">少数枢纽吸纳了大部分连接</span></li>
+          <li><span class="en">trail away into leaves</span><span class="zh">渐次没入边缘</span></li>
+          <li><span class="en">predict sth from a measure of compressibility</span><span class="zh">从可压缩性指标预测某事</span></li>
+          <li><span class="en">the more lopsided ..., the smaller ...</span><span class="zh">越偏斜，就越小</span></li>
+          <li><span class="en">hand the structure to learners in advance</span><span class="zh">事先把结构交到学习者手里</span></li>
+          <li><span class="en">rather than discovered by them</span><span class="zh">而不是留给他们自己去发现</span></li>
+          <li><span class="en">three pre-learning trajectories</span><span class="zh">三条预学习路径</span></li>
+          <li><span class="en">matched on every picture's frequency</span><span class="zh">每张图片的出现频率完全对齐</span></li>
+          <li><span class="en">only afterwards did ... begin</span><span class="zh">直到这之后才开始</span></li>
+          <li><span class="en">begin level and then separate</span><span class="zh">起点相当，随后分开</span></li>
+          <li><span class="en">finish highest</span><span class="zh">最终成绩最高</span></li>
+          <li><span class="en">not confined to the hubs</span><span class="zh">不局限于枢纽</span></li>
+          <li><span class="en">show up on pairs of leaves</span><span class="zh">在边缘节点之间也显现出来</span></li>
+          <li><span class="en">a memorised shortlist of important items</span><span class="zh">背下来的一份重点名单</span></li>
+          <li><span class="en">in a scanner that records magnetic fields rather than blood flow</span><span class="zh">在一台记录磁场而非血流的扫描仪里</span></li>
+          <li><span class="en">resolve the second after a cue vanishes</span><span class="zh">分辨提示消失后的那一秒钟</span></li>
+          <li><span class="en">held a stable representation</span><span class="zh">维持稳定的表征</span></li>
+          <li><span class="en">the difference sat in ... rather than in ...</span><span class="zh">差异落在……而不是……</span></li>
+          <li><span class="en">fit the behaviour better than any account that ...</span><span class="zh">比任何……的解释都更好地拟合行为</span></li>
+          <li><span class="en">on this reading</span><span class="zh">按照这种读法</span></li>
+          <li><span class="en">be absorbed into that skeleton</span><span class="zh">被吸纳进这副骨架</span></li>
+          <li><span class="en">rebuild the map from zero</span><span class="zh">从零重建整张地图</span></li>
+          <li><span class="en">three cautions belong here</span><span class="zh">这里必须放三条提醒</span></li>
+          <li><span class="en">be easy to over-sell</span><span class="zh">很容易被过度推销</span></li>
+          <li><span class="en">no reliable behavioural difference</span><span class="zh">没有可靠的行为差异</span></li>
+          <li><span class="en">a description rather than a measured quantity</span><span class="zh">一种描述，而非一个被测量出来的量</span></li>
+          <li><span class="en">differ in more than unevenness</span><span class="zh">差别不止于不均匀</span></li>
+          <li><span class="en">how tightly their nodes cluster</span><span class="zh">节点聚集得有多紧</span></li>
+          <li><span class="en">narrower than a study tip and more useful</span><span class="zh">比一条学习技巧更窄，也更有用</span></li>
+          <li><span class="en">not a pile of items but a shape</span><span class="zh">不是一堆条目，而是一个形状</span></li>
+          <li><span class="en">remains an open question</span><span class="zh">仍然是个开放问题</span></li>
+          <li><span class="en">no longer does</span><span class="zh">（这件事）已经不是了</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——四十六张卡片，一张不跳，看似最公平。</li>
+          <li>第 2 段：转折——这份「中立」恰是问题；同图、同频、同试次，只换顺序。</li>
+          <li>第 3 段：实验一——160 人，四个网络，节点边数度数全对齐。</li>
+          <li>第 4 段：结果——无标度学得最快；越偏斜越好压缩。</li>
+          <li>第 5 段：实验二——240 人，三条预学习路径，频率全等。</li>
+          <li>第 6 段：优势——先枢纽组最高，且外溢到边缘对。</li>
+          <li>第 7 段：脑证据——表征更稳，落在 dACC 而非海马。</li>
+          <li>第 8 段：模型——预学习装上骨架，后续经验被吸纳。</li>
+          <li>第 9 段：边界——无行为差异、「压缩」是描述、拓扑未控。</li>
+          <li>第 10 段：落点——知识是形状；顺序不是中立的。</li>
+        </ol>
+      </div>
+    </aside>
+
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">In the first of two behavioural experiments, 160 participants each learned one of four artificial networks built from the same sixteen images, where the chance that one picture followed another stood for the link between them.</div>
+        <div class="row"><b>主干：</b>160 participants each learned one of four artificial networks（160 名被试各自学习四个网络中的一个）——主谓宾极短，其余全是修饰。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>In the first of two behavioural experiments</b> 是<b>范围状语前置</b>，把读者先放进"第几项实验"，再交代谁做了什么，这是论文体最常见的开场；② <b>each</b> 放在主语后、谓语前，是<b>同位语式的分配限定</b>，等于 every one of them learned，注意它不影响主谓一致（learned 仍按复数 participants）；③ <b>built from the same sixteen images</b> 是<b>过去分词短语作后置定语</b>，修饰 networks，相当于 which were built from；④ <b>where</b> 引导的是<b>非限制性定语从句</b>，但它的先行词不是地点，而是 networks 这种"结构"——所以 where 在这里等于 in which，译作"在这些网络中"；⑤ where 从句里又套了一个 <b>that 引导的同位语从句</b>（the chance that ...），解释 chance 的内容，不是定语从句——判据是 that 后面的成分完整；⑥ <b>stood for</b> 是短语动词"代表"，过去式与后面的 followed 一致，叙述实验设定时统一用过去时；⑦ 全句 40 词，一个主句 + 一个分词定语 + 一个定语从句 + 一个同位语从句，是本站"极难"档描述实验设计的标准密度。</div>
+        <div class="row tr"><b>译文：</b>在两项行为实验的第一项里，160 名被试各自学习四个由同样十六张图片构成的人工网络；在这些网络中，「一张图接着另一张图出现的概率」代表两者之间的连接。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">With 240 participants, the team built three pre-learning trajectories from one two-hundred-step sequence — hubs first, leaves first, untouched — matched on every picture's frequency.</div>
+        <div class="row"><b>主干：</b>the team built three pre-learning trajectories（团队造出三条预学习路径）——主谓宾，其余都在交代"怎么造"和"凭什么可比"。</div>
+        <div class="row"><b>难点：</b>① <b>With 240 participants</b> 是 with 复合结构作状语，这里表示"动用、招募"，不是"和……一起"；② <b>two-hundred-step</b> 是<b>复合形容词</b>，数词 + 名词 + 连字符，step 必须用单数，写成 two-hundred-steps 是常见错；③ 两个破折号之间的 <b>hubs first, leaves first, untouched</b> 是<b>插入语</b>，三项并列、全部省略谓语（= hubs come first），用最少的词把三条路径的区别说完；④ <b>matched on every picture's frequency</b> 是<b>过去分词短语作状语</b>，逻辑主语是 three trajectories，match on 是"在……上对齐"，实验设计里的高频搭配；⑤ 这个分词短语放在破折号之后，形成一个"补救"：读者刚以为三组材料不同，立刻被告知其实完全等频；⑥ 全句 27 词，一处复合形容词、一处插入语、一处分词状语，写实验方法时几乎是模板句。</div>
+        <div class="row tr"><b>译文：</b>团队用 240 名被试，从同一条两百步的序列里造出三条预学习路径——先枢纽、先边缘、原样不动——每张图片的出现频率完全对齐。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">There, the hub-first group held a stable representation of the network's geometry while the leaves-first group's faded, and the difference sat in the dorsal anterior cingulate cortex rather than in the hippocampus.</div>
+        <div class="row"><b>主干：</b>the hub-first group held a stable representation ..., and the difference sat in ...（先枢纽组维持着稳定表征；差异落在……）——两个并列分句，前一句讲现象，后一句讲定位。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>There</b> 指代上一句的扫描仪，是<b>地点副词作状语</b>，不构成 there be 句型，别误读成"有"；② <b>while</b> 在这里是<b>对比连词</b>（"而"），不是"当……的时候"——两组同时被测量，但方向相反；③ <b>the leaves-first group's</b> 是<b>名词所有格省略</b>，后面省掉了 representation，避免重复；④ <b>faded</b> 是不及物动词的过去式，与前面 held 并列，主语是 representation——不要误挂到 group 上；⑤ <b>sat in</b> 的 sit 不是"坐"，而是"位于、落在"，解剖学写作里的固定用法；⑥ <b>rather than in the hippocampus</b> 是<b>平行结构</b>，介词 in 必须重复，否则读者会以为 rather than 否掉的是"差异"本身；⑦ 全句 36 词，一处对比连词、一处所有格省略、一处平行否定，是读神经科学论文最典型的一句。</div>
+        <div class="row tr"><b>译文：</b>在那里，先枢纽组的被试维持着对网络几何结构的稳定表征，先边缘组的表征则逐渐褪去；差异落在背侧前扣带皮层，而不是海马。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The scanning study found no reliable behavioural difference between its groups; 'compression' is offered as a description rather than as a measured quantity; and the four networks may differ in more than unevenness, for instance in how tightly their nodes cluster.</div>
+        <div class="row"><b>主干：</b>The scanning study found no ... difference; 'compression' is offered as ...; and the four networks may differ in ...（扫描研究没发现差异；「压缩」是被当作描述提出的；四个网络可能还有别的差别）——三个并列分句，分号隔开，一条比一条更像自我限制。</div>
+        <div class="row"><b>难点：</b>① 三个分句用<b>分号 + and</b> 连接，是英语里"列举式长句"的标准做法：分号表示同级，and 只出现在最后一项前；② <b>no reliable ... difference</b> 中 no 否定的是名词，等于 not any，比 didn't find a reliable difference 更书面；③ <b>is offered as ... rather than as ...</b> 是<b>被动 + 平行介词短语</b>，两个 as 都不能省，因为 offer sth as sth 是固定搭配；④ <b>differ in more than unevenness</b> 的 more than 修饰的是"差别的范围"，不是比较级——意思是"差别不止这一项"；⑤ <b>for instance in how tightly their nodes cluster</b> 是<b>插入举例</b>，how 引导的从句作 in 的宾语，cluster 在这里是<b>不及物动词</b>"聚集"，不是名词"群"；⑥ 全句 41 词，三个分句分别对应"证据强度""概念性质""变量控制"三层限制，是全文最像审稿意见的一句。</div>
+        <div class="row tr"><b>译文：</b>扫描实验在两组之间没有发现可靠的行为差异；「压缩」是被当作一种描述提出来的，而不是一个被测量出来的量；四个网络之间的差别也可能不止于不均匀，比如节点聚集的紧密程度。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Whether a syllabus should therefore run from the centre outwards remains an open question, but that the order of identical material is not neutral no longer does.</div>
+        <div class="row"><b>主干：</b>Whether ... remains an open question, but that ... no longer does（是否……仍是开放问题，但……已经不是了）——两个主语从句对峙，后一句用 does 替代整个谓语。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>Whether</b> 引导<b>主语从句</b>，谓语是 remains，中间夹了一个插入的 therefore，学生常找不到主谓；② <b>run from the centre outwards</b> 的 run 不是"跑"，而是"（按某路线）铺开、展开"，与第 8 段的 installs 同属"搭建"语义场；③ 转折后的 <b>that the order ... is not neutral</b> 也是<b>主语从句</b>，与前面的 whether 从句形成"一个疑问、一个断言"的对照；④ 结尾 <b>no longer does</b> 是<b>代动词倒装式省略</b>，does 替代 remains an open question，no longer 前置——不熟这个结构的人会以为句子没写完；⑤ 这句的修辞力全在"两句同构、一否一肯"：前半句把作者不知道的事说清楚，后半句把已经知道的事钉死；⑥ 全句 26 词，两处主语从句、一处代动词省略，是英文学术写作里"划界"的标准句式。</div>
+        <div class="row tr"><b>译文：</b>因此，一份教学大纲是否应当从中心向外铺开，仍然是个开放问题；但「同样的材料、换一个顺序并非无关紧要」这件事，已经不是了。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个几乎无可指摘的复习场景开始。</b>四十六张记忆卡片摊在桌上，学生按写下来的次序从上到下过一遍，一张也不跳。没有哪一张被偏爱，没有哪一张被重复，每一条出现的次数都与其余完全相同。任何一位老师看到这个场景都会点头：这是最公平的做法。作者要做的第一件事，就是把这份"公平"从安全感变成疑问。</p>
+      <p class="zh-sum"><b>疑问的形式是一个极干净的实验。</b>北京大学心理与认知科学学院的罗欢团队、方方团队，与先进制造与机器人学院的李阿明团队合作，2026 年 7 月 17 日在《自然·通讯》上发表论文，提出并验证了一种叫"压缩学习"的机制。他们让被试看同样的十六张图片，比例相同、试次数量相同、学习时长相同，唯一改动的只有一件事：这些图片以什么次序抵达。</p>
+      <p class="zh-sum"><b>第一项实验先解决"什么样的网络好学"。</b>160 名被试各自学习四个由同样十六张图片构成的人工网络，图片之间"谁接着谁出现"的概率代表节点之间的连接。四个网络在节点数、边数、平均度数上完全对齐——这三个数字一样，意味着它们"有多密"完全一致；唯一变化的是连接的分布有多不均匀。结果很清楚：无标度网络学得最快，那里少数几个枢纽吸纳了大部分连接，其余节点渐次没入边缘。</p>
+      <p class="zh-sum"><b>作者事先就押中了这个结果，靠的是一个信息论指标。</b>他们用奇异值分解去压缩这四个网络的连接矩阵，看压缩之后损失了多少信息。结论是：连接分布越偏斜，压缩损失越小。换句话说，"少数节点承担大部分连接"这种形状，本身就是可以被压得很小的形状——而这正是"好学"的数学对应物。这一步很关键：它让"好学"不再是一句感觉，而有了一个可以计算的量。</p>
+      <p class="zh-sum"><b>第二项实验才问到教育真正关心的那一层：这个结构能不能事先交给学习者。</b>团队用 240 名被试，从同一条两百步的序列里造出三条预学习路径：一条按节点度数从高到低重排（先枢纽）、一条从低到高（先边缘）、一条原样不动。三条路径用的图片、出现频率、学习时长完全一样，差别只有顺序。此后，三组进入完全相同的八百个试次的无结构学习。</p>
+      <p class="zh-sum"><b>结果的分层方式，正是这篇文章最反直觉的地方。</b>三组起点相当，随后分开，先枢纽组最终成绩最高。更值得注意的是外溢：这份优势不只出现在枢纽与枢纽之间的判断上，连边缘与边缘之间的判断也一并变好。这就排除了"他们只是把几个重点背得更熟"的解释——如果是那样，边缘对不会变好。作者还查了三组在这些转换对上的出现频率，确认没有差异，从而排除了"重复次数不同"这一替代解释。</p>
+      <p class="zh-sum"><b>第三项实验把这套行为搬进了扫描仪。</b>另外 40 名被试在脑磁图设备里重复了先枢纽与先边缘的对比。脑磁图记录的是磁场而非血流，时间分辨率高，因此能看清提示消失之后那一秒钟里发生了什么。结果：先枢纽组维持着对网络几何结构的稳定表征，先边缘组的表征则逐渐褪去；源定位显示差异集中在背侧前扣带皮层，而不是海马。海马被排除这一点很重要——它说明这里发生的不是"多记了几条路线"，而是"换了一种组织方式"。</p>
+      <p class="zh-sum"><b>计算模型给出了一个两阶段的说法。</b>预学习阶段先用高阶结构立起一副骨架，正式学习阶段再把零散经验吸纳进这副骨架，而不是从零重建整张地图。模型比较显示：任何忽略高阶结构的解释（比如只看一步之内的转换）都明显更差。这也解释了为什么"先枢纽"有效——它给后续每一条新经验都准备了一个挂点。</p>
+      <p class="zh-sum"><b>但作者自己划了三条边界，而这三条决定了这篇文章该怎么读。</b>第一，扫描实验里两组之间并没有可靠的行为差异，也就是说神经层面的优势没有在同一次任务里兑现成更好的成绩。第二，"压缩"是一个描述性的说法，不是一个被严格测量出来的量——作者用的是"更像压缩"，而不是"压缩率是多少"。第三，四个网络之间的差别可能不止于不均匀，比如节点聚集的紧密程度、平均路径长度，这些都还没有被系统排除。</p>
+      <p class="zh-sum"><b>于是落点比"学习要先抓重点"这句老话更窄，也更有用。</b>作者说的是：知识不是一堆条目，而是一个形状；而这个形状可以先于条目被教。所以，一份教学大纲是否应当从中心向外铺开，仍然是个开放问题——课堂不是实验室，学生的学习动机、先前知识、考试压力都不同。但"同样的材料、换一个顺序并非无关紧要"这件事，已经不是开放问题了。对坐在那四十六张卡片前的学生来说，这句话的实际含义只有一句：先找出哪几张是枢纽，再让其余的去挂靠。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. Because scale-free networks are the easiest to compress, students should always begin a course with its most difficult material and work backwards towards the easiest.<br>B. In experiments where the pictures, their frequencies and the study time were all held equal, the order in which the material was met changed how quickly an artificial network was learned, and the advantage of meeting hubs first spread across the whole network — which reframes knowledge as a structure that can be taught before its details, even though the authors stop short of prescribing a curriculum.<br>C. A scanning study proved that the dorsal anterior cingulate cortex, and not the hippocampus, is the seat of all human learning, and that memorising lists of items is therefore useless.<br>D. The study shows that repetition is irrelevant to learning, since three groups that received identical frequencies ended up performing at different levels.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>全文链条是「场景：四十六张卡片，一张不跳（第 1 段）→ 转折：这份中立恰是问题；同图同频同试次，只换顺序（第 2 段）→ 实验一：160 人，四网对齐，只有不均匀在变（第 3 段）→ 结果：无标度最快，越偏斜越好压缩（第 4 段）→ 实验二：240 人，三条路径，频率全等（第 5 段）→ 优势：先枢纽最高，且外溢到边缘对（第 6 段）→ 脑证据：表征更稳，落在 dACC 而非海马（第 7 段）→ 模型：预学习装骨架（第 8 段）→ 边界：无行为差异、压缩是描述、拓扑未控（第 9 段）→ 落点：知识是形状，顺序不是中立的（第 10 段）」。B 同时保住了"顺序是变量"与"作者不下处方"两面。A 把"先枢纽"偷换成"先最难"，且无视第 9、10 段的保留。C 把一处定位说成"所有学习的所在地"，也无视第 9 段"没有行为差异"。D 读反了：三组频率相同恰恰说明重复不是唯一变量，而不是说重复无关。</div>
+
+      <div class="q"><b>2. What does the author mean by saying that the four networks 'were matched on nodes, edges and average degree'?<br>A. That the four networks contained the same pictures arranged in the same order, so that any difference in performance must come from the participants rather than from the material.<br>B. That the networks were made equally difficult to look at, so that visual fatigue could not explain the results.<br>C. That the three summary statistics of a network — how many points it has, how many links it has, and how many links a point has on average — were held constant, so that only the shape of the link distribution differed between conditions.<br>D. That each participant was matched with another participant of the same age and degree of education before the experiment began.<br></b><br><b>答案：C</b><br>
+        <b>解析：</b>这句话在第 3 段，紧跟着的是"the only property that varied was how unevenly the connections were spread"——它是一句<b>控制变量</b>的交代：节点数、边数、平均度数都不变，只剩分布的偏斜程度在变。C 把三个词的图论含义逐一还原，正好对上 "how unevenly ... spread"。A 把"同样的十六张图片"误当成"同样的排列顺序"，而顺序恰恰是变量。D 把 degree 读成"学位"，是本篇点名的熟词僻义陷阱；participants 与 networks 也对不上。B 把"匹配"理解成视觉难度，原文没有任何关于观感的测量。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>这篇文章最容易被读成一句励志口号——"先抓重点"。但作者在第 9 段明确划了三条边界，其中一条是：扫描实验里并没有出现可靠的行为差异。也就是说，神经层面的证据与行为层面的证据并没有在同一项任务里对齐。请你用 120 字以内回答两件事：① 一项研究在"脑"上显著、在"行为"上不显著，通常意味着什么？② 如果你是这门课的老师，你会拿这篇论文去改教学顺序吗？请给出一个具体的、可在一学期内验证的做法，并说明你会用什么指标判断它有没有用。提示：注意区分"证据支持某个机制"与"证据支持某个操作"。</div>
+      <div class="q"><b>仿写：</b>本文第 9 段只用了三句就把整篇论文的自我限制说完，骨架是三个并列分句、用分号隔开、最后一句用 and 收束：<i>The ______ found no reliable ______; '______' is offered as a ______ rather than as a ______; and the ______ may differ in more than ______, for instance in ______.</i> 写的时候注意三件事：① 三个分句要分别打在不同层面——证据强度、概念性质、变量控制——三个都在同一层面就是啰嗦；② <b>rather than</b> 后面必须是同类成分（a description ↔ a measured quantity），词性一错，平行就散了；③ 结尾的 for instance in ... 要用一个具体到能测量的例子（how tightly their nodes cluster），一抽象，"可能还有别的差别"就变成了免责声明。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 10 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 10 段）</text>
+
+          <rect x="60" y="42" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="68" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：四十六张卡片，一张不跳，看似最公平</text>
+          <rect x="60" y="96" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="122" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">② 转折：这份中立恰是问题；只换顺序，成绩分层</text>
+          <rect x="60" y="150" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="176" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">③ 实验一：160 人，四网在节点／边／度数上全对齐</text>
+          <rect x="60" y="204" width="600" height="42" rx="8" fill="#eef6ee" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="230" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">④ 结果：无标度最快——越偏斜，越好压缩</text>
+          <rect x="60" y="258" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="284" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">⑤ 实验二：240 人，三条预学习路径，频率全等</text>
+          <rect x="60" y="312" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="338" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑥ 优势：先枢纽最高，且外溢到边缘之间的判断</text>
+          <rect x="60" y="366" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="392" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">⑦ 脑证据：表征更稳，落在 dACC 而非海马</text>
+          <rect x="60" y="420" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="446" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">⑧ 模型：预学习装上骨架，后续经验被吸纳</text>
+          <rect x="60" y="474" width="600" height="42" rx="8" fill="#fdf7ec" stroke="#9c2f16"/>
+          <text x="360" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">⑨ 边界：无行为差异／「压缩」是描述／拓扑未控</text>
+          <rect x="60" y="528" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f" stroke-width="2"/>
+          <text x="360" y="554" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1f3a5f">⑩ 落点：知识是形状；顺序不再是中立的</text>
+
+          <rect x="60" y="596" width="600" height="46" rx="8" fill="#fbeeea" stroke="#9c2f16"/>
+          <text x="360" y="616" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#9c2f16">全文张力：材料、频率、时长全部相等，唯一变量是顺序</text>
+          <text x="360" y="633" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">——而"没有选择"本身就是一种选择</text>
+
+          <text x="360" y="670" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#8a8278">第 3、5 段蓝色：两项行为实验的设计——先把变量摁住</text>
+          <text x="360" y="690" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#8a8278">第 4、6 段橙红：两次翻面；第 9 段米黄：作者自己划的三条边界</text>
+        </svg>
+        <figcaption>结构图解：全文走的是一条「先证明顺序有用、再说明它有用到什么程度」的路。第 1 段把话题压到一个谁都做过的动作上：四十六张卡片，从上到下，一张不跳；第 2 段立刻翻面——这份"中立"恰恰是问题，同图、同频、同试次，唯一改变的是抵达的先后；第 3 段交代第一项实验如何把变量摁住（节点、边、平均度数三项对齐）；第 4 段给出结果与它的数学理由（越偏斜越好压缩）；第 5 段把问题推进到"结构能否事先交付"，三条预学习路径频率全等；第 6 段是关键——优势外溢到边缘对，说明学到的是整张网而不是一份重点名单；第 7 段用脑磁图补上机制，并特意排除海马；第 8 段用两阶段模型把"骨架"这个比喻坐实；第 9 段是全文最诚实的地方，三条边界把结论往回收；第 10 段收束为一句可迁移的判断：知识不是一堆条目，而是一个形状。全文真正想说的是：<b>"没有做选择"本身就是一种选择</b>——顺序从不中立，只是我们没把它当成变量。</figcaption>
+      </figure>
+    </section>
+
+
+  <footer>
+    素材来源：Ren, Wang, Qin, Fang, Li &amp; Luo, "Compressive learning scaffolds higher-order network structure to enhance human knowledge acquisition", <i>Nature Communications</i> 17: 8771（2026-07-17，DOI 10.1038/s41467-026-75843-7）；北京大学心理与认知科学学院新闻稿（2026-07-25）｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+
+<script>
+(function(){
+  // 1) 词汇级别色块：根据 .lvl 文本自动为 .wc 卡片着色
+  document.querySelectorAll('.wc').forEach(function(card){
+    var lvl = card.querySelector('.lvl');
+    if(!lvl) return;
+    var t = lvl.textContent.trim();
+    var cls = t === 'CET4' ? 'lv-cet4' : t === 'CET6' ? 'lv-cet6' : t === '超纲' ? 'lv-chao' : 'lv-shuci';
+    card.classList.add(cls);
+  });
+
+  // 2) 播放同步高亮：句子已用 <span class="s" data-t data-e> 包好
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
