@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 它算对了平均值，算漏了那场雨</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Forecast &amp; Tail · 人与自然 / 科技与创新 / 气象预报 / 极端天气</div>
+  <h1>它算对了平均值，算漏了那场雨</h1>
+  <div class="deck">Two Oxford scientists argue that AI forecasts look cheap partly because they were trained on a record that already contains the disasters they are now asked to predict &mdash; and they propose deleting those disasters, five days either side, before anyone trains again.</div>
+  <div class="byline"><span><b>来源</b> Nature / AIES（2026）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-01</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 536 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-01.jpg" alt="写实场景：清晨的气象预报值班室里，一名预报员站在两块并排的大屏幕前，屏幕上是云图与降水色块，桌上的杯子还冒着热气">
+    <figcaption>配图：清晨五点的预报室，两块屏幕并排。它们大多数时候读起来像同一份预报，分歧只出现在量程的最上端（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>清晨五点，值班预报员面前并排两块屏幕：一块是跑了几十年的物理模式，一块是几分钟就能算完的人工智能。多数日子里，两份预报读起来像同一份——雨带的位置、时间、强弱，差不了多少。</p>
+    <p>分歧只出现在量程的最上端。物理模式在河谷上画出一条暴雨带，人工智能在几乎同一个位置画出的却是稳稳的中雨。这不是某一次失手，而是系统性的：今年三月，牛津的两位科学家在《自然》上撰文指出，AI 预报在<b>破纪录</b>的高温、低温和大风上，往往<b>既低估强度，也低估频率</b>。</p>
+    <p>更妙的一层在后面。所有人都在同一份再分析数据上训练模型，而这份 1979–2018 的记录里，本来就躺着桑迪的异常转向、躺着 1987 年那场没人预报出来的「刺状急流」。于是用这些事件去考模型，考的是<b>记忆</b>，不是<b>能力</b>。作者提出的办法因此近乎朴素：先把这些「标志性事件」以及前后各五天从数据里剔掉，再让模型重新训练，然后回过头去预报那些它从没见过的事。</p>
+    <p>本期重点熟词僻义：<b>tail</b>（分布的尾部，不是尾巴）、<b>skill</b>（预报技巧，不是技能）、<b>hedge</b>（向中间收缩、留余地，不是树篱）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-01.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="7.076">At five in the morning a forecaster watches two screens side by side, and on most days they can be read as one.</span> <span class="s" data-t="7.076" data-e="16.395">The disagreement appears at the top of the range, where the physics model draws violent rain across the valley and the <b class="kw" data-tip="adj. 神经网络的、神经元的：neural network 指由大量节点连成的计算结构，名字借自大脑；本文用它代指「机器学习模型」。常见义 adj. 神经的（neural tube 神经管）；n. neuron 神经元。">neural</b> one draws steady rain in the same place.</span></span></div>
+      <p class="para-tr">清晨五点，一名预报员面前并排两块屏幕，多数日子里它们可以被读成同一份预报。分歧出现在量程的最上端：物理模式在河谷上画出一条猛烈的雨带，神经网络那一块却在同一位置画出稳稳的中雨。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="16.395" data-e="27.092">Speed is why the second screen exists: a model trained on four decades of weather turns this morning's atmosphere into a ten-day global forecast in under a minute on one chip.</span> <span class="s" data-t="27.092" data-e="34.25">Europe's centre already runs one beside its physical system, and the saving changes who can afford a forecast.</span></span></div>
+      <p class="para-tr">第二块屏幕之所以存在，是因为速度：一个在四十年天气记录上训练出来的模型，能把今晨的大气状态变成一份十天全球预报，用时不到一分钟、只用一块芯片。欧洲的预报中心已经把这样一套系统与它的物理模式并排运行，而省下来的成本，改变的是谁用得起预报。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="34.25" data-e="40.987">That economy has been bought partly on credit, Shruti Nath and Tim Palmer argued in Nature in March.</span> <span class="s" data-t="40.987" data-e="53.579">Reviewing the comparisons, the pair found that AI systems <b class="kw" data-tip="v. 低估、说得比实际轻：understate the risk 指「把风险说得比它实际小」，比 underestimate 更强调「表述上打了折扣」。常见义 v. 轻描淡写（understatement 含蓄的说法）；反义 overstate 夸大。">understate</b> the frequency and the intensity of record-breaking heat, cold and wind, and that storms with no <b class="kw" data-tip="n. 先例、前例：with no precedent 指「以前没出现过同类事件」，是法律与科学写作里的固定说法。常见义 n. 判例（set a precedent 开先例）；adj. unprecedented 史无前例的。">precedent</b> are where the shortfall bites.</span></span></div>
+      <p class="para-tr">这份便宜有一部分是赊来的——舒鲁蒂·纳特与蒂姆·帕尔默今年三月在《自然》上撰文如此主张。他们梳理了已有的各项对比，发现 AI 系统会低估破纪录的高温、低温与大风，既低估其强度，也低估其频率；而没有先例的风暴，正是短板咬得最狠的地方。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="53.579" data-e="58.617">Two mechanisms point the same way, and neither is a defect in the code.</span> <span class="s" data-t="58.617" data-e="72.382">The first is arithmetic, since a network trained to minimise squared error is rewarded for <b class="kw" data-tip="v. 向中间收缩、留余地：金融里指「对冲」，这里指模型为了少犯错而把预测值往平均值拉，不敢给极端值。常见义 n. 树篱（trim the hedge）；v. 闪烁其词（hedge in an interview）。">hedging</b> towards the middle of the distribution; the second is supply, since a value seen twice in forty years appears twice in the training data.</span></span></div>
+      <p class="para-tr">两个机制指向同一个方向，而且都不是代码里的缺陷。第一个是算术：一个以最小化平方误差为目标的网络，会因为「向分布的中段收缩」而得到奖励；第二个是供给：一个四十年里只出现两次的数值，在训练数据里也就只出现两次。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="72.382" data-e="77.25">There is a subtler problem, and it concerns the tests rather than the models.</span> <span class="s" data-t="77.25" data-e="93.921">The reanalysis everyone trains on, 1979 to 2018, already contains Hurricane Sandy's <b class="kw" data-tip="adj. 异常的、反常的：anomalous turn 指路径偏离常态，气象与统计写作里的高频词，中性，不带「错误」的意思。常见义 n. anomaly 异常现象（a temperature anomaly 温度距平）；adj. anonymous 匿名的（别混）。">anomalous</b> turn and the sting jet that struck southern England in 1987, so a model can reproduce them from memory and a test built on them measures recall, not skill.</span></span></div>
+      <p class="para-tr">还有一个更隐蔽的问题，它出在测试上，而不是模型上。所有人都在其上训练的那份再分析数据（1979 至 2018 年）里，本来就装着飓风桑迪的异常转向，装着 1987 年袭击英格兰南部的那股刺状急流；于是一个模型可以凭记忆把它们复现出来，而用它们搭起来的测试，测的是回忆，不是预报能力。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="93.921" data-e="101.566">The <b class="kw" data-tip="n. 补救办法、对策：比 solution 多一层「局面已经出错，需要纠偏」的意味，常用于政策与医学。常见义 n. 药物、疗法（a herbal remedy）；v. 补救（remedy the situation）。">remedy</b> is a register of <b class="kw" data-tip="adj. 标志性的、被奉为经典的：iconic event 指「一个圈子里人人都记得的那一次」，语气比 famous 更强调象征意义。常见义 n. icon 图标、偶像；adj. iconoclastic 反偶像的。">iconic</b> events, chosen not for having been well predicted but for having broken records.</span> <span class="s" data-t="101.566" data-e="110.974">Those events, with five days either side, would be cut from the reanalysis before training, and every model would then have to forecast them retrospectively.</span></span></div>
+      <p class="para-tr">对策是建一份「标志性事件」名录——入选的理由不是它当年被准确预报过，而是它破了纪录。这些事件连同前后各五天，会在任何模型开始训练之前从再分析数据里被剔除；此后每一个模型都必须回过头去，把被删掉的那些事件预报一遍。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="110.974" data-e="116.066">Whether that standard would embarrass today's systems is no longer speculation.</span> <span class="s" data-t="116.066" data-e="127.092">Writing in Artificial Intelligence for the Earth Systems in July, a team built fifty-member <b class="kw" data-tip="n. 集合、整体：气象学里指「把同一初始场稍作扰动、跑出一组成员预报」，用成员之间的分歧表示不确定性；音乐里指「合奏团」。常见义 n. 全套服装（a spring ensemble）；n. 剧团。">ensembles</b> from deterministic models by <b class="kw" data-tip="v. 扰动、微扰：给初始条件加一点极小的随机变化，看结果会岔开多远，是研究混沌系统的标准动作。常见义 v. 使不安（perturbed by the news）；n. perturbation 微扰。">perturbing</b> their starting conditions in four ways.</span> <span class="s" data-t="127.092" data-e="137.237">Simple noise did about as well as elaborate breeding, the gap to physical ensembles narrowed without closing, and temperature extremes came out far better than rainfall.</span> <span class="s" data-t="137.237" data-e="143.434">None of this has yet been run under the protocol, which remains a proposal rather than a measurement.</span></span></div>
+      <p class="para-tr">这个标准会不会让今天的系统难堪，已经不再是猜测。今年七月，一个团队在《人工智能与地球系统》上撰文，用四种方式扰动初始条件，把几个确定性模型各扩展成五十个成员的集合。简单的噪声与精心设计的繁殖向量表现差不多；与物理集合的差距缩小了，但没有消除；温度极值的表现远好于降水。这一切都还没有在那份协议下跑过——它仍然是一项提议，而不是一次测量。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="143.434" data-e="148.0">What does help is a change of target rather than a change of architecture.</span> <span class="s" data-t="148.0" data-e="161.868">A group working with the Zhejiang meteorological service stopped asking a network to predict rainfall and asked it to predict the error in a physics forecast instead, lifting the threat score for heavy rain by a fifth in four of five regions.</span> <span class="s" data-t="161.868" data-e="172.459">A Shanghai team reached a similar place by replacing squared error with a loss that concentrates on the hard cases, which restores the <b class="kw" data-tip="adj. 偏斜的、歪斜的：统计学里 skewed distribution 指「尾巴拖向一边」的分布，降水就是典型——多数时候很小，偶尔极大。常见义 adj. 歪的（a skewed picture）；v. skew 使偏斜、歪曲（skew the results）。">skewed</b> shape that an averaged model flattens.</span></span></div>
+      <p class="para-tr">真正有用的是换目标，而不是换架构。一个与浙江省气象局合作的团队不再要求网络直接预报降水，而是要求它预报「物理模式预报里的误差」，结果五个区域中有四个的暴雨威胁评分提高了五分之一。上海的一个团队走到了相近的位置：用平方误差换掉，改成一种集中处理难例的损失函数，从而把被「求平均」抹平的偏斜形状还原回来。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="172.459" data-e="184.132">The lesson is not that machines forecast badly &mdash; on ordinary days they forecast very well &mdash; but that average <b class="kw" data-tip="n. 预报技巧、命中能力：气象学里的固定术语，forecast skill 指「比瞎猜或比气候平均好多少」，可量化、可比较，与「技能」无关。常见义 n. 技能（language skills）；adj. skilled 熟练的。">skill</b> and <b class="kw" data-tip="n. （分布的）尾部：统计学里指远离中心的极端值那一段，tail risk 就是「极端风险」。常见义 n. 尾巴（the dog's tail）；n. 尾随（tail a suspect）；adj. 尾部的。">tail</b> skill are two products sold under one name, and only the second one empties a valley.</span> <span class="s" data-t="184.132" data-e="191.974">A register of events that models are <b class="kw" data-tip="v. 禁止、不准：be forbidden to do 是正式书面语，比 be not allowed to 更硬，常见于规章与协议。常见义 v. 不许（forbid sb to leave）；adj. forbidding 冷峻的、令人生畏的（a forbidding face）。">forbidden</b> to see is therefore less a technical fix than a promise about what a forecast is for.</span></span></div>
+      <p class="para-tr">这件事的教训不是「机器预报得差」——在占满日历的那些平常日子里，它们预报得非常好——而是「平均技巧」与「尾部技巧」是两样东西，却用同一个名字出售，而只有后一样能把一条河谷的人撤空。因此，一份「模型被禁止看到的事件名录」，与其说是技术修补，不如说是一个关于「预报到底是干什么用的」的承诺。</p>
+
+    </section>
+
+<aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">neural</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈnjʊərəl/ · 美 /ˈnʊrəl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>神经网络的、神经元的</b>：neural network 指大量节点分层相连的计算结构，名字借自大脑，与生物学无必然关系。<br>常见义：<b>adj.</b> 神经的（neural tube 神经管）；<b>n.</b> neuron 神经元；<b>n.</b> neuroscience 神经科学。<br>搭配：neural network／neural net／neural architecture／neural processing。<br>为什么第 1 段用它而不用 AI：全文要对比的是「两套算法」，不是「人机之争」。用 the neural one 与 the physics model 对举，读者一眼看到的是两条技术路线，而不是科幻式的对立。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>neural</b> one draws steady rain in the same place</div>
+          <div class="wc-tr">神经网络那一块却在同一位置画出稳稳的中雨。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">precedent</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈpresɪdənt/ · 美 /ˈpresɪdənt/</div>
+          <div class="wc-pos"><b>n.</b> <b>先例、前例</b>：以前发生过的同类事情；with no precedent 指「找不到可比的旧例」。<br>常见义：<b>n.</b> 判例（set a precedent 开先例）；<b>adj.</b> 在先的（a precedent condition，罕用）；<b>adj.</b> unprecedented 史无前例的。<br>搭配：with no precedent／set a precedent／without precedent／break with precedent。<br>为什么它是全文的关键词：AI 的短板恰好出现在「没有先例」的地方。这个词把文章的因果说清楚了——不是模型笨，是它只见过有先例的世界。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>storms with no <b>precedent</b> are where the shortfall bites</div>
+          <div class="wc-tr">没有先例的风暴，正是短板咬得最狠的地方。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">understate</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌʌndəˈsteɪt/ · 美 /ˌʌndərˈsteɪt/</div>
+          <div class="wc-pos"><b>v.</b> <b>低估、说得比实际轻</b>：强调「表述上打了折扣」，比 underestimate 多一层「明明知道还往小里说」的味道。<br>常见义：<b>v.</b> 轻描淡写（to understate the case）；<b>n.</b> understatement 含蓄的说法（英式幽默的常用手段）；反义 overstate 夸大。<br>搭配：understate the risk／understate the difficulty／to put it mildly, that is an understatement。<br>为什么不用 underestimate：后面跟的是「频率」和「强度」两个可测的量，用 understate 等于说预报产品在数值上系统性偏低，而不只是「判断失误」。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>AI systems <b>understate</b> the frequency and the intensity</div>
+          <div class="wc-tr">AI 系统低估了……的频率与强度。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">anomalous</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /əˈnɒmələs/ · 美 /əˈnɑːmələs/</div>
+          <div class="wc-pos"><b>adj.</b> <b>异常的、偏离常态的</b>：中性词，只表示「不符合以往的规律」，不含「错误」的意思。<br>常见义：<b>n.</b> anomaly 异常现象、距平（a temperature anomaly 温度距平）；<b>adj.</b> anonymous 匿名的（拼写相近，别混）。<br>搭配：an anomalous result／anomalous behaviour／a temperature anomaly／statistical anomaly。<br>为什么写桑迪时非用它不可：桑迪之所以成为「标志性事件」，不是因为风力最大，而是因为它在该转向的时候向西拐了。anomalous 一个字就把「罕见」定位到了路径上，而不是强度上。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Hurricane Sandy's <b>anomalous</b> turn</div>
+          <div class="wc-tr">飓风桑迪的异常转向。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">sting jet</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /stɪŋ dʒet/ · 美 /stɪŋ dʒet/</div>
+          <div class="wc-pos"><b>n.</b> <b>刺状急流</b>：温带气旋后侧一小股极窄、极快的下沉气流，能在几百公里范围内造成毁灭性阵风，尺度小到常规模式难以分辨。<br>常见义：<b>n.</b> sting 刺、蜇（a bee sting）；<b>n.</b> jet 喷气机、喷射流（jet stream 急流）。<br>搭配：a sting jet event／jet stream／low-level jet。<br>为什么点它：1987 年英格兰南部那场大风暴，预报员没有报出来，事后才确认元凶是这种结构。它证明「标志性事件」不必是全球级灾难，也可以是尺度太小、当时还说不清的现象。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>sting jet</b> that struck southern England in 1987</div>
+          <div class="wc-tr">1987 年袭击英格兰南部的那股刺状急流。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">minimise</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈmɪnɪmaɪz/ · 美 /ˈmɪnɪmaɪz/</div>
+          <div class="wc-pos"><b>v.</b> <b>使最小、最小化</b>：数学与机器学习里的固定说法，minimise a function 指「把这个函数的值压到最低」。<br>常见义：<b>v.</b> 把……降到最低（minimise the damage）；<b>v.</b> 贬低、轻视（minimise her role）；<b>n.</b> minimisation。<br>搭配：minimise error／minimise the loss／minimise risk／minimise cost。<br>为什么它是第 4 段的支点：整个机制都挂在「目标函数是什么」上。说清楚模型在最小化平方误差，读者才明白它为什么天然不敢给极端值。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a network trained to <b>minimise</b> squared error</div>
+          <div class="wc-tr">一个以最小化平方误差为目标的网络。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">squared</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /skweəd/ · 美 /skwerd/</div>
+          <div class="wc-pos"><b>adj.</b> <b>平方的</b>：squared error 指「误差的平方」，平方放大了大误差的代价，也正因如此，模型宁肯在极端处认输，也不肯冒一次大错。<br>常见义：<b>adj.</b> 方格的（squared paper 方格纸）；<b>v.</b> square 使成方形、结清（square the accounts）；<b>n.</b> square 广场、平方。<br>搭配：squared error／mean squared error（MSE）／root mean squared error／squared difference。<br>为什么这个词值得单列：中文读者容易把它读成「方的」。而「平方」这两个字，是全文机制段的全部物理内容——为什么极端值被抹平，答案就在这个平方里。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>replacing <b>squared</b> error with a loss that concentrates on the hard cases</div>
+          <div class="wc-tr">用平方误差换掉，改成一种集中处理难例的损失函数。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">hedge</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /hedʒ/ · 美 /hedʒ/</div>
+          <div class="wc-pos"><b>v.</b> <b>（向中间）收缩、留余地</b>：本义是「在两边都下注以降低风险」，本文指模型为了少犯错而把预测值往平均值拉，不敢给极端值。<br>常见义：<b>n.</b> 树篱（trim the hedge）；<b>v.</b> 闪烁其词（hedge in an interview）；<b>v.</b> 对冲（hedge against inflation）。<br>搭配：hedge towards／hedge against／hedge your bets／a hedge fund。<br>为什么这层意思必须点出：hedging 在这里不是「回避问题」，而是一种数学上的自我保护——平方误差的账算下来，报中雨的期望损失最小。读成「含糊其辞」，整段的因果就断了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>rewarded for <b>hedging</b> towards the middle of the distribution</div>
+          <div class="wc-tr">因「向分布的中段收缩」而得到奖励。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">distribution</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌdɪstrɪˈbjuːʃn/ · 美 /ˌdɪstrɪˈbjuːʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>分布</b>：统计学里指一个变量取各个值的可能性怎么铺开，是理解「尾部」的前提。<br>常见义：<b>n.</b> 分配、分发（the distribution of aid）；<b>n.</b> 经销（a distribution network）；<b>v.</b> distribute 分发、使分布。<br>搭配：a skewed distribution／the tail of the distribution／distribution of rainfall／normal distribution。<br>为什么第 4 段绕不开它：说「极端事件」是外行话，说「分布的尾部」才指向一个可以被计算的对象。这个词一出现，后面的 tail skill 才有落脚处。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>towards the middle of the <b>distribution</b></div>
+          <div class="wc-tr">向分布的中段。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">supply</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /səˈplaɪ/ · 美 /səˈplaɪ/</div>
+          <div class="wc-pos"><b>n.</b> <b>供给、可供量</b>：这里指「训练数据里能拿到多少样本」，是一个数量概念。<br>常见义：<b>v.</b> 供应（supply the market）；<b>n.</b> 供应量（supply and demand）；<b>adv.</b> 用作副词时 supplies 指「物资」（medical supplies）。<br>搭配：supply and demand／in short supply／a steady supply of／water supply。<br>为什么把它与 arithmetic 并列：前一个是「账怎么算」，后一个是「料有多少」。两个机制一个来自数学、一个来自材料，合起来才解释了为什么这不是调参能修好的毛病。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the second is <b>supply</b></div>
+          <div class="wc-tr">第二个是供给。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">recall</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /rɪˈkɔːl/ · 美 /rɪˈkɔːl/</div>
+          <div class="wc-pos"><b>n.</b> <b>（凭记忆）回想；召回率</b>：本文双关——既是人「回忆」，也是评估里「该找出来的找出了多少」。<br>常见义：<b>v.</b> 召回（recall the product）；<b>v.</b> 使想起（the smell recalled his childhood）；<b>n.</b> 罢免（recall a governor）。<br>搭配：measures recall, not skill／beyond recall／total recall／recall a memory。<br>为什么这句要靠它收：a test built on them measures recall, not skill——两个名词一撞，把「背过」与「会算」分开，全文的批评就落在这一处。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>measures <b>recall</b>, not skill</div>
+          <div class="wc-tr">测的是回忆，不是预报能力。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">remedy</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈremədi/ · 美 /ˈremədi/</div>
+          <div class="wc-pos"><b>n.</b> <b>补救办法、对策</b>：局面已经出错、需要纠偏时用的词，比 solution 多一层「治」的意味。<br>常见义：<b>n.</b> 药、疗法（a herbal remedy）；<b>v.</b> 补救、纠正（remedy the situation）；<b>adj.</b> remedial 补救的（remedial classes 补习班）。<br>搭配：a remedy for／seek a remedy／remedy the defect／legal remedy。<br>为什么第 6 段开篇用它：前面刚说完「测的是回忆」，这里要给的是一剂「纠偏」，而不是一个「更好的模型」。remedy 的对象是那套测试方法，不是算法本身。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The <b>remedy</b> is a register of iconic events</div>
+          <div class="wc-tr">对策是建一份「标志性事件」名录。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">register</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈredʒɪstə/ · 美 /ˈredʒɪstər/</div>
+          <div class="wc-pos"><b>n.</b> <b>名录、登记簿</b>：一份逐条登记、可以公开查对的清单。<br>常见义：<b>v.</b> 登记、注册（register a car）；<b>v.</b> 显出、流露（her face registered surprise）；<b>n.</b> 语域（formal register，语言学用语）。<br>搭配：a register of／on the register／register with／electoral register。<br>为什么不用 list：list 可以是随手写的，register 暗示「有准入标准、有权威、可被援引」。作者要的正是这种公共性——气象界共同认定，谁都不能自己挑题。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>register</b> of iconic events</div>
+          <div class="wc-tr">一份「标志性事件」的名录。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">iconic</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /aɪˈkɒnɪk/ · 美 /aɪˈkɑːnɪk/</div>
+          <div class="wc-pos"><b>adj.</b> <b>标志性的、被奉为经典的</b>：某个圈子里人人记得、被反复引用为范例的那一个。<br>常见义：<b>n.</b> icon 图标、偶像（a cultural icon）；<b>adj.</b> iconoclastic 反偶像的、打破成规的。<br>搭配：an iconic event／an iconic image／iconic status／become iconic。<br>为什么这个词是全文的枢纽：入选用的是 iconic，不是 severe。判据因此从「灾情多重」变成「这件事有没有成为大家共同记得的那一次」——标准一变，名录才可能被公平地编出来。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a register of <b>iconic</b> events</div>
+          <div class="wc-tr">一份「标志性事件」名录。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ensemble</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ɒnˈsɒmbl/ · 美 /ɑːnˈsɑːmbl/</div>
+          <div class="wc-pos"><b>n.</b> <b>集合、集合预报</b>：把同一初始场稍作扰动、跑出一组成员预报，用成员之间的分歧表示不确定性；成员越多，越能看出「最坏能坏到什么程度」。<br>常见义：<b>n.</b> 合奏团、剧团（a string ensemble）；<b>n.</b> 全套搭配（an ensemble of clothes）。<br>搭配：a fifty-member ensemble／ensemble forecast／ensemble mean／ensemble spread（集合离散度）。<br>为什么第 7 段的核心是它：单次预报只给一个数，集合给的是一个范围。作者要讨论「尾部」，就必须先有集合——没有成员之间的分歧，就无从谈「极端值出现的概率」。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>built fifty-member <b>ensembles</b> from deterministic models</div>
+          <div class="wc-tr">把确定性模型扩展成五十个成员的集合。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">perturb</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /pəˈtɜːb/ · 美 /pərˈtɜːrb/</div>
+          <div class="wc-pos"><b>v.</b> <b>扰动、微扰</b>：给初始条件加一点极小的随机变化，看结果会岔开多远，是研究混沌系统的标准动作。<br>常见义：<b>v.</b> 使不安、使烦恼（perturbed by the news）；<b>n.</b> perturbation 微扰、摄动。<br>搭配：perturb the initial conditions／a perturbed orbit／gravitational perturbation。<br>为什么这个词不能换成 change：change 是「改动」，perturb 是「加一点小到几乎测不出的变化」——正是这点区别，才让「初始条件的微小差异被放大成完全不同的天气」这句话成立。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>perturbing</b> their starting conditions in four ways</div>
+          <div class="wc-tr">用四种方式扰动它们的初始条件。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">narrow</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈnærəʊ/ · 美 /ˈnæroʊ/</div>
+          <div class="wc-pos"><b>v.</b> <b>缩小、收窄</b>：the gap narrowed 指差距变小，但不等于消失。<br>常见义：<b>adj.</b> 窄的（a narrow street）；<b>adj.</b> 勉强的（a narrow escape 死里逃生）；<b>v.</b> 变窄（the road narrows）。<br>搭配：narrow the gap／narrow down／a narrow margin／narrowly escape。<br>为什么第 7 段用这个动词收尾：narrowed without closing 是一个精确的判断——进步是真的，问题没解决也是真的。换成 improved，作者那点审慎就没了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the gap to physical ensembles <b>narrowed</b> without closing</div>
+          <div class="wc-tr">与物理集合的差距缩小了，但没有消除。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">skew</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /skjuː/ · 美 /skjuː/</div>
+          <div class="wc-pos"><b>adj.</b> <b>偏斜的</b>：skewed distribution 指「尾巴拖向一边」的分布，降水就是典型——大多数时候很小，偶尔极大。<br>常见义：<b>v.</b> 使偏斜、歪曲（skew the results 使结果失真）；<b>adj.</b> skew 斜的（a skew bridge）；<b>n.</b> skewness 偏度。<br>搭配：a skewed distribution／skew the data／skewed towards／negatively skewed。<br>为什么结尾要靠它：全文的物理内容就是「形状」。平均会把偏斜的形状抹平成一条平滑的线，而那条线恰恰抹掉了真正会淹死人的那一小段。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>restores the <b>skewed</b> shape that an averaged model flattens</div>
+          <div class="wc-tr">把被「求平均」抹平的偏斜形状还原回来。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">flatten</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈflætn/ · 美 /ˈflætn/</div>
+          <div class="wc-pos"><b>v.</b> <b>把……压平、抹平</b>：让高低差别消失，曲线变成一条缓坡。<br>常见义：<b>v.</b> 使平坦（flatten the dough）；<b>v.</b> 击倒（flatten an opponent）；<b>v.</b> （曲线）走平（the curve flattens）。<br>搭配：flatten the curve／flatten out／flatten the peak／be flattened by。<br>为什么这一个是全篇的动词眼：抹平不是「算错」，而是「算得太稳」。稳在平均数上是优点，稳在尾部就是灾难——同一个动作，两种后果。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the skewed shape that an averaged model <b>flattens</b></div>
+          <div class="wc-tr">被「求平均」的模型抹平的偏斜形状。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">forbid</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /fəˈbɪd/ · 美 /fərˈbɪd/</div>
+          <div class="wc-pos"><b>v.</b> <b>禁止、不准</b>：be forbidden to do 是正式书面语，比 be not allowed to 更硬，常见于规章与协议。<br>常见义：<b>v.</b> 不许（forbid sb to leave）；<b>adj.</b> forbidding 冷峻的、令人生畏的（a forbidding face）；<b>adj.</b> forbidden 被禁的（forbidden fruit 禁果）。<br>搭配：be forbidden to／forbid sb from doing／strictly forbidden／God forbid。<br>为什么结尾非用它不可：把「标志性事件」从训练数据里剔掉，本质上就是「不准模型看这道题」。forbid 带一点制度感，正好对上「名录、准入、协议」这一整套公共安排。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>events that models are <b>forbidden</b> to see</div>
+          <div class="wc-tr">模型被禁止看到的事件。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">skill</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /skɪl/ · 美 /skɪl/</div>
+          <div class="wc-pos"><b>n.</b> <b>（预报）技巧、命中能力</b>：气象学的固定术语，指「比气候平均或比瞎猜好多少」，可量化、可打分，与「技能」无关。<br>常见义：<b>n.</b> 技能、本领（language skills）；<b>n.</b> 熟练（with skill）；<b>adj.</b> skilled 熟练的；<b>adj.</b> skilful 娴熟的。<br>搭配：forecast skill／skill score／skilful forecast／lose skill with lead time。<br>为什么这个词是全文的骨架：average skill 与 tail skill 都是 skill，分数却可以一个漂亮一个难看。中文读者若把它读成「技能」，就无法理解「同一个名字卖两样东西」这句判词。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>measures recall, not <b>skill</b></div>
+          <div class="wc-tr">测的是回忆，不是预报能力。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">tail</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /teɪl/ · 美 /teɪl/</div>
+          <div class="wc-pos"><b>n.</b> <b>（分布的）尾部</b>：统计图上远离中心、概率很低但数值极端的那一段；tail risk 就是「极端风险」。<br>常见义：<b>n.</b> 尾巴（the dog's tail）；<b>n.</b> 尾随、跟踪（put a tail on him）；<b>adj.</b> 尾部的（the tail section）；<b>n.</b> 燕尾服（tails）。<br>搭配：the tail of the distribution／tail risk／a long tail／heavy-tailed。<br>为什么它压得住结尾：tail 在英文里天然带「最后那一截、最不起眼的一截」的意思。用来指分布末端再合适不过——而正是这一截，决定了要不要撤空一条河谷。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>average skill and <b>tail</b> skill are two products sold under one name</div>
+          <div class="wc-tr">平均技巧与尾部技巧是两样东西，却用同一个名字出售。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、重点短语</h3>
+        <ul class="phrases">
+          <li><span class="en">side by side</span><span class="zh">并排、并肩</span></li>
+          <li><span class="en">on most days</span><span class="zh">在多数日子里</span></li>
+          <li><span class="en">be read as one</span><span class="zh">可以被读成同一份</span></li>
+          <li><span class="en">at the top of the range</span><span class="zh">在量程的最上端（极端值那一头）</span></li>
+          <li><span class="en">draw a band of violent rain across the valley</span><span class="zh">在河谷上画出一条猛烈雨带</span></li>
+          <li><span class="en">draw steady rain in the same place</span><span class="zh">在同一位置画出稳稳的中雨</span></li>
+          <li><span class="en">turn the atmosphere into a forecast</span><span class="zh">把大气状态变成一份预报</span></li>
+          <li><span class="en">in under a minute</span><span class="zh">不到一分钟</span></li>
+          <li><span class="en">on one chip</span><span class="zh">只用一块芯片</span></li>
+          <li><span class="en">a ten-day global forecast</span><span class="zh">十天全球预报</span></li>
+          <li><span class="en">four decades of weather</span><span class="zh">四十年的天气记录</span></li>
+          <li><span class="en">run one beside its physical system</span><span class="zh">与它的物理模式并排运行</span></li>
+          <li><span class="en">change who can afford a forecast</span><span class="zh">改变谁用得起预报</span></li>
+          <li><span class="en">buy sth on credit</span><span class="zh">赊账买来（先享受，账后还）</span></li>
+          <li><span class="en">argue in Nature in March</span><span class="zh">三月在《自然》上撰文主张</span></li>
+          <li><span class="en">review the comparisons</span><span class="zh">梳理各项对比</span></li>
+          <li><span class="en">the frequency and the intensity</span><span class="zh">频率与强度</span></li>
+          <li><span class="en">record-breaking heat, cold and wind</span><span class="zh">破纪录的高温、低温与大风</span></li>
+          <li><span class="en">storms with no precedent</span><span class="zh">没有先例的风暴</span></li>
+          <li><span class="en">where the shortfall bites</span><span class="zh">短板咬得最狠的地方</span></li>
+          <li><span class="en">point the same way</span><span class="zh">指向同一个方向</span></li>
+          <li><span class="en">a defect in the code</span><span class="zh">代码里的缺陷</span></li>
+          <li><span class="en">minimise squared error</span><span class="zh">最小化平方误差</span></li>
+          <li><span class="en">be rewarded for doing sth</span><span class="zh">因做某事而得到奖励</span></li>
+          <li><span class="en">hedge towards the middle</span><span class="zh">向中间收缩、留余地</span></li>
+          <li><span class="en">the middle of the distribution</span><span class="zh">分布的中段</span></li>
+          <li><span class="en">a value seen twice in forty years</span><span class="zh">四十年里只出现两次的数值</span></li>
+          <li><span class="en">appear twice in the training data</span><span class="zh">在训练数据里只出现两次</span></li>
+          <li><span class="en">a subtler problem</span><span class="zh">一个更隐蔽的问题</span></li>
+          <li><span class="en">concern the tests rather than the models</span><span class="zh">问题出在测试而不是模型</span></li>
+          <li><span class="en">the reanalysis everyone trains on</span><span class="zh">所有人都在其上训练的再分析数据</span></li>
+          <li><span class="en">Hurricane Sandy's anomalous turn</span><span class="zh">飓风桑迪的异常转向</span></li>
+          <li><span class="en">strike southern England</span><span class="zh">袭击英格兰南部</span></li>
+          <li><span class="en">reproduce sth from memory</span><span class="zh">凭记忆复现</span></li>
+          <li><span class="en">measure recall, not skill</span><span class="zh">测的是回忆，不是预报能力</span></li>
+          <li><span class="en">chosen not for having been well predicted but for having broken records</span><span class="zh">入选的理由不是被准确预报，而是破了纪录</span></li>
+          <li><span class="en">with five days either side</span><span class="zh">前后各五天</span></li>
+          <li><span class="en">be cut from the reanalysis</span><span class="zh">从再分析数据里被剔除</span></li>
+          <li><span class="en">forecast sth retrospectively</span><span class="zh">回溯性地预报某事</span></li>
+          <li><span class="en">no longer speculation</span><span class="zh">不再是猜测</span></li>
+          <li><span class="en">build fifty-member ensembles</span><span class="zh">构建五十个成员的集合</span></li>
+          <li><span class="en">perturb the starting conditions</span><span class="zh">扰动初始条件</span></li>
+          <li><span class="en">do about as well as</span><span class="zh">表现与……差不多</span></li>
+          <li><span class="en">the gap narrowed without closing</span><span class="zh">差距缩小了但没消除</span></li>
+          <li><span class="en">come out far better than</span><span class="zh">表现远好于</span></li>
+          <li><span class="en">run under the protocol</span><span class="zh">在该协议下跑一遍</span></li>
+          <li><span class="en">a proposal rather than a measurement</span><span class="zh">一项提议，而非一次测量</span></li>
+          <li><span class="en">a change of target rather than a change of architecture</span><span class="zh">换目标，而不是换架构</span></li>
+          <li><span class="en">stop asking ... and ask ... instead</span><span class="zh">不再要求……转而要求……</span></li>
+          <li><span class="en">predict the error in a physics forecast</span><span class="zh">预报物理模式里的误差</span></li>
+          <li><span class="en">lift the threat score by a fifth</span><span class="zh">把威胁评分提高五分之一</span></li>
+          <li><span class="en">concentrate on the hard cases</span><span class="zh">集中处理难例</span></li>
+          <li><span class="en">restore the skewed shape</span><span class="zh">还原偏斜的形状</span></li>
+          <li><span class="en">an averaged model flattens it</span><span class="zh">求平均的模型把它抹平</span></li>
+          <li><span class="en">two products sold under one name</span><span class="zh">用同一个名字出售的两样东西</span></li>
+          <li><span class="en">empty a valley</span><span class="zh">把一条河谷的人撤空</span></li>
+          <li><span class="en">be forbidden to see</span><span class="zh">被禁止看到</span></li>
+          <li><span class="en">less a technical fix than a promise</span><span class="zh">与其说是技术修补，不如说是一个承诺</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——两块屏幕，平时像同一份，分歧在量程最上端。</li>
+          <li>第 2 段：速度——四十年天气压进一块芯片，十天的预报不到一分钟。</li>
+          <li>第 3 段：转折——这份便宜是赊来的：破纪录的冷热大风被低估。</li>
+          <li>第 4 段：机制——平方误差奖励「向中间收缩」；极端值在训练集里只有两次。</li>
+          <li>第 5 段：更隐蔽的问题——桑迪与 1987 年的刺状急流本就在数据里，测的是回忆。</li>
+          <li>第 6 段：对策——建名录、前后各五天剔除、重训、回溯预报。</li>
+          <li>第 7 段：独立证据——集合缩小了差距但没消除；温度好于降水。</li>
+          <li>第 8 段：真正有效——换目标不换架构：浙江订正偏差、上海改损失函数。</li>
+          <li>第 9 段：落点——平均技巧与尾部技巧是两样东西，只有一个能撤空河谷。</li>
+        </ol>
+      </div>
+    </aside>
+
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Reviewing the comparisons, the pair found that AI systems understate the frequency and the intensity of record-breaking heat, cold and wind, and that storms with no precedent are where the shortfall bites.</div>
+        <div class="row"><b>主干：</b>the pair found that ..., and that ...（两人发现：一，……；二，……）——主谓之后跟两个并列的宾语从句，是「综述式判断」的标准骨架。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>Reviewing the comparisons</b> 是<b>现在分词短语作状语</b>，逻辑主语必须与主句主语 the pair 一致，等于 After they reviewed；② <b>the pair</b> 指上句点名的两位作者，英语用 the pair 回指「刚提到的两个人」，比 they 更清楚；③ 第一个 that 从句里 <b>the frequency and the intensity</b> 是两个并列宾语，共用一个动词 understate——不要读成「低估频率，并且强度如何」；④ <b>record-breaking heat, cold and wind</b> 是三项并列，record-breaking 只修饰第一项却统摄三项，这是英语并列里的「分配修饰」；⑤ 第二个 <b>and that</b> 不能省，因为它是 found 的第二个宾语从句，不是与第一个 that 从句内部并列；⑥ <b>are where the shortfall bites</b> 是<b>表语从句</b>，where 在这里不表地点而表「症结所在」，bites 用的是「咬」的具体义来写抽象的短板，属修辞性动词；⑦ 全句 32 词，一处分词状语、两个宾语从句、一处表语从句，是学术综述句的典型密度。</div>
+        <div class="row tr"><b>译文：</b>他们梳理了已有的各项对比，发现 AI 系统会低估破纪录的高温、低温与大风，既低估其强度，也低估其频率；而没有先例的风暴，正是短板咬得最狠的地方。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The first is arithmetic, since a network trained to minimise squared error is rewarded for hedging towards the middle of the distribution; the second is supply, since a value seen twice in forty years appears twice in the training data.</div>
+        <div class="row"><b>主干：</b>The first is arithmetic ...; the second is supply ...（第一个是算术；第二个是供给）——两个并列分句，各带一个 since 原因状语从句，结构完全对称。</div>
+        <div class="row"><b>难点：</b>① 分号在这里的作用是<b>并列两个同等重要的解释</b>，不是「补充说明」；② <b>trained to minimise squared error</b> 是<b>过去分词短语作后置定语</b>，修饰 a network，相当于 which is trained to；③ <b>is rewarded for hedging</b> 是被动 + 介词 for，for 后面必须用动名词，写成 for hedge 是常见错；④ <b>hedging towards</b> 的 hedge 不是「树篱」也不是「含糊其辞」，而是「向某一侧收缩、留余地」，towards 指明了收缩的方向；⑤ 第二个 since 从句里 <b>a value seen twice in forty years</b> 又是分词后置定语，seen 的逻辑主语是 value；⑥ <b>appears twice in the training data</b> 与前面的 twice in forty years 形成<b>数字回声</b>——同一个「两次」，把「世界里的稀有」直接翻译成「数据里的稀有」；⑦ 全句 40 词，两个分句镜像对称，是英文说明文里「双机制」段落的教科书写法。</div>
+        <div class="row tr"><b>译文：</b>第一个是算术：一个以最小化平方误差为目标的网络，会因为「向分布的中段收缩」而得到奖励；第二个是供给：一个四十年里只出现两次的数值，在训练数据里也就只出现两次。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The reanalysis everyone trains on, 1979 to 2018, already contains Hurricane Sandy's anomalous turn and the sting jet that struck southern England in 1987, so a model can reproduce them from memory and a test built on them measures recall, not skill.</div>
+        <div class="row"><b>主干：</b>The reanalysis ... contains ... , so a model can reproduce ... and a test ... measures ...（再分析数据里装着……；因此模型能凭记忆复现，而测试测的是回忆）——一个主句 + 一个 so 引导的结果并列句。</div>
+        <div class="row"><b>难点：</b>① <b>everyone trains on</b> 是<b>省略了关系词的定语从句</b>，修饰 the reanalysis，介词 on 留在句末（介词悬空），这是口语与学术写作都常见的结构；② 两个逗号之间的 <b>1979 to 2018</b> 是<b>同位语式的年份补充</b>，不是插入语从句，删掉不影响语法；③ <b>the sting jet that struck ...</b> 里的 that 从句是<b>限制性定语从句</b>，限定「哪一股」刺状急流；④ so 后面是<b>两个并列分句</b>，第二个分句主语 a test 带一个<b>过去分词后置定语</b> built on them；⑤ 词尾 <b>measures recall, not skill</b> 是<b>逗号连接的对比省略</b>，等于 measures recall rather than skill——两个名词一撞，全句的判断力就落在这里；⑥ 全句 42 词，一处省略关系词、一处同位语、一处分词定语、一处结果并列，是本站「极难」档里最值得背下来的一句。</div>
+        <div class="row tr"><b>译文：</b>所有人都在其上训练的那份再分析数据（1979 至 2018 年）里，本来就装着飓风桑迪的异常转向，装着 1987 年袭击英格兰南部的那股刺状急流；于是一个模型可以凭记忆把它们复现出来，而用它们搭起来的测试，测的是回忆，不是预报能力。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">A group working with the Zhejiang meteorological service stopped asking a network to predict rainfall and asked it to predict the error in a physics forecast instead, lifting the threat score for heavy rain by a fifth in four of five regions.</div>
+        <div class="row"><b>主干：</b>A group ... stopped asking ... and asked it to predict ...（一个团队不再要求……转而要求……）——一个主语带两个并列谓语，后面挂一个分词结果状语。</div>
+        <div class="row"><b>难点：</b>① <b>working with ...</b> 是<b>现在分词作后置定语</b>，修饰 a group，说明这个团队的协作对象；② <b>stop doing</b> 与 <b>stop to do</b> 的区别在这里是命门：stopped asking 是「不再做这件事」，若写成 stopped to ask 就变成「停下来去问」，意思全错；③ <b>asked it to predict</b> 是 ask sb to do 结构，it 指前面的 a network，与 stopped asking a network 里的 network 是同一个；④ <b>instead</b> 放在句末，标记「替换」关系，等于 rather than predicting rainfall——中文要译成「转而」，不能译成「相反」；⑤ <b>lifting ...</b> 是<b>现在分词作结果状语</b>，逻辑主语是整个前面的动作，不是 a group 本人；⑥ <b>by a fifth</b> 是「提高了五分之一」，即 20%，by 表幅度；<b>four of five regions</b> 是「五个区域中的四个」，注意不是「五分之四的区域」这种笼统说法，原文给的是确切的分区；⑦ 全句 42 词，三处非谓语结构连用，是读科技报道时最容易把主谓读丢的一类句子。</div>
+        <div class="row tr"><b>译文：</b>一个与浙江省气象局合作的团队，不再要求网络直接预报降水，而是要求它预报「物理模式预报里的误差」，结果五个区域中有四个的暴雨威胁评分提高了五分之一。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The lesson is not that machines forecast badly &mdash; on ordinary days they forecast very well &mdash; but that average skill and tail skill are two products sold under one name, and only the second one empties a valley.</div>
+        <div class="row"><b>主干：</b>The lesson is not that ... but that ...（教训不是……而是……）——not that ... but that ... 是英语里最常用的「先否后立」框架，两个 that 从句都是表语从句。</div>
+        <div class="row"><b>难点：</b>① <b>not that ... but that ...</b> 中两个 that 都不能省，否则读者会把后半句读成并列名词；② 两个破折号之间的 <b>on ordinary days they forecast very well</b> 是<b>插入的让步性补充</b>，删掉句子仍完整，但语气会硬得多——它先替对手把话说完；③ <b>average skill and tail skill</b> 是<b>名词叠加修饰</b>，average 与 tail 分别限定 skill，指两种不同的评分口径，不是「平均的技巧」；④ <b>two products sold under one name</b> 是<b>过去分词后置定语</b>，sold 的逻辑主语是 products；⑤ 结尾 <b>only the second one empties a valley</b> 突然从抽象落到具体：主语 one 指 tail skill，empties 用「撤空」这个动作把统计学翻译成了行动；⑥ 全句 37 词，一处插入语、两处表语从句、一个具体的动词收尾，是评论文最典型的收束方式。</div>
+        <div class="row tr"><b>译文：</b>这件事的教训不是「机器预报得差」——在占满日历的那些平常日子里，它们预报得非常好——而是「平均技巧」与「尾部技巧」是两样东西，却用同一个名字出售，而只有后一样能把一条河谷的人撤空。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个几乎每天都会发生的场景开始。</b>清晨五点，值班预报员面前并排两块屏幕：一块跑的是几十年来不断改进的物理模式，一块跑的是几分钟就能出结果的人工智能。多数日子里，两份预报读起来像同一份，雨带的位置、时间、强弱都差不了多少。分歧只出现在量程的最上端——物理模式在河谷上画出一条猛烈的雨带，神经网络那一块却在几乎同一个位置画出稳稳的中雨。作者要做的第一件事，就是让读者意识到：这个差异不是某一次失手，而是一种系统的偏向。</p>
+      <p class="zh-sum"><b>第二段先把「为什么会有第二块屏幕」讲清楚。</b>一个在四十年天气记录上训练出来的模型，能把今晨的大气状态变成一份十天全球预报，用时不到一分钟、只用一块芯片；同样的任务交给物理模式，要动用超级计算机跑上几个小时。欧洲的预报中心已经把这样一套系统与它的物理模式并排投入业务运行。省下来的不只是电费，还有「谁能用得起预报」这个更根本的问题——当一个县级气象站也能跑十天全球预报时，预报就不再只是富国的公共品。</p>
+      <p class="zh-sum"><b>第三段是全篇的转折，也是文章的证据起点。</b>今年三月，牛津大学的舒鲁蒂·纳特与蒂姆·帕尔默在《自然》上发表评论文章，主张这份便宜有一部分是「赊来的」。他们梳理了已有的各项对比后发现：在常规变量上，AI 模型已经能与物理模式打平甚至略胜；但在破纪录的高温、低温与大风上，AI 系统往往既低估强度，也低估频率。而短板咬得最狠的地方，恰恰是那些「没有先例」的风暴——正是这一类事件，最需要提前几天说清楚。</p>
+      <p class="zh-sum"><b>第四段解释这个偏向从哪来，作者给了两个机制，一个来自数学，一个来自材料。</b>第一个是算术：模型训练时最小化的是平方误差，而在平方误差的账本上，把一场暴雨报成中雨所付的代价，平均下来比把一场中雨报成暴雨要小。于是模型学会了「向分布的中段收缩」——这是一种理性的自我保护，不是缺陷。第二个是供给：一个四十年里只出现两次的数值，在训练数据里也就只出现两次，任何模型都无法从两个样本里学出一个形状。两条机制合起来说明，这不是调参能修好的毛病。</p>
+      <p class="zh-sum"><b>第五段提出一个更隐蔽、也更漂亮的问题：毛病可能出在测试上。</b>所有人都在同一份再分析数据上训练，而这份 1979 至 2018 年的记录里，本来就装着飓风桑迪 2012 年那次异常的西折，装着 1987 年袭击英格兰南部、当年没人预报出来的那股「刺状急流」。于是一个模型可以凭记忆把这两件事复现得相当漂亮——但那是回忆，不是预报能力。用这些事件搭起来的评测，测的是「你见过没有」，而不是「你会不会算」。这一段把整篇文章从「模型不够好」推进到「我们怎么知道它好不好」。</p>
+      <p class="zh-sum"><b>第六段给出对策，也就是那份协议。</b>纳特与帕尔默主张，气象界应当共同编制一份「标志性事件」名录。入选的标准不是「当年有没有被准确预报」——那会让名录偏向已经成功的案例——而是「它有没有破纪录」：降雨总量、温度、风速，或者路径与形态反常到值得单独立案。名录定下之后，这些事件连同前后各五天，会在任何模型开始训练之前从再分析数据里被剔除；此后每一个模型都必须回过头去，把被删掉的那些事件预报一遍，才有资格进入公共服务。协议被命名为 AIRWIE，中文可译为「剔除标志性事件后的重训」。</p>
+      <p class="zh-sum"><b>第七段回答一个自然的问题：这样的标准会不会让今天的系统难堪？</b>作者说，这已经不再是猜测。今年七月，《人工智能与地球系统》上有一项研究，用四种方式扰动初始条件，把几个确定性模型各扩展成五十个成员的集合，再拿它们与物理集合、与原生概率模型对比。结论有三层：简单的噪声与精心设计的繁殖向量表现差不多，说明「怎么扰动」不是关键；与物理集合的差距缩小了，但没有消除；温度极值处理得远好于降水。也就是说，短板不是抽样方式造成的假象。作者同时补了一句边界：这一切都还没有在那份协议下跑过，协议仍然是提议，不是测量。</p>
+      <p class="zh-sum"><b>第八段讲真正有效的做法，而它的方向出人意料。</b>不是换一个更大的架构，而是换一个目标。一个与浙江省气象局合作的团队，不再要求网络直接预报降水，而是要求它预报「物理模式预报里的误差」，结果五个区域中有四个的暴雨威胁评分提高了五分之一，并且已经嵌入业务网格实时运行。上海的一个团队走到相近的位置：把平方误差换成一种集中处理难例的损失函数，从而把被「求平均」抹平的偏斜形状还原回来。这两条路都指向同一件事——问题的核心是「让模型学什么」，而不是「让模型多大」。</p>
+      <p class="zh-sum"><b>第九段收束，落点比「AI 预报不准」这句流行说法窄得多，也硬得多。</b>作者说，教训不是机器预报得差——在占满日历的那些平常日子里，它们预报得非常好——而是「平均技巧」与「尾部技巧」是两样东西，却用同一个名字出售。一个 90% 的日子都准的预报，可以在一场雨里彻底失效；而只有后者，能把一条河谷的人提前撤空。所以一份「模型被禁止看到的事件名录」，与其说是技术修补，不如说是一个关于「预报到底是干什么用的」的承诺：它的用途不是让分数好看，而是在没人见过的那一天，仍然说得出一句可信的话。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. AI weather models are fast and cheap but systematically understate record-breaking extremes, partly because the reanalysis they learn from already contains those very events, and the authors therefore propose withholding a register of iconic events from training so that models can be tested on weather they have never seen — a proposal that reframes forecast quality as two separate products, average skill and tail skill.<br>B. AI weather models are cheaper than physics models but less accurate on every kind of weather, which is why meteorological services should stop using them until they have been rebuilt from scratch.<br>C. Because simple noise produces ensembles as good as elaborate breeding, there is no need for expensive perturbation methods, and AI forecasts can therefore replace physical models within a few years.<br>D. The 1987 storm in southern England shows that human forecasters are unreliable, so public warnings should in future be issued by machines rather than by people.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：两块屏幕，分歧在最上端（第 1 段）→ 速度：一次十天预报不到一分钟（第 2 段）→ 转折：这份便宜是赊来的，破纪录的冷热大风被低估（第 3 段）→ 机制：平方误差奖励向中间收缩，极端值只有两次样本（第 4 段）→ 更隐蔽的问题：桑迪与刺状急流本就在训练数据里，测的是回忆（第 5 段）→ 对策：建名录、前后各五天剔除、重训、回溯预报（第 6 段）→ 独立证据：集合缩小了差距但没消除（第 7 段）→ 真正有效：换目标不换架构（第 8 段）→ 落点：平均技巧与尾部技巧是两样东西（第 9 段）」。A 同时保住了「诊断」「病因」与「对策」三层，并且准确复述了作者的落点。B 把「极端事件上偏弱」夸成「样样都差」，与第 9 段「平常日子预报得很好」直接冲突。C 把第 7 段的一处细节（简单噪声也行）拔高成主旨，还替作者说了他从没说过的话——文章没有主张 AI 取代物理模式。D 无中生有：1987 年那场风暴在文中是「标志性事件」的例子，用来说明训练数据里装着答案，不是用来否定预报员。</div>
+
+      <div class="q"><b>2. Why does the author say that a test built on Hurricane Sandy 'measures recall, not skill'?<br>A. Because Sandy was so unusual that no model could ever have forecast it, so any test based on it is unfair by construction.<br>B. Because Sandy occurred in 2012, which falls inside the 1979&ndash;2018 reanalysis on which the models were trained, so a model can reproduce it from memory rather than by computing what happens next; the test therefore rewards recognition of a familiar case instead of the ability to forecast an unfamiliar one.<br>C. Because Sandy's track was widely reported in the news, so the public already knew what would happen and the forecast added no value.<br>D. Because recall is a more important measure than skill for early-warning systems, and the author is praising models for scoring highly on it.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>第 5 段先说「所有人都在其上训练的那份再分析数据，1979 至 2018 年」，再说这份数据里「本来就装着」桑迪的异常转向与 1987 年的刺状急流，然后用 so 引出结论：模型能凭记忆复现，测试测的是回忆。B 把这条因果链完整还原，并且点明了 recall 与 skill 的对立——「认出见过的」对「算出没见过的」。A 与原文相反：桑迪之所以入选名录，恰恰因为它破了纪录、值得被考，作者没有说它不可预报。C 把「公众知道」当成理由，原文谈的是训练数据，不是新闻传播。D 读反了褒贬：measures recall, not skill 是批评，不是表扬。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>文章第 7 段说，把确定性模型扩展成集合，「与物理集合的差距缩小了，但没有消除」，而且「温度极值的表现远好于降水」。请你用 120 字以内回答两件事：① 为什么同一个模型会在温度上表现好、在降水上表现差？请从「变量的空间尺度」这个角度给出一个解释。② 如果你是省气象台负责预警的人，在 AI 预报与物理预报分歧最大的那个量级上，你会按哪一份发预警？请说明你的判断依据，并指出这个选择可能付出的代价。提示：注意区分「预报准确率」与「预警的代价结构」——空报与漏报的代价从来不对称。</div>
+      <div class="q"><b>仿写：</b>本文第 9 段只用两句就把整篇文章的判断说完，骨架是「先否后立 + 一个具体的动词」：<i>The lesson is not that ______ &mdash; on ordinary days they ______ &mdash; but that ______ and ______ are two products sold under one name, and only the second one ______.</i> 写的时候注意三件事：① 两个破折号之间要先替对方把话说完（on ordinary days they forecast very well），否则后半句的转折没有落点；② <b>two products sold under one name</b> 是「用一个具体意象压缩一个抽象判断」，仿写时要找到同类的意象（同一个包装、同一块招牌、同一张标签），不要直接写 are different；③ 结尾必须换成一个能看见后果的实义动词（empties a valley），一抽象成 matters a lot，整段的力气就泄了。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 9 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 9 段）</text>
+
+          <rect x="60" y="42" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="68" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：两块屏幕，平时像同一份，分歧在量程最上端</text>
+          <rect x="60" y="96" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="122" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">② 速度：四十年天气压进一块芯片，十天预报不到一分钟</text>
+          <rect x="60" y="150" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="176" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">③ 转折：这份便宜是赊来的——破纪录的冷热大风被低估</text>
+          <rect x="60" y="204" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="230" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">④ 机制：平方误差奖励「向中间收缩」；极端值只有两次样本</text>
+          <rect x="60" y="258" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="284" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑤ 更隐蔽的问题：答案本就在训练集里，测的是回忆不是能力</text>
+          <rect x="60" y="312" width="600" height="42" rx="8" fill="#eef6ee" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="338" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑥ 对策：建名录 → 前后各五天剔除 → 重训 → 回溯预报</text>
+          <rect x="60" y="366" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="392" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">⑦ 独立证据：集合缩小了差距但没消除；温度好于降水</text>
+          <rect x="60" y="420" width="600" height="42" rx="8" fill="#eef6ee" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="446" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑧ 真正有效：换目标不换架构——订正偏差、改损失函数</text>
+          <rect x="60" y="474" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f" stroke-width="2"/>
+          <text x="360" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1f3a5f">⑨ 落点：平均技巧与尾部技巧是两样东西，只有一个能撤空河谷</text>
+
+          <rect x="60" y="542" width="600" height="46" rx="8" fill="#fbeeea" stroke="#9c2f16"/>
+          <text x="360" y="562" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#9c2f16">全文张力：模型的分数在涨，而分数只统计平均，不统计「最坏那一天」</text>
+          <text x="360" y="579" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">——要考的题，得先把答案从教材里撕掉</text>
+
+          <text x="360" y="616" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#8a8278">第 3、5 段橙红：两次翻面；第 6、8 段绿色：对策与已被验证的做法</text>
+          <text x="360" y="636" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#8a8278">第 4 段蓝：机制（数学与材料）；第 7 段蓝：外部研究的独立验证</text>
+        </svg>
+        <figcaption>结构图解：全文走的是一条「先承认便宜、再指出赊账、最后给出还款方式」的路。第 1 段把话题压到一个每天都会发生的动作上：两块屏幕并排，平时读起来像同一份；第 2 段交代第二块屏幕为什么存在——快与便宜；第 3 段立刻翻面，用三月那篇《自然》评论指出账没还完：破纪录的冷热大风被系统性低估，没有先例的风暴最糟；第 4 段给出两个机制，一个来自平方误差的算法，一个来自稀有样本的供给；第 5 段是全文最巧的一步——问题不只在模型，还在测试，因为答案本来就躺在训练数据里；第 6 段把对策摆出来：建名录、剔除、重训、回溯预报；第 7 段用一项独立研究证明短板不是假象；第 8 段给出真正有效的做法，方向是换目标而不是换架构；第 9 段收束为一句可迁移的判断：平均技巧与尾部技巧是两样东西，用同一个名字出售。全文真正想说的是：<b>要考的题，得先把答案从教材里撕掉</b>——否则分数再高，也只是背过。</figcaption>
+      </figure>
+    </section>
+
+
+  <footer>
+    素材来源：Nath, S. &amp; Palmer, T., "Can AI models reliably forecast extreme weather events?", <i>Nature</i>（2026-03-16）；Almeida, Otero, Fernández-Torres &amp; Ma, "On the predictive skill of AI-based weather models for extreme events using uncertainty quantification", <i>Artificial Intelligence for the Earth Systems</i> 5(3)（2026-07，DOI 10.1175/AIES-D-25-0113.1）；Tang, Shen, Fu et al., "Bias-targeted deep learning enhances short-range heavy rainfall forecasts", <i>npj Climate and Atmospheric Science</i>（2026，DOI 10.1038/s41612-026-01366-z）；Ma, Chu, Wang et al., "ConvScaleCast: a physics-informed scale-bridging framework for 0&ndash;24 h urban convective precipitation forecasting", <i>npj Natural Hazards</i>（2026，DOI 10.1038/s44304-026-00249-w）｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+
+<script>
+(function(){
+  // 1) 词汇级别色块：根据 .lvl 文本自动为 .wc 卡片着色
+  document.querySelectorAll('.wc').forEach(function(card){
+    var lvl = card.querySelector('.lvl');
+    if(!lvl) return;
+    var t = lvl.textContent.trim();
+    var cls = t === 'CET4' ? 'lv-cet4' : t === 'CET6' ? 'lv-cet6' : t === '超纲' ? 'lv-chao' : 'lv-shuci';
+    card.classList.add(cls);
+  });
+
+  // 2) 播放同步高亮：句子已用 <span class="s" data-t data-e> 包好
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
