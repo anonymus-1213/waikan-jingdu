@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 水一退，它就自己烧了两百年</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Bog &amp; Ledger · 人与自然 / 生态与可持续 / 泥炭地 / 气候账本</div>
+  <h1>水一退，它就自己烧了两百年</h1>
+  <div class="deck">Two centuries of digging ditches through the world's bogs turns out to be worth 2.7 per cent of everything humans have done to the climate &mdash; and the account is still open.</div>
+  <div class="byline"><span><b>来源</b> Nature（2026-11-25）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-02</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 526 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-02.jpg" alt="写实场景：英格兰东部的泥炭沼泽被一条笔直的排水沟切开，沟壁露出黑色的泥炭层，沟里水位很低，远处是灰白天空下的平坦草场">
+    <figcaption>配图：一条笔直的排水沟把沼泽切开，沟壁露出几米厚的黑泥炭——那是几千年才攒下的一层（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>提起气候变暖，人们想到的是烟囱、尾气和被砍掉的雨林。很少有人想到沼泽：那种一脚踩下去会陷进去、夏天满是蚊虫、看上去毫无用处的地方。</p>
+    <p>今年 11 月 25 日，麻省理工学院的一个团队在《自然》上给出了一笔令人不安的账：两百多年来，人类为了开垦农田、种树、修路，把全世界一部分泥炭地挖沟排干。这些被排干的土地只占全球陆地的<b>不到半个百分点</b>，却贡献了工业革命以来<b>人为增温的 2.7%</b>。原因是排水之后，原本泡在水里、几千年没烂完的植物残体，开始被氧气慢慢吃掉——像一根点燃后一直闷烧的炭。</p>
+    <p>更麻烦的是这笔账还没结清。即使明天起再不多挖一条沟，光是让已经排干的土地继续干着，到 2100 年，泥炭地造成的累积增温就可能<b>翻一倍</b>。作者给出的办法很朴素：别再挖沟，把已经挖开的沟堵上，让水位回到地表——这叫「复湿」。但复湿不能抵消已经发生的增温，它只能拦住还没发生的那部分。</p>
+    <p>本期重点熟词僻义：<b>spend</b>（消耗存量，不是花钱）、<b>stock</b>（存量，不是股票）、<b>table</b>（水位面，不是桌子）、<b>price</b>（给……定价，不是价格）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-02.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="8.524">On the Norfolk coast a ditch runs straight to the sea, and the field beside it now stands half a metre above the water it was cut to remove.</span> <span class="s" data-t="8.524" data-e="16.961">The grass looks as it did two centuries ago; <b class="kw" data-tip="n. 泥炭：植物残体在缺氧的积水环境里几千年没烂完，一层层压成的富碳沉积物，可以烧，也可以存碳。常见义无；同源 adj. peaty 泥炭质的（peaty soil 泥炭土）；n. peatland 泥炭地；n. peat bog 泥炭沼泽。">peat</b> beneath is no longer under water, and so is no longer storing carbon but <b class="kw" data-tip="v. 消耗、用尽（一笔存量）：spend a stock 指「把攒下来的东西一点点花掉」，主语常是抽象物（energy、savings、carbon）。常见义 v. 花钱（spend money）；adj. spent 用尽的（the effect is far from spent 影响远未结束）。">spending</b> it.</span></span></div>
+      <p class="para-tr">在诺福克海岸，一条排水沟笔直地通向大海，沟边的田现在高出水面半米——那水本来是这条沟要排走的。草看起来和两百年前没什么两样；变化在看不见的地方：下面的泥炭不再泡在水里，于是它不再存碳，而是在花碳。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="16.961" data-e="20.854">Peat is dead plants that were never allowed to finish rotting.</span> <span class="s" data-t="20.854" data-e="34.182">In a <b class="kw" data-tip="adj. 浸透水的、涝的：waterlogged soil 指孔隙全被水填满、空气进不去的土，是湿地写作里的核心形容词。常见义 v. waterlog 使浸水（a waterlogged boat 灌满水的船）；近义 adj. saturated 饱和的；反义 adj. drained 排干的。">waterlogged</b> <b class="kw" data-tip="n. 沼泽、泥沼：特指酸性、积水、长苔藓与莎草的地，比 swamp 更冷更酸，爱尔兰与苏格兰的 peat bog 是典型。常见义 n. 厕所（英式口语，the bog）；v. bog down 使陷入泥沼、使停滞。">bog</b> the microbes that would break them down run short of oxygen and work so slowly that the remains pile up for thousands of years, which is why peatlands on three per cent of the land hold thirty per cent of the soil carbon.</span></span></div>
+      <p class="para-tr">泥炭是那些始终没能烂完的死植物。在浸满水的沼泽里，本该把它们分解掉的微生物缺氧，干得极慢，残体便一年一层地堆上几千年——这就是为什么只占陆地百分之三的泥炭地，装着土壤碳的百分之三十。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="34.182" data-e="37.382">Left alone, they are a brake on the climate.</span> <span class="s" data-t="37.382" data-e="48.013">Their plants bury carbon faster than their microbes return it, and although the same soil leaks <b class="kw" data-tip="n. 甲烷：天然气与沼气的主要成分，单位质量温室效应约为二氧化碳的八十倍，但在大气中只存续十几年。常见义无；搭配 methane emissions 甲烷排放；同族 n. ethane 乙烷、n. propane 丙烷。">methane</b>, a far stronger gas, the arithmetic over millennia comes out cooling.</span> <span class="s" data-t="48.013" data-e="59.079">Drainage reverses the <b class="kw" data-tip="n. 账本、总账：会计上指逐笔记录收支的那本册子，文章借它把「碳的收入与支出」写成一笔账。常见义 n. 分类账（the ledger shows a deficit）；n. 石刻横板（墓上的 ledger stone）；v. 记账。">ledger</b> by letting air in: methane is <b class="kw" data-tip="v. 抑制、压制：医学与生理学里指「把某种反应压下去」，此处指产甲烷菌因缺氧环境消失而停止活动。常见义 v. 镇压（suppress a revolt）；n. suppression 抑制；adj. suppressive 压制性的。">suppressed</b>, which sounds like a gain, while oxygen-hungry microbes wake and eat carbon untouched since the Bronze Age.</span></span></div>
+      <p class="para-tr">不去动它，它是气候的一副刹车。泥炭植物把碳埋下去的速度快于微生物把它还回来的速度；虽说同一片土也漏甲烷——一种强得多的气体——但几千年的总账算下来仍是降温。排水把账本翻了过来：空气进去了，产甲烷菌被压住，听起来是赚了；与此同时，嗜氧的微生物醒过来，开始吃那些自青铜时代起就没被碰过的碳。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="59.079" data-e="66.737">That trade-off had never been <b class="kw" data-tip="v. 给……定价、估算其代价：经济与政策写作里的高频动词，宾语常是风险、损失、排放。常见义 n. 价格（at any price 不惜代价）；adj. priceless 无价的；n. pricing 定价（carbon pricing 碳定价）。">priced</b> worldwide, because the two effects pull opposite ways and nobody knew where the ditches were.</span> <span class="s" data-t="66.737" data-e="80.697">A team at the Massachusetts Institute of Technology has now tried to settle it, reconstructing how much peatland was drained between 1800 and 2020, and how deeply, then modelling the carbon dioxide and methane that followed.</span></span></div>
+      <p class="para-tr">这笔权衡从来没有被全球性地定过价：两个效应朝相反方向拉，而且没人知道沟到底挖在哪儿。麻省理工学院的一个团队现在试着把它算清。研究者重建了 1800 至 2020 年间被排干的泥炭地有多少、排得多深，再据此模拟随之而来的二氧化碳与甲烷。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="80.697" data-e="90.408">Their answer, published in <i>Nature</i> on 25 November, is that drainage has added about 73 milliwatts per square metre of heating to the planet.</span> <span class="s" data-t="90.408" data-e="100.316">That is 2.7 per cent of the <b class="kw" data-tip="adj. 辐射的：radiative forcing 是气候学的核心术语，指「单位面积上净吸收的辐射能量」，正值为增温、负值为降温。常见义 n. radiation 辐射（radiation therapy 放疗）；v. radiate 散发；adj. radioactive 放射性的。">radiative</b> forcing produced by human activity since industrialisation, from under half a per cent of the world's land surface.</span></span></div>
+      <p class="para-tr">答案发表在 11 月 25 日的《自然》上：排水给这颗行星增加了每平方米约 73 毫瓦的加热。这相当于工业化以来人类活动产生的辐射强迫的 2.7%，而它来自不到半个百分点的陆地面积。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="100.316" data-e="109.579">The carbon dioxide released by drained peat accounts for roughly 83 milliwatts, while the methane that drainage prevents offsets only about nine.</span> <span class="s" data-t="109.579" data-e="123.5">Methane traps heat far more efficiently, but it leaves the atmosphere within decades, whereas carbon dioxide persists for centuries, so a saving in methane is a discount that expires while a debt in carbon dioxide compounds.</span></span></div>
+      <p class="para-tr">被排干的泥炭释放的二氧化碳约占 83 毫瓦，而排水「避免掉」的甲烷只抵掉九个左右。甲烷截热效率高得多，但它在几十年内就会离开大气；二氧化碳却会存留几个世纪。所以甲烷那边的节省是一张会过期的折扣券，二氧化碳那边的欠款却在利滚利。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="123.5" data-e="127.118">This separates a drained bog from a felled forest.</span> <span class="s" data-t="127.118" data-e="132.564">Cut the trees and the carbon inside them is released once; the account closes.</span> <span class="s" data-t="132.564" data-e="139.447">Drain the peat and the <b class="kw" data-tip="n. 存量、储备：环境写作里 stock 指「某一时刻积存在某个库里的总量」，与 flow（流量）相对，carbon stock 即碳存量。常见义 n. 股票（stock market）；n. 库存（in stock 有货）；v. 备货；adj. stock 老一套的（a stock phrase）。">stock</b> itself keeps <b class="kw" data-tip="v. （使）氧化：化学里指物质与氧结合，生物学里常指「被氧气慢慢分解」，此处指泥炭中的碳被氧化成二氧化碳。常见义 n. oxide 氧化物（iron oxide 氧化铁）；n. antioxidant 抗氧化剂；adj. oxidative 氧化的。">oxidising</b>, because the water that would have stopped it is still in a ditch.</span></span></div>
+      <p class="para-tr">这就是被排干的沼泽与被砍光的森林的区别。树砍了，树里的碳一次性放完，账就结了。泥炭排干了，存量本身还在持续氧化，因为本该拦住它的水，还在沟里。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="139.447" data-e="149.763">The warning follows: even if no more peatland is drained, keeping today's drained land drained could almost double the warming peatlands have caused by 2100.</span> <span class="s" data-t="149.763" data-e="157.908">The remedy is not exotic: stop cutting ditches, and raise the <b class="kw" data-tip="n. （地下）水位面：water table 指地下饱水带的上界面，井里见到的那层水面就是它；本文的关键变量。常见义 n. 桌子（at the table）；n. 表格（table of contents）；v. 提出动议（table a motion，英式=提交、美式=搁置，意思相反）。">water table</b> on those already cut, which is called rewetting.</span> <span class="s" data-t="157.908" data-e="166.156">But it has an honest limit, since reflooding avoids emissions that have not yet been released without undoing the warming already <b class="kw" data-tip="v. 记账、预订：booked 在这里是「已经记在账上的」，指已经发生、无法撤账的增温。常见义 n. 书（a book on peat）；v. 预订（book a ticket）；adj. booked 已订满的（fully booked）。">booked</b>.</span></span></div>
+      <p class="para-tr">警告由此而来：即使不再新排干任何泥炭地，只要让今天已排干的土地继续干着，到 2100 年，泥炭地造成的增温就可能几乎翻倍。补救办法并不稀奇：别再挖沟，把已经挖开的沟抬高水位——这叫作复湿。但它有一个诚实的限度：复湿拦住的是尚未释放的排放，已经记在账上的增温撤不回来。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="166.156" data-e="177.868">The authors are careful about their numbers: these are model estimates that <b class="kw" data-tip="v. 假定、想当然地认为：学术写作里 assume 后面跟的是「为了算下去而先认定」的前提，不是事实。常见义 v. 承担（assume responsibility）；n. assumption 假设；adj. assumed 假定的。">assume</b> drained land stays drained, and whose central variable, the water table, is also the one a farmer can change with a <b class="kw" data-tip="n. 铁锹、铲子：a spade 是农业与园艺的普通工具，文中用它把「全球模型的关键变量」拉回到一个人的手上。常见义 n. （纸牌的）黑桃（the ace of spades）；v. 铲（spade the garden）；习语 call a spade a spade 有话直说。">spade</b>.</span> <span class="s" data-t="177.868" data-e="187.921">That is the uncomfortable part of the ledger, because the smallest entries on the map are the ones still adding to the total, and the cheapest response is to let the water back in.</span></span></div>
+      <p class="para-tr">作者对自己的数字很谨慎：这些是模型估算，前提是已排干的土地继续干着；而它的核心变量——水位面——恰好也是农民一把铁锹就能改动的那个。这正是这本账让人不安的地方：地图上最小的那几笔，仍在往总数里加，而应对它们最便宜的办法，是把水放回去。</p>
+
+    </section>
+
+<aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">peat</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /piːt/ · 美 /piːt/</div>
+          <div class="wc-pos"><b>n.</b> <b>泥炭</b>：植物残体在缺氧积水环境里几千年没烂完、一层层压成的富碳沉积物，可以当燃料，也是巨大的碳库。<br>常见义：无常用引申义；<b>adj.</b> peaty 泥炭质的（peaty soil 泥炭土）；<b>n.</b> peatland 泥炭地；<b>n.</b> peat bog 泥炭沼泽。<br>搭配：peat extraction／peat bog／drained peat／peat layer。<br>为什么全文用它而不用 wetland：wetland 是上位概念（含稻田、河滩），peat 指的是那层「攒了几千年的碳」，全文的账本算的正是这层东西。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>peat</b> beneath is no longer under water</div>
+          <div class="wc-tr">下面的泥炭不再泡在水里。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">bog</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /bɒɡ/ · 美 /bɑːɡ/</div>
+          <div class="wc-pos"><b>n.</b> <b>沼泽、泥沼</b>：酸性、常年积水、长苔藓与莎草的地，比 swamp 更冷更酸；爱尔兰、苏格兰的 peat bog 是典型。<br>常见义：<b>n.</b> 厕所（英式口语，the bog）；<b>v.</b> bog down 使陷入泥沼、使停滞（talks bogged down 谈判陷入僵局）。<br>搭配：peat bog／bog body（沼泽古尸）／be bogged down in detail。<br>为什么第 7 段用 bog 而不是 wetland：bog 单数、具体、有画面，读者脑子里立刻出现一片踩下去会陷的黑色地面。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>This separates a drained <b>bog</b> from a felled forest.</div>
+          <div class="wc-tr">这就是被排干的沼泽与被砍光的森林的区别。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">waterlogged</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈwɔːtəlɒɡd/ · 美 /ˈwɔːtərlɔːɡd/</div>
+          <div class="wc-pos"><b>adj.</b> <b>浸透水的、涝的</b>：孔隙全被水填满、空气进不去的状态，是理解全文机制的第一个关键词。<br>常见义：<b>v.</b> waterlog 使浸水（a waterlogged boat 灌满水的船）；<b>adj.</b> saturated 饱和的；反义 <b>adj.</b> drained 排干的。<br>搭配：waterlogged soil／waterlogged fields／become waterlogged。<br>为什么它是机制词：泥炭之所以能存碳，唯一原因就是「水把氧挡住了」；全文后面所有的因果，都挂在这个形容词上。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>In a <b>waterlogged</b> bog the microbes that would break them down run short of oxygen</div>
+          <div class="wc-tr">在浸满水的沼泽里，本该分解它们的微生物缺氧。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">methane</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈmiːθeɪn/ · 美 /ˈmeθeɪn/</div>
+          <div class="wc-pos"><b>n.</b> <b>甲烷</b>：天然气与沼气的主要成分，单位质量的温室效应约为二氧化碳的八十倍，但在大气中只存续十几年。<br>常见义：无；同族 <b>n.</b> ethane 乙烷、<b>n.</b> propane 丙烷；<b>n.</b> marsh gas 沼气（旧称）。<br>搭配：methane emissions／methane leakage／a methane hydrate 甲烷水合物。<br>为什么第 6 段要强调它的寿命：全文的转折全靠这一点——省下的甲烷是「短期收益」，放出的二氧化碳是「长期债务」，两者不能按同一张汇率换算。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>while the <b>methane</b> that drainage prevents offsets only about nine</div>
+          <div class="wc-tr">而排水「避免掉」的甲烷只抵掉九个左右。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">radiative</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈreɪdiətɪv/ · 美 /ˈreɪdiətɪv/</div>
+          <div class="wc-pos"><b>adj.</b> <b>辐射的</b>：radiative forcing 是气候学核心术语，指单位面积上净吸收的辐射能量，正值为增温、负值为降温，单位是瓦（或毫瓦）每平方米。<br>常见义：<b>n.</b> radiation 辐射（radiation therapy 放疗）；<b>v.</b> radiate 散发、辐射；<b>adj.</b> radioactive 放射性的（注意不是同义词）。<br>搭配：radiative forcing／radiative balance／net radiative effect。<br>为什么必须看懂它：2.7% 这个数字的分母就是它，读不懂 forcing 就无法判断「2.7%」是小还是大。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>That is 2.7 per cent of the <b>radiative</b> forcing produced by human activity</div>
+          <div class="wc-tr">这相当于人类活动产生的辐射强迫的 2.7%。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">oxidise</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈɒksɪdaɪz/ · 美 /ˈɑːksɪdaɪz/（英式拼写；美式 oxidize）</div>
+          <div class="wc-pos"><b>v.</b> <b>（使）氧化</b>：化学上指与氧结合；在环境写作里常指有机物被氧气慢慢分解，此处即「泥炭里的碳变成二氧化碳」。<br>常见义：<b>n.</b> oxide 氧化物（iron oxide 氧化铁）；<b>n.</b> antioxidant 抗氧化剂；<b>adj.</b> oxidative 氧化的。<br>搭配：oxidise steadily／be oxidised to carbon dioxide／oxidising conditions 氧化环境。<br>为什么用它而不用 decay：decay 是「腐烂」，主语是生物体；氧化是化学过程，主语可以是碳本身，正好对应第 7 段「即使没人种地，它也在烧」。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Drain the peat and the stock itself keeps <b>oxidising</b></div>
+          <div class="wc-tr">泥炭排干了，存量本身还在持续氧化。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ledger</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈledʒə/ · 美 /ˈledʒər/</div>
+          <div class="wc-pos"><b>n.</b> <b>账本、总账</b>：会计上逐笔记录收支的册子；本文借它把碳的「收入」与「支出」写成一本账，标题的 Ledger 即此。<br>常见义：<b>n.</b> 分类账（the ledger shows a deficit 账上出现赤字）；<b>n.</b> 墓上横置的石板；<b>v.</b> 记账。<br>搭配：reverse the ledger／a carbon ledger／balance the ledger／the wrong side of the ledger。<br>为什么全文反复用它：这是修辞上的「统一意象」——只要读者接受了「账本」，后面 price / book / discount / debt 就都能顺势成立。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Drainage reverses the <b>ledger</b> by letting air in</div>
+          <div class="wc-tr">排水把账本翻了过来：空气进去了。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">spade</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /speɪd/ · 美 /speɪd/</div>
+          <div class="wc-pos"><b>n.</b> <b>铁锹、铲子</b>：农业与园艺的普通工具；文中用它把「全球模型的关键变量」拉回到一个人手上。<br>常见义：<b>n.</b> （纸牌的）黑桃（the ace of spades）；<b>v.</b> 铲（spade the garden）；习语 call a spade a spade 有话直说。<br>搭配：with a spade／dig with a spade／in spades（大量地，口语）。<br>为什么结尾要用它：全篇讲的是毫瓦、辐射强迫、全球模型，最后一句突然降到一把铁锹，落差本身就是论点——变量虽大，扳动它的手很小。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>is also the one a farmer can change with a <b>spade</b></div>
+          <div class="wc-tr">恰好也是农民一把铁锹就能改动的那个。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ditch</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /dɪtʃ/ · 美 /dɪtʃ/</div>
+          <div class="wc-pos"><b>n.</b> <b>沟、排水沟</b>：为排走地表水而人工挖出的狭长渠道，本文全部因果的起点。<br>常见义：<b>v.</b> 抛弃、甩掉（ditch the plan 放弃计划；ditch class 逃课，口语）；<b>n.</b> last-ditch 最后关头的（a last-ditch effort）。<br>搭配：drainage ditch／cut a ditch／dig a ditch／ditch water。<br>为什么第 4 段说「没人知道沟在哪儿」：全球排水史没有统一台账，沟是农民一条条挖的，这正是这项研究要「重建」的东西。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>ditch</b> runs straight to the sea</div>
+          <div class="wc-tr">一条排水沟笔直地通向大海。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">suppress</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /səˈpres/ · 美 /səˈpres/</div>
+          <div class="wc-pos"><b>v.</b> <b>抑制、压制</b>：医学与生理学里指把某种反应压下去；此处指产甲烷菌因缺氧环境消失而停止产气。<br>常见义：<b>v.</b> 镇压（suppress a revolt）；<b>v.</b> 隐瞒（suppress evidence）；<b>n.</b> suppression 抑制、压制。<br>搭配：suppress emissions／suppress a response／suppress the urge to do。<br>为什么被动语态很重要：methane is suppressed 的主语是甲烷排放，不是人——排水并没有「关掉」什么开关，它只是改了环境，效果是自动发生的。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>methane is <b>suppressed</b>, which sounds like a gain</div>
+          <div class="wc-tr">甲烷被压住了，听起来是赚了。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">persist</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /pəˈsɪst/ · 美 /pərˈsɪst/</div>
+          <div class="wc-pos"><b>v.</b> <b>存留、持续存在</b>：指某物在一段时间里一直不消失，常用于气体、症状、问题。<br>常见义：<b>v.</b> 执意（persist in doing 坚持做）；<b>n.</b> persistence 坚持不懈、持续性；<b>adj.</b> persistent 持续的、顽固的（a persistent cough）。<br>搭配：persist for centuries／persist in the atmosphere／a persistent problem。<br>为什么第 6 段的对比成立：persist 说的是「留多久」，trap heat 说的是「每单位截多少热」，两个维度不同，混为一谈就会得出「甲烷更坏，所以少排甲烷更划算」的错误结论。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>whereas carbon dioxide <b>persists</b> for centuries</div>
+          <div class="wc-tr">二氧化碳却会存留几个世纪。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">expire</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪkˈspaɪə/ · 美 /ɪkˈspaɪər/</div>
+          <div class="wc-pos"><b>v.</b> <b>到期、失效</b>：合同、票证、优惠在期限之后不再有效；文中把甲烷减排比作一张会过期的折扣券。<br>常见义：<b>v.</b> 去世（委婉语，文学用法）；<b>n.</b> expiry 到期（the expiry date）；<b>adj.</b> expired 过期的。<br>搭配：the discount expires／expire within decades／an expired passport。<br>为什么这句比喻准确：甲烷在大气中平均只活十几年，减排的收益确实随时间「作废」；二氧化碳的增温则按累积量结算，不会过期。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a saving in methane is a discount that <b>expires</b></div>
+          <div class="wc-tr">甲烷那边的节省是一张会过期的折扣券。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">compound</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /kəmˈpaʊnd/ · 美 /kəmˈpaʊnd/</div>
+          <div class="wc-pos"><b>v.</b> <b>使加剧、使恶化</b>：指一个问题叠加在另一个问题上，使总效果变大，常与 problem、debt、error 连用。<br>常见义：<b>n.</b> 化合物（a chemical compound）；<b>adj.</b> 复合的（a compound sentence 并列句）；<b>n.</b> 大院（a diplomatic compound）。<br>搭配：compound the problem／compound the debt／be compounded by（因……而雪上加霜）。<br>为什么不用 increase：increase 是中性的「变多」，compound 自带「利滚利、越滚越糟」的语气，正好对上「债务」这个意象。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>while a debt in carbon dioxide <b>compounds</b></div>
+          <div class="wc-tr">二氧化碳那边的欠款却在利滚利。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">exotic</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪɡˈzɒtɪk/ · 美 /ɪɡˈzɑːtɪk/</div>
+          <div class="wc-pos"><b>adj.</b> <b>奇异的、外来的</b>：指不常见、来自远方、看上去不实用的东西；The remedy is not exotic 意为「办法并不稀奇」。<br>常见义：<b>adj.</b> 异国风情的（exotic plants 外来植物）；<b>n.</b> 外来物种；<b>n.</b> exoticism 异域情调。<br>搭配：an exotic solution／not exotic at all／exotic species。<br>为什么这句要短：前面全是毫瓦和辐射强迫，这里忽然说「办法不稀奇」，句式也跟着降到八个词，读者会自然地松一口气——然后被下一句的 but 拦住。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The remedy is not <b>exotic</b></div>
+          <div class="wc-tr">补救办法并不稀奇。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">assume</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əˈsjuːm/ · 美 /əˈsuːm/</div>
+          <div class="wc-pos"><b>v.</b> <b>假定、想当然地认为</b>：学术写作里 assume 后面跟的是「为了算下去而先认定」的前提，不是已经证实的事实。<br>常见义：<b>v.</b> 承担（assume responsibility）；<b>v.</b> 就任（assume office）；<b>n.</b> assumption 假设；<b>adj.</b> assumed 假定的。<br>搭配：assume that ...／on the assumption that ...／a working assumption。<br>为什么第 9 段用它：作者主动交代「我们假设已排干的土地继续干着」，等于把结论的适用条件摊开给读者看，这是科学写作里最硬的诚实。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>these are model estimates that <b>assume</b> drained land stays drained</div>
+          <div class="wc-tr">这些是模型估算，前提是已排干的土地继续干着。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">offset</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌɒfˈset/ · 美 /ˌɔːfˈset/</div>
+          <div class="wc-pos"><b>v.</b> <b>抵消、弥补</b>：用一方的收益抵掉另一方的损失，是气候与财务写作的高频词。<br>常见义：<b>n.</b> 抵消（carbon offsets 碳抵消额度）；<b>n.</b> 胶印；<b>adj.</b> offset 偏置的（技术用语）。<br>搭配：offset emissions／offset the cost／be offset by（被……抵消）。<br>为什么它是全篇的「动词支点」：全文真正在问的就是「甲烷的减少能不能 offset 二氧化碳的增加」，答案是不能，而且差了一个数量级。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the methane that drainage prevents <b>offsets</b> only about nine</div>
+          <div class="wc-tr">排水「避免掉」的甲烷只抵掉九个左右。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">surface</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈsɜːfɪs/ · 美 /ˈsɜːrfɪs/</div>
+          <div class="wc-pos"><b>n.</b> <b>表面、地表</b>：the land surface 指陆地表面，是本篇计算「占全球陆地多少」时的分母。<br>常见义：<b>v.</b> 浮现（problems surface 问题浮现）；<b>adj.</b> 表面的（surface tension 表面张力）；<b>n.</b> 水面（rise to the surface 浮上水面）。<br>搭配：the land surface／the water surface／below the surface（在表面之下，喻「不为人见」）。<br>为什么第 5 段要强调 land surface：这个数字之所以刺眼，全因为分母是「陆地」而不是「国土」或「耕地」——同一块地，换个分母，观感就变了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>from under half a per cent of the world's land <b>surface</b></div>
+          <div class="wc-tr">来自不到半个百分点的陆地面积。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">atmosphere</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈætməsfɪə/ · 美 /ˈætməsfɪr/</div>
+          <div class="wc-pos"><b>n.</b> <b>大气、大气层</b>：地球外围的气体层，温室气体在其间的停留时间决定了增温的久暂。<br>常见义：<b>n.</b> 气氛（a relaxed atmosphere）；<b>n.</b> 气压（atmospheric pressure）；<b>adj.</b> atmospheric 大气的、有气氛的。<br>搭配：leave the atmosphere／in the atmosphere／a planet's atmosphere。<br>为什么第 6 段用 leave 而不是 disappear：气体并没有消失，只是被分解掉了；leave 精确地写出「离开这个容器」，与后面的 persists 构成一对时间动词。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>it leaves the <b>atmosphere</b> within decades</div>
+          <div class="wc-tr">它在几十年内就会离开大气。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">estimate</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈestɪmət/（名）· /ˈestɪmeɪt/（动）</div>
+          <div class="wc-pos"><b>n.</b> <b>估算、估计值</b>：在数据不全时给出的近似数，语气比 result 弱，比 guess 强。<br>常见义：<b>v.</b> 估计（estimate the cost）；<b>adj.</b> estimated 估计的（an estimated 500 people）；<b>n.</b> estimation 判断、评价。<br>搭配：model estimates／a rough estimate／by some estimates（据一些估算）。<br>为什么末段一定要出现它：全文最动人的数字（2.7%、73 毫瓦）都是 estimate，作者主动把这个词摆在结尾，等于提前回答了「这可信吗」。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>these are model <b>estimates</b> that assume drained land stays drained</div>
+          <div class="wc-tr">这些是模型估算，前提是已排干的土地继续干着。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">spend</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /spend/ · 美 /spend/</div>
+          <div class="wc-pos"><b>v.</b> <b>消耗、用尽（一笔存量）</b>：spend a stock 指把攒下来的东西一点点花掉，主语常是抽象物（energy、savings、carbon）。<br>常见义：<b>v.</b> 花钱（spend money on）；<b>v.</b> 度过（spend the weekend）；<b>adj.</b> spent 用尽的（the effect is far from spent 影响远未结束）。<br>搭配：spend carbon／spend down reserves／spent fuel 乏燃料。<br>为什么第 1 段用它：如果写 releasing carbon，读者想到的是「放出来」；写 spending it，读者想到的是「有本金、在动用」，这就为全文的账本隐喻先埋好了第一颗钉子。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>no longer storing carbon but <b>spending</b> it</div>
+          <div class="wc-tr">不再存碳，而是在花碳。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">stock</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /stɒk/ · 美 /stɑːk/</div>
+          <div class="wc-pos"><b>n.</b> <b>存量、储备</b>：环境写作里指某一时刻积存在某个库里的总量，与 flow（流量）相对，carbon stock 即碳存量。<br>常见义：<b>n.</b> 股票（stock market）、库存（in stock 有货）；<b>v.</b> 备货；<b>adj.</b> 老一套的（a stock phrase）。<br>搭配：carbon stock／fish stocks／stock and flow／take stock of（盘点、评估）。<br>为什么第 7 段非它不可：这一段要区分「一次性流量」与「持续存量」——forest 的碳是 flow，peat 的碳是 stock，词选对了，论证才成立。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>stock</b> itself keeps oxidising</div>
+          <div class="wc-tr">存量本身还在持续氧化。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">table</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈteɪbl/ · 美 /ˈteɪbl/</div>
+          <div class="wc-pos"><b>n.</b> <b>（地下）水位面</b>：water table 指地下饱水带的上界面，井里见到的那层水面就是它；本文最关键的自变量。<br>常见义：<b>n.</b> 桌子（at the table）；<b>n.</b> 表格（table of contents）；<b>v.</b> 提出动议（table a motion：英式=提交审议，美式=搁置，意思正好相反）。<br>搭配：the water table rises／falls／lower the water table／a high water table。<br>为什么它是「变量」而非「背景」：整个模型算的就是「水面离地表多远」，抬高一点，氧化就慢一截；这也是唯一能靠人工快速改变的量。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>raise the water <b>table</b> on those already cut</div>
+          <div class="wc-tr">把已经挖开的沟抬高水位。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">price</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /praɪs/ · 美 /praɪs/</div>
+          <div class="wc-pos"><b>v.</b> <b>给……定价、估算其代价</b>：经济与政策写作里的高频动词，宾语常是风险、损失、排放。<br>常见义：<b>n.</b> 价格（at any price 不惜代价）；<b>adj.</b> priceless 无价的；<b>n.</b> pricing 定价（carbon pricing 碳定价）。<br>搭配：price the risk／price in（把……计入价格）／the price of inaction。<br>为什么第 4 段用被动：had never been priced 的主语是那笔 trade-off，不是某个人——没有人「拒绝定价」，只是这件事一直没人做，被动语态替作者省掉了指责。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>That trade-off had never been <b>priced</b> worldwide</div>
+          <div class="wc-tr">这笔权衡从来没有被全球性地定过价。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">run straight to the sea</span><span class="zh">笔直通向大海</span></li>
+          <li><span class="en">stand half a metre above the water</span><span class="zh">高出水面半米</span></li>
+          <li><span class="en">be cut to remove the water</span><span class="zh">是为排走水而挖的</span></li>
+          <li><span class="en">be never allowed to finish rotting</span><span class="zh">始终没能烂完</span></li>
+          <li><span class="en">run short of oxygen</span><span class="zh">缺氧</span></li>
+          <li><span class="en">pile up layer upon layer</span><span class="zh">一层层堆积起来</span></li>
+          <li><span class="en">hold thirty per cent of the soil carbon</span><span class="zh">装着土壤碳的百分之三十</span></li>
+          <li><span class="en">a brake on the climate</span><span class="zh">气候的一副刹车</span></li>
+          <li><span class="en">bury carbon faster than microbes return it</span><span class="zh">埋碳快于微生物还碳</span></li>
+          <li><span class="en">come out on the cooling side</span><span class="zh">算下来落在降温一侧</span></li>
+          <li><span class="en">reverse the ledger</span><span class="zh">把账本翻过来</span></li>
+          <li><span class="en">let air in</span><span class="zh">让空气进去</span></li>
+          <li><span class="en">sound like a gain</span><span class="zh">听起来是赚了</span></li>
+          <li><span class="en">untouched since the Bronze Age</span><span class="zh">自青铜时代起未被碰过</span></li>
+          <li><span class="en">pull opposite ways</span><span class="zh">朝相反方向拉</span></li>
+          <li><span class="en">settle the question</span><span class="zh">把这个问题算清</span></li>
+          <li><span class="en">add heating to the planet</span><span class="zh">给地球增加加热</span></li>
+          <li><span class="en">milliwatts per square metre</span><span class="zh">每平方米毫瓦</span></li>
+          <li><span class="en">a fraction of the land surface</span><span class="zh">陆地面积的一小部分</span></li>
+          <li><span class="en">account for roughly 83 milliwatts</span><span class="zh">约占 83 毫瓦</span></li>
+          <li><span class="en">offset only about nine</span><span class="zh">只抵掉九个左右</span></li>
+          <li><span class="en">trap heat far more efficiently</span><span class="zh">截热效率高得多</span></li>
+          <li><span class="en">leave the atmosphere within decades</span><span class="zh">几十年内离开大气</span></li>
+          <li><span class="en">a discount that expires</span><span class="zh">一张会过期的折扣券</span></li>
+          <li><span class="en">a debt that compounds</span><span class="zh">一笔利滚利的欠款</span></li>
+          <li><span class="en">separate A from B</span><span class="zh">把 A 与 B 区分开</span></li>
+          <li><span class="en">the account closes</span><span class="zh">账就结了</span></li>
+          <li><span class="en">keep oxidising</span><span class="zh">持续氧化</span></li>
+          <li><span class="en">as long as the surface stays dry</span><span class="zh">只要地表一直干着</span></li>
+          <li><span class="en">almost double the warming</span><span class="zh">使增温几乎翻倍</span></li>
+          <li><span class="en">the remedy is not exotic</span><span class="zh">办法并不稀奇</span></li>
+          <li><span class="en">raise the water table</span><span class="zh">抬高地下水位</span></li>
+          <li><span class="en">be known as rewetting</span><span class="zh">被称为「复湿」</span></li>
+          <li><span class="en">come with an honest limit</span><span class="zh">有一个诚实的限度</span></li>
+          <li><span class="en">undo the warming already booked</span><span class="zh">撤掉已经记在账上的增温</span></li>
+          <li><span class="en">be careful about one's numbers</span><span class="zh">对自己的数字很谨慎</span></li>
+          <li><span class="en">the central variable</span><span class="zh">核心变量</span></li>
+          <li><span class="en">change it with a spade</span><span class="zh">用一把铁锹就能改动它</span></li>
+          <li><span class="en">the smallest entries on the map</span><span class="zh">地图上最小的那几笔</span></li>
+          <li><span class="en">add to the total</span><span class="zh">往总数里加</span></li>
+          <li><span class="en">let the water back in</span><span class="zh">把水放回去</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——一条笔直的沟，田高出水面半米，泥炭不再存碳而在花碳。</li>
+          <li>第 2 段：机制——缺氧使残体堆成泥炭；3% 的地装着 30% 的土壤碳。</li>
+          <li>第 3 段：平衡——天然泥炭地净降温；排水让甲烷被压住、二氧化碳被放出。</li>
+          <li>第 4 段：研究——MIT 重建 1800–2020 年的排水范围与深度，再模拟气体流量。</li>
+          <li>第 5 段：结果——+73 毫瓦／平方米，占工业时代辐射强迫的 2.7%，只用了半个百分点的陆地。</li>
+          <li>第 6 段：为何失衡——二氧化碳 +83，被避免的甲烷只有 −9；寿命差决定汇率。</li>
+          <li>第 7 段：与砍树的不同——树是一次性流量，泥炭是持续氧化的存量。</li>
+          <li>第 8 段：警告与对策——不新增排水也可能翻倍；办法是停挖与复湿，但不能撤账。</li>
+          <li>第 9 段：落点——数字是估算，核心变量是一把铁锹能改的水位；最小的那几笔仍在加总。</li>
+        </ol>
+      </div>
+    </aside>
+
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">In a waterlogged bog the microbes that would break them down run short of oxygen and work so slowly that the remains pile up for thousands of years, which is why peatlands on three per cent of the land hold thirty per cent of the soil carbon.</div>
+        <div class="row"><b>主干：</b>the microbes ... run short of oxygen and work so slowly that ...（微生物缺氧，而且干得极慢，以至于……）——一个主语带两个并列谓语，第二个谓语后挂 so ... that 结果从句。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>In a waterlogged bog</b> 是地点状语前置，主语 the microbes 被一个定语从句隔开，读的时候要先把主谓抓住；② <b>that would break them down</b> 是<b>限制性定语从句</b>，would 用的是虚拟语气——它们「本来会」分解，但因为缺氧而没有，一个 would 就把因果写进去了；③ <b>them</b> 回指上句的 dead plants，不是 bog；④ <b>run short of</b> 是固定搭配「快用完、缺乏」，不能改成 run short；⑤ <b>work so slowly that</b> 引出结果从句，that 后面才是真正的结果；⑥ 逗号后的 <b>which</b> 指代前面整个「堆了几千年」这件事，是<b>非限制性定语从句</b>，只能译成「这就是为什么」，不能译成「哪一个」；⑦ 结尾 <b>on three per cent of the land</b> 是介词短语作后置定语修饰 peatlands，插在主语和谓语 hold 之间，是考生最容易读丢主谓的位置；⑧ 全句 45 词，一处定语从句、一处结果从句、一处非限制性定语从句，是本站「极难」档的典型密度。</div>
+        <div class="row tr"><b>译文：</b>在浸满水的沼泽里，本该把它们分解掉的微生物缺氧，干得极慢，残体便一年一层地堆上几千年——这就是为什么只占陆地百分之三的泥炭地，装着土壤碳的百分之三十。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Their plants bury carbon faster than their microbes return it, and although the same soil leaks methane, a far stronger gas, the arithmetic over millennia comes out cooling.</div>
+        <div class="row"><b>主干：</b>Their plants bury carbon faster than ... , and ... the arithmetic ... comes out cooling（植物埋碳快于微生物还碳；而且……总账算下来是降温）——两个并列分句，第二个分句里插了一个 although 让步状语从句。</div>
+        <div class="row"><b>难点：</b>① <b>faster than their microbes return it</b> 是比较状语从句，than 后面省略了 do，it 指 carbon；② <b>although</b> 引导的从句嵌在第二个分句的主语之前，读的时候要先把 the arithmetic 找出来，否则会误以为 although 从句属于前半句；③ <b>a far stronger gas</b> 是 methane 的<b>同位语</b>，far 修饰比较级 stronger，是英语里少数可以修饰比较级的程度词（far / much / even / still）；④ <b>the arithmetic</b> 用了定冠词，指「这笔加减法」，不是泛指算术；⑤ <b>comes out cooling</b> 里 cooling 是<b>现在分词作主语补足语</b>，等于 turns out to be cooling，写成 comes out to cool 就变成「出来乘凉」；⑥ 全句 35 词，一比较、一让步、一同位语，句子不长但层次三层，是说明文里最经济的写法。</div>
+        <div class="row tr"><b>译文：</b>泥炭植物把碳埋下去的速度快于微生物把它还回来的速度；虽说同一片土也漏甲烷——一种强得多的气体——但几千年的总账算下来仍是降温。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Methane traps heat far more efficiently, but it leaves the atmosphere within decades, whereas carbon dioxide persists for centuries, so a saving in methane is a discount that expires while a debt in carbon dioxide compounds.</div>
+        <div class="row"><b>主干：</b>Methane traps heat ..., but it leaves ..., whereas carbon dioxide persists ..., so a saving ... is a discount ... while a debt ... compounds.（甲烷……但……；而二氧化碳……；所以节省是折扣券，欠款却在滚。）——三个转折与并列连词串成一条因果链，是本文最重要的一句。</div>
+        <div class="row"><b>难点：</b>① <b>but</b> 与 <b>whereas</b> 不能互换：but 是「可是」，whereas 是「相比之下」，此处先用 but 承认甲烷更强，再用 whereas 把两者的「寿命」摆在一起比；② <b>within decades</b> 是「几十年之内」，不是「几十年之后」，介词决定方向；③ <b>persists for centuries</b> 的 for 表持续时间，与上一分句的 within 形成时间跨度上的对照；④ <b>so</b> 引出结论，但结论用的是<b>隐喻</b>而不是数字——这是作者从数据切换到判断的接缝；⑤ <b>a discount that expires</b> 与 <b>a debt ... compounds</b> 是<b>结构对称、语义相反</b>的一对，expires 是「作废」，compounds 是「利滚利」，两个动词一动一静，把「短期收益 vs 长期债务」写成了画面；⑥ 全句 39 词，四个连接词串起三个逻辑层，读的时候要按 but → whereas → so 分层断句，不能一口气平推。</div>
+        <div class="row tr"><b>译文：</b>甲烷截热效率高得多，但它在几十年内就会离开大气；二氧化碳却会存留几个世纪。所以甲烷那边的节省是一张会过期的折扣券，二氧化碳那边的欠款却在利滚利。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Drain the peat and the stock itself keeps oxidising, because the water that would have stopped it is still in a ditch.</div>
+        <div class="row"><b>主干：</b>Drain the peat and the stock ... keeps oxidising（把泥炭排干，存量就会持续氧化）——祈使句 + and + 陈述句，是英语里表「条件—结果」的固定句型，等于 If you drain the peat, the stock will keep oxidising。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>Drain</b> 是祈使句，不是名词，也不是省略了主语的陈述句；② <b>and</b> 在这里等于 then，不能译成「和」；③ <b>the stock itself</b> 的 itself 是<b>反身代词作同位语</b>，强调「存量本身」而不是别的部分，删掉语法仍成立但语气全失；④ <b>that would have stopped it</b> 是<b>虚拟语气</b>（would have done），表示「本来能拦住却没有」，与事实相反；⑤ 从句里的 <b>it</b> 指 oxidising 这件事，不是 peat；⑥ 全句 22 词，短，但一句里同时有祈使条件句、反身同位语和虚拟语气，属于「短句难读」的典型。</div>
+        <div class="row tr"><b>译文：</b>泥炭排干了，存量本身还在持续氧化，因为本该拦住它的水，还在沟里。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">That is the uncomfortable part of the ledger, because the smallest entries on the map are the ones still adding to the total, and the cheapest response is to let the water back in.</div>
+        <div class="row"><b>主干：</b>That is the uncomfortable part ..., because ... , and ...（这就是让人不安的地方，因为……；而……）——主句 + because 原因从句 + and 并列分句，收束全篇。</div>
+        <div class="row"><b>难点：</b>① <b>the uncomfortable part of the ledger</b> 是「账本里让人不舒服的那一段」，part 不是「部分土地」，读者容易误读成地理概念；② <b>the ones</b> 是代词 one 的复数，指代 the entries，后面 <b>still adding</b> 是现在分词作后置定语，等于 which are still adding；③ <b>add to the total</b> 的 add to 是「增加」，与 add up to（总计为）不同，这是本题的隐藏考点；④ 第二个分句用 <b>and</b> 而不是 so，说明作者不是在推论，而是在补一句判断；⑤ <b>the cheapest response</b> 用 cheapest 而不是 easiest，把「成本」重新拉回账本意象，与开头的 priced、booked 呼应；⑥ <b>let the water back in</b> 是不带 to 的 let sb do 结构，back in 是副词短语，语序不能改成 let in the water back；⑦ 全句 34 词，一处原因从句、一处并列、三个分词与代词回指，是评论式收尾的标准骨架。</div>
+        <div class="row tr"><b>译文：</b>这正是这本账让人不安的地方：地图上最小的那几笔，仍在往总数里加；而应对它们最便宜的办法，是把水放回去。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个几乎看不出变化的场景开始。</b>英格兰东部的诺福克海岸，一条排水沟笔直地通向大海，沟边的田高出水面半米——那水本来是这条沟要排走的。草看起来和两百年前没有两样，变化藏在看不见的地方：下面的泥炭不再泡在水里，于是它不再存碳，而是在「花」碳。作者用的第一个动词就定下了全篇的调子：这不是一场排放，而是一笔支出。</p>
+      <p class="zh-sum"><b>第二段解释泥炭是什么，也是全文的物理基础。</b>泥炭是那些始终没能烂完的死植物。在浸满水的沼泽里，本该分解它们的微生物缺氧，干得极慢，残体于是一年一层地堆上几千年。结果是：泥炭地只占陆地面积的百分之三，却装着土壤碳的百分之三十。这里的关键不是「湿地很重要」这种笼统说法，而是一个精确的机制——水把氧挡住了，分解就停了，碳就留下来了。</p>
+      <p class="zh-sum"><b>第三段讲天然状态的平衡，以及排水如何把它翻过来。</b>不去动它，泥炭地是气候的一副刹车：植物埋碳快于微生物还碳，虽然同一片土也漏甲烷——一种强得多的温室气体——但几千年的总账算下来仍是净降温。排水做了两件事，方向相反：空气进去了，产甲烷菌被压住，甲烷排放下降，听起来是赚了；与此同时，嗜氧微生物醒过来，开始吃那些自青铜时代起就没被碰过的碳。哪一头更重，此前没人算过。</p>
+      <p class="zh-sum"><b>第四段交代这项研究做了什么。</b>这笔权衡从来没有被全球性地定过价：两个效应朝相反方向拉，而且没人知道沟到底挖在哪儿——排水是农民一条一条挖的，没有统一台账。麻省理工学院的团队重建了 1800 至 2020 年间被排干的泥炭地面积与深度，再据此模拟随之而来的二氧化碳与甲烷通量。方法上值得注意的是：他们重建的不是「现在的排放」，而是「两百年的排水史」，这才能把历史遗留算进去。</p>
+      <p class="zh-sum"><b>第五段给出结果，也是全文最刺眼的两个数字。</b>11 月 25 日发表在《自然》上的结论是：排水给这颗行星增加了每平方米约 73 毫瓦的加热，相当于工业化以来人类活动产生的辐射强迫的 2.7%。而这一切来自不到半个百分点的陆地面积。这个「面积小、贡献大」的反差，正是标题里「隐形账」的含义：它不在烟囱里，也不在尾气里，它在没人看的地面上。</p>
+      <p class="zh-sum"><b>第六段解释为什么差额如此悬殊，这是全文的机制核心。</b>被排干的泥炭释放的二氧化碳约占 83 毫瓦，而排水「避免掉」的甲烷只抵掉九个左右。原因不在强度，而在寿命：甲烷截热效率高得多，但十几年到几十年就离开大气；二氧化碳却能存留几个世纪。于是甲烷那边的节省是一张会过期的折扣券，二氧化碳那边的欠款却在利滚利。同一个「吨」，按不同的时间尺度折算，价值完全不同——这是气候政策里最容易被忽略的一层会计。</p>
+      <p class="zh-sum"><b>第七段用一个对比把「遗留效应」讲透。</b>这就是被排干的沼泽与被砍光的森林的区别。树砍了，树里的碳一次性放完，账就结了；泥炭排干了，存量本身还在持续氧化，因为本该拦住它的水，还在沟里。只要地表一直干着，释放就一直继续——不是几年，而是几十年到上百年。作者因此把泥炭称为「一根点燃后闷烧的炭」，这个意象比任何数字都更能说明「为什么不能等」。</p>
+      <p class="zh-sum"><b>第八段是警告与对策，也是全文的现实落点。</b>即使不再新排干任何泥炭地，只要让今天已排干的土地继续干着，到 2100 年，泥炭地造成的增温就可能几乎翻倍。补救办法并不稀奇：别再挖沟，把已经挖开的沟抬高水位，也就是「复湿」。但它有一个诚实的限度：复湿拦住的是尚未释放的排放，已经记在账上的增温撤不回来。换句话说，复湿不是治疗，是止血。</p>
+      <p class="zh-sum"><b>第九段收束，作者主动交代了结论的边界。</b>这些是模型估算，前提是已排干的土地继续干着；而它的核心变量——水位面——恰好也是农民一把铁锹就能改动的那个。这正是这本账让人不安的地方：地图上最小的那几笔，仍在往总数里加，而应对它们最便宜的办法，是把水放回去。全文真正想说的是：<b>面积小不等于责任小</b>——一片不到半个百分点的地，可以在两百年里，把一笔谁都没记过的账，悄悄记到所有人头上。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. Peatland drainage, though it has affected less than half a per cent of the world's land, has produced about 2.7 per cent of industrial-era radiative forcing, because draining lets oxygen in and turns a long-term carbon stock into a continuing source; the authors therefore urge a halt to new drainage and the rewetting of land already drained, while conceding that this can only stop future emissions, not undo past warming.<br>B. Peatlands should be preserved mainly because they are rare habitats for mosses and grasses, and because draining them destroys the landscape that tourists come to see.<br>C. Because methane is a far stronger greenhouse gas than carbon dioxide, draining peatlands is on balance beneficial, and the 2.7 per cent figure actually understates the climate gain.<br>D. Cutting down forests is a more serious problem than draining peatlands, since forests release their carbon immediately while peat releases it only very slowly over centuries.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：沟、田、泥炭在花碳（第 1 段）→ 机制：缺氧使残体堆成泥炭，3% 的地装 30% 的碳（第 2 段）→ 平衡：天然净降温，排水把甲烷压住却放出二氧化碳（第 3 段）→ 研究：重建两百年排水史并模拟通量（第 4 段）→ 结果：+73 毫瓦，占 2.7%，来源不足半个百分点的陆地（第 5 段）→ 为何失衡：+83 对 −9，寿命差决定汇率（第 6 段）→ 与砍树不同：存量持续氧化（第 7 段）→ 警告与对策：不新增也可能翻倍，复湿只能止血（第 8 段）→ 落点：数字是估算，最小的那几笔仍在加总（第 9 段）」。A 同时保住了「规模」「机制」「对策」与「限度」四层。B 把生态价值窄化为景观与旅游，原文从未以此立论。C 读反了结论：文章恰恰证明「甲烷更强」不足以抵消二氧化碳的长期增温，2.7% 是净增温，不是净收益。D 与第 7 段相反：作者用砍树作对比，是为了说明泥炭的账更麻烦——树是一次性流量，泥炭是持续氧化的存量。</div>
+
+      <div class="q"><b>2. Why does the author describe a saving in methane as 'a discount that expires'?<br>A. Because methane reductions are usually temporary policies that governments abandon after a few years, so the gain disappears politically rather than physically.<br>B. Because methane traps heat far more efficiently than carbon dioxide but leaves the atmosphere within decades, so the cooling obtained by emitting less of it is short-lived, while the carbon dioxide released by the same drained soil keeps accumulating for centuries &mdash; a short-term credit set against a long-term debt.<br>C. Because methane is a manufactured gas used in refrigeration, and the chemicals that destroy it also destroy the ozone layer.<br>D. Because the avoided methane emissions were never actually measured, so the nine milliwatts are a guess that should be discounted entirely.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>第 6 段把两件事并置：甲烷「截热效率高得多」，但「几十年内离开大气」；二氧化碳「存留几个世纪」，因此「节省是过期的折扣券，欠款在利滚利」。B 完整复述了这个时间尺度的对照，并点明「短期信用对长期债务」。A 把物理过程误读为政治过程，原文没有任何关于政策反复的内容。C 无中生有：甲烷是天然气与沼气的主要成分，与制冷剂、臭氧层无关。D 与原文相反：九个毫瓦是模型算出的数值，作者在末段说的是「这些是估算」，而不是「这个数不该算」。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>文章末段说，模型的核心变量「水位面」恰好是农民一把铁锹就能改动的那个。请你用 120 字以内回答两件事：① 为什么同一个变量，在科学家手里是「参数」，在农民手里却是「生计」？请从「时间尺度」这个角度给出解释。② 如果你所在的县有一片已经排干、产量不高的泥炭地，你会建议复湿还是继续耕种？请说明判断依据，并指出这个选择可能付出的代价。提示：注意区分「全球增温的边际贡献」与「一户人家的当年收入」——两者都真实，只是结算周期不同。</div>
+      <div class="q"><b>仿写：</b>本文第 7 段只用三句就把「一次性流量」与「持续存量」分开，骨架是「砍树—结账；排水—还在烧」：<i>Cut the ______ and the ______ is released once; the account closes. Drain the ______ and the ______ itself keeps ______, because ______.</i> 写的时候注意三件事：① 两组句子的动词必须形成时体对照（released once 对 keeps oxidising），一个用一次性，一个用进行时，读者才看得见差别；② <b>the account closes</b> 只有四个词，是全段的重心，仿写时也要留一个这样短到不能再短的收句；③ 最后一句的 because 必须给出「物理原因」而不是「道德原因」——写 because we should protect it 就废了，要写 because the water that would have stopped it is still in a ditch 这样的具体机制。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 9 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 9 段）</text>
+
+          <rect x="60" y="42" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="68" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：一条笔直的沟，田高出水面半米，泥炭在「花」碳</text>
+          <rect x="60" y="96" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="122" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">② 机制：缺氧 → 残体堆成泥炭；3% 的地装着 30% 的土壤碳</text>
+          <rect x="60" y="150" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="176" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">③ 平衡被翻：甲烷被压住（赚），二氧化碳被放出（赔）</text>
+          <rect x="60" y="204" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="230" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">④ 研究：重建 1800–2020 排水范围与深度，模拟气体通量</text>
+          <rect x="60" y="258" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="284" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑤ 结果：+73 毫瓦／m² ＝ 2.7% 的辐射强迫，来自半个百分点的陆地</text>
+          <rect x="60" y="312" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="338" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑥ 机制核心：CO₂ +83 对 CH₄ −9；寿命差决定「汇率」</text>
+          <rect x="60" y="366" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="392" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">⑦ 对比：砍树＝一次性流量；排水＝持续氧化的存量</text>
+          <rect x="60" y="420" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a"/>
+          <text x="360" y="446" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#2f5d3a">⑧ 警告与对策：不新增也可能翻倍；复湿只能止血不能撤账</text>
+          <rect x="60" y="474" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑨ 落点：数字是估算，变量是一把铁锹；最小的账仍在加总</text>
+
+          <line x1="360" y1="84" x2="360" y2="96" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="138" x2="360" y2="150" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="192" x2="360" y2="204" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="246" x2="360" y2="258" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="300" x2="360" y2="312" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="354" x2="360" y2="366" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="408" x2="360" y2="420" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="462" x2="360" y2="474" stroke="#9c2f16" stroke-width="1.5"/>
+
+          <rect x="60" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="76" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">天然泥炭地：净降温</text>
+          <text x="76" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">CO₂ 埋得快 ＞ CH₄ 漏得慢</text>
+          <rect x="372" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="388" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">排水之后：净增温</text>
+          <text x="388" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">CO₂ +83 ＞ 避免掉的 CH₄ −9</text>
+
+          <rect x="60" y="628" width="600" height="66" rx="8" fill="#f3e4dc" stroke="#9c2f16"/>
+          <text x="360" y="652" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">全文一句话：面积只占半个百分点，账却记了两百年；</text>
+          <text x="360" y="676" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">而最便宜的对策，是把水放回去。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用一个具体场景破题（沟、田、泥炭），第 2 段讲清「水挡氧、氧停腐、腐成泥炭」这条机制链，第 3 段把天然状态的平衡与排水后的逆转摆在一起；第 4 段交代研究方法（重建两百年排水史），第 5 段给出结果（+73 毫瓦、2.7%、半个百分点的陆地），第 6 段是全篇最难的一步——为什么 +83 对 −9 不是「差不多」，而是数量级的差距，答案在气体的寿命而不在强度；第 7 段用砍树作对比，把「一次性流量」与「持续存量」分开；第 8 段给出警告与对策，并诚实标明复湿的限度；第 9 段收束为一句可迁移的判断：<b>面积小不等于责任小，最小的账也可能一直在加总</b>。</figcaption>
+      </figure>
+    </section>
+
+
+  <footer>
+    素材来源：Yu, J. B., Fluet-Chouinard, E., Page, S. E., Evans, C. D., Harvey, C. F. &amp; Terrer, C., "An enduring climatic burden from past peatland drainage", <i>Nature</i>（2026-11-25，DOI 10.1038/s41586-026-11339-0）｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
