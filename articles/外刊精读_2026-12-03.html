@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 晚出生十年，八十岁多记四个半词</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Cohort &amp; Slope · 人与自我 / 健康与身心 / 认知老化 / 代际</div>
+  <h1>晚出生十年，八十岁多记四个半词</h1>
+  <div class="deck">A study of 219,000 people finds that those reaching old age now remember more than their parents did, and lose it more slowly &mdash; and that neither gain came from a drug.</div>
+  <div class="byline"><span><b>来源</b> Nature Medicine（2026-11-17）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-03</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 528 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-03.jpg" alt="写实场景：一位高龄女士坐在窗边的木桌前，桌上摊着一张印着词表的纸，对面是记录用的笔与本子，午后斜光落在她的手背上">
+    <figcaption>配图：一间安静的诊室里，一张十五个词的词表被念出、被复述、被记下——一个人的记忆，就这样被折算成可以跨代比较的数字（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>关于衰老，我们习惯了两条叙事：一条是「这代人身体更好了」，另一条是「痴呆越来越多了」。这两条其实一直在打架，而今年 11 月的一项研究，第一次把它们放到了同一张表上算。</p>
+    <p>11 月 17 日，挪威奥斯陆大学的团队在《自然·医学》上发表了迄今规模最大的同类分析：五个欧美老龄队列、21.9 万人、追踪最长三十年、78.3 万次词表记忆测验。结论有两层。第一层是<b>晚出生的人记性更好，而且掉得更慢</b>——出生年份每晚十年，六十岁时多记住约 0.54 个词，此后每年少掉 0.070 个词；到八十岁，差距约<b>四个半词</b>。第二层更反常识：<b>改善不是平均分配的</b>，第十百分位的人拿到的增益几乎是中位数人群的两倍。</p>
+    <p>换句话说，过去三十年人类并没有靠某种神药把痴呆压下去。真正起作用的，是几十年前就分散写在别处的几行预算：童年营养、义务教育年限、中年血压、戒烟、空气。最便宜的那些干预，恰恰是最没人会为此道谢的那些。</p>
+    <p>本期重点熟词僻义：<b>reserve</b>（储备，不是预订）、<b>hold</b>（依然成立，不是握住）、<b>margin</b>（差距，不是页边空白）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-03.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="10.8">In a memory clinic outside Oslo, an eighty-year-old is read fifteen words and asked to repeat as many as she can, and she manages nine, two more than her mother did at the same age.</span> <span class="s" data-t="10.8" data-e="18.092">What separates them is not a family trait but a birth year, and that difference has now been measured across two continents.</span></span></div>
+      <p class="para-tr">在奥斯陆郊外的一间记忆门诊，医生念出十五个词，请这位八十岁的女士尽量复述。她记住了九个——比她母亲在同一个年纪时多两个。把这两位女性分开的不是家族遗传，而是出生的年份；而这个差别，如今已经被两大洲的数据量过一遍。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="18.092" data-e="32.579">For four decades <b class="kw" data-tip="n. 流行病学家：研究人群中疾病的发生、分布与影响因素的人，不看病床看统计表。常见义 n. epidemic 流行病（a flu epidemic）；adj. epidemic 流行性的；n. epidemiology 流行病学（注意拼写，中间是 -demi-）。">epidemiologists</b> have watched the risk of <b class="kw" data-tip="n. 痴呆、失智症：一组以记忆、思维与判断持续退化为特征的综合征，阿尔茨海默病是最常见的一种。常见义 adj. demented 发狂的、疯癫的（口语，勿混用）；n. Alzheimer's 阿尔茨海默病；n. cognition 认知。">dementia</b> fall by about thirteen per cent every ten years, and have argued over what it means: a later generation might arrive at old age with more in <b class="kw" data-tip="n. 储备、存量：经济学里指「留着备用的那部分」，医学借来说「认知储备」——大脑多出来的余量，可以抵挡损伤而不显症状。常见义 v. 预订（reserve a table）、保留（reserve the right）；adj. reserved 矜持的；n. reservation 保留意见。">reserve</b>, or lose what it has more slowly.</span> <span class="s" data-t="32.579" data-e="38.684">The two readings imply different policies, and no dataset was large enough to separate them.</span></span></div>
+      <p class="para-tr">四十年来，流行病学家一直看着痴呆风险每十年下降约百分之十三，也一直在争这个下降到底意味着什么：晚出生的一代，可能是带着更多储备进入老年的；也可能是失得更慢的。这两种读法指向完全不同的政策，而在此之前，没有一个数据集大到足以把它们分开。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="38.684" data-e="50.987">A team at the University of Oslo tried, using five ageing <b class="kw" data-tip="n. 队列、同期群：流行病学里指「按同一标准选进来、一起被追踪的一批人」，通常按出生年份划分，如「1940 年前后出生的一代」。常见义 n. 同伙、追随者（the president and his cohort）；n. 古罗马步兵队。">cohorts</b> that follow 219,000 people for up to thirty years and have collected 783,000 word-list tests.</span> <span class="s" data-t="50.987" data-e="60.987">Modelling each <b class="kw" data-tip="n. 得分、分数：测验里指「答对多少个」，此处即记住了多少个词。常见义 n. 乐谱（film score 电影配乐）；v. 得分（score a goal）；v. 刻痕；习语 on that score 在这一点上。">score</b> as a function of age, of the year of testing and of the year of birth, the researchers could ask what happens to memory when the last of those three moves.</span></span></div>
+      <p class="para-tr">奥斯陆大学的团队做了这个尝试：他们用欧洲与美国的五个老龄队列，追踪 21.9 万人、最长三十年，累计完成 78.3 万次词表测验。把每一次得分写成年龄、测验年份与出生年份的函数，研究者就可以问一个此前问不出的问题：当这三者中的最后一个移动时，记忆会怎样。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="60.987" data-e="76.432">Published in <i>Nature Medicine</i> on 17 November, the analysis reports that for every decade a <b class="kw" data-tip="同第 3 段的 cohorts：这里作单数，指「某一批同年出生的人」，所以谓语用 is。写作时注意 cohort 是可数名词，指人时既可用单数泛指一代，也可用复数指多个队列。">cohort</b> is born later its members recall about 0.54 more words at sixty, and lose words about 0.070 more slowly each year.</span> <span class="s" data-t="76.432" data-e="82.406"><b class="kw" data-tip="v. 使累积、使叠加：金融里指利息滚入本金（compound interest 复利），此处指「十年十年的效应叠起来算」。常见义 n. 化合物（a chemical compound）；adj. 复合的（a compound sentence 并列句）；n. 大院（a prison compound）。">Compounded</b> across two decades, they leave a <b class="kw" data-tip="n. 差距、差额：商业与统计里指两个数之间留出的那一段，by a wide margin 即「以很大差距」。常见义 n. 页边空白（write in the margin）、利润率（profit margin）、边缘（the margin of the lake）。">margin</b> of roughly four and a half words at eighty.</span></span></div>
+      <p class="para-tr">这项分析发表在 11 月 17 日的《自然·医学》上：出生年份每晚十年，这一代人在六十岁时多记住约 0.54 个词，此后每年少掉 0.070 个词。把两个效应对着二十年累积起来，到八十岁时留下的差距约为四个半词。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="82.406" data-e="87.145">Four and a half words sounds <b class="kw" data-tip="adj. 微不足道的、琐碎的：常说 sounds trivial，指「听起来不算什么」，但后面往往紧跟一个反转。常见义 n. trivia 冷知识、琐事（a trivia quiz）；adv. trivially 轻易地（trivially easy）。">trivial</b> until it is priced against the test.</span> <span class="s" data-t="87.145" data-e="99.421">On a fifteen-word list it is nearly a third of the total, and by the authors' reckoning it covers 62 to 78 per cent of the distance that imaging studies use to separate ordinary ageing from dementia.</span></span></div>
+      <p class="para-tr">四个半词听起来微不足道，直到你把它放回那张测验里。在一张十五个词的词表上，这几乎是三分之一；按作者们的折算，它相当于影像学研究用来划分「正常老化」与「痴呆」的那段距离的 62% 到 78%。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="99.421" data-e="104.342">The gain has two engines, which is why the old argument never resolved.</span> <span class="s" data-t="104.342" data-e="120.735">Children born after the war grew up with better <b class="kw" data-tip="n. 营养：指食物中能被身体利用的部分，nutrition 是过程与学科，nutrient 才是具体的养分。常见义 adj. nutritional 营养的（nutritional value）；adj. nutritious 有营养的（a nutritious meal）；n. malnutrition 营养不良。">nutrition</b>, more schooling and fewer <b class="kw" data-tip="n. 感染：病原体进入体内并繁殖，注意与 inflammation（炎症，是身体的反应）区分。常见义 v. infect 传染（infect a wound）；adj. infectious 传染性的（an infectious disease）；adj. infected 被感染的。">infections</b>, so they reached old age with a larger reserve, while as adults they had their blood pressure treated, smoked less and breathed cleaner air, so the small <b class="kw" data-tip="n. 血管、脉管：医学写作里 blood vessel 即血管，vessel 也可指船与容器，三义都常用，靠上下文定。常见义 n. 船、舰（a fishing vessel）；n. 容器（a clay vessel）；n. 导管。">vessels</b> feeding the brain took less punishment.</span></span></div>
+      <p class="para-tr">这个增益有两个引擎，这也是那场旧争论始终没有结论的原因。战后出生的孩子营养更好、上学更久、感染更少，于是带着更大的储备进入老年；而成年之后，他们的血压被药物管住、抽烟更少、呼吸的空气更干净，于是给大脑供血的小血管少受了一些损耗。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="120.735" data-e="124.526">The <b class="kw" data-tip="n. 分布：统计上指一个变量在各取值上的人数比例，the distribution of the gain 即「增益落在谁身上」。常见义 v. 分发（distribute leaflets）、分销；adj. distributive 分配的；n. redistribution 再分配。">distribution</b> of the gain is the part few expected.</span> <span class="s" data-t="124.526" data-e="137.987">Had the top simply risen, the curve would have shifted upward without changing shape; instead it <b class="kw" data-tip="v. 变平、（曲线）趋缓：统计写作里指「高低差变小」，与 steepen（变陡）相对，也说 the curve flattens out。常见义 adj. flat 平的、扁的（a flat tyre 瘪胎）；n. 公寓（英式，a rented flat）；adv. flatly 断然地。">flattened</b>, with the tenth <b class="kw" data-tip="n. 百分位：把所有人从低到高排队，第十百分位就是「排在最后 10% 那条线」上的人，常用来说明改善落在哪一端。常见义 n. percent 百分比；n. quartile 四分位；n. median 中位数。">percentile</b> gaining nearly twice as much as the median, so the people who were on course to fall hardest were the ones caught.</span></span></div>
+      <p class="para-tr">增益的分布，是少有人预料到的那一部分。如果只是顶端升高，整条曲线会向上平移而形状不变；但它变平了——第十百分位的人拿到的改善几乎是中位数人群的两倍。也就是说，本来最该往下掉的那批人，恰恰是被接住的那批。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="137.987" data-e="141.289">Two limits keep this from being a simple story.</span> <span class="s" data-t="141.289" data-e="150.801">A cohort study shows that two things moved together, not which lever moved which, and a word-list score is a shadow of dementia rather than the disease itself.</span> <span class="s" data-t="150.801" data-e="160.513">Nor is the trend certain to <b class="kw" data-tip="v. 依然成立、站得住：论证与预测里的高频用法，the trend holds 指「这个趋势没有被推翻」，不是「抓住」。常见义 v. 握住（hold a pen）、举行（hold a meeting）、容纳（hold 200 people）；n. 掌握（take hold of）。">hold</b>, since these cohorts were born before screens, before the rise in obesity and before the long <b class="kw" data-tip="n. 下降、衰退：比 fall 更正式，常指「一段持续的、缓慢的走低」，如 a decline in sleep。常见义 v. 拒绝（decline an offer）、变格（语法）；adj. declining 下降的（a declining birth rate）。">decline</b> in <b class="kw" data-tip="adj. 青春期的、青少年的：医学与社会科学里指 10 至 19 岁这一段，adolescent sleep 即「青少年的睡眠」。常见义 n. 青少年（an adolescent）；n. adolescence 青春期（注意 -scence 结尾）；反义 n. adulthood 成年。">adolescent</b> sleep.</span></span></div>
+      <p class="para-tr">有两个限度，使它不能变成一个单纯关于进步的故事。队列研究只能说明两件事一起动过，说不出是哪一根杠杆推动了哪一根；而词表得分只是痴呆的影子，不是病本身。这个趋势也未必站得住：这些队列出生在屏幕之前、肥胖率上升之前、青少年睡眠长期缩短之前。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="160.513" data-e="164.526">What the study does <b class="kw" data-tip="v. 确立、证实：学术写作里的固定搭配 establish that…，指「把某件事坐实到可以引用」，比 prove 温和。常见义 v. 建立（establish a company）、确定（establish the facts）；n. establishment 机构、确立（the scientific establishment 科学界建制）。">establish</b> is quieter and more useful.</span> <span class="s" data-t="164.526" data-e="181.393">A country's memory at eighty is not an outcome delivered by medicine in old age but a budget line written decades earlier, in school years, in blood-pressure pills and in the air above a city, which is an uncomfortable kind of hope, because the cheapest <b class="kw" data-tip="n. 干预、介入：公共卫生里指「人为改变自然进程的任何措施」，从疫苗到加课都算。常见义 v. intervene 介入（intervene in a dispute）；n. interventionism 干预主义；adj. interventional 介入性的（interventional surgery）。">interventions</b> are the ones nobody is thanked for.</span></span></div>
+      <p class="para-tr">这项研究真正确立的东西更安静，也更有用。一个国家在八十岁时的记忆力，不是在老年由医学交付的结果，而是几十年前就写好的一行预算——写在学制里，写在降压药里，写在一座城市头顶的空气里。这是一种令人不安的希望，因为最便宜的干预，恰恰是没人会为此道谢的那一种。</p>
+
+    </section>
+
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">cohort</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈkəʊhɔːt/ · 美 /ˈkoʊhɔːrt/</div>
+          <div class="wc-pos"><b>n.</b> <b>队列、同期群</b>：流行病学的核心单位，指「按同一标准选进来、一起被追踪的一批人」，通常按出生年份划分，所以 birth cohort 就是「同年出生的一代人」。<br>常见义：<b>n.</b> 同伙、追随者（the president and his cohort）；<b>n.</b> 古罗马步兵队。<br>搭配：birth cohort／age cohort／cohort study（队列研究）／follow a cohort for thirty years。<br>为什么全文离不开它：这篇文章的整个设计就是把「年龄」这个变量换成「出生年份」，而这个词正是那个动作的名字。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>for every decade a <b>cohort</b> is born later its members recall about 0.54 more words</div>
+          <div class="wc-tr">出生年份每晚十年，这一代人在六十岁时多记住约 0.54 个词。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">dementia</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /dɪˈmenʃə/ · 美 /dɪˈmenʃə/</div>
+          <div class="wc-pos"><b>n.</b> <b>痴呆、失智症</b>：一组以记忆、语言、判断持续退化为特征的综合征，阿尔茨海默病是最常见的一种；注意它是一类症状的总称，不是某一种病。<br>常见义：<b>adj.</b> demented 发狂的、疯癫的（口语，勿与医学义混用）；<b>n.</b> Alzheimer's 阿尔茨海默病；<b>n.</b> cognition 认知。<br>搭配：the risk of dementia／early-stage dementia／vascular dementia（血管性痴呆）／dementia care。<br>为什么要区分它与记忆得分：文章第 8 段特意说明词表得分是 dementia 的「影子」，读的时候不能把两者当同一件事。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>have watched the risk of <b>dementia</b> fall by about thirteen per cent every ten years</div>
+          <div class="wc-tr">一直看着痴呆风险每十年下降约百分之十三。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">epidemiologist</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌepɪdiːmiˈɒlədʒɪst/ · 美 /ˌepɪdiːmiˈɑːlədʒɪst/</div>
+          <div class="wc-pos"><b>n.</b> <b>流行病学家</b>：研究疾病在人群中如何发生、分布与变化的人，看的是统计表而不是病床。<br>常见义：<b>n.</b> epidemic 流行病（a flu epidemic）；<b>adj.</b> epidemic 流行性的；<b>n.</b> epidemiology 流行病学（注意拼写中间是 -demi-）。<br>搭配：a team of epidemiologists／epidemiological evidence（流行病学证据）／epidemiological study。<br>为什么第 2 段要点名他们：这个「每十年降 13%」的结论本身就是流行病学的产物，作者先交代谁在看，才好在后面说他们看漏了什么。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>For four decades <b>epidemiologists</b> have watched the risk</div>
+          <div class="wc-tr">四十年来，流行病学家一直看着这个风险。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">percentile</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /pəˈsentaɪl/ · 美 /pərˈsentaɪl/</div>
+          <div class="wc-pos"><b>n.</b> <b>百分位</b>：把所有人按某个指标从低到高排队，第 N 百分位就是「排在第 N% 那条线」上的人；第十百分位即最差的那一成。<br>常见义：<b>n.</b> percent 百分比；<b>n.</b> quartile 四分位；<b>n.</b> median 中位数。<br>搭配：the tenth percentile／in the bottom percentile／percentile rank。<br>为什么第 7 段必须用它：全文最有信息量的发现不是平均值涨了，而是「涨得最多的是最差的那一端」，这只能靠分位数说清。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>with the tenth <b>percentile</b> gaining nearly twice as much as the median</div>
+          <div class="wc-tr">第十百分位的人拿到的改善几乎是中位数人群的两倍。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">compound</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /kəmˈpaʊnd/ · 美 /kəmˈpaʊnd/（动词重音在后；名词形容词重音在前 /ˈkɒmpaʊnd/）</div>
+          <div class="wc-pos"><b>v.</b> <b>使累积、使叠加</b>：金融里指利息滚入本金（compound interest 复利），此处指「十年十年的效应叠起来算」，因此常以过去分词开头作状语。<br>常见义：<b>n.</b> 化合物（a chemical compound）；<b>adj.</b> 复合的（a compound sentence 并列句）；<b>n.</b> 大院（a prison compound）。<br>搭配：compound the problem（使问题更糟）／compounded over decades／compound interest。<br>为什么用它而不用 add：add 是相加，compound 是「叠加并互相放大」，正好对应「起点更高」与「坡度更缓」两件事相乘的效果。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Compounded</b> across two decades, they leave a margin</div>
+          <div class="wc-tr">把两个效应对着二十年累积起来，留下的差距是……</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">reserve</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /rɪˈzɜːv/ · 美 /rɪˈzɜːrv/</div>
+          <div class="wc-pos"><b>n.</b> <b>储备、存量</b>：经济学里指「留着备用的那部分」，医学借来说<b>认知储备</b>——大脑多出来的余量，可以抵挡损伤而不显症状。文中 in reserve 即「留在手里的那部分」。<br>常见义：<b>v.</b> 预订（reserve a table）、保留（reserve the right）；<b>adj.</b> reserved 矜持的（a reserved manner）；<b>n.</b> reservation 保留意见、预订。<br>搭配：cognitive reserve／in reserve／hold in reserve／oil reserves。<br>为什么这里是僻义：考生看到 reserve 第一反应是「预订」，但 in reserve 后面不接任何宾语，它是名词「存量」——读懂这个词，才读得懂「带着更多储备进入老年」这个机制。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>might arrive at old age with more in <b>reserve</b></div>
+          <div class="wc-tr">可能是带着更多储备进入老年的。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">hold</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /həʊld/ · 美 /hoʊld/</div>
+          <div class="wc-pos"><b>v.</b> <b>依然成立、站得住</b>：论证、预测与规律类句子里，the trend holds 指「这个趋势没有被新数据推翻」，近义 stand up；否定式常用 not hold。<br>常见义：<b>v.</b> 握住（hold a pen）、举行（hold a meeting）、容纳（hold 200 people）；<b>n.</b> 掌握（take hold of）、货舱。<br>搭配：the finding holds／hold true（依然成立）／hold up under scrutiny（经得起推敲）／no longer holds。<br>为什么这里是僻义：中文读者容易把它翻成「保持」，但这里的主语是 trend（趋势），意思是「这个规律还管用」——一字之差，逻辑完全不同。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Nor is the trend certain to <b>hold</b></div>
+          <div class="wc-tr">这个趋势也未必站得住。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">margin</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈmɑːdʒɪn/ · 美 /ˈmɑːrdʒɪn/</div>
+          <div class="wc-pos"><b>n.</b> <b>差距、差额</b>：商业与统计里指两个数之间留出的那一段，by a wide margin 即「以很大差距」；文中指两代人在八十岁时的分数距离。<br>常见义：<b>n.</b> 页边空白（write in the margin）、利润率（profit margin）、边缘（the margin of the lake）、余地（a margin for error）。<br>搭配：by a narrow margin／a margin of error（误差范围）／margin of victory。<br>为什么这里是僻义：本文出现了「预算」「账」一类词，margin 很容易被读成「利润」或「页边」，但在这里它只是「两个分数之间的那点距离」。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>they leave a <b>margin</b> of roughly four and a half words at eighty</div>
+          <div class="wc-tr">两个效应到八十岁时留下的差距约为四个半词。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">flatten</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈflætn/ · 美 /ˈflætn/</div>
+          <div class="wc-pos"><b>v.</b> <b>变平、（曲线）趋缓</b>：统计写作里指「高低差变小」，与 steepen（变陡）相对，也说 the curve flattens out。<br>常见义：<b>adj.</b> flat 平的、扁的（a flat tyre 瘪胎）；<b>n.</b> 公寓（英式，a rented flat）；<b>adv.</b> flatly 断然地。<br>搭配：the curve flattens／flatten out／flatten the difference。<br>为什么第 7 段用它：如果只是整体升高，曲线会平移；flatten 一个词就说明「形状变了、底部被抬起来了」，比写 the gap narrowed 更精确。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>instead it <b>flattened</b>, with the tenth percentile gaining</div>
+          <div class="wc-tr">但它变平了——第十百分位的人拿到的改善……</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">vessel</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈvesl/ · 美 /ˈvesl/</div>
+          <div class="wc-pos"><b>n.</b> <b>血管、脉管</b>：医学写作里 blood vessel 即血管；本文指给大脑供血的小动脉与毛细血管。<br>常见义：<b>n.</b> 船、舰（a fishing vessel）；<b>n.</b> 容器（a clay vessel）；<b>n.</b> 导管。<br>搭配：blood vessel／a burst vessel／lymph vessel（淋巴管）。<br>为什么第 6 段用它而不用 vein：vein 只是静脉，vessel 是「所有管道」的总称，正好覆盖高血压损伤的那一整片微循环。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>so the small <b>vessels</b> feeding the brain took less punishment</div>
+          <div class="wc-tr">于是给大脑供血的小血管少受了一些损耗。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">nutrition</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /njuˈtrɪʃn/ · 美 /nuˈtrɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>营养</b>：指食物中能被身体利用的部分；nutrition 是过程与学科，nutrient 才是具体的养分。<br>常见义：<b>adj.</b> nutritional 营养的（nutritional value）；<b>adj.</b> nutritious 有营养的（a nutritious meal）；<b>n.</b> malnutrition 营养不良。<br>搭配：childhood nutrition／poor nutrition／nutrition label（营养成分表）。<br>为什么它是第一个引擎：第 6 段把「起点更高」归因于童年，而童年能改的第一件事就是吃饭——这个词是全文因果链的起点。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Children born after the war grew up with better <b>nutrition</b></div>
+          <div class="wc-tr">战后出生的孩子营养更好。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">infection</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪnˈfekʃn/ · 美 /ɪnˈfekʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>感染</b>：病原体进入体内并繁殖；注意与 inflammation（炎症，身体自己的反应）区分。<br>常见义：<b>v.</b> infect 传染（infect a wound）；<b>adj.</b> infectious 传染性的（an infectious disease）；<b>adj.</b> infected 被感染的。<br>搭配：childhood infections／a chest infection／the risk of infection。<br>为什么第 6 段要提它：疫苗与抗生素普及是上一代童年最具体的变化之一，而反复感染会占用发育资源——这是「起点更高」的一条物理解释。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>more schooling and fewer <b>infections</b></div>
+          <div class="wc-tr">上学更久、感染更少。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">adolescent</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌædəˈlesnt/ · 美 /ˌædəˈlesnt/</div>
+          <div class="wc-pos"><b>adj.</b> <b>青春期的、青少年的</b>：医学与社会科学里指 10 至 19 岁这一段，adolescent sleep 即「青少年的睡眠」。<br>常见义：<b>n.</b> 青少年（an adolescent）；<b>n.</b> adolescence 青春期（注意 -scence 结尾）；反义 <b>n.</b> adulthood 成年。<br>搭配：adolescent sleep／adolescent health／during adolescence。<br>为什么末段要提它：作者用「屏幕、肥胖、青少年睡眠」三件事提醒读者，这个趋势是特定历史条件的产物，不能当成自然规律外推。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>and before the long decline in <b>adolescent</b> sleep</div>
+          <div class="wc-tr">以及在青少年睡眠长期缩短之前。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">intervention</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌɪntəˈvenʃn/ · 美 /ˌɪntərˈvenʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>干预、介入</b>：公共卫生里指「人为改变自然进程的任何措施」，从疫苗到加课都算，所以 the cheapest interventions 可以指政策而不是药。<br>常见义：<b>v.</b> intervene 介入（intervene in a dispute）；<b>n.</b> interventionism 干预主义；<b>adj.</b> interventional 介入性的（interventional surgery）。<br>搭配：early intervention／a policy intervention／cost-effective intervention。<br>为什么末段用它：作者最后的判断是「最便宜的那类措施没人道谢」，用 intervention 而不是 medicine，正是为了把范围从医院扩到学校与空气。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>because the cheapest <b>interventions</b> are the ones nobody is thanked for</div>
+          <div class="wc-tr">因为最便宜的干预，恰恰是没人会为此道谢的那一种。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">decline</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /dɪˈklaɪn/ · 美 /dɪˈklaɪn/</div>
+          <div class="wc-pos"><b>n.</b> <b>下降、衰退</b>：比 fall 更正式，常指一段持续的、缓慢的走低，如 a decline in sleep。<br>常见义：<b>v.</b> 拒绝（decline an offer）、变格（语法）；<b>adj.</b> declining 下降的（a declining birth rate）。<br>搭配：a decline in／on the decline（在衰退中）／a sharp decline／cognitive decline（认知衰退）。<br>为什么第 8 段用它：这里是长期、群体层面的走低，用 fall 会读成某一天掉下来，decline 才带「几十年慢慢变差」的意思。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>before the rise in obesity and before the long <b>decline</b></div>
+          <div class="wc-tr">在肥胖率上升之前、在长期的下降之前……</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">distribution</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌdɪstrɪˈbjuːʃn/ · 美 /ˌdɪstrɪˈbjuːʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>分布</b>：统计上指一个变量在各取值上的人数比例，the distribution of the gain 即「增益落在谁身上」。<br>常见义：<b>v.</b> 分发（distribute leaflets）、分销；<b>adj.</b> distributive 分配的；<b>n.</b> redistribution 再分配。<br>搭配：income distribution／a normal distribution（正态分布）／the distribution of gains。<br>为什么要单拎这一段：平均值只告诉你「整体变好了」，distribution 才告诉你「谁变好了」——本文最有价值的一层全在这个词后面。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The <b>distribution</b> of the gain is the part few expected</div>
+          <div class="wc-tr">增益的分布，是少有人预料到的那一部分。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">trivial</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈtrɪviəl/ · 美 /ˈtrɪviəl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>微不足道的、琐碎的</b>：常说 sounds trivial，指「听起来不算什么」，后面往往紧跟一个反转——本文正是这个套路。<br>常见义：<b>n.</b> trivia 冷知识、琐事（a trivia quiz）；<b>adv.</b> trivially 轻易地（trivially easy）。<br>搭配：seem trivial／a trivial matter／far from trivial（绝非小事）。<br>为什么第 5 段用它开头：作者先自己承认「四个半词不算什么」，再用三分之一、62%–78% 两个换算把它翻过来，这是说明文最省力的说服结构。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Four and a half words sounds <b>trivial</b> until it is priced</div>
+          <div class="wc-tr">四个半词听起来微不足道，直到你把它定价。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">establish</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ɪˈstæblɪʃ/ · 美 /ɪˈstæblɪʃ/</div>
+          <div class="wc-pos"><b>v.</b> <b>确立、证实</b>：学术写作里的固定搭配 establish that…，指「把某件事坐实到可以引用」，语气比 prove 温和。<br>常见义：<b>v.</b> 建立（establish a company）、确定（establish the facts）；<b>n.</b> establishment 机构、确立（the scientific establishment 科学界建制）。<br>搭配：establish a link／establish that…／well-established（公认的）。<br>为什么末段用它：前一段刚说完「两个限度」，这一段要给出「即便如此仍然站得住的部分」，establish 正好承接这个转折。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>What the study does <b>establish</b> is quieter and more useful</div>
+          <div class="wc-tr">这项研究真正确立的东西，更安静，也更有用。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">score</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /skɔː/ · 美 /skɔːr/</div>
+          <div class="wc-pos"><b>n.</b> <b>得分、分数</b>：测验里指「答对多少个」，此处即记住了多少个词。<br>常见义：<b>n.</b> 乐谱（film score 电影配乐）；<b>v.</b> 得分（score a goal）；<b>v.</b> 刻痕；习语 on that score 在这一点上。<br>搭配：test scores／a score of 9 out of 15／score higher than。<br>为什么第 3 段必须提它：全文的自变量是年龄、年份与出生年，因变量就是这一个 score；抓住它，九段的线才不会散。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Modelling each <b>score</b> as a function of age</div>
+          <div class="wc-tr">把每一次得分写成年龄的函数。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">punishment</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈpʌnɪʃmənt/ · 美 /ˈpʌnɪʃmənt/</div>
+          <div class="wc-pos"><b>n.</b> <b>损耗、折磨</b>：这里用的是引申义 take punishment，指「承受打击而受损」，主语是血管而不是人，所以不能译成「惩罚」。<br>常见义：<b>n.</b> 惩罚（capital punishment 死刑）；<b>v.</b> punish 处罚；<b>adj.</b> punishing 艰难的、消耗极大的（a punishing schedule）。<br>搭配：take a lot of punishment／take punishment／a punishing pace。<br>为什么这里是引申：作者把高血压、吸烟对微血管的长期损伤写成「挨打」，一个日常词就把几十年的生理磨损说完了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>took less <b>punishment</b></div>
+          <div class="wc-tr">少受了一些损耗。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">be read fifteen words</span><span class="zh">被念出十五个词</span></li>
+          <li><span class="en">repeat as many as she can</span><span class="zh">尽量复述出多少个</span></li>
+          <li><span class="en">manage nine</span><span class="zh">记住了九个</span></li>
+          <li><span class="en">at the same age</span><span class="zh">在同一个年纪</span></li>
+          <li><span class="en">separate A from B</span><span class="zh">把 A 与 B 区分开</span></li>
+          <li><span class="en">a family trait</span><span class="zh">家族特征</span></li>
+          <li><span class="en">across two continents</span><span class="zh">横跨两大洲</span></li>
+          <li><span class="en">fall by thirteen per cent</span><span class="zh">下降百分之十三</span></li>
+          <li><span class="en">argue over what it means</span><span class="zh">争论它意味着什么</span></li>
+          <li><span class="en">with more in reserve</span><span class="zh">带着更多储备</span></li>
+          <li><span class="en">lose what it has more slowly</span><span class="zh">失得更慢</span></li>
+          <li><span class="en">imply different policies</span><span class="zh">指向不同的政策</span></li>
+          <li><span class="en">large enough to separate them</span><span class="zh">大到足以把两者分开</span></li>
+          <li><span class="en">follow 219,000 people for thirty years</span><span class="zh">追踪 21.9 万人三十年</span></li>
+          <li><span class="en">collect 783,000 tests</span><span class="zh">累计 78.3 万次测验</span></li>
+          <li><span class="en">as a function of age</span><span class="zh">作为年龄的函数</span></li>
+          <li><span class="en">when the last of the three moves</span><span class="zh">当三者中的最后一个移动时</span></li>
+          <li><span class="en">for every decade a cohort is born later</span><span class="zh">出生年份每晚十年</span></li>
+          <li><span class="en">recall 0.54 more words</span><span class="zh">多记住 0.54 个词</span></li>
+          <li><span class="en">compounded across two decades</span><span class="zh">在二十年里累积起来</span></li>
+          <li><span class="en">leave a margin of four and a half words</span><span class="zh">留下四个半词的差距</span></li>
+          <li><span class="en">sound trivial</span><span class="zh">听起来微不足道</span></li>
+          <li><span class="en">be priced against the test</span><span class="zh">放到测验里折算</span></li>
+          <li><span class="en">nearly a third of the total</span><span class="zh">接近总量的三分之一</span></li>
+          <li><span class="en">by the authors' reckoning</span><span class="zh">按作者们的折算</span></li>
+          <li><span class="en">cover 62 to 78 per cent of the distance</span><span class="zh">覆盖那段距离的 62%–78%</span></li>
+          <li><span class="en">separate ordinary ageing from dementia</span><span class="zh">把正常老化与痴呆分开</span></li>
+          <li><span class="en">turn out to have two engines</span><span class="zh">原来有两个引擎</span></li>
+          <li><span class="en">grow up with better nutrition</span><span class="zh">在更好的营养下长大</span></li>
+          <li><span class="en">reach old age with a larger reserve</span><span class="zh">带着更大的储备进入老年</span></li>
+          <li><span class="en">have one's blood pressure treated</span><span class="zh">血压得到治疗</span></li>
+          <li><span class="en">take less punishment</span><span class="zh">少受损耗</span></li>
+          <li><span class="en">the distribution of the gain</span><span class="zh">增益的分布</span></li>
+          <li><span class="en">shift upward without changing shape</span><span class="zh">向上平移而形状不变</span></li>
+          <li><span class="en">nearly twice as much as the median</span><span class="zh">几乎是中位数的两倍</span></li>
+          <li><span class="en">be on course to fall hardest</span><span class="zh">本来最该往下掉</span></li>
+          <li><span class="en">keep this from being a simple story</span><span class="zh">使它不能成为一个简单的故事</span></li>
+          <li><span class="en">a shadow of the disease rather than the disease itself</span><span class="zh">是病的影子而非病本身</span></li>
+          <li><span class="en">be certain to hold</span><span class="zh">一定站得住</span></li>
+          <li><span class="en">before the rise in obesity</span><span class="zh">在肥胖率上升之前</span></li>
+          <li><span class="en">a budget line written decades earlier</span><span class="zh">几十年前就写好的一行预算</span></li>
+          <li><span class="en">in the air above a city</span><span class="zh">在一座城市头顶的空气里</span></li>
+          <li><span class="en">be thanked for</span><span class="zh">为此得到感谢</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——十五个词，八十岁的女士记住九个，比母亲同年多两个。</li>
+          <li>第 2 段：旧争论——痴呆风险每十年降 13%，是「起点高」还是「坡度缓」，分不清。</li>
+          <li>第 3 段：研究——五个队列、21.9 万人、三十年、78.3 万次测验，用出生年份做自变量。</li>
+          <li>第 4 段：结果——每晚十年，六十岁多 0.54 词、每年少掉 0.070 词，八十岁差四个半词。</li>
+          <li>第 5 段：换算——十五词表上近三分之一，抵得上影像学「正常—痴呆」分界的 62%–78%。</li>
+          <li>第 6 段：两个引擎——童年营养/学制/感染抬高起点；中年血压/戒烟/空气放缓坡度。</li>
+          <li>第 7 段：分布——曲线变平，第十百分位增益近中位数的两倍，被接住的是最该掉的那批。</li>
+          <li>第 8 段：限度——队列只说相关，词表不是诊断；屏幕、肥胖、睡眠让趋势未必延续。</li>
+          <li>第 9 段：落点——八十岁的记性是一行几十年前写好的预算；最便宜的干预没人道谢。</li>
+        </ol>
+      </div>
+    </aside>
+
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Modelling each score as a function of age, of the year of testing and of the year of birth, the researchers could ask what happens to memory when the last of those three moves.</div>
+        <div class="row"><b>主干：</b>the researchers could ask what happens to memory（研究者可以问：记忆会发生什么）——主句极短，全部信息都压在句首的分词状语和句末的宾语从句里。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>Modelling ...</b> 是<b>现在分词作状语</b>，逻辑主语就是后面的 the researchers，不是「模型」自己建模；② <b>as a function of</b> 是数学固定说法「作为……的函数」，function 在这里是「函数」不是「功能」——这是全句最容易被读错的一处；③ <b>of age, of the year of testing and of the year of birth</b> 是三个并列的介词短语，共用前面的 a function，三个 of 一个都不能省，读的时候要按「三根轴」分组；④ <b>the last of those three</b> 指「三者中的最后一个」，即出生年份，回指要靠前一句的语序，是典型的指代题考点；⑤ <b>when ... moves</b> 是时间状语从句，moves 用一般现在时表「作为一个变量变动」，不是「正在搬动」；⑥ 全句 38 词，一个分词状语、一个宾语从句、一个时间从句，密度全在句首，读的时候可以先跳到 the researchers 抓主谓。</div>
+        <div class="row tr"><b>译文：</b>把每一次得分写成年龄、测验年份与出生年份的函数，研究者就可以问一个此前问不出的问题：当这三者中的最后一个移动时，记忆会怎样。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Children born after the war grew up with better nutrition, more schooling and fewer infections, so they reached old age with a larger reserve, while as adults they had their blood pressure treated, smoked less and breathed cleaner air, so the small vessels feeding the brain took less punishment.</div>
+        <div class="row"><b>主干：</b>Children ... grew up with ..., so they reached old age ..., while ... they had ..., smoked ..., and breathed ..., so the small vessels ... took less punishment（孩子们在……中长大，所以……；而成年后他们……，所以血管……）——两个 so 各带一个结果，中间用 while 把「童年」与「成年」分成两段。</div>
+        <div class="row"><b>难点：</b>① <b>born after the war</b> 是过去分词短语作后置定语，等于 who were born，不能译成「战争出生的孩子」；② 第一个 <b>so</b> 引出童年条件的结果（起点更高），第二个 <b>so</b> 引出成年条件的结果（坡度更缓）——两个 so 层级相同、对象不同，是本文「两个引擎」的语法落脚点；③ <b>while</b> 在这里是「而、与此同时」的对比连词，不是「当……时候」，它把句子切成两半，是全句的枢纽；④ <b>had their blood pressure treated</b> 是 have sth done 结构，「让血压被治疗」，即「血压得到了治疗」，不是「他们治疗了血压」；⑤ <b>smoked less and breathed cleaner air</b> 与前面的 had ... treated 三项并列，共用主语 they，省略了第二个 they；⑥ <b>feeding the brain</b> 是现在分词作后置定语修饰 vessels，等于 which feed the brain；⑦ 全句 54 词，两套「条件—结果」用 while 并置，是本文结构（起点 vs 坡度）的镜像写法。</div>
+        <div class="row tr"><b>译文：</b>战后出生的孩子营养更好、上学更久、感染更少，于是带着更大的储备进入老年；而成年之后，他们的血压被药物管住、抽烟更少、呼吸的空气更干净，于是给大脑供血的小血管少受了一些损耗。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Had the top simply risen, the curve would have shifted upward without changing shape; instead it flattened, with the tenth percentile gaining nearly twice as much as the median, so the people who were on course to fall hardest were the ones caught.</div>
+        <div class="row"><b>主干：</b>the curve would have shifted upward ...; instead it flattened ..., so the people ... were the ones caught（曲线本会上移；但它变平了，所以……的人正是被接住的人）——虚拟语气与事实并列，分号把「假设」与「实际」一刀切开，so 引出结论。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>Had the top simply risen</b> 是<b>省略 if 的倒装虚拟条件句</b>，等于 If the top had simply risen，主句必须配 would have done；② <b>simply</b> 在这里是「仅仅、只是」，暗示「如果变化只有这一种」，是全文论证的靶子；③ <b>without changing shape</b> 是介词短语作方式状语，修饰 shifted，意思是「平移而不变形」——这是理解「分布」与「均值」差别的关键短语；④ <b>with the tenth percentile gaining ...</b> 是 with 复合结构（with + 名词 + 现在分词），表示伴随状况，gain 与 percentile 是主动关系，所以用 -ing；⑤ <b>twice as much as the median</b> 是倍数比较，as much 指「增益的量」，与前半句的 risen 呼应；⑥ <b>the ones caught</b> 中 caught 是过去分词作后置定语，省略了关系从句 who were caught，ones 回指 the people；⑦ 全句 45 词，一虚拟、一复合结构、一倍数比较，句末还省了一个定语从句，是本站「极难」档的标准密度。</div>
+        <div class="row tr"><b>译文：</b>如果只是顶端升高，整条曲线会向上平移而形状不变；但它变平了——第十百分位的人拿到的改善几乎是中位数人群的两倍。也就是说，本来最该往下掉的那批人，恰恰是被接住的那批。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">A cohort study shows that two things moved together, not which lever moved which, and a word-list score is a shadow of dementia rather than the disease itself.</div>
+        <div class="row"><b>主干：</b>A cohort study shows that ... , and a score is a shadow ... rather than the disease（队列研究说明……；而得分是影子而不是病本身）——两个并列分句，第一个分句里藏着一个「否定性宾语」。</div>
+        <div class="row"><b>难点：</b>① <b>not which lever moved which</b> 不是完整的从句，而是与前一个 that 从句并列的省略结构，完整应为 shows that two things moved together but does not show which lever moved which——省略之后读起来像半句，是考生最容易卡住的位置；② <b>lever</b>（杠杆）是比喻：童年条件与成年条件是两根不同的杆，队列研究只看到两根同时动；③ <b>a shadow of X rather than X itself</b> 是「是影子而不是本体」的固定对比，rather than 前后必须同形（名词对名词）；④ <b>the disease itself</b> 用反身代词强调「病本身」，回指 dementia；⑤ 全句 30 词，表面是并列，实际是「能证明什么／不能证明什么」的对照，是学术写作里最常见的自我设限句式。</div>
+        <div class="row tr"><b>译文：</b>队列研究只能说明两件事一起动过，说不出是哪一根杠杆推动了哪一根；而词表得分只是痴呆的影子，不是病本身。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">A country's memory at eighty is not an outcome delivered by medicine in old age but a budget line written decades earlier, in school years, in blood-pressure pills and in the air above a city, which is an uncomfortable kind of hope, because the cheapest interventions are the ones nobody is thanked for.</div>
+        <div class="row"><b>主干：</b>memory ... is not an outcome ... but a budget line ...（记忆力不是……的结果，而是一行预算）——not A but B 的对比骨架，后面挂一个 which 从句和 because 从句。</div>
+        <div class="row"><b>难点：</b>① <b>not ... but ...</b> 连接的是两个名词短语（an outcome 与 a budget line），中间插了两个过去分词短语作后置定语，读的时候要先把 not 与 but 两端对上；② <b>delivered by medicine in old age</b> 与 <b>written decades earlier</b> 是<b>时体对照</b>：一个在老年交付，一个在几十年前写好，这一对照就是全文的论点；③ 三个 <b>in ...</b> 并列（学制、降压药、空气）说明预算写在哪里，注意它们是状语而非定语，修饰 written；④ <b>which</b> 指代前面整个「预算写在别处」这件事，是非限制性定语从句，只能译成「这是一种……」；⑤ <b>an uncomfortable kind of hope</b> 是「抽象名词 + of + 抽象名词」的软化结构，比 an uncomfortable hope 更像判断而非情绪；⑥ <b>the ones nobody is thanked for</b> 中 ones 回指 interventions，thanked for 后面省略了关系代词 that/which，介词 for 不能丢；⑦ 全句 53 词，一对比、一时体、一非限制从句、一原因从句，收束全篇。</div>
+        <div class="row tr"><b>译文：</b>一个国家在八十岁时的记忆力，不是在老年由医学交付的结果，而是几十年前就写好的一行预算——写在学制里，写在降压药里，写在一座城市头顶的空气里。这是一种令人不安的希望，因为最便宜的干预，恰恰是没人会为此道谢的那一种。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个极小的场景开始，却问了一个横跨两代人的问题。</b>奥斯陆郊外的一间记忆门诊里，医生念出十五个词，请一位八十岁的女士尽量复述，她记住了九个。这个数字本身没什么特别，特别的是它的参照系：她的母亲在同一个年纪只记住七个。作者紧接着给出判断——把这两位女性分开的不是家族遗传，而是出生的年份，而这个差别如今已经被两大洲的数据量过一遍。全篇的调子在这里就定下了：这不是一个人的记性好坏，而是一代人的时间位置。</p>
+      <p class="zh-sum"><b>第二段交代这场争论的来路。</b>四十年来，流行病学家一直看到一个稳定的现象：同龄人的痴呆风险每十年下降约百分之十三。这个数字带来一个解释不清的难题——下降可能是因为晚出生的一代带着更多「储备」进入老年（起点更高），也可能是因为他们一旦开始衰退就衰退得更慢（坡度更缓）。两种解释都符合数据，却指向完全不同的政策：前者要投资童年，后者要管理中年。而在此之前，没有一个数据集大到足以把两者拆开。</p>
+      <p class="zh-sum"><b>第三段说明这项研究怎么做的。</b>奥斯陆大学的团队用了五个欧美老龄队列，追踪 21.9 万人、最长三十年，累计完成 78.3 万次词表测验。方法上的关键一步是把每一次得分写成三个变量的函数：年龄、测验年份、出生年份。前两个变量解释「老了会怎样」，第三个变量才回答「不同年代出生的人，老了会怎样不同」。作者用一句话点明了这个设计的妙处——当三者中的最后一个移动时，记忆会怎样。</p>
+      <p class="zh-sum"><b>第四段给出核心数字，也是全文的支点。</b>论文 11 月 17 日发表在《自然·医学》上：出生年份每晚十年，这一代人在六十岁时多记住约 0.54 个词，此后每年少掉 0.070 个词。把「起点更高」与「坡度更缓」对着二十年累积起来，到八十岁时留下约四个半词的差距。这里的动词选择很讲究——compound（累积、叠加）而不是 add（相加），因为两个效应不是简单相加，而是互相放大。</p>
+      <p class="zh-sum"><b>第五段做了一次关键的换算。</b>四个半词听起来微不足道，但放回测验里就不一样了：在一张十五词的词表上，它接近三分之一；按作者们的折算，它相当于影像学研究用来划分「正常老化」与「痴呆」那段距离的 62% 到 78%。这一步是整篇文章的说服核心——作者先自己承认数字小，再用两个换算把它翻过来。读者对「0.54 个词」没有感觉，对「三分之一」和「跨过那条线的一半以上」有感觉。</p>
+      <p class="zh-sum"><b>第六段解释增益从哪来，答案是两个引擎。</b>第一个引擎是起点：战后出生的孩子营养更好、上学更久、感染更少，于是带着更大的认知储备进入老年。第二个引擎是坡度：成年之后，他们的血压被药物管住、抽烟更少、呼吸的空气更干净，于是给大脑供血的小血管少受损耗。这一段用 while 把童年与成年并置，语法结构本身就是论点的形状——两套「条件—结果」，一条指向储备，一条指向损耗速度。</p>
+      <p class="zh-sum"><b>第七段是全篇最反常识的一层。</b>增益的分布，是少有人预料到的部分。如果只是顶端升高，整条曲线会向上平移而形状不变；但它变平了，第十百分位的人拿到的改善几乎是中位数人群的两倍。换句话说，过去三十年真正被改变的，不是本来就聪明、本来就健康的那一端，而是本来最该往下掉的那一端。作者用了一个几乎不带修辞的短句收住这一段：被接住的，正是最该掉的那批人。</p>
+      <p class="zh-sum"><b>第八段主动交代限度，这是本文最像学术写作的地方。</b>第一，队列研究只能说明两件事一起动过，说不出是哪一根杠杆推动了哪一根——相关不等于因果。第二，词表得分只是痴呆的影子，不是病本身，分数涨了不等于病例少了。第三，这个趋势未必站得住：这些队列出生在屏幕之前、肥胖率上升之前、青少年睡眠长期缩短之前，而这三件事恰好都是后来者才有的。也就是说，前面的好消息是特定历史条件的产物，不能当成自然规律外推。</p>
+      <p class="zh-sum"><b>第九段收束成一个可迁移的判断。</b>这项研究真正确立的东西比数字更安静：一个国家在八十岁时的记忆力，不是在老年由医学交付的结果，而是几十年前就写好的一行预算——写在学制里，写在降压药里，写在一座城市头顶的空气里。作者最后把它称为「一种令人不安的希望」，因为最便宜的干预，恰恰是没人会为此道谢的那一种。<b>全文真正想说的是：记忆的差距不是在老年拉开的，而是在童年、在中年、在每一口空气里一点点写好的；而最有效的那些措施，往往因为太慢、太安静，永远等不到一句谢谢。</b></p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. A study of 219,000 people in five ageing cohorts finds that later-born generations both enter old age with better memory and lose it more slowly, so that at eighty they hold a margin of roughly four and a half words; because the gain is largest among those who were declining fastest and appears to come from childhood conditions and midlife risk factors rather than from any drug, the author argues that a nation's memory at eighty is decided decades earlier, by unglamorous public measures.<br>B. Because memory scores rise by about 0.54 words per decade of later birth, dementia has effectively been cured in rich countries, and the remaining task is to extend the same treatment to poorer ones.<br>C. The study proves that childhood nutrition is the single cause of later-life memory, and that midlife blood pressure and air quality have no measurable effect on the brain.<br>D. Word-list tests are an unreliable measure of memory, so the reported gains of four and a half words should be dismissed until brain imaging becomes cheap enough for mass screening.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：十五个词、母女两代（第 1 段）→ 旧争论：风险每十年降 13%，起点还是坡度（第 2 段）→ 研究：五队列、21.9 万人、78.3 万次测验，用出生年份做自变量（第 3 段）→ 结果：0.54 词、0.070 词/年、八十岁差四个半词（第 4 段）→ 换算：三分之一、62%–78%（第 5 段）→ 两个引擎：童年与中年（第 6 段）→ 分布：第十百分位增益近两倍（第 7 段）→ 限度：相关非因果、影子非病、趋势未必延续（第 8 段）→ 落点：一行几十年前写好的预算（第 9 段）」。A 同时保住了「发现」「分配」「来源」与「政策含义」四层，且没有把相关说成因果。B 读反了：文章明确说词表得分是痴呆的影子，全文没有任何「治愈」的结论。C 与第 6 段相反：作者给的是两个引擎，且特意用 while 把童年与成年并置。D 与第 5、8 段都不符：作者承认词表是影子，但正是用它做出了 62%–78% 的折算，并没有因此否定结论。</div>
+
+      <div class="q"><b>2. Why does the author say the finding is 'an uncomfortable kind of hope'?<br>A. Because the study's participants were all volunteers, and volunteers are known to be healthier than the general population, so the hope may not apply to anyone else.<br>B. Because the improvement depends on quiet, slow, decades-long measures such as schooling, blood-pressure control and cleaner air, whose benefits arrive long after the politicians who paid for them have left office &mdash; so the measures that do the most good are the ones least likely to be noticed or rewarded.<br>C. Because the four-and-a-half-word margin is so small that it cannot justify any public spending at all, and the authors want to discourage further research.<br>D. Because later-born generations will inevitably develop dementia earlier than their parents, and the study offers no explanation for why this should be so.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>第 9 段把「希望」与「不安」拆成两半：希望在于结果是可得的——八十岁的记性可以由几十年前的学制、降压药与空气决定；不安在于「最便宜的干预，恰恰是没人会为此道谢的那一种」。B 把这两半连起来，并补出了「为什么没人道谢」的现实原因：收益来得太晚，晚到出资的人已经离任。A 是方法学上的常见质疑，但原文没有讨论志愿者偏倚，也没用它解释「不安」。C 与第 5 段相反：作者正是用三分之一与 62%–78% 说明这个差距并不小。D 与全文方向相反：文章的结论是晚出生的一代更好、更慢地衰退，不是更早发病。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>文章说，过去三十年的改善「不是平均分配的」：第十百分位的人拿到的增益几乎是中位数人群的两倍。请你用 120 字以内回答两件事：① 为什么一项公共卫生措施如果只改善平均值，未必是好事？请从「分布」与「谁被接住」两个角度解释。② 如果一项政策能让全体平均分提高 2 分，另一项只能让最低的 10% 提高 4 分，你会选哪一个？请说明判断依据，并指出这个选择可能被忽略的代价。提示：注意区分「平均值的提高」与「差距的缩小」，两者可以同时发生，也可以彼此抵消。</div>
+      <div class="q"><b>仿写：</b>本文第 7 段只用两句就把「整体上移」与「底部被抬起」分开，骨架是「假设—形状不变；实际—变平」：<i>Had the ______ simply ______, the ______ would have ______ without changing shape; instead it ______, with the ______ gaining nearly twice as much as the ______, so the people who were on course to ______ were the ones ______.</i> 写的时候注意三件事：① 前半句必须用<b>省略 if 的倒装虚拟</b>（Had ... simply ...），后半句用 instead 一转，读者才看得见「假设」与「事实」的落差；② <b>without changing shape</b> 是这类对比的支点，仿写时也要留一个这样说明「形状」而非「数值」的短语；③ 结尾的 <b>the ones caught</b> 只有三个词，是全段的重心，仿写时也要留一个短到不能再短的收句，不要用从句把它拖长。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 9 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 9 段）</text>
+
+          <rect x="60" y="42" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="68" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：十五个词，她记住九个，比母亲同年多两个</text>
+          <rect x="60" y="96" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="122" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">② 旧争论：风险每十年降 13%——起点更高，还是坡度更缓？</text>
+          <rect x="60" y="150" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="176" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">③ 研究：五个队列 / 21.9 万人 / 三十年 / 78.3 万次测验</text>
+          <rect x="60" y="204" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="230" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">④ 结果：每晚十年 +0.54 词、−0.070 词/年，八十岁差 4.5 词</text>
+          <rect x="60" y="258" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="284" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑤ 换算：十五词表的 1/3 ｜ 正常—痴呆分界的 62%–78%</text>
+          <rect x="60" y="312" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="338" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">⑥ 两个引擎：童年（营养/学制/感染）＋ 中年（血压/烟/空气）</text>
+          <rect x="60" y="366" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="392" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑦ 分布：曲线变平，第十百分位增益近中位数的两倍</text>
+          <rect x="60" y="420" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a"/>
+          <text x="360" y="446" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#2f5d3a">⑧ 限度：相关≠因果｜影子≠病｜屏幕/肥胖/睡眠未纳入</text>
+          <rect x="60" y="474" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑨ 落点：八十岁的记性，是几十年前写好的预算</text>
+
+          <line x1="360" y1="84" x2="360" y2="96" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="138" x2="360" y2="150" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="192" x2="360" y2="204" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="246" x2="360" y2="258" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="300" x2="360" y2="312" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="354" x2="360" y2="366" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="408" x2="360" y2="420" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="462" x2="360" y2="474" stroke="#9c2f16" stroke-width="1.5"/>
+
+          <rect x="60" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="76" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">只涨平均值：整体上移</text>
+          <text x="76" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">曲线形状不变，差距照旧</text>
+          <rect x="372" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="388" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">底部被抬起：曲线变平</text>
+          <text x="388" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">缺口在最低的一成，先被补上</text>
+
+          <rect x="60" y="628" width="600" height="66" rx="8" fill="#f3e4dc" stroke="#9c2f16"/>
+          <text x="360" y="652" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">全文一句话：记性的差距不在老年拉开，</text>
+          <text x="360" y="676" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">而在童年与中年一点点写好。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用一个具体场景破题（十五个词、母女两代），第 2 段把四十年的旧争论摆出来——下降到底是「起点更高」还是「坡度更缓」；第 3 段交代研究方法，关键一步是把出生年份变成自变量；第 4 段给出结果（0.54 词、0.070 词/年、八十岁差四个半词），第 5 段做换算（三分之一、62%–78%），把「小数字」变成「能感知的差距」；第 6 段拆出两个引擎，童年决定起点，中年决定坡度；第 7 段是全篇最反常识的一层——曲线变平，被接住的是最该掉的那一端；第 8 段主动交代三重限度，把结论从「因果」退回「相关」；第 9 段收束为一句可迁移的判断：<b>八十岁的记性，是几十年前写好的预算，而最便宜的干预往往没人道谢</b>。</figcaption>
+      </figure>
+    </section>
+
+
+  <footer>
+    素材来源：Fjell, A. M. et al., 基于五个老龄队列的出生队列记忆差异研究，<i>Nature Medicine</i>（2026-11-17）；事实核对参考 <i>Nature</i> 新闻简报（2026-12-02）｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
