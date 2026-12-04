@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 他们教观众慢看，观众只是站住了</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Gallery &amp; Gaze · 人与社会 / 文化 / 艺术 / 博物馆 / 审美</div>
+  <h1>他们教观众慢看，观众只是站住了</h1>
+  <div class="deck">A three-arm randomised trial at the National Gallery in London finds that visitors taught to look slowly felt no better than those who walked straight in &mdash; and that everyone felt better, which is the more interesting result.</div>
+  <div class="byline"><span><b>来源</b> Scientific Reports（2026-06-23）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-04</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 529 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-04.jpg" alt="写实场景：美术馆展厅内，一位观众独自站在一幅巨大的古典油画前仰头观看，手中握着手机，身后是空旷的展厅与高窗">
+    <figcaption>配图：展厅里，一个人站在一幅画前不动——美术馆花了十年教这件事，一项随机对照试验却暗示，观众本来就会（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>过去十年，欧美博物馆花了大量经费推广「慢看」（slow looking）：既然观众在一幅画前平均只站八秒，那就教他们怎么站得更久、看得更细、心情更好。这套逻辑很顺，只有一个问题——从来没人认真检验过它。</p>
+    <p>2026 年 6 月，《科学报告》刊出了一项在伦敦国家美术馆完成的随机对照试验：337 名观众、三组条件（四分钟「如何慢看」动画／五分半钟呼吸练习／什么都不做直接进展厅）、281 人纳入分析。结果是：<b>三组人的情绪都明显变好了，但组间没有差别</b>。更关键的是，用来证明「视频真的让人看得更慢」的操纵检查也全部失败——所有人事后都说自己看得更慢了，但没有一组是被视频教会的。</p>
+    <p>这篇文章要讲的不只是「一个干预没用」。它真正讲的是一句统计学的老话：<b>没有证据，不等于证据表明没有</b>。作者做了等价检验，也没能证明视频无效；而实验室复现、天花板效应、首次参观者的唯一收益，层层把这个「零结果」拧成了一根有意义的绳子。</p>
+    <p>本期重点熟词僻义：<b>control</b>（对照组，不是控制）、<b>prime</b>（预先启动，不是首要的）、<b>ceiling</b>（上限，不是天花板）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-04.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="10.261">In Room Nine of the National Gallery, a woman of forty stops before a Titian and <b class="kw" data-tip="v. 决心、决意：正式用语，后接 to do，表示「下定决心要做某事」，比 decide 多一层意志。常见义 v. 解决（resolve a dispute 解决争端）、解析（resolve a problem）；n. 决心（a firm resolve）；n. resolution 决议、决心；adj. resolute 坚决的。">resolves</b> to look properly, an intention most visitors abandon after eight seconds.</span> <span class="s" data-t="10.261" data-e="22.972">Before she begins, a researcher hands her an iPad playing a four-minute animation on how to look slowly, and she becomes one of 281 people in a <b class="kw" data-tip="adj. 随机的：统计与试验里的核心词，randomised trial 指「把参与者随机分配到各组的试验」，是判断因果的最高标准。常见义 adj. random 随机的（at random 随机地）；n. randomisation 随机化；v. randomise 随机分组。">randomised</b> <b class="kw" data-tip="n. 试验、审判：医学与社会科学里特指「为检验某干预效果而做的对照研究」，注意与 experiment（实验）区分——trial 一定要有对照。常见义 n. 审判（stand trial 受审）；n. 试用（on trial）；v. 试用（trial a product）。">trial</b> of whether anyone can be taught to see.</span></span></div>
+      <p class="para-tr">在伦敦国家美术馆的九号展厅，一位四十多岁的女士停在一幅提香前面，决心这次要好好看——而大多数观众的这个决心，八秒之后就会放弃。她还没开始，一位研究者递来一台 iPad，上面播着一段四分钟的动画，教人怎样慢下来看。就在这个动作里，她成了 281 名受试者之一，参加一场随机对照试验，检验的问题只有一个：人能不能被教会「看」。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="22.972" data-e="34.632">Museums have spent a decade and a good deal of money on what they call slow looking, on the <b class="kw" data-tip="n. 前提、预设：论证里指「还没被证明、但整个推理都靠它站住的那句话」，on the premise that… 即「以……为前提」。常见义 v. premise 以……为前提（be premised on）；n. premises 房屋与地基（商业用语，复数）；adj. premised 基于……的。">premise</b> that attention is a skill that can be instructed, and that instruction leaves the visitor calmer than the queue did.</span> <span class="s" data-t="34.632" data-e="41.816">It is rarely tested: galleries count <b class="kw" data-tip="n. 到场人数、出席率：场馆运营的核心指标，count attendance 即「统计来了多少人」，只记人头不记感受。常见义 v. attend 参加（attend a lecture）、照料（attend to a patient）；n. attendant 服务员；adj. attendant 伴随的（attendant risks）。">attendance</b> rather than mood, and a <b class="kw" data-tip="adj. 零的、无效的：统计学术语，null result 指「没有发现显著差异的结果」，null hypothesis 即「零假设」。常见义 adj. 无法律效力的（null and void 无效）；n. 零（技术用语）；n. nullify 使无效。">null</b> result is hard to print on a poster.</span></span></div>
+      <p class="para-tr">十年来，博物馆在「慢看」这件事上花了不少钱，前提是：注意力是一种技能，技能可以被教会，而教会之后，观众离开时的心情会比排队时更好。这个前提很少被检验，因为美术馆统计的是来了多少人，而不是他们感觉如何；也因为一个「没效果」的结论，实在很难印在海报上。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="41.816" data-e="56.592">The trial, published in <i>Scientific Reports</i> in June by a team from Vienna and Goldsmiths with the National Gallery, recruited 337 visitors over ten days and analysed 281, aged eighteen to ninety-six.</span> <span class="s" data-t="56.592" data-e="66.566">Each was assigned to one of three conditions: a video teaching <b class="kw" data-tip="adj. 审美的、美学的：哲学与艺术研究里的核心词，aesthetic looking 即「带着审美意图去看」，关注风格、色彩、笔触而非画的是什么。常见义 n. 美学（aesthetics 学科名，恒用复数）；n. 审美观（his aesthetics）；adv. aesthetically 审美上地。">aesthetic</b> looking, a five-minute breathing exercise, or the <b class="kw" data-tip="n. 对照组、控制条件：实验设计术语，the control 指「不接受任何干预、用来做比较基准的那一组」，与 experimental group 相对。常见义 v. 控制（control the temperature）、抑制（control your temper）；n. 控制权（take control of）；adj. controlled 受控的（a controlled experiment）。">control</b>, meaning walking straight in.</span> <span class="s" data-t="66.566" data-e="78.301">All were asked before and after how they felt, on standard scales for positive <b class="kw" data-tip="n. 情感、情绪状态：心理学里的专门名词，positive affect 即「正性情感」，指的是情绪体验本身，不是「影响」。常见义 v. 影响（affect the result）、侵袭（be affected by a disease）；adj. affective 情感的（affective disorder 情感障碍）；adj. affected 做作的、受影响的。">affect</b>, negative affect and state <b class="kw" data-tip="n. 焦虑：一种以紧张、担忧、心跳加快为特征的情绪状态，state anxiety 指「此刻的焦虑水平」，与 trait anxiety（特质焦虑，长期倾向）相对。常见义 adj. anxious 焦虑的（be anxious about）；adv. anxiously 不安地；n. angst 焦虑（德语借词，多用于文艺语境）。">anxiety</b>, each choosing among four works by Titian and Veronese.</span></span></div>
+      <p class="para-tr">这项试验由维也纳大学与伦敦金史密斯学院的研究者联合国家美术馆完成，6 月发表在《科学报告》上：十天里招募 337 名观众，最终纳入分析 281 人，年龄从十八岁到九十六岁。每人被分到三种条件之一——看一段教「审美观看」的视频、做一套五分钟的呼吸练习、或者进入对照组，也就是什么都不看，直接走进展厅。所有人进厅前和出厅后都被问了一次「你现在感觉如何」，用的是正性情感、负性情感与状态焦虑三张标准量表；每人再从提香与委罗内塞的四幅作品中挑一幅来看。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="78.301" data-e="93.263">All three groups improved by a similar amount: positive mood rose and negative mood and anxiety fell, with effects respectable in a trial of a drug, and the difference between conditions was not significant (p = 0.137).</span></span></div>
+      <p class="para-tr">三组的情绪都变好了，而且好得差不多。正性情绪上升，负性情绪与焦虑下降，效应量放在任何一种药物试验里都算拿得出手；而组与组之间的差别，并不显著（p = 0.137）。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="93.263" data-e="97.895">The obvious explanation is that the videos never did what they claimed.</span> <span class="s" data-t="97.895" data-e="112.237">On the checks designed to show that people had been <b class="kw" data-tip="v. 预先启动、预先影响：心理学里的专门用法，指「先给一个刺激，让之后的反应被悄悄改变」，名词 priming 即「启动效应」。常见义 adj. 首要的（the prime suspect 头号嫌疑人）、优质的（prime beef）；n. 全盛期（in one's prime）；v. 使准备好（prime a pump）。">primed</b> to look slowly, to attend to <b class="kw" data-tip="n. 笔触、笔法：艺术评论里的基本词，指画家用笔留下的痕迹与质感，看真迹时最重要的信息之一，看印刷品几乎看不到。常见义 n. brush 刷子、画笔；n. stroke 一笔（a stroke of the brush）；n. texture 质感；adj. painterly 有绘画感的。">brushwork</b> rather than subject, and to notice their heartbeat, the groups came out <b class="kw" data-tip="adj. 无法区分的、难以分辨的：由 in- + distinguish + -able 构成，常与 from 连用（indistinguishable from each other），学术写作里用来描述「统计上分不开」。常见义 v. distinguish 区分（distinguish right from wrong）；adj. distinct 明显的、不同的；n. distinction 区别、卓越。">indistinguishable</b>: everyone reported looking more slowly; no one had been made to.</span></span></div>
+      <p class="para-tr">最直接的解释是：那两段视频根本没做到它们宣称的事。研究者设了几道「操纵检查」，用来证明人真的被引导成了慢看、真的把注意力放在笔触而不是题材上、真的更觉察到自己的心跳——结果三组之间完全分不开。也就是说，所有人都说自己看得更慢了，但没有一个人是被教成这样的。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="112.237" data-e="118.947">Absence of evidence is not evidence of absence, and the authors are unusually careful about the difference.</span> <span class="s" data-t="118.947" data-e="134.38">An <b class="kw" data-tip="n. 等价、等效：统计上指「两种处理的效果差别小到可以认为一样」，equivalence test 即用来证明「没有差别」而非「没有效果」的检验，与常规显著性检验方向相反。常见义 adj. equivalent 相等的（equivalent to）；n. equivalent 对应物；v. equate 等同（equate wealth with happiness）。">equivalence</b> test set at a margin of 0.15 standard deviations failed to fall inside its bounds, so the data can neither confirm that the videos worked nor confirm that they did nothing: the honest summary is a trial too <b class="kw" data-tip="adj. 钝的、不灵敏的：此处指「测量工具太粗，抓不住那么小的效应」，blunt instrument 是常见比喻。常见义 adj. 直率的（a blunt reply）、钝的（a blunt knife）；v. 使变钝、减弱（blunt the impact）；adv. bluntly 直截了当地。">blunt</b> for the effect it hunted.</span></span></div>
+      <p class="para-tr">但「没有证据」不等于「证据表明没有」——作者对这条界线异常谨慎。他们做了一次等价检验，把「等效」的边界设在 0.15 个标准差，结果置信区间没能落进这个边界之内。这意味着数据既不能证明视频有效，也不能证明视频无效：最诚实的总结是，这把尺子太钝了，量不出它想量的那个小效应。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="134.38" data-e="146.289">The same shape appeared in a laboratory <b class="kw" data-tip="n. 重复实验、复现：科学方法的核心环节，指用新样本重做一遍看结果是否再现；动词 replicate 更常用。常见义 v. 复制（replicate a document）、自我复制（cells replicate）；n. replica 复制品；n. replicability 可重复性（近年学术界的危机话题）。">replication</b> with thirty-three <b class="kw" data-tip="n. 参与者、受试者：研究的正式称谓，比 subject 更中性（subject 有「被研究对象」的物化意味），论文里一律用它。常见义 v. participate 参与（participate in）；n. participation 参与率；n. participant observation 参与式观察（人类学方法）。">participants</b>, where the interaction was even flatter (p = 0.606), and a <b class="kw" data-tip="n. 上限、最高值：统计与测量里的比喻，ceiling effect 指「分数已经接近量表顶端，再好的干预也涨不上去」，与 floor effect（地板效应）相对。常见义 n. 天花板（a low ceiling）；n. 价格上限（price ceiling）；adj. ceiled 装天花板的。">ceiling</b> may explain part of it.</span> <span class="s" data-t="146.289" data-e="152.829">These are among Europe's most admired paintings, rated near the top of the scale before anyone entered.</span></span></div>
+      <p class="para-tr">同样的形状也出现在实验室复现里：三十三名受试者，交互作用更平（p = 0.606）。而「天花板」可以解释其中一部分——这四幅画是欧洲最受推崇的作品之一，人还没进展厅，评分就已经接近七分制的顶端，视频几乎没有上浮的空间。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="152.829" data-e="156.684">One crack in that null is worth more than the null itself.</span> <span class="s" data-t="156.684" data-e="171.658">Among the 121 first-time visitors both videos eased negative mood more than walking in unassisted, while returning visitors gained nothing from either, which is what <b class="kw" data-tip="n. 脚手架、教学支架：教育学的核心比喻，指「给新手临时搭起的支撑结构，能力长出来之后就撤掉」，动词 scaffold 即「搭支架」。常见义 n. 建筑脚手架（on the scaffolding）；v. 支撑（scaffold a lesson 给一节课搭支架）；n. scaffolding 也可指蛋白质的支架结构（生物化学）。">scaffolding</b> should look like: help for the unfamiliar, silence for the rest.</span></span></div>
+      <p class="para-tr">这个零结果里唯一的裂缝，比零结果本身更有价值。在 121 名首次参观者当中，两段视频确实比「无人陪同直接进厅」更能缓解负性情绪；而常来的观众，从哪段视频里都没得到什么。这恰好是「教学支架」应有的样子：给不熟悉的人搭手，给熟悉的人安静。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="171.658" data-e="177.803">Read that way, the study is less a <b class="kw" data-tip="n. 裁决、定论：法律里指陪审团的决定，引申为「对某事的最终评判」，deliver a verdict 即「作出裁决」。常见义 n. 意见、判断（my verdict on the film）；n. 定罪（a guilty verdict）；adj. veridical 真实的（心理学术语，少用）。">verdict</b> on guided viewing than a hint about what a gallery is.</span> <span class="s" data-t="177.803" data-e="188.605">The improvement arrived in every condition, including the one with no teaching at all, which suggests the active <b class="kw" data-tip="n. 成分、要素：原指配方里起作用的那个成分，the active ingredient 是药品说明书的固定说法，此处比喻「真正起作用的那一项」。常见义 adj. 活跃的（an active member）、主动的（active voice 主动语态）；n. 活性（the ingredient's activity）；v. 配制（ingredients 配料表）。">ingredient</b> was the room, the hour, and the permission to stand still.</span> <span class="s" data-t="188.605" data-e="195.697">If eight seconds is the natural span of human attention, museums have spent thirty years solving the wrong problem.</span></span></div>
+      <p class="para-tr">这样读下来，这项研究与其说是对「引导观看」的判决，不如说是关于美术馆本来是什么的一条线索。改善出现在每一种条件里，包括完全没有教学的那一组——这提示真正起作用的成分，是那个房间、那一个小时，以及「允许你站着不动」的许可。如果八秒本来就是人类注意力的自然长度，那么过去三十年，博物馆一直在解一道错题。</p>
+
+    </section>
+
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">randomised</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈrændəmaɪzd/ · 美 /ˈrændəmaɪzd/</div>
+          <div class="wc-pos"><b>adj.</b> <b>随机的</b>：指把参与者<b>随机分配</b>到各组，而不是让他们自己选、也不是按到场时间分——这一步是判断「因果」的关键，因为它把已知和未知的干扰因素平均摊到各组。<br>常见义：<b>adj.</b> random 随机的（at random 随机地）；<b>n.</b> randomisation 随机化；<b>v.</b> randomise 随机分组。<br>搭配：a randomised controlled trial（随机对照试验，缩写 RCT）／randomly assigned／random allocation。<br>为什么必须懂它：文章的核心结论之所以可信，全靠这一个词——如果分组不是随机的，后面所有 p 值都没有意义。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>one of 281 people in a <b>randomised</b> trial</div>
+          <div class="wc-tr">281 名受试者之一，参加一场随机对照试验。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">trial</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈtraɪəl/ · 美 /ˈtraɪəl/</div>
+          <div class="wc-pos"><b>n.</b> <b>试验</b>：医学与社会科学里特指「为检验某项干预效果而做的对照研究」，一定含对照组；与 experiment（实验）不同，trial 的对象是人。<br>常见义：<b>n.</b> 审判（stand trial 受审）；<b>n.</b> 考验（a trial of patience）；<b>v.</b> 试用（trial a new drug）。<br>搭配：a randomised controlled trial／clinical trial／field trial／on trial（试用中）。<br>为什么不能译成「实验」：这篇文章的结论全部建立在「trial 有小样本、有对照、有随机」这三点上，译错就丢了论证的分量。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a randomised <b>trial</b> of whether anyone can be taught to see</div>
+          <div class="wc-tr">一场检验「人能不能被教会看」的随机对照试验。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">premise</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈpremɪs/ · 美 /ˈpremɪs/</div>
+          <div class="wc-pos"><b>n.</b> <b>前提、预设</b>：论证里指「本身还没被证明、但整段推理都靠它成立」的那句话，on the premise that… 即「以……为前提」。<br>常见义：<b>v.</b> premise 以……为前提（be premised on）；<b>n.</b> premises 房屋与地基（商业用语，恒用复数，如 business premises）。<br>搭配：on the premise that／a false premise／the basic premise of the argument。<br>为什么第 2 段非用它不可：作者要说的不是「慢看没用」，而是「慢看背后那个从未被检验的前提，这次终于被检验了」——这个词一出现，靶子就立起来了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>on the <b>premise</b> that attention is a skill</div>
+          <div class="wc-tr">前提是：注意力是一种技能。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">aesthetic</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /iːsˈθetɪk/ · 美 /esˈθetɪk/</div>
+          <div class="wc-pos"><b>adj.</b> <b>审美的、美学的</b>：aesthetic looking 指「带着审美意图去看」——关注风格、色彩、构图、笔触，而不是「画里讲了个什么故事」。<br>常见义：<b>n.</b> aesthetics 美学（学科名，恒用复数）；<b>n.</b> 审美观（his aesthetics are conservative）；<b>adv.</b> aesthetically 审美上地（aesthetically pleasing）。<br>搭配：aesthetic experience／aesthetic judgment／aesthetic value。<br>为什么要分清它与「看懂」：全文的干预教的是 aesthetic looking，而对照组的观众做的是 ordinary looking——两种「看」的差别，正是这段视频想制造、却没制造出来的东西。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a video teaching <b>aesthetic</b> looking</div>
+          <div class="wc-tr">一段教「审美观看」的视频。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">affect</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈæfekt/（名词）· /əˈfekt/（动词，重音在后）</div>
+          <div class="wc-pos"><b>n.</b> <b>情感、情绪状态</b>：心理学专门名词，positive affect 即「正性情感」——指的是你此刻的情绪体验本身，可高可低，不是「影响力」。名词重音在前，动词重音在后，这是英语里典型的「重音辨词」。<br>常见义：<b>v.</b> 影响（affect the result）、侵袭（be affected by disease）；<b>adj.</b> affective 情感的（affective disorder）；<b>adj.</b> affected 做作的。<br>搭配：positive／negative affect／flat affect（情感平淡，精神科体征）／affect regulation。<br>为什么这里极易读错：考生看到 affect 本能地当动词「影响」，但 standard scales for positive affect 里它是名词，指一张量表测量的东西——读错词性，整段方法就理解反了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>standard scales for positive <b>affect</b>, negative affect and state anxiety</div>
+          <div class="wc-tr">测量正性情感、负性情感与状态焦虑的标准量表。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">anxiety</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /æŋˈzaɪəti/ · 美 /æŋˈzaɪəti/</div>
+          <div class="wc-pos"><b>n.</b> <b>焦虑</b>：以紧张、担忧、心跳加快、注意力收窄为特征的情绪状态；state anxiety 指「此刻的焦虑水平」，与 trait anxiety（长期的人格倾向）相对。<br>常见义：<b>adj.</b> anxious 焦虑的（be anxious about）、渴望的（be anxious to please）；<b>adv.</b> anxiously 不安地；<b>n.</b> angst 焦虑（德语借词，多用于文艺语境）。<br>搭配：state／trait anxiety／anxiety disorder／ease anxiety（缓解焦虑）。<br>为什么它比「心情」更硬：情绪量表里，焦虑是唯一有生理指标可对照的一项（心跳、皮电），所以作者把它单列，而不是笼统说 mood。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>negative mood and <b>anxiety</b> fell</div>
+          <div class="wc-tr">负性情绪与焦虑都下降了。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">attendance</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əˈtendəns/ · 美 /əˈtendəns/</div>
+          <div class="wc-pos"><b>n.</b> <b>到场人数、出席率</b>：场馆与机构运营的核心指标，count attendance 即「统计来了多少人」——只记人头，不记感受。<br>常见义：<b>v.</b> attend 参加（attend a lecture）、照料（attend to a patient）；<b>n.</b> attendant 服务员；<b>adj.</b> attendant 伴随的（attendant risks）。<br>搭配：attendance figures／in attendance（在场）／poor attendance／take attendance（点名）。<br>为什么第 2 段要用它做对照：全文的批评点就在这一句——美术馆能数清来了多少人，却数不清他们走出去时是更松弛还是更烦躁，于是「慢看有没有用」这个问题长期没有答案。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>galleries count <b>attendance</b> rather than mood</div>
+          <div class="wc-tr">美术馆统计的是到场人数，而不是情绪。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">participant</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /pɑːˈtɪsɪpənt/ · 美 /pɑːrˈtɪsɪpənt/</div>
+          <div class="wc-pos"><b>n.</b> <b>参与者、受试者</b>：论文里的正式称谓，比 subject 更中性——subject 有「被研究的对象」那种物化意味，现代期刊多已改用 participant。<br>常见义：<b>v.</b> participate 参与（participate in）；<b>n.</b> participation 参与（participation rate）；<b>n.</b> participant observation 参与式观察（人类学方法）。<br>搭配：study participants／participant recruitment／informed consent from participants。<br>为什么值得注意用词：从 subject 到 participant 的替换，本身就反映了研究伦理的变化——受试者不是被观察的标本，而是自愿加入的人。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a laboratory replication with thirty-three <b>participants</b></div>
+          <div class="wc-tr">一项三十三名受试者的实验室复现。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">replication</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌreplɪˈkeɪʃn/ · 美 /ˌreplɪˈkeɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>重复实验、复现</b>：科学方法的核心环节——换个样本、换个地方重做一遍，看结果是否再现。心理学近十年因「复现危机」而格外看重它。<br>常见义：<b>v.</b> replicate 复制（replicate a document）、自我复制（cells replicate）；<b>n.</b> replica 复制品；<b>n.</b> replicability 可重复性。<br>搭配：a replication study／fail to replicate／independent replication。<br>为什么第 7 段要提它：实验室那次只有 33 人，样本小到几乎测不出任何东西；但它的方向与现场一致，这就让「零结果」不那么像偶然。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a laboratory <b>replication</b> with thirty-three participants</div>
+          <div class="wc-tr">一项三十三名受试者的实验室复现。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">verdict</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈvɜːdɪkt/ · 美 /ˈvɜːrdɪkt/</div>
+          <div class="wc-pos"><b>n.</b> <b>裁决、定论</b>：法律里指陪审团的决定，引申为「对某件事的最终评判」，deliver a verdict 即「作出裁决」。<br>常见义：<b>n.</b> 意见、评价（my verdict on the film）；<b>n.</b> 定罪（a guilty verdict）。<br>搭配：reach a verdict／a verdict on／return a verdict of not guilty。<br>为什么第 9 段用它：作者要压低这项研究的口气——它不是终审判决，只是一个提示。用 verdict 而不用 conclusion，正是为了让人听出「还不够格下判词」的分寸。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>less a <b>verdict</b> on guided viewing</div>
+          <div class="wc-tr">与其说是对「引导观看」的判决。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ingredient</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪnˈɡriːdiənt/ · 美 /ɪnˈɡriːdiənt/</div>
+          <div class="wc-pos"><b>n.</b> <b>成分、要素</b>：原指配方里的一种原料，the active ingredient 是药品说明书的固定说法「有效成分」，此处借来指「真正起作用的那一项」。<br>常见义：<b>n.</b> 配料（the ingredients of a cake）；<b>n.</b> 因素（the ingredients of success）。<br>搭配：the active ingredient／a key ingredient／the ingredients for success。<br>为什么这里用得很准：三组都变好了，说明起作用的成分不在视频里，而在「房间、一小时、被许可站着不动」这三样里——这正是把药品术语挪用到日常生活的那一下。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the active <b>ingredient</b> was the room, the hour</div>
+          <div class="wc-tr">真正起作用的成分，是那个房间、那一个小时。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">blunt</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /blʌnt/ · 美 /blʌnt/</div>
+          <div class="wc-pos"><b>adj.</b> <b>钝的、不灵敏的</b>：此处比喻「测量工具太粗，抓不住那么小的效应」，blunt instrument 是英文里常见的比喻。注意它形容「工具」时是中性批评，形容「人」时才是「说话不客气」。<br>常见义：<b>adj.</b> 直率的（a blunt reply）；<b>v.</b> 使变钝、减弱（blunt the impact）；<b>adv.</b> bluntly 直截了当地。<br>搭配：a blunt instrument／to be blunt（直说吧）／blunt the edge。<br>为什么第 6 段非它不可：作者要替研究者说一句公道话——不是干预无效，是这把尺子量不出来。一个形容词，把「失败」改判成了「尚不可知」。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a trial too <b>blunt</b> for the effect it hunted</div>
+          <div class="wc-tr">一场对它所追寻的效应来说过于迟钝的试验。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">indistinguishable</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌɪndɪˈstɪŋɡwɪʃəbl/ · 美 /ˌɪndɪˈstɪŋɡwɪʃəbl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>无法区分的</b>：in-（否定）+ distinguish（区分）+ -able（能够），常与 from 连用；学术写作里用来描述「统计上分不开的两组」，比 different 更精确，因为它说的是「看不出差别」而不是「没有差别」。<br>常见义：<b>v.</b> distinguish 区分（distinguish right from wrong）、辨别（distinguish a sound）；<b>adj.</b> distinct 明显的、不同的；<b>n.</b> distinction 区别、卓越。<br>搭配：indistinguishable from each other／virtually indistinguishable／statistically indistinguishable。<br>为什么这里是关键词：操纵检查失败的表现就是「三组 indistinguishable」——这个形容词同时承担了事实陈述与方法学批评。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the groups came out <b>indistinguishable</b></div>
+          <div class="wc-tr">各组之间完全分不开。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">equivalence</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ɪˈkwɪvələns/ · 美 /ɪˈkwɪvələns/</div>
+          <div class="wc-pos"><b>n.</b> <b>等价、等效</b>：统计上指「两种处理的效果差别小到可以认为一样」。equivalence test 与常规显著性检验方向相反——后者想证明「有差别」，它想证明「差别小到可以忽略」，所以需要事先设定一个可接受的边界。<br>常见义：<b>adj.</b> equivalent 相等的（equivalent to）；<b>n.</b> equivalent 对应物；<b>v.</b> equate 把……等同（equate wealth with happiness）。<br>搭配：a test of equivalence／set the equivalence margin／be equivalent in effect。<br>为什么第 6 段必须提它：常规检验不显著，只说明「没找到差别」；要说明「确实没差别」，必须做等价检验。作者做了，而且没通过——这就是全文最讲分寸的一步。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>An <b>equivalence</b> test set at a margin of 0.15 standard deviations</div>
+          <div class="wc-tr">一次把边界设在 0.15 个标准差的等价检验。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">null</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /nʌl/ · 美 /nʌl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>零的、无效的</b>：统计学术语，null result 指「没有发现显著差异的结果」，null hypothesis 即「零假设」（先假定没有效应，再看数据能否推翻它）。<br>常见义：<b>adj.</b> 无法律效力的（null and void 无效）；<b>v.</b> nullify 使无效；<b>n.</b> 零（编程与工程用语）。<br>搭配：a null result／null hypothesis／null and void。<br>为什么它值得单独记：中文里没有对应说法，学生常把 null result 译成「无效结果」，其实它是「没测出差别」——这两件事在科学上差得很远。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>null</b> result is hard to print on a poster</div>
+          <div class="wc-tr">一个「没测出差别」的结论，很难印在海报上。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">scaffolding</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈskæfəldɪŋ/ · 美 /ˈskæfəldɪŋ/</div>
+          <div class="wc-pos"><b>n.</b> <b>脚手架、教学支架</b>：教育学的核心比喻——给新手临时搭起的支撑结构，能力长出来之后就撤掉；引申到博物馆，就是「给第一次来的人一点引导」。<br>常见义：<b>n.</b> 建筑脚手架（on the scaffolding）；<b>v.</b> scaffold 给……搭支架、给一节课搭支架；<b>n.</b> 蛋白质支架结构（生物化学）。<br>搭配：instructional scaffolding／scaffold learning／fade the scaffolding（逐步撤除支架）。<br>为什么第 8 段用它：首次参观者受益、常客不受益，这个分界正是「支架」理论预测的结果——有需要的人才需要扶一把。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>which is what <b>scaffolding</b> should look like</div>
+          <div class="wc-tr">这恰好是「教学支架」应有的样子。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">brushwork</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈbrʌʃwɜːk/ · 美 /ˈbrʌʃwɜːrk/</div>
+          <div class="wc-pos"><b>n.</b> <b>笔触、笔法</b>：画家用笔在画布上留下的痕迹与质感，是判断真迹、判断风格最直接的证据之一——看印刷品几乎看不到，必须站到原作跟前。<br>常见义：<b>n.</b> brush 刷子、画笔；<b>n.</b> stroke 一笔（a stroke of the brush）；<b>n.</b> texture 质感；<b>adj.</b> painterly 有绘画感的。<br>搭配：loose／tight brushwork／the brushwork of Titian／attention to brushwork。<br>为什么它出现在操纵检查里：研究者要证明视频真的让人把注意力从「画的是什么」转向「怎么画的」，而 brushwork 正是这个转向的落点。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>to attend to <b>brushwork</b> rather than subject</div>
+          <div class="wc-tr">把注意力放在笔触而不是题材上。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">control</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /kənˈtrəʊl/ · 美 /kənˈtroʊl/</div>
+          <div class="wc-pos"><b>n.</b> <b>对照组、控制条件</b>：实验设计的专门用法，the control 指「不接受任何干预、用来做比较基准的那一组」，与 experimental group 相对；the control condition 即「对照条件」。<br>常见义：<b>v.</b> 控制（control the temperature）、抑制（control your temper）；<b>n.</b> 控制权（take control of）；<b>adj.</b> controlled 受控的（a controlled experiment）。<br>搭配：the control group／a control condition／randomised controlled trial／serve as a control。<br>为什么这里是僻义：考生看到 control 只想到动词「控制」，但文中 or the control 是名词，指「第三组」——读不出这一层，就不知道三组里有一组什么都没做，也就读不懂「三组都变好」为什么重要。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>or the <b>control</b>, meaning walking straight in</div>
+          <div class="wc-tr">或者进入对照组——也就是直接走进去。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">prime</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /praɪm/ · 美 /praɪm/</div>
+          <div class="wc-pos"><b>v.</b> <b>预先启动、预先影响</b>：心理学专门用法，指「先给一个刺激，让之后的反应被悄悄改变」，名词 priming 即「启动效应」；文中 be primed to look slowly 指「被引导成慢看的模式」。<br>常见义：<b>adj.</b> 首要的（the prime suspect 头号嫌疑人）、优质的（prime beef）；<b>n.</b> 全盛期（in one's prime）；<b>v.</b> 使准备好（prime a pump 给泵灌水引水）。<br>搭配：be primed to do／priming effect／prime the audience。<br>为什么这里是僻义：prime 最常见的身份是形容词「首要的」，但文中它是被动语态的动词——而且正是这个动作失败了：人没有被启动，所以视频没起作用。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>people had been <b>primed</b> to look slowly</div>
+          <div class="wc-tr">人已经被引导成慢看的状态。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ceiling</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈsiːlɪŋ/ · 美 /ˈsiːlɪŋ/</div>
+          <div class="wc-pos"><b>n.</b> <b>上限、最高值</b>：测量与统计里的比喻，ceiling effect 指「分数已经接近量表顶端，再好的干预也涨不上去」，与 floor effect（地板效应）相对；价格上限叫 price ceiling。<br>常见义：<b>n.</b> 天花板（a low ceiling）；<b>adj.</b> ceiled 装了天花板的。<br>搭配：hit a ceiling／a ceiling effect／raise the ceiling／price ceiling。<br>为什么这里是僻义：ceiling 在生活里是「天花板」，在统计里是「量程的顶端」。文中说这四幅名画本来就评分接近满分，所以视频即使有效，也「没有上升空间」——不懂这个词，就看不出这是对零结果的一种辩护。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>and a <b>ceiling</b> may explain part of it</div>
+          <div class="wc-tr">而「上限」可以解释其中一部分。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">resolve</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /rɪˈzɒlv/ · 美 /rɪˈzɑːlv/</div>
+          <div class="wc-pos"><b>v.</b> <b>决心、决意</b>：正式用语，后接 to do，表示「下定决心要做某事」，比 decide 多一层意志力；名词 resolve 则是「决心」本身。<br>常见义：<b>v.</b> 解决（resolve a dispute）、解析（resolve a problem）、分解（resolve into）；<b>n.</b> 决心（a firm resolve）；<b>n.</b> resolution 决议、决心、分辨率。<br>搭配：resolve to do／resolve a conflict／a firm resolve。<br>为什么第 1 段用它而不用 decide：decide 只是「做出选择」，resolve 是「跟自己较劲之后定下来的」，正因为有这层意志，后面「八秒就放弃」的落差才成立。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>resolves</b> to look properly</div>
+          <div class="wc-tr">决心要好好看。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">stop before a painting</span><span class="zh">在一幅画前停下</span></li>
+          <li><span class="en">resolve to look properly</span><span class="zh">决心好好看</span></li>
+          <li><span class="en">abandon an intention after eight seconds</span><span class="zh">八秒后就放弃这个念头</span></li>
+          <li><span class="en">hand sb an iPad</span><span class="zh">递给某人一台 iPad</span></li>
+          <li><span class="en">in that gesture</span><span class="zh">就在这个动作里</span></li>
+          <li><span class="en">be taught to see</span><span class="zh">被教会「看」</span></li>
+          <li><span class="en">spend a decade on sth</span><span class="zh">在某事上花了十年</span></li>
+          <li><span class="en">on the premise that</span><span class="zh">以……为前提</span></li>
+          <li><span class="en">leave the visitor calmer</span><span class="zh">让观众更平静地离开</span></li>
+          <li><span class="en">the premise is rarely tested</span><span class="zh">这个前提很少被检验</span></li>
+          <li><span class="en">count attendance rather than mood</span><span class="zh">数人头而不数情绪</span></li>
+          <li><span class="en">print a null result on a poster</span><span class="zh">把零结果印在海报上</span></li>
+          <li><span class="en">be assigned to one of three conditions</span><span class="zh">被分到三种条件之一</span></li>
+          <li><span class="en">walk straight in</span><span class="zh">直接走进去</span></li>
+          <li><span class="en">on standard scales</span><span class="zh">用标准量表</span></li>
+          <li><span class="en">state anxiety</span><span class="zh">状态焦虑</span></li>
+          <li><span class="en">improve by a similar amount</span><span class="zh">改善得差不多</span></li>
+          <li><span class="en">be respectable in a trial of a drug</span><span class="zh">在药物试验里算拿得出手</span></li>
+          <li><span class="en">the difference was not significant</span><span class="zh">差异不显著</span></li>
+          <li><span class="en">never do what they claimed</span><span class="zh">没做到它们宣称的事</span></li>
+          <li><span class="en">be primed to look slowly</span><span class="zh">被引导成慢看</span></li>
+          <li><span class="en">attend to brushwork rather than subject</span><span class="zh">关注笔触而非题材</span></li>
+          <li><span class="en">come out indistinguishable</span><span class="zh">结果分不出差别</span></li>
+          <li><span class="en">no one had been made to</span><span class="zh">没有一个人是被教成的</span></li>
+          <li><span class="en">absence of evidence is not evidence of absence</span><span class="zh">没有证据不等于证据表明没有</span></li>
+          <li><span class="en">be unusually careful about the difference</span><span class="zh">对这条界线格外谨慎</span></li>
+          <li><span class="en">set the margin at 0.15 standard deviations</span><span class="zh">把边界设在 0.15 个标准差</span></li>
+          <li><span class="en">fall inside its bounds</span><span class="zh">落在边界之内</span></li>
+          <li><span class="en">neither confirm that … nor confirm that …</span><span class="zh">既不能证明……也不能证明……</span></li>
+          <li><span class="en">a trial too blunt for the effect</span><span class="zh">对所要测的效应来说太钝的试验</span></li>
+          <li><span class="en">the same shape appeared</span><span class="zh">同样的形状也出现了</span></li>
+          <li><span class="en">the interaction was even flatter</span><span class="zh">交互作用更平</span></li>
+          <li><span class="en">explain part of it</span><span class="zh">解释其中一部分</span></li>
+          <li><span class="en">be rated near the top of a scale</span><span class="zh">评分接近量表顶端</span></li>
+          <li><span class="en">have little room to add</span><span class="zh">几乎没有上浮空间</span></li>
+          <li><span class="en">one crack in that null</span><span class="zh">那个零结果里的一道裂缝</span></li>
+          <li><span class="en">ease negative mood</span><span class="zh">缓解负性情绪</span></li>
+          <li><span class="en">walk in unassisted</span><span class="zh">无人陪同走进去</span></li>
+          <li><span class="en">help for the unfamiliar, silence for the rest</span><span class="zh">给不熟悉的人搭手，给其余的人安静</span></li>
+          <li><span class="en">a verdict on guided viewing</span><span class="zh">对「引导观看」的判决</span></li>
+          <li><span class="en">a hint about what a gallery already is</span><span class="zh">关于美术馆本来是什么的线索</span></li>
+          <li><span class="en">the active ingredient</span><span class="zh">有效成分</span></li>
+          <li><span class="en">the permission to stand still</span><span class="zh">被许可站着不动</span></li>
+          <li><span class="en">solve the wrong problem</span><span class="zh">解错题</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——九号展厅，她决心好好看；一台 iPad 把她变成 281 人之一。</li>
+          <li>第 2 段：前提——「注意力是技能、技能可教、教完心情更好」，从未被检验。</li>
+          <li>第 3 段：设计——337 人招募、281 人分析、三组条件、进厅前后各一次量表。</li>
+          <li>第 4 段：结果——三组都变好且幅度相当，组间差异不显著（p = 0.137）。</li>
+          <li>第 5 段：机制失败——操纵检查全废：都说自己慢了，没人是被教慢的。</li>
+          <li>第 6 段：统计学分寸——等价检验没过，既不能说有效，也不能说无效。</li>
+          <li>第 7 段：复现与天花板——33 人实验室更平；名画评分本就接近顶端。</li>
+          <li>第 8 段：唯一裂缝——121 名首次参观者受益，常客没有；这正是「支架」。</li>
+          <li>第 9 段：落点——有效的成分是房间、一小时与「许可」；八秒不是缺陷。</li>
+        </ol>
+      </div>
+    </aside>
+
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Museums have spent a decade and a good deal of money on what they call slow looking, on the premise that attention is a skill that can be instructed, and that instruction leaves the visitor calmer than the queue did.</div>
+        <div class="row"><b>主干：</b>Museums have spent a decade and a good deal of money on what they call slow looking（博物馆在「慢看」上花了十年与大量经费）——主句到 slow looking 就可以断，后面全部是状语与同位说明。</div>
+        <div class="row"><b>难点：</b>① <b>what they call slow looking</b> 是介词 on 的宾语从句，what 在从句里作 call 的宾语，等于 the thing that they call slow looking，不能译成「什么他们叫慢看」；② 两个 <b>on ...</b> 并列：第一个 on 接宾语从句（花在什么上），第二个 on 接 the premise（以什么为前提），同一个介词两种用法，读的时候要分开；③ <b>the premise that ...</b> 是同位语从句，that 不作成分、不能换成 which，后面跟的是一个由三个 that 串起来的并列结构；④ 三个 that 从句的层级要看清：第一个 that 从句里还套着 <b>that can be instructed</b>（定语从句，修饰 skill），第二个 that 从句（that instruction leaves ...）与第一个并列，共用 premise；⑤ <b>leaves the visitor calmer</b> 是 leave + 宾语 + 形容词的复合宾语结构，「使观众处于更平静的状态」，不是「离开观众」；⑥ 句末 <b>than the queue did</b> 是比较从句，did 替代前面的 left the visitor，比较的对象是「排队时的心情」；⑦ 全句 44 词，一个宾语从句、一个同位语从句、两个并列 that 从句、一个定语从句、一个比较从句——密度全在介词之后，先抓主句再回头拆。</div>
+        <div class="row tr"><b>译文：</b>十年来，博物馆在「慢看」这件事上花了不少钱，前提是：注意力是一种技能，技能可以被教会，而教会之后，观众离开时的心情会比排队时更好。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The trial, published in Scientific Reports in June by a team from Vienna and Goldsmiths with the National Gallery, recruited 337 visitors over ten days and analysed 281, aged eighteen to ninety-six.</div>
+        <div class="row"><b>主干：</b>The trial recruited 337 visitors ... and analysed 281（这项试验招募了 337 名观众，并分析了 281 人）——主语与两个谓语之间被一个长插入语隔开，这是学术写作最常见的「主谓分离」。</div>
+        <div class="row"><b>难点：</b>① <b>published in ... by a team ...</b> 是过去分词短语作后置定语，插在主语与谓语之间，等于 which was published；读的时候要先用眼睛跳过它，找到 recruited；② <b>with the National Gallery</b> 的 with 是「与……合作」，不是「带着」，也不修饰 Goldsmiths 一家，而是修饰整个团队；③ <b>over ten days</b> 的 over 表示「在……期间」，不是「超过」；④ <b>analysed 281, aged eighteen to ninety-six</b> 中 aged 是过去分词短语作后置定语，修饰 281（人），不是修饰试验；⑤ 全句只有 33 词，却塞进了出处、时间、合作方、样本量与年龄跨度五项信息——这正是「极难」档说明文的典型句法：信息密度靠插入语堆出来，主干反而极短。</div>
+        <div class="row tr"><b>译文：</b>这项试验由维也纳大学与伦敦金史密斯学院的研究者联合国家美术馆完成，6 月发表在《科学报告》上：十天里招募 337 名观众，最终纳入分析 281 人，年龄从十八岁到九十六岁。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">An equivalence test set at a margin of 0.15 standard deviations failed to fall inside its bounds, so the data can neither confirm that the videos worked nor confirm that they did nothing: the honest summary is a trial too blunt for the effect it hunted.</div>
+        <div class="row"><b>主干：</b>An equivalence test failed to fall inside its bounds, so the data can neither confirm ... nor confirm ...（等价检验没能落进边界，所以数据既不能证明……也不能证明……）——前半句是事实，so 引出推论，冒号后是作者的定性。</div>
+        <div class="row"><b>难点：</b>① <b>set at a margin of ...</b> 是过去分词短语作后置定语，修饰 test，等于 which was set at；② <b>failed to fall inside its bounds</b> 中 fail to do 是「未能做到」，不是「失败于」；bounds 指统计上的「边界区间」，与 border 无关；③ <b>neither ... nor ...</b> 连接两个并列的 confirm 从句，注意 nor 后面的语序不倒装（nor confirm that they did nothing），这是正式书面语的用法；④ <b>they did nothing</b> 里的 they 指 videos，did nothing 是「毫无作用」，与前面的 worked 构成正反两极；⑤ 冒号后的 <b>a trial too blunt for the effect it hunted</b> 是名词短语作表语，省略了 which was，too ... for ... 是「对……来说太……」；⑥ <b>it hunted</b> 是省略关系代词的限制性定语从句，hunt for an effect 是实验术语「寻找效应」；⑦ 全句 46 词，一插入语、一并列否定、一省略结构、一定语从句，是全篇分寸感的语法落点。</div>
+        <div class="row tr"><b>译文：</b>一次把「等效」边界设在 0.15 个标准差的检验，没能让区间落进边界之内。于是数据既不能证明视频有效，也不能证明视频无效：最诚实的总结是，这把尺子对它所追寻的那个效应来说太钝了。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Among the 121 first-time visitors both videos eased negative mood more than walking in unassisted, while returning visitors gained nothing from either, which is what scaffolding should look like: help for the unfamiliar, silence for the rest.</div>
+        <div class="row"><b>主干：</b>both videos eased negative mood more than walking in unassisted, while returning visitors gained nothing（两段视频比无人陪同更能缓解负性情绪，而常客什么也没得到）——while 把两类观众一刀切开，which 从句再对整个对比作解释。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>Among the 121 first-time visitors</b> 是范围状语前置，主语 both videos 被推到后面，读的时候不要把它当主语；② <b>more than walking in unassisted</b> 是比较结构，比较的两端是「看视频后进厅」与「无人陪同进厅」，unassisted 是过去分词形容词；③ <b>while</b> 在这里是「而」的对比连词，不是「当……时」，它承担全句的转折；④ <b>gained nothing from either</b> 中 either 指「两段视频中的任何一个」，用于否定句，不能用 both；⑤ <b>which</b> 指代前面整句对比，非限制性定语从句，只能译成「这恰好是……」；⑥ 冒号后的 <b>help for the unfamiliar, silence for the rest</b> 是两个名词短语并列，省略了动词，是英文里极常见的「用名词短语收尾」的写法；⑦ 全句 39 词，一前置状语、一比较、一对比连词、一非限制从句，最后用八个词收束——密度与节奏都在这一句里。</div>
+        <div class="row tr"><b>译文：</b>在 121 名首次参观者当中，两段视频确实比「无人陪同直接进厅」更能缓解负性情绪；而常来的观众，从哪一段里都没得到什么。这恰好是「教学支架」应有的样子：给不熟悉的人搭手，给其余的人安静。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The improvement arrived in every condition, including the one with no teaching at all, which suggests the active ingredient was the room, the hour, and the permission to stand still.</div>
+        <div class="row"><b>主干：</b>The improvement arrived in every condition ..., which suggests the active ingredient was ...（改善出现在每一种条件里，这提示有效成分是……）——主句极短，其余全是补充与推论。</div>
+        <div class="row"><b>难点：</b>① <b>arrived</b> 用在这里是拟人化的「到来」，比 appeared 更有「不请自来」的意味，正好对应「没人教也变好了」；② <b>including the one with no teaching at all</b> 是介词短语作补充说明，the one 回指 condition，with no teaching at all 是后置定语；③ <b>which</b> 指代前面整件事（改善出现在所有条件里），不是指某一个条件——这是非限制性定语从句最容易被读窄的地方；④ <b>the active ingredient</b> 是药品术语挪用，后面跟三个并列名词：the room、the hour、the permission，注意第三个带 to do 不定式作定语；⑤ <b>the permission to stand still</b> 是全文的重心短语——「被许可站着不动」，把「注意力」问题改写成了「许可」问题；⑥ 全句 36 词，一补充说明、一非限制从句、一三词并列，句子本身就在示范「把结论留在最后」。</div>
+        <div class="row tr"><b>译文：</b>改善出现在每一种条件里，包括完全没有教学的那一组——这提示真正起作用的成分，是那个房间、那一个小时，以及「允许你站着不动」的许可。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个很小的动作开始：一个人在一幅画前站住。</b>伦敦国家美术馆九号展厅，一位四十多岁的女士停在提香前面，决心这次要好好看。作者紧接着给出一个冷水般的数字——大多数观众的这个决心，八秒之后就会放弃。就在她还没开始的时候，研究者递来一台 iPad，播放四分钟的「如何慢看」动画；她由此成为 281 名受试者之一，参加一场检验「人能不能被教会看」的随机对照试验。开篇两句就把全文的张力摆好了：一边是美术馆十年的努力，一边是八秒钟的人性。</p>
+      <p class="zh-sum"><b>第二段交代这项努力背后的前提，也是全文的靶子。</b>十年来，博物馆在「慢看」上投入了大量经费，逻辑非常顺：注意力是一种技能，技能可以被教会，教会之后观众离开时的心情会更好。作者只用一句话就点出问题所在——这个前提很少被检验。原因有两个，都很现实：美术馆统计的是来了多少人，而不是他们感觉如何；而一个「没效果」的结论，实在很难印在海报上。这两句看似闲笔，其实已经预告了后文的两个主题：测量的盲区，与发表的压力。</p>
+      <p class="zh-sum"><b>第三段是方法，信息密度极高。</b>试验由维也纳大学与伦敦金史密斯学院的研究者联合国家美术馆完成，2026 年 6 月发表在《科学报告》上。十天里招募 337 名观众，最终纳入分析 281 人，年龄跨度从十八岁到九十六岁。设计是标准的三臂：一组看教「审美观看」的视频，一组做五分钟呼吸练习，一组是对照组——什么都不做，直接走进展厅。所有人进厅前后各填一次量表，测量正性情感、负性情感与状态焦虑，并各自从提香与委罗内塞的四幅作品中挑一幅来看。</p>
+      <p class="zh-sum"><b>第四段是结果，也是全文的第一个反转。</b>三组人的情绪都变好了，而且好得差不多：正性情绪上升，负性情绪与焦虑下降，效应量放在任何一种药物试验里都算拿得出手。但组与组之间的差别并不显著（p = 0.137）。这意味着，那段精心制作的四分钟动画，与「什么都不做」相比，没有带来可以测出的额外收益。美术馆最想证明的那件事，数据没有替它证明。</p>
+      <p class="zh-sum"><b>第五段解释为什么，答案比「无效」更让人难堪。</b>最直接的解释是：视频根本没做到它们宣称的事。研究者设了几道「操纵检查」，用来证实人真的被引导成了慢看、真的把注意力放在笔触而不是题材上、真的更觉察到自己的心跳。结果三组之间完全分不开。也就是说，所有人都说自己看得更慢了，但没有一个人是被教成这样的。这提示的是一种更根本的失败——不是教得不好，而是「教」这个动作本身没有被接收到。</p>
+      <p class="zh-sum"><b>第六段是全篇最讲分寸的一段，也是最容易被略过的一段。</b>作者写下那句统计学的老话：没有证据，不等于证据表明没有。为了区分这两件事，研究者做了等价检验，把「等效」的边界设在 0.15 个标准差，结果置信区间没能落进边界之内。于是数据既不能证明视频有效，也不能证明视频无效。作者给出的定性非常克制：这把尺子太钝了，量不出它想量的那个小效应。整段没有一个情绪词，却是全文方法论的骨架——它把「失败」改判成了「尚不可知」。</p>
+      <p class="zh-sum"><b>第七段补两块证据，一块支持、一块解释。</b>支持的是实验室复现：三十三名受试者，在模拟展厅里看高清复制品，交互作用更平（p = 0.606），方向与现场一致。解释的是「天花板」：这四幅画是欧洲最受推崇的作品，人还没进展厅，评分就已经接近七分制的顶端，视频几乎没有上浮的空间。这个辩护很重要——它提醒读者，零结果有时不是因为干预没用，而是因为量表已经装不下改善。</p>
+      <p class="zh-sum"><b>第八段给出唯一的裂缝，也是全文最有教学价值的一处。</b>在 121 名首次参观者当中，两段视频确实比「无人陪同直接进厅」更能缓解负性情绪；而常来的观众，从哪一段里都没得到什么。这个分界恰好符合教育学里的「支架」理论：给新手临时搭起的支撑，等能力长出来就该撤掉。也就是说，视频不是没用，而是只对需要它的人有用——平均来看，效果被稀释成了零。</p>
+      <p class="zh-sum"><b>第九段收束，把整篇文章的重心从「干预」移到「场所」。</b>这样读下来，这项研究与其说是对「引导观看」的判决，不如说是关于美术馆本来是什么的一条线索：改善出现在每一种条件里，包括完全没有教学的那一组，说明真正起作用的成分是那个房间、那一个小时，以及「允许你站着不动」的许可。最后一句是全文的判断句：如果八秒本来就是人类注意力的自然长度，那么过去三十年，博物馆一直在解一道错题。<b>换句话说，观众缺的从来不是方法，而是一个允许他们停下来的地方——而这件事，美术馆早就有了，只是它一直不好意思承认。</b></p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. A three-arm randomised trial at the National Gallery found that visitors who were taught to look slowly improved no more than those who simply walked in, and that the checks meant to prove the teaching had worked also failed; yet because every group improved and an equivalence test was inconclusive, the author reads the null not as proof that guidance is useless but as a hint that the gallery itself &mdash; the room, the hour and the permission to stand still &mdash; was doing the work.<br>B. The trial proves that guided viewing videos are useless, and that museums should stop spending money on visitor education and put the savings into acquiring more paintings.<br>C. Because the three groups differed significantly (p = 0.137), the study shows that breathing exercises are more effective than aesthetic instruction for improving mood in art galleries.<br>D. The study shows that visitors cannot be taught to look at art, since attention span is fixed at eight seconds by human biology and cannot be changed by any intervention.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：八秒与四分钟（第 1 段）→ 前提：注意力可教、教完心情更好（第 2 段）→ 设计：281 人、三臂、前后量表（第 3 段）→ 结果：三组都变好、组间不显著（第 4 段）→ 机制：操纵检查全废（第 5 段）→ 分寸：等价检验没过，既不能证明有效也不能证明无效（第 6 段）→ 复现与天花板（第 7 段）→ 裂缝：首次参观者受益（第 8 段）→ 落点：有效成分是房间、一小时与许可（第 9 段）」。A 同时保住了「零结果」「机制失败」「统计上的不可判定」与「作者的重新解释」四层。B 把「不能证明有效」读成了「证明无效」，正是第 6 段专门反驳的；C 把 p = 0.137 说成「显著差异」，方向完全反了；D 把「八秒」当成生物学的定论，而原文只是用它作参照，并在结尾提出质疑。</div>
+
+      <div class="q"><b>2. Why does the author call the finding about first-time visitors 'one crack in that null'?<br>A. Because the first-time visitors were the only group whose data were complete enough to be analysed, so their results are the only reliable part of the study.<br>B. Because among those 121 visitors the videos did ease negative mood more than walking in unassisted, while returning visitors gained nothing &mdash; a pattern that fits the logic of scaffolding, where support helps only those who have not yet learned to navigate on their own, and which therefore shows that the intervention was not simply inert but was being averaged into invisibility.<br>C. Because the videos were designed specifically for people who had never visited a gallery, and the authors admit that the returning visitors were never meant to be included in the experiment at all.<br>D. Because first-time visitors reported the largest improvements in positive mood, which proves that guided viewing works for everyone once the sample is large enough.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>第 8 段先说「这个零结果里唯一的裂缝，比零结果本身更有价值」，随后给出数据：121 名首次参观者中，两段视频比无人陪同更能缓解负性情绪；常客则毫无获益。B 把「谁受益」与「为什么受益」接了起来，并用 scaffolding 的理论解释了分界，同时点出方法学含义——平均值把异质效应抹平了。A 与原文不符：281 人的数据都纳入了分析，并非只有首次参观者可靠。C 是无中生有：文中没有说视频专为首次参观者设计，也没说常客被排除。D 读反了：原文说的是负性情绪下降，且明确提醒这是探索性结果、需谨慎解读，并没有「证明对所有人都有效」。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>文章说，三组人的情绪都变好了，而组间没有差别；作者由此提出，真正起作用的可能是「房间、一小时，以及被许可站着不动」。请你用 120 字以内回答两件事：① 如果一项干预的「对照组」也变好了，这对研究者意味着什么？请从「安慰剂」「场景效应」与「测量灵敏度」三个角度各说一句。② 假设你要向一家美术馆建议明年的预算，你会把钱投在「制作更好的导览视频」还是「让展厅更安静、留出更多长椅、允许观众只看看一件作品」？请给出理由，并指出你的方案可能被怎样反驳。提示：注意区分「平均效应为零」与「对每个人效应为零」，第 8 段的首次参观者就是后者不成立的反例。</div>
+      <div class="q"><b>仿写：</b>本文第 6 段只用一句就把「没测出差别」与「确实没差别」分开，骨架是「事实—推论—定性」：<i>An ______ test set at a margin of ______ failed to ______, so the data can neither ______ nor ______: the honest summary is a ______ too ______ for the ______ it ______.</i> 写的时候注意三件事：① 前半句必须给出<b>具体的边界数值</b>（0.15 个标准差），否则读者无法判断这个检验有多严；② <b>neither ... nor ...</b> 要连接两个<b>方向相反</b>的结论，这是全句张力的来源，不能只否一头；③ 冒号后的定性要用名词短语收尾，并且用一个形容词（blunt）承担全部批评——不要写成 because 从句，那会把克制的语气说破。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 9 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 9 段）</text>
+
+          <rect x="60" y="42" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="68" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：她决心好好看，八秒就够放弃；一台 iPad 把她变成受试者</text>
+          <rect x="60" y="96" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="122" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">② 前提：注意力是技能、技能可教、教完心情更好——从未被检验</text>
+          <rect x="60" y="150" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="176" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">③ 设计：337 人招募 / 281 人分析 / 三组条件 / 前后各一次量表</text>
+          <rect x="60" y="204" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="230" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">④ 结果：三组都变好且幅度相当，组间不显著（p = 0.137）</text>
+          <rect x="60" y="258" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="284" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑤ 机制：操纵检查全废——都说自己慢了，没人是被教慢的</text>
+          <rect x="60" y="312" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="338" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑥ 分寸：等价检验未过 ±0.15——既不能说有效，也不能说无效</text>
+          <rect x="60" y="366" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="392" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">⑦ 复现与天花板：33 人实验室更平；名画评分本就接近顶端</text>
+          <rect x="60" y="420" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a"/>
+          <text x="360" y="446" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#2f5d3a">⑧ 裂缝：121 名首次参观者受益，常客无感——这正是「支架」</text>
+          <rect x="60" y="474" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑨ 落点：有效成分是房间、一小时与「许可」，不是方法</text>
+
+          <line x1="360" y1="84" x2="360" y2="96" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="138" x2="360" y2="150" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="192" x2="360" y2="204" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="246" x2="360" y2="258" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="300" x2="360" y2="312" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="354" x2="360" y2="366" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="408" x2="360" y2="420" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="462" x2="360" y2="474" stroke="#9c2f16" stroke-width="1.5"/>
+
+          <rect x="60" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="76" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">没有证据（no evidence of effect）</text>
+          <text x="76" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">只能说「没测出来」，尺度太钝</text>
+          <rect x="372" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="388" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">证据表明没有（evidence of no effect）</text>
+          <text x="388" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">要靠等价检验落进边界才敢说</text>
+
+          <rect x="60" y="628" width="600" height="66" rx="8" fill="#f3e4dc" stroke="#9c2f16"/>
+          <text x="360" y="652" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">全文一句话：观众缺的不是方法，</text>
+          <text x="360" y="676" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">而是一个允许他们停下来的地方。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用一个具体场景破题（八秒的决心与四分钟的课），第 2 段把「慢看」背后的三段前提摆上台面，并指出它从未被检验；第 3 段交代三臂设计（281 人、前后量表、四种条件之一）；第 4 段给出第一个反转——三组都变好、组间无差别；第 5 段拆机制，操纵检查全废，说明「教的动作没被接收到」；第 6 段是全篇的方法论骨架，用等价检验把「没测出差别」与「确实没差别」分开；第 7 段补两块证据（实验室复现、天花板效应）；第 8 段指出唯一的裂缝——首次参观者受益，符合「支架」理论；第 9 段收束为一句可迁移的判断：<b>有效成分不是方法，而是房间、一小时与被许可站着不动</b>。</figcaption>
+      </figure>
+
+      <p class="muted" style="margin-top:26px;font-size:13px">本文据 Scientific Reports（2026-06-23，第 16 卷，文章号 28690）《Evaluating guided viewing strategies to enhance well-being effects of art viewing: a three-arm randomised controlled trial》编写，作者团队来自维也纳大学与伦敦金史密斯学院，合作方为伦敦国家美术馆；为教学需要对原文作了改写与压缩，数据与结论均据该文。</p>
+
+    </section>
+
+
+  <footer>
+    素材来源：Trupp, M. D., Yin, S., Landau, R., Lewis, K. T., Igdalova, A., K&uuml;hnapfel, C., Bignardi, G., Chiles, L., Fingerhut, J., Chamberlain, R. &amp; Pelowski, M., "Evaluating guided viewing strategies to enhance well-being effects of art viewing: a three-arm randomised controlled trial", <i>Scientific Reports</i> 16: 28690（2026-06-23，DOI 10.1038/s41598-026-56034-2），维也纳大学 / 伦敦金史密斯学院 / 伦敦国家美术馆｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+
+<script>
+(function(){
+  // 1) 生词点按：移动端用 tap 展开提示
+  document.querySelectorAll('.kw').forEach(function(el){
+    el.addEventListener('click', function(e){ e.stopPropagation(); el.classList.toggle('open'); });
+  });
+  document.addEventListener('click', function(){
+    document.querySelectorAll('.kw.open').forEach(function(el){ el.classList.remove('open'); });
+  });
+
+  // 2) 播放同步高亮：句子已用 <span class="s" data-t data-e> 包好
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
