@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 多出来的五分，三周后还了四分</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Scaffold &amp; Crutch · 人与社会 / 教育 / 学习方式 / 人工智能 / 职业教育</div>
+  <h1>多出来的五分，三周后还了四分</h1>
+  <div class="deck">A class-randomised 2 &times; 2 experiment in eight vocational classes finds that practising with a language-model assistant raised scores by 5.1 points, and that three weeks after the tool was switched off the same students scored 4.1 points lower &mdash; an estimate, the authors concede, that their design could not confirm.</div>
+  <div class="byline"><span><b>来源</b> Computers（2026-11-13）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-05</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 528 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-05.jpg" alt="写实场景：职业院校计算机机房里，学生对着屏幕上的表格与公式，教室后排亮着一排显示器">
+    <figcaption>配图：机房里的一节数据分析课——同一间教室、同一份表格，八周之后，有人多答对五道题，也有人少答对四道（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>「AI 助教有没有用」这个问题，几乎所有人都已经回答过了。答案通常是：有用，成绩涨了十几个点。但这句话里藏着一个很少被问到的后半句——<b>工具拿走之后，学到的还在不在</b>？</p>
+    <p>2026 年 11 月，MDPI 的《Computers》刊出一项在重庆一所高职院校完成的研究：272 名学生、八个完整班级、班级随机化的 2×2 析因设计。两个因子交叉——练习期用的是「课程定制的大模型助手」还是「资源匹配的答疑台」；即时后测时「助手在场」还是「助手关闭」。三周洗脱期之后，全体在没有助手的情况下重考一次平行卷。</p>
+    <p>结果是两句话，而且指向相反：即时成绩上，练习期用过助手的人<b>多拿 5.1 分</b>；三周后无助手重考，同一批人<b>少拿 4.1 分</b>。但作者自己立刻踩了刹车——那 4.1 分只在线性模型里成立，随机化推断与 wild bootstrap 都没能确认它；而 +7.0 那一半通过了全部设计敏感检验。<b>一半是发现，一半是悬念。</b></p>
+    <p>这篇文章的真正价值不在结论，在方法：它示范了怎样把一个「看起来已经证明」的效应，拆回它实际能支撑的分量。本期重点熟词僻义：<b>cell</b>（析因设计的格子，不是细胞）、<b>cap</b>（设上限，不是帽子）、<b>buffer</b>（缓冲、抵挡，不是缓冲区）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-05.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="10.195">In a data-analysis course in Chongqing, twenty-eight students work through a spreadsheet, and when a <b class="kw" data-tip="n. 公式：表格与编程里的固定用法，指单元格里那条以等号开头、按规则自动算出结果的式子。常见义 n. 配方（the formula for a cake）、方案（a political formula）；v. formulate 制定、表述；adj. formulaic 公式化的、套话式的。搭配：enter a formula／copy a formula down／a formula returns an error。">formula</b> returns the wrong total, most ask the assistant next door.</span> <span class="s" data-t="10.195" data-e="20.669"><b class="kw" data-tip="v. 给……设上限：此处指「每周最多二十次提问」，是被设计进去的限制，不是技术缺陷。常见义 n. 帽子（a wool cap）、盖子（the cap of a bottle）；n. 上限（a cap on spending、price cap）；v. 覆盖（be capped with snow）。搭配：be capped at／cap the number of／lift the cap。">Capped</b> at twenty prompts a week, it answers in Chinese, quoting the course's worksheets; none know their class was assigned, whole, to one <b class="kw" data-tip="n. 格子：析因实验的专门用法，2×2 设计里的每一个「格」就是一种条件组合，不是生物学的细胞。常见义 n. 细胞（a blood cell）、电池（a solar cell）、牢房（a prison cell）；adj. cellular 细胞的、蜂窝的。搭配：a cell of the design／each cell contains／fill every cell。">cell</b> of a two-by-two table.</span></span></div>
+      <p class="para-tr">在重庆一所高职院校的必修数据分析课上，二十八名学生正对着一张配送记录的表格算数；当一个公式算出的合计不对，多数人会做这学期教他们做的事——把这道题打给隔壁机房里跑着的一台助手。这台助手每周最多回答二十次提问，用中文回答，引用课程自己的练习纸，而且从不直接给出结果。学生们并不知道，他们整个班已经被分进了二乘二表格里的某一格。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="20.669" data-e="28.5">Schools bought such assistants on a reasonable bet: reviews and trials agree that <b class="kw" data-tip="n. 成绩、学业成就：教育研究里的标准术语，achievement test 即「成绩测验」，与 ability（能力）、aptitude（性向）区分——它测的是学到了多少，不是能学多少。常见义 n. 成就（a sense of achievement）；v. achieve 达到、实现（achieve a goal）；adj. achievable 可实现的。搭配：academic achievement／raise achievement／achievement gap。">achievement</b> rises while the tool is at hand.</span> <span class="s" data-t="28.5" data-e="36.092">What almost no trial has measured is the state a student is left in three weeks later, with the tool off and the exam not.</span></span></div>
+      <p class="para-tr">学校买这类助手，靠的是一个相当合理的赌注：智能辅导系统的综述与大模型家教的随机试验结论一致——只要工具在手边，成绩就会上去，而且在工具被专门适配过的那类题型上涨得最多。几乎没有人测过的是：三周之后，工具关掉了、考试没有，学生被留在什么状态里。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="36.092" data-e="46.066">The study, published in <i>Computers</i> in November by Shunping Li, assigned eight <b class="kw" data-tip="adj. 完整的、未拆开的：研究方法里的关键形容词，intact class 指「原本就存在的整个班」，不拆散、不打乱——因为同班同学会共享助手的答案，按个人随机反而会污染对照。常见义 adj. 完好无损的（the vase was intact）；n. intactness 完整性；反义 adj. broken、damaged。搭配：intact classes／remain intact／keep the group intact。">intact</b> classes rather than single students, since classmates share its answers.</span> <span class="s" data-t="46.066" data-e="57.748">Two factors crossed: practice support, either the course-tuned assistant or resource-matched <b class="kw" data-tip="adj. 常规的、传统的：此处与「AI 助手」相对，指不加技术的既有做法，不含贬义，只表示「不是新的那一种」。常见义 adj. 因循的、保守的（conventional wisdom 流行看法）；n. convention 惯例、大会；adj. unconventional 非传统的。搭配：conventional teaching／conventional wisdom／conventional support。">conventional</b> help, and test availability, either the assistant present at the post-test or absent.</span> <span class="s" data-t="57.748" data-e="69.645">After a baseline week and six sessions everyone sat the post-test; the assistant then went dark for a three-week <b class="kw" data-tip="n. 洗脱期、停药期：临床试验术语，指「撤掉干预、让效应消退」的那段时间，目的是看效果能撑多久。常见义 n. 冲洗（wash out the stains）、冲刷造成的缺口（a washout on the road）；v. wash out 洗掉、因雨取消（比赛）。搭配：a three-week washout／washout period／after washout。">washout</b>, and 236 of 272 returned in week six.</span></span></div>
+      <p class="para-tr">这项研究由重庆财经职业学院李顺平完成，11 月发表在《Computers》上。他把八个<b>完整班级</b>而不是单个学生随机分配——因为同班同学会共享同一台助手的答案，按个人随机反而会污染对照。两个因子交叉：一是练习期的支持方式，要么是课程定制的大模型助手，要么是资源匹配的答疑台人工答疑；二是测试期助手是否在场，即时后测时可以打开，也可以关闭。四格分别容纳 73、64、72、63 人。经过一周基线与六次训练课，全体在第三周末参加即时后测；随后助手对所有人关闭，形成三周的洗脱期；第六周，最初 272 人中有 236 人回来考平行卷。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="69.645" data-e="80.039">With the assistant available at the post-test, scores rose 7.0 points, half a standard deviation, surviving every design-sensitive check the authors ran.</span> <span class="s" data-t="80.039" data-e="88.103">Practising with it was worth 5.1 points even with the tool absent: the number a dean would print, since it helped twice over.</span></span></div>
+      <p class="para-tr">即时后测时若助手在场，成绩高出 7.0 分——半个标准差的效应量，而且通过了作者所做的全部「设计敏感」检验。与此同时，练习期用过助手这件事本身也值 5.1 分，哪怕考试时助手已经不在场。这正是院长会写进报告的那个数字：这台工具似乎帮了两次忙，一次在被使用的时候，一次在被拿走之后。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="88.103" data-e="98.592">Three weeks on, those who had practised with it scored 4.1 points lower than those who had <b class="kw" data-tip="v. 排队：此处「在答疑台前排队」是全文唯一一处写人而不是写数据的细节，用来对照「点一下就得到回答」。常见义 n. 队列（join the queue）、一队人；v. 排成队（queue up）；n. 待办队列（技术用语）。搭配：queue for／queue up／jump the queue（插队）。">queued</b> at the answer desk, with similar <b class="kw" data-tip="n. 缺口、亏损：此处指「相对对照组少掉的那部分分数」，是 deficit model 的用法——不是「赤字」，而是「差了多少」。常见义 n. 赤字（a trade deficit）、缺陷（a hearing deficit）；adj. deficient 不足的；n. deficiency 缺乏、营养缺乏。搭配：a deficit in／run a deficit／memory deficit。">deficits</b> in far <b class="kw" data-tip="n. 迁移：学习科学的核心术语，far transfer 指「把学到的东西用到结构不同、情境不同的新问题上」，与 near transfer（近迁移，换汤不换药）相对。常见义 v. 转移（transfer money）、调动（transfer to another school）；n. 转学、转会；adj. transferable 可迁移的。搭配：far transfer／transfer of training／transfer to a new context。">transfer</b> and error detection.</span> <span class="s" data-t="98.592" data-e="104.697">Five points in, four points back: the same tool, measured twice, changes sign.</span></span></div>
+      <p class="para-tr">三周之后，助手对所有人都不在了，练习期用过助手的那批学生，比在答疑台前排队的那批低了 4.1 分；远迁移与错误检测两项上的缺口，大小也差不多。五分进，四分退：同一台工具，被测量两次，符号就变了。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="104.697" data-e="108.053">Only the first half of that sentence is a finding.</span> <span class="s" data-t="108.053" data-e="125.103">The delayed cost failed checks the immediate gain had passed: <b class="kw" data-tip="n. 随机化推断：不依赖正态假设的检验办法，把所有可能的「班级分配方式」都算一遍，看实际观察到的差别在这堆可能里排第几——本研究的自由分配空间共 576 种，设计匹配集 24 种。常见义 v. randomise 随机分配；adj. random 随机的（at random）；n. randomness 随机性。搭配：a randomisation test／the assignment space／design-matched set。">randomisation</b> tests gave p = 0.208 to 0.333 and a wild cluster <b class="kw" data-tip="n. 自助法：重抽样统计方法，把已有样本反复重抽上万次来估计不确定性；wild cluster bootstrap 是它的聚类版本，专门应付「只有八个班」这种小聚类情形。常见义 n. 靴带（鞋上的带子）、计算机「引导启动」（boot）；v. 自力更生（bootstrap oneself）、启动系统。搭配：wild cluster bootstrap／bootstrap resampling／bootstrapped confidence interval。">bootstrap</b>, p = 0.114, so the authors call it an unresolved <b class="kw" data-tip="n. 估计值：统计写作里刻意区别于 effect（效应），estimate 是「从样本算出来的一个数」，未必等于真值；unresolved estimate 即「还没定论的估算」。常见义 v. 估计、估算（estimate the cost）；n. 估价单（ask for an estimate）；adj. estimated 估计的。搭配：a point estimate／an unresolved estimate／a rough estimate。">estimate</b> rather than an effect.</span> <span class="s" data-t="125.103" data-e="138.789">Against the design's own limits that is not <b class="kw" data-tip="n. 回避、推脱：指「用方法学的谨慎来躲开一个不好看的结论」。常见义 v. evade 逃避（evade taxes）、躲开（evade a question）；adj. evasive 闪躲的（an evasive answer）；n. evasion of responsibility 推卸责任。搭配：tax evasion／an act of evasion／border on evasion。">evasion</b>: eight classes leave an effective sample near 89, and the smallest detectable effect, 0.37 standard deviations, above the 0.31 seen.</span></span></div>
+      <p class="para-tr">这句话里只有前半句是「发现」。那 4.1 分的延迟代价，没能通过即时收益已经通过的检验：在全部可能的班级分配方式上做随机化推断，p 落在 0.208 到 0.333 之间；wild cluster bootstrap 给出 p = 0.114。所以作者把它称为「尚未落定的估计」，而不是「一个效应」。对照设计自身的限度看，这不是搪塞：八个班、236 名学生，有效样本只有 89 人左右；聚类分析能检测到的最小效应约为 0.37 个标准差，比实际观测到的 0.31 还大。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="138.789" data-e="151.684">Among trained students with usable logs, 41.2 per cent of submitted steps overlapped heavily with the assistant's text, and the more they copied the worse they did, falling 3.84 points per <b class="kw" data-tip="n. 三分位组：把一列数值按大小切成三等份，每一份叫一个 tertile，用于看「梯度」而不是看「相关」。常见义 adj. tertiary 第三级的（tertiary education 高等教育）；n. tercile 同义（较少用）；n. quartile 四分位。搭配：the top tertile／by tertile／a tertile gradient。">tertile</b>.</span> <span class="s" data-t="151.684" data-e="157.789">The measure is <b class="kw" data-tip="adj. 观察性的：研究设计的基本分类，observational study 指「不施加干预、只记录」的研究，与 experimental（实验的）相对，因此不能直接推因果。常见义 adj. 善于观察的（an observational comedian）；n. observation 观察、评论；v. observe 观察、遵守（observe the rules）。搭配：an observational measure／observational data／observational study。">observational</b> and its <b class="kw" data-tip="n. 效度：指「这个指标是否真的测到了它声称要测的东西」——信度（reliability）管稳定，效度管对不对。作者自己声明「未经效度验证」，等于主动给结论降级。常见义 n. 有效性（the validity of a ticket）、合法性；adj. valid 有效的、有法律效力的；v. validate 验证。搭配：construct validity／internal validity／untested validity。">validity</b> untested: a clue, not a coefficient.</span></span></div>
+      <p class="para-tr">只有一条痕迹指向同一个方向。在日志可用的受训学生当中，他们提交的步骤平均有 41.2% 与助手先前给出的文字大面积重叠；而抄得越多的人，三周后考得越差——复制比例每升一个三分位组，延迟成绩就低 3.84 分。但这个指标是观察性的，效度也未经检验，所以它只能支撑恰好那么大的一句话：一条线索，不是一个系数。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="157.789" data-e="161.461">The result that should sting is the one that did not appear.</span> <span class="s" data-t="161.461" data-e="177.776"><b class="kw" data-tip="adj. 元认知的：指「对自己认知过程的认知」——知道自己在哪儿卡住、知道自己其实没懂。meta-（关于自身）+ cognitive（认知）。常见义 n. metacognition 元认知；adj. cognitive 认知的（cognitive science）；adv. metacognitively 元认知层面地。搭配：metacognitive awareness／metacognitive monitoring／metacognitive strategy。">Metacognitive</b> awareness did not <b class="kw" data-tip="v. 缓冲、抵挡：动词用法指「减弱冲击」，此处 budget 的主体是「元认知意识」——它没能挡住那 4 分的下滑。常见义 n. 缓冲物（a buffer zone 缓冲区）、缓冲剂（化学）；n. 缓冲区（计算机内存）；v. 缓和（buffer the shock）。搭配：buffer the effect／buffer against／act as a buffer。">buffer</b> the cost (b = 1.10, p = 0.814), and neither did a <b class="kw" data-tip="adj. 先前的、原有的：统计写作里 prior 指「干预之前就存在的」，prior tendency 即「原本就有的倾向」，与「后来形成的」相对。常见义 adj. 优先的（prior claim）、在前的（prior to 在……之前）；n. priors 先验（贝叶斯统计）；n. priority 优先事项。搭配：prior knowledge／prior to／a prior tendency。">prior</b> tendency to lean on the tool, so the cheapest <b class="kw" data-tip="n. 补救办法：指针对已经发生的问题的纠正手段，比 solution 多一层「已经出事了」的意味。常见义 n. 药（a remedy for a cold）、法律救济（legal remedy）；v. 补救、纠正（remedy the situation）。搭配：a remedy for／the cheapest remedy／seek a remedy。">remedy</b> anyone proposes, teaching students to <b class="kw" data-tip="v. 监控、自我监测：教育心理学术语，self-monitoring 指「一边学一边检查自己懂没懂」，是元认知的核心动作。常见义 n. 显示器（a computer monitor）、班长（class monitor）；v. 监视（monitor a patient）；n. monitoring 监测（air-quality monitoring）。搭配：monitor oneself／self-monitoring／monitor progress。">monitor</b> themselves, did nothing.</span></span></div>
+      <p class="para-tr">真正该让人难受的，是那个没有出现的结果。元认知意识——也就是「知道自己是怎么学的」——完全没有缓冲这笔代价（b = 1.10，p = 0.814）；学生原本「爱依赖工具」的倾向也不调节它。这意味着所有人最容易提出的那条廉价补救——教学生自我监测——在这批数据里一文不值。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="177.776" data-e="183.592">None of this makes the assistant a bad purchase, but adding the two numbers would be a mistake.</span> <span class="s" data-t="183.592" data-e="193.461">A class that answers five points more with the tool at hand has learned that it works; one that answers four points less after it is removed has learned what that working costs.</span> <span class="s" data-t="193.461" data-e="202.711">The difference between a <b class="kw" data-tip="n. 脚手架、教学支架：教育学的核心比喻，指「给新手临时搭起的支撑，能力长出来就撤掉」；与 crutch（拐杖，撤不掉就成了依赖）构成一对。常见义 n. 建筑脚手架（on the scaffolding）；v. scaffold 给……搭支架；n. 蛋白质支架（生物化学）。搭配：instructional scaffolding／scaffold learning／fade the scaffolding。">scaffold</b> and a <b class="kw" data-tip="n. 拐杖：此处是比喻，指「离了就走不了路的支撑」，与 scaffold 相对；crutch 在英式英语里还可指「腋下拐」，也可指「精神支柱」。常见义 n. 支柱（emotional crutch）；adj. 借来的、靠不住的（a crutch argument）；v. 支撑（口语，少用）。搭配：a crutch for／lean on a crutch／become a crutch。">crutch</b> is not a property of the tool but of when it is removed, and removal is the one cell this design could not measure cleanly.</span></span></div>
+      <p class="para-tr">这些都不意味着这台助手买错了，但把两个数字直接相加，同样是错的。一个班在工具在手时多答对五分，学到的是「工具有用」；一个班在工具被拿走三周后少答对四分，学到的是「有用这件事可能在收什么费」。支架与拐杖的区别不在工具本身，而在它被撤走的时机——而「撤走」恰恰是这项设计唯一没能干净测到的那一格。</p>
+
+    </section>
+
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">cell</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /sel/ · 美 /sel/</div>
+          <div class="wc-pos"><b>n.</b> <b>格子</b>：析因实验（factorial design）的专门用法——2×2 设计里有四个格子，每一格代表一种条件组合，例如「练习期用助手 + 测试期可用」。这个义项来自表格，与生物学的「细胞」同源但是两回事。<br>常见义：<b>n.</b> 细胞（a blood cell）、电池（a solar cell）、牢房（a prison cell）、手机（cell phone 美式）；<b>adj.</b> cellular 细胞的、蜂窝状的。<br>搭配：a cell of the design／each cell contains／fill every cell／a 2 × 2 cell。<br>为什么这里是僻义：考生看到 cell 只会想到「细胞」，但文中 one cell of a two-by-two table 说的是「实验设计里的一格」——读不出这一层，就不知道「同一个 5.1 分在不同格子里意义不同」这个全文骨架。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>one <b>cell</b> of a two-by-two table</div>
+          <div class="wc-tr">一张二乘二表格里的一格。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">cap</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /k&aelig;p/ · 美 /k&aelig;p/</div>
+          <div class="wc-pos"><b>v.</b> <b>给……设上限</b>：指人为规定一个天花板，如「每周最多二十次提问」「支出不得超过某数」；被动式 be capped at 是政策与商务文本的高频结构。<br>常见义：<b>n.</b> 帽子（a wool cap）、盖子（the cap of a bottle）、大写字母（capital letters 的简称）；<b>adj.</b> capped 有上限的；<b>n.</b> cap 也指「上限」本身（a cap on spending、price cap）。<br>搭配：be capped at twenty／cap the number of／lift the cap／a cap on emissions。<br>为什么这里是僻义：学生第一反应是名词「帽子」，而文中它是过去分词开头的状语 Capped at twenty prompts a week——先把「次数被限制」这件事读出来，才能理解后面「二十次」为什么是设计的一部分。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Capped</b> at twenty prompts a week</div>
+          <div class="wc-tr">每周上限二十次提问。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">buffer</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈbʌfə/ · 美 /ˈbʌfər/</div>
+          <div class="wc-pos"><b>v.</b> <b>缓冲、抵挡</b>：指减弱某种冲击的力度，如「元认知意识没有缓冲这笔代价」；名词 a buffer 则是「起缓冲作用的东西」（缓冲区、缓冲剂、缓冲国）。<br>常见义：<b>n.</b> 缓冲区（a buffer zone）、缓冲存储器（计算机）、缓冲溶液（化学）；<b>v.</b> 缓和（buffer the shock）；<b>adj.</b> buffered 有缓冲的。<br>搭配：buffer the effect／buffer against／act as a buffer／a buffer zone。<br>为什么这里是僻义：学生多把它记成名词「缓冲区」，而文中 did not buffer the cost 是动词，且主语是抽象的「元认知意识」——能不能读出「它本该挡一下，结果什么都没挡」，决定了你能否理解第 8 段的反讽。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>did not <b>buffer</b> the cost</div>
+          <div class="wc-tr">完全没有缓冲这笔代价。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">washout</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈwɒʃaʊt/ · 美 /ˈwɑːʃaʊt/</div>
+          <div class="wc-pos"><b>n.</b> <b>洗脱期</b>：临床试验与干预研究术语，指「撤掉干预、等效应消退」的那段时间——只有等旧效应退干净，才能判断新测量到的是什么。<br>常见义：<b>n.</b> 冲刷、冲出的缺口（a washout on the road）、惨败（口语，a total washout）、因雨取消的比赛；<b>v.</b> wash out 洗掉、冲毁。<br>搭配：a three-week washout／a washout period／after washout。<br>为什么非懂不可：全文的时间轴全靠这个词撑起来——六次训练课之后是即时后测，再往后三周是洗脱期，第六周才有无助手重考。三个时间点读混，4.1 分就不知道在跟谁比。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a three-week <b>washout</b></div>
+          <div class="wc-tr">一个三周的洗脱期。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">intact</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ɪnˈt&aelig;kt/ · 美 /ɪnˈt&aelig;kt/</div>
+          <div class="wc-pos"><b>adj.</b> <b>完整的、未拆开的</b>：研究方法里的关键形容词，intact classes 指「原本就存在的整个班」，不拆散、不重新编组——因为同班同学会互相共享答案，按个人随机反而会让对照组被污染。<br>常见义：<b>adj.</b> 完好无损的（the vase was intact）、未经改变的（keep the tradition intact）；<b>n.</b> intactness 完整性；反义 damaged、broken。<br>搭配：intact classes／remain intact／keep the group intact／survive intact。<br>为什么这里是关键词：随机化的「单位」决定了结论能推到哪里。按班随机更保守、更接近真实课堂，但代价是有效样本量骤减——第 6 段那句「八班级只等于八十九个人」，根子就在这个词上。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>assigned eight <b>intact</b> classes</div>
+          <div class="wc-tr">分配了八个完整班级。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">tertile</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈtɜːtaɪl/ · 美 /ˈtɜːrtaɪl/</div>
+          <div class="wc-pos"><b>n.</b> <b>三分位组</b>：把一列数值按大小切成三等份，每一份就是一个 tertile；用它看「梯度」比看单一相关系数更直观——越高的一档，成绩越低，就叫梯度。<br>常见义：<b>adj.</b> tertiary 第三级的、第三产业的（tertiary education 高等教育）；<b>n.</b> quartile 四分位、percentile 百分位（同类切分术语）。<br>搭配：the top tertile／by tertile／a tertile gradient／split into tertiles。<br>为什么这里用它：41.2% 的重叠率本身只是一个平均数，切成三档才看得出「抄得越多、掉得越多」是单调的，而单调性比一个 r 值更难被偶然解释。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>falling 3.84 points per <b>tertile</b></div>
+          <div class="wc-tr">复制比例每升高一个三分位组。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">observational</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌɒbzəˈveɪʃənl/ · 美 /ˌɑːbzərˈveɪʃənl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>观察性的</b>：研究设计的基本分类，指「不施加干预、只记录自然发生的情况」，与 experimental（实验的）相对，因此不能直接推因果。<br>常见义：<b>adj.</b> 善于观察的（an observational comedian）；<b>n.</b> observation 观察、（常复数）观察结果、评论；<b>v.</b> observe 观察、遵守（observe the rules）。<br>搭配：an observational measure／observational data／observational study。<br>为什么第 7 段必须点明它：复制采纳率是事后从日志里算出来的，并非随机分配的结果——「抄得多的人考得差」也可能只是「本来就跟不上的人才抄」。作者自己承认这一点，等于替读者把最诱人的误读先堵上。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The measure is <b>observational</b></div>
+          <div class="wc-tr">这个指标是观察性的。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">validity</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /vəˈlɪdəti/ · 美 /vəˈlɪdəti/</div>
+          <div class="wc-pos"><b>n.</b> <b>效度</b>：测量学核心概念——这个指标是否真的测到了它声称要测的东西。信度（reliability）管「稳不稳」，效度管「对不对」，两者不是一回事。<br>常见义：<b>n.</b> 有效性（the validity of a ticket）、合法性（the validity of a contract）；<b>adj.</b> valid 有效的、有法律效力的、论据站得住的；<b>v.</b> validate 验证、使生效。<br>搭配：construct validity／internal validity／untested validity／question the validity of。<br>为什么这里是分量的刻度：作者写「效度未经检验」，等于主动把这条证据从「结论」降到「线索」——英文论文里愿意这样自贬的地方，往往就是最该学的地方。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>its <b>validity</b> untested</div>
+          <div class="wc-tr">它的效度未经检验。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">bootstrap</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈbuːtstr&aelig;p/ · 美 /ˈbuːtstr&aelig;p/</div>
+          <div class="wc-pos"><b>n.</b> <b>自助法</b>：重抽样统计方法——把已有样本反复重抽几千上万次，用这堆「虚拟样本」估计不确定性；wild cluster bootstrap 是它的聚类版本，专门应付「只有八个班」这种小聚类的情形。<br>常见义：<b>n.</b> 靴带（鞋后跟的提环）、引导启动（电脑启动，boot 的变体）、自力更生（pull oneself up by one's bootstraps）；<b>v.</b> 靠自身力量起步、启动系统。<br>搭配：wild cluster bootstrap／bootstrap resampling／bootstrapped confidence interval。<br>为什么全文最硬的一步在这：常规 p 值假定观测独立，而这里学生是「成班」的，独立性不成立；所以作者宁可换三种更保守的检验，看结论还站不站得住。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a wild cluster <b>bootstrap</b>, p = 0.114</div>
+          <div class="wc-tr">wild cluster bootstrap 给出 p = 0.114。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">scaffold</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈsk&aelig;fəʊld/ · 美 /ˈsk&aelig;foʊld/</div>
+          <div class="wc-pos"><b>n.</b> <b>脚手架、教学支架</b>：教育学的核心比喻——给新手临时搭起的支撑结构，能力长出来就该撤掉；与 crutch（拐杖）构成一对：支架会撤，拐杖撤不掉。<br>常见义：<b>n.</b> 建筑脚手架（on the scaffolding）；<b>v.</b> 给……搭支架、给一节课搭支架；<b>n.</b> 蛋白质支架结构（生物化学）。<br>搭配：instructional scaffolding／scaffold learning／fade the scaffolding（逐步撤除支架）。<br>为什么它出现在最后一句：全文的标题问题就是「支架还是拐杖」，而作者的答案是——区别不在工具，在撤走的时机。这个比喻一落地，前面所有数字才有一个可携带的形状。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The difference between a <b>scaffold</b> and a crutch</div>
+          <div class="wc-tr">支架与拐杖之间的区别。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">crutch</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /krʌtʃ/ · 美 /krʌtʃ/</div>
+          <div class="wc-pos"><b>n.</b> <b>拐杖</b>：本义是腋下拐，比喻义指「离了就走不了路的支撑」，带贬义；英文里 lean on sth as a crutch 即「把某物当拐棍拄着」。<br>常见义：<b>n.</b> 精神支柱（emotional crutch）；<b>adj.</b> 靠不住的（a crutch argument）；<b>n.</b> 裆部（英式，crotch 的变体，少用）。<br>搭配：a crutch for／lean on a crutch／become a crutch／use sth as a crutch。<br>为什么它与 scaffold 必须成对记：两个词都指「支撑」，一个是「临时搭、按计划拆」，一个是「拄着不放」。英语里这一对隐喻的差别，就是这篇文章全部方法学讨论的落点。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a scaffold and a <b>crutch</b></div>
+          <div class="wc-tr">支架与拐杖。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">deficit</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈdefɪsɪt/ · 美 /ˈdefɪsɪt/</div>
+          <div class="wc-pos"><b>n.</b> <b>缺口、差额</b>：此处指「相对对照组少掉的那部分分数」，不是「赤字」；英文里 a deficit in sth 是「在某方面差了多少」。<br>常见义：<b>n.</b> 赤字、逆差（a trade deficit）、不足（a sleep deficit）、缺陷（a hearing deficit）；<b>adj.</b> deficient 不足的、有缺陷的；<b>n.</b> deficiency 缺乏、营养缺乏症。<br>搭配：a deficit in／run a deficit／a memory deficit／make up a deficit。<br>为什么这里用复数 deficits：远迁移与错误检测是两项不同的指标，作者把它们各自的缺口并列——一个复数，说明「掉的不止一处」。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>similar <b>deficits</b> in far transfer</div>
+          <div class="wc-tr">远迁移上的缺口。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">transfer</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /tr&aelig;nsˈfɜː/ · 美 /tr&aelig;nsˈfɜːr/</div>
+          <div class="wc-pos"><b>n.</b> <b>迁移</b>：学习科学的专门用法，指「把学到的东西用到新情境里」；far transfer 是远迁移（情境与结构都变了），near transfer 是近迁移（只换了表面）。<br>常见义：<b>v.</b> 转移（transfer money）、调动（transfer to another school）、转让（transfer a title）；<b>n.</b> 转学、转会、换乘（a transfer ticket）；<b>adj.</b> transferable 可迁移的、可转让的。<br>搭配：far transfer／transfer of training／transfer to a new context。<br>为什么这里是难词：会算这道题不等于会用这套方法——「远迁移」就是用来区分这两件事的指标，而它恰好是这次掉得最多的一项。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>similar deficits in far <b>transfer</b></div>
+          <div class="wc-tr">远迁移上的缺口。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">estimate</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈestɪmət/（名）· /ˈestɪmeɪt/（动，读音略异）</div>
+          <div class="wc-pos"><b>n.</b> <b>估计值</b>：统计写作里刻意区别于 effect（效应）——estimate 是「从样本算出来的一个数」，未必等于真值；an unresolved estimate 即「还没定论的估算」。<br>常见义：<b>v.</b> 估计、估算（estimate the cost）、评价（estimate sb's abilities）；<b>n.</b> 估价单（ask for an estimate）、评价（a fair estimate of his work）；<b>adj.</b> estimated 估计的。<br>搭配：a point estimate／an unresolved estimate／a rough estimate／by some estimates。<br>为什么它与 effect 不能混：作者用 estimate 就等于说「这是我的算术结果，不是世界的性质」——一个词，把结论的强度从「是」改成了「像」。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>an unresolved <b>estimate</b> rather than an effect</div>
+          <div class="wc-tr">一个尚未落定的估计，而不是一个效应。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">achievement</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /əˈtʃiːvmənt/ · 美 /əˈtʃiːvmənt/</div>
+          <div class="wc-pos"><b>n.</b> <b>成绩、学业成就</b>：教育研究的标准术语，achievement test 即「成绩测验」；与 ability（能力）、aptitude（性向）区分——它测的是「学到了多少」，不是「能学多少」。<br>常见义：<b>n.</b> 成就（a sense of achievement）、完成（the achievement of a goal）；<b>v.</b> achieve 达到、实现；<b>adj.</b> achievable 可实现的。<br>搭配：academic achievement／raise achievement／achievement gap／a sense of achievement。<br>为什么第 2 段要用它：综述与试验说的「有效」，指标几乎都是 achievement——也就是「工具在场时能做出多少」。这个默认前提，正是全文要拆的东西。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>achievement</b> rises while the tool is at hand</div>
+          <div class="wc-tr">工具在手边时成绩就上升。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">remedy</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈremədi/ · 美 /ˈremədi/</div>
+          <div class="wc-pos"><b>n.</b> <b>补救办法</b>：指针对已经发生的问题的纠正手段，比 solution 多一层「已经出事了」的意味；the cheapest remedy 即「最省事的那一帖药」。<br>常见义：<b>n.</b> 药（a remedy for a cold）、法律救济（legal remedy）；<b>v.</b> 补救、纠正（remedy the situation）、医治。<br>搭配：a remedy for／the cheapest remedy／seek a remedy／remedy the damage。<br>为什么第 8 段用它：教学生「自我监测」是成本最低、也最常被写进建议书的一条；用一个「药方」的词去称呼它，后面「毫无作用」四个字才显得凉。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the cheapest <b>remedy</b> anyone proposes</div>
+          <div class="wc-tr">所有人提出的最省事的补救办法。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">monitor</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈmɒnɪtə/ · 美 /ˈmɑːnɪtər/</div>
+          <div class="wc-pos"><b>v.</b> <b>监测、自我检查</b>：教育心理学术语，self-monitoring 指「一边学一边检查自己到底懂没懂」，是元认知的核心动作。<br>常见义：<b>n.</b> 显示器（a computer monitor）、班长（class monitor）、监听员；<b>v.</b> 监视（monitor a patient）、监听；<b>n.</b> monitoring 监测（air-quality monitoring）。<br>搭配：monitor oneself／self-monitoring／monitor progress／closely monitored。<br>为什么这里是反讽的焦点：所有人都以为「让学生学会自查」能挡住依赖，而数据显示这道防线根本没起作用——介词短语 teaching students to monitor themselves 一出现，紧接着就是 worth nothing。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>teaching students to <b>monitor</b> themselves</div>
+          <div class="wc-tr">教学生自我监测。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">prior</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈpraɪə/ · 美 /ˈpraɪər/</div>
+          <div class="wc-pos"><b>adj.</b> <b>先前的、原有的</b>：统计写作里指「干预之前就存在的」，a prior tendency 即「原本就有的倾向」，与「后来形成的」相对；prior to 则是正式用法的「在……之前」。<br>常见义：<b>adj.</b> 优先的（a prior claim）、更重要的；<b>n.</b> priors 先验分布（贝叶斯统计）；<b>n.</b> priority 优先事项、优先级。<br>搭配：prior knowledge／prior to／a prior tendency／prior experience。<br>为什么这里要注意：作者测的是「学生进课堂之前就带着的那点倾向」，而不是「用了助手之后形成的新习惯」——把 prior 读成「之前的」，才知道这个调节变量为什么没能解释任何事。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>prior</b> tendency to lean on the tool</div>
+          <div class="wc-tr">学生原本就爱依赖工具的倾向。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">evasion</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ɪˈveɪʒn/ · 美 /ɪˈveɪʒn/</div>
+          <div class="wc-pos"><b>n.</b> <b>回避、推脱</b>：指「用方法学的谨慎躲开一个不好看的结论」——作者先说「这不是 evasion」，是提前反驳读者的怀疑。<br>常见义：<b>v.</b> evade 逃避（evade taxes）、躲开（evade a question）；<b>adj.</b> evasive 闪躲的（an evasive answer）；<b>n.</b> evasion of responsibility 推卸责任。<br>搭配：tax evasion／an act of evasion／border on evasion／be accused of evasion。<br>为什么这里是修辞重点：一个把自家结果降级为「未定」的作者，最容易被指为「不敢下结论」；用一个否定句先把这个指控说出来，比反复强调「严谨」有力得多。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>that is not <b>evasion</b></div>
+          <div class="wc-tr">那不是推脱。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">metacognitive</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌmetəˈkɒgnɪtɪv/ · 美 /ˌmetəˈkɑːgnɪtɪv/</div>
+          <div class="wc-pos"><b>adj.</b> <b>元认知的</b>：meta-（关于自身）+ cognitive（认知），指「对自己认知过程的认知」——知道自己在哪儿卡住、知道自己其实没懂。metacognitive awareness 就是这种自我觉察的水平。<br>常见义：<b>n.</b> metacognition 元认知；<b>adj.</b> cognitive 认知的（cognitive science）；<b>adv.</b> metacognitively 在元认知层面。<br>搭配：metacognitive awareness／metacognitive monitoring／metacognitive strategy。<br>为什么它是第 8 段的主角：如果「更懂自己怎么学」的人掉得少，那么干预就能靠教学补救；而 p = 0.814 等于把这个最便宜的出口堵上了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Metacognitive</b> awareness</div>
+          <div class="wc-tr">元认知意识。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">conventional</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /kənˈvenʃənl/ · 美 /kənˈvenʃənl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>常规的、传统的</b>：此处与「AI 助手」相对，指不加技术的既有做法，本身不含贬义，只表示「不是新的那一种」。<br>常见义：<b>adj.</b> 因循的、拘泥习俗的（conventional manners）；<b>n.</b> convention 惯例、公约、大会；<b>adj.</b> unconventional 非传统的。<br>搭配：conventional teaching／conventional wisdom／conventional support／a conventional approach。<br>为什么这里是设计的一部分：对照组不是「什么都不给」，而是「资源匹配的人工答疑台」——同样的练习纸、同样的示例库、每周同样次数的答疑。这个「公平的对照」是全文可信度的地基。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>resource-matched <b>conventional</b> help</div>
+          <div class="wc-tr">资源匹配的答疑台人工答疑。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">queue</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /kjuː/ · 美 /kjuː/</div>
+          <div class="wc-pos"><b>v.</b> <b>排队</b>：英式英语的标准用法（美式多用 line up）；文中 had queued at the answer desk 指「在答疑台前排队等人回答」，用来对照「点一下就得到回答」。<br>常见义：<b>n.</b> 队列、一队人（join the queue）、待办队列（技术用语）；<b>v.</b> 排成队（queue up）；<b>n.</b> 长队（a long queue）。<br>搭配：queue for／queue up／jump the queue（插队）／in the queue。<br>为什么这个细节值钱：全文几乎全是数字，只有这一处写了人的动作——排队是有成本的，而助手把这个成本降到了零。代价与便利在同一句话里被摆在一起。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>those who had <b>queued</b> at the answer desk</div>
+          <div class="wc-tr">那些在答疑台前排队的人。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">work through a spreadsheet</span><span class="zh">对着表格逐项算</span></li>
+          <li><span class="en">a formula returns the wrong total</span><span class="zh">公式算出的合计不对</span></li>
+          <li><span class="en">ask the assistant next door</span><span class="zh">问隔壁那台助手</span></li>
+          <li><span class="en">be capped at twenty prompts a week</span><span class="zh">每周上限二十次提问</span></li>
+          <li><span class="en">quote the course's own worksheets</span><span class="zh">引用课程自己的练习纸</span></li>
+          <li><span class="en">be assigned, whole, to one cell</span><span class="zh">整班被分到某一格</span></li>
+          <li><span class="en">buy sth on a reasonable bet</span><span class="zh">基于一个合理的赌注买下</span></li>
+          <li><span class="en">while the tool is at hand</span><span class="zh">在工具触手可及的时候</span></li>
+          <li><span class="en">the state a student is left in</span><span class="zh">学生被留在的状态</span></li>
+          <li><span class="en">with the tool off and the exam not</span><span class="zh">工具关了、考试没关</span></li>
+          <li><span class="en">assign intact classes</span><span class="zh">按完整班级分配</span></li>
+          <li><span class="en">two factors cross</span><span class="zh">两个因子交叉</span></li>
+          <li><span class="en">resource-matched conventional help</span><span class="zh">资源配平的传统答疑</span></li>
+          <li><span class="en">at the answer desk</span><span class="zh">在答疑台</span></li>
+          <li><span class="en">sit the post-test</span><span class="zh">参加后测</span></li>
+          <li><span class="en">go dark for a three-week washout</span><span class="zh">关闭三周作为洗脱期</span></li>
+          <li><span class="en">return in week six</span><span class="zh">第六周回来</span></li>
+          <li><span class="en">a parallel paper</span><span class="zh">平行卷</span></li>
+          <li><span class="en">half a standard deviation</span><span class="zh">半个标准差</span></li>
+          <li><span class="en">survive every design-sensitive check</span><span class="zh">通过全部设计敏感检验</span></li>
+          <li><span class="en">be worth 5.1 points</span><span class="zh">值 5.1 分</span></li>
+          <li><span class="en">help twice over</span><span class="zh">帮了两次忙</span></li>
+          <li><span class="en">score 4.1 points lower</span><span class="zh">低 4.1 分</span></li>
+          <li><span class="en">with similar deficits in far transfer</span><span class="zh">远迁移上的缺口差不多</span></li>
+          <li><span class="en">five points in, four points back</span><span class="zh">五分进，四分退</span></li>
+          <li><span class="en">the same tool, measured twice, changes sign</span><span class="zh">同一台工具，测两次就换符号</span></li>
+          <li><span class="en">fail checks the immediate gain had passed</span><span class="zh">没能通过收益已通过的检验</span></li>
+          <li><span class="en">randomisation tests gave p = 0.208 to 0.333</span><span class="zh">随机化检验给出 p 在 0.208–0.333</span></li>
+          <li><span class="en">a wild cluster bootstrap</span><span class="zh">wild cluster bootstrap（聚类自助法）</span></li>
+          <li><span class="en">an unresolved estimate rather than an effect</span><span class="zh">是未定估计，而不是效应</span></li>
+          <li><span class="en">against the design's own limits</span><span class="zh">对照设计自身的限度</span></li>
+          <li><span class="en">leave an effective sample near 89</span><span class="zh">有效样本只剩八十九个左右</span></li>
+          <li><span class="en">the smallest detectable effect</span><span class="zh">最小可检测效应</span></li>
+          <li><span class="en">above the 0.31 seen</span><span class="zh">高于实际观测到的 0.31</span></li>
+          <li><span class="en">the one trace points the same way</span><span class="zh">唯一一条痕迹指向同一方向</span></li>
+          <li><span class="en">overlap heavily with the assistant's text</span><span class="zh">与助手的文字大面积重叠</span></li>
+          <li><span class="en">fall 3.84 points per tertile</span><span class="zh">每个三分位组低 3.84 分</span></li>
+          <li><span class="en">a clue, not a coefficient</span><span class="zh">是线索，不是系数</span></li>
+          <li><span class="en">the result that should sting</span><span class="zh">最该让人难受的那个结果</span></li>
+          <li><span class="en">not buffer the cost</span><span class="zh">没有缓冲这笔代价</span></li>
+          <li><span class="en">the cheapest remedy anyone proposes</span><span class="zh">所有人提出的最省事的补救</span></li>
+          <li><span class="en">teaching students to monitor themselves</span><span class="zh">教学生自我监测</span></li>
+          <li><span class="en">did nothing</span><span class="zh">毫无作用</span></li>
+          <li><span class="en">add the two numbers into a net gain</span><span class="zh">两个数字相加算净收益</span></li>
+          <li><span class="en">be a property of the tool</span><span class="zh">是工具本身的属性</span></li>
+          <li><span class="en">measure cleanly</span><span class="zh">干净地测出来</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——机房里的表格与助手；八个班已整班分进 2×2 表格的某一格。</li>
+          <li>第 2 段：既有证据——工具在手边成绩就升；但「三周之后」几乎没人测。</li>
+          <li>第 3 段：设计——272 人 / 8 个整班 / 两因子交叉 / 基线—训练—后测—洗脱—平行卷。</li>
+          <li>第 4 段：即时收益——助手在场 +7.0 分；练习期用过 +5.1 分，双赢。</li>
+          <li>第 5 段：延迟代价——三周后无助手 −4.1 分；远迁移与错误检测同样掉。</li>
+          <li>第 6 段：刹车——延迟代价未通过设计敏感检验；观测 0.31 小于可检测 0.37。</li>
+          <li>第 7 段：行为痕迹——复制采纳率 41.2%，抄得越多、留得越少；但只是线索。</li>
+          <li>第 8 段：失效的补救——元认知意识与原有依赖倾向都不缓冲（p = 0.814）。</li>
+          <li>第 9 段：落点——支架与拐杖的区别不在工具，在撤走的时机。</li>
+        </ol>
+      </div>
+    </aside>
+
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Capped at twenty prompts a week, it answers in Chinese, quoting the course's worksheets; none know their class was assigned, whole, to one cell of a two-by-two table.</div>
+        <div class="row"><b>主干：</b>it answers in Chinese, quoting the course's worksheets（它用中文回答，并引用课程自己的练习纸）——主句被句首的过去分词短语切走了一半，真正的谓语要等到第三个词才出现。</div>
+        <div class="row"><b>难点：</b>① <b>Capped at twenty prompts a week</b> 是过去分词短语作状语，逻辑主语是主句的 it（助手），被动含义是「（每周提问次数）被限制在二十次」；这种「分词开头、主句后置」的写法在说明文里最能压缩信息；② <b>quoting ...</b> 是现在分词作伴随状语，与主句共用主语 it；quote 在此是「引用」，不是商务里的「报价」；③ 分号把两件事并列——「机器怎么回答」与「人怎么毫不知情」，语气在这里第一次转凉；④ <b>none know</b> 中 none 指人、作主语，口语与新闻体里常接复数谓语；<b>their class was assigned, whole</b> 的 whole 是插入语，意思是「整班、不拆散」，assign sth to 是「把……分配到」的固定搭配；⑤ <b>one cell of a two-by-two table</b> 是全文第一个技术意象，2×2 设计的一格，第 9 段还会再出现一次；⑥ 全句 29 词，一分词状语、一分词伴随、一分号并列、一插入语，密度全压在前半句。</div>
+        <div class="row tr"><b>译文：</b>它每周最多回答二十次提问，用中文作答，引用课程自己的练习纸；而没有人知道，他们整个班已经被整班分进了二乘二表格里的某一格。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Two factors crossed: practice support, either the course-tuned assistant or resource-matched conventional help, and test availability, either the assistant present at the post-test or absent.</div>
+        <div class="row"><b>主干：</b>Two factors crossed（两个因子交叉）——主句只有四个词，冒号之后全是「这两个因子各是什么」的清单式展开。</div>
+        <div class="row"><b>难点：</b>① <b>crossed</b> 是析因设计的术语「交叉、做组合」，不是「穿过马路」；2×2 设计就是把两个因子各自的两个水平配成四种组合；② 冒号后是并列的两大块，第一块到 conventional help 结束，第二块从 and test availability 开始，各带一个 <b>either ... or ...</b> 的同位解释；③ <b>either A or B</b> 在此是「列举该因子的两个水平」，不是选择疑问句，可直译为「要么……要么……」；④ <b>course-tuned</b> 与 <b>resource-matched</b> 都是「名词 + 过去分词」的复合形容词：tune 是「调校」，match 是「配平」，一个指「为本课程调过」，一个指「资源上配得一样多」；⑤ <b>present at the post-test or absent</b> 是形容词短语后置说明，present 与 absent 反义对举，形式极简；⑥ 全句 25 词，读法应是「先看冒号前四个词，再按 and 把清单切成两半」，一口气念完只会丢掉结构。</div>
+        <div class="row tr"><b>译文：</b>两个因子交叉：一是练习期的支持方式，要么是课程定制的大模型助手，要么是资源配平的传统人工答疑；二是测试期的可用性，要么即时后测时助手在场，要么不在场。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Three weeks on, those who had practised with it scored 4.1 points lower than those who had queued at the answer desk, with similar deficits in far transfer and error detection.</div>
+        <div class="row"><b>主干：</b>those who had practised with it scored 4.1 points lower（练过助手的那批人低了 4.1 分）——主语与宾语各带一个定语从句，主干只剩七个词。</div>
+        <div class="row"><b>难点：</b>① <b>Three weeks on</b> 是「三周之后」，on 与时间量连用表示「从那时往后数」，不是副词「继续」；② <b>who had practised with it</b> 是定语从句，had practised 用过去完成时，标明这个动作发生在后测之前；it 指那台助手；③ <b>than those who had queued at the answer desk</b> 是比较从句，than 后面接一个「代词 + 定语从句」的名词短语，比较的两端是「用助手练」与「在答疑台排队等人回答」；④ <b>with similar deficits in far transfer and error detection</b> 是 with 复合结构作补充说明，等于 and the deficits in ... were similar，这种「用 with 挂一串补充信息」的写法在学术句里极常见；⑤ <b>far transfer</b>（远迁移）与 <b>error detection</b>（错误检测）是两个次要指标，说明掉的不止总分一处；⑥ 全句 34 词，两个定语从句、一个比较结构、一个 with 补充，是全文唯一把「人」与「差额」写在同一句里的地方。</div>
+        <div class="row tr"><b>译文：</b>三周之后，练习期用过助手的那批学生，比在答疑台前排队等人回答的那批低了 4.1 分；远迁移与错误检测两项上的缺口也差不多。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The delayed cost failed checks the immediate gain had passed: randomisation tests gave p = 0.208 to 0.333 and a wild cluster bootstrap, p = 0.114, so the authors call it an unresolved estimate rather than an effect.</div>
+        <div class="row"><b>主干：</b>The delayed cost failed checks ...，so the authors call it an unresolved estimate rather than an effect（延迟代价没能通过那些检验，所以作者把它称为未定估计而非效应）——冒号中间那一段全是证据，so 之后才是结论。</div>
+        <div class="row"><b>难点：</b>① <b>failed checks the immediate gain had passed</b> 中 checks 后面省略了关系代词 that/which，是「限定性定语从句省略宾语」的常见写法；had passed 用过去完成时，标明「收益先通过、代价后失败」的先后；② <b>gave p = 0.208 to 0.333</b> 的 to 表示区间，等于 ranging from ... to ...，不能读成「给到某个值」；③ <b>a wild cluster bootstrap, p = 0.114</b> 是同位语式的省略，完整说法是 whose p value was 0.114——两个逗号替代了从句，节奏更紧；④ <b>call it an unresolved estimate rather than an effect</b> 是 call + 宾语 + 名词补足语；rather than 连接两个同位名词，差别只在 estimate（算出来的数）与 effect（世界上的真事）之间，而这一点差别正是全句的分寸；⑤ 全句 39 词，一省略定语从句、一同位省略、一因果、一 rather than 对举，是全文方法论的落点句之一。</div>
+        <div class="row tr"><b>译文：</b>这个延迟代价没能通过即时收益已经通过的那些检验：随机化检验给出的 p 在 0.208 到 0.333 之间，wild cluster bootstrap 的 p 为 0.114，所以作者把它称为一个尚未落定的估计，而不是一个效应。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The difference between a scaffold and a crutch is not a property of the tool but of when it is removed, and removal is the one cell this design could not measure cleanly.</div>
+        <div class="row"><b>主干：</b>The difference ... is not a property of the tool but of when it is removed（差别不是工具的属性，而是「何时被撤走」的属性）——not ... but ... 是全句的骨架，把结论从「物」推到「时机」。</div>
+        <div class="row"><b>难点：</b>① <b>not A but B</b> 中 B 省略了重复的 a property，只剩 of when it is removed，读的时候要在心里补回「a property of」；② <b>of when it is removed</b> 是「介词 + 名词性从句」，when 引导的从句作 of 的宾语，这种结构几乎只出现在书面语；③ <b>scaffold</b> 与 <b>crutch</b> 是一对隐喻：前者按计划搭、按计划拆，后者拄着不放——这正是文章标题的追问；④ <b>removal is the one cell</b> 把「撤走」接回第 1 段的 cell，首尾咬合，说明这一格在本设计里是空的；⑤ <b>could not measure cleanly</b> 中 cleanly 是「干净地、不受其他因子干扰地」，指无法把「撤走」单独分离出来；⑥ 全句 33 词，一个 not ... but ...、一个名词性从句、两处术语回收，是标准的「判断句收尾」写法。</div>
+        <div class="row tr"><b>译文：</b>支架与拐杖之间的差别，不是工具本身的属性，而是「它何时被撤走」的属性；而「撤走」恰恰是这项设计唯一没能干净测到的那一格。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个非常具体的动作开始：一个学生把算错的题打给助手。</b>重庆一所高职院校的必修数据分析课上，二十八名学生对着配送记录的表格算数；公式不对，多数人就去问隔壁机房里那台助手。它每周最多回答二十次，用中文，引用课程自己的练习纸，从不直接给出答案。作者在第二句埋下全文的机关：学生们并不知道，他们整个班已经被分进一张二乘二表格的某一格。<b>把「人被随机分配」这件事藏在日常动作里，是这篇报道最经济的一步。</b></p>
+      <p class="zh-sum"><b>第二段把「为什么值得做这个实验」讲清楚。</b>学校买这类助手，赌的是一个很合理的判断：智能辅导的综述与大模型家教的随机试验都表明，工具在手边，成绩就上去，而且在工具被适配过的题型上涨得最多。作者只用一句反问就把整片文献的盲区点出来——几乎没有人测过，三周之后、工具关掉、考试还在，学生被留在什么状态。<b>这一句是全文的枢纽：它把「有效」这个笼统的词，拆成了「在场时有效」与「离场后还在」两件事。</b></p>
+      <p class="zh-sum"><b>第三段是方法，信息密度极高。</b>研究由重庆财经职业学院的李顺平完成，2026 年 11 月发表在 MDPI 的《Computers》上。八个完整班级而不是单个学生被随机分配——理由很实在：同班同学会共享同一台助手的答案，按个人随机反而污染对照。两个因子交叉：练习期用课程定制助手，或用资源配平的答疑台；测试期助手在场，或不在场。四格分别 73、64、72、63 人。流程是：一周基线、六次九十分钟训练、第三周末即时后测、助手对所有人关闭三周、第六周 236 人回来做一份谁也用不上助手的平行卷。</p>
+      <p class="zh-sum"><b>第四段是即时结果，看上去皆大欢喜。</b>即时后测时助手在场，成绩高 7.0 分，效应量半个标准差，而且通过了作者所做的全部设计敏感检验。与此同时，练习期用过助手这件事本身也值 5.1 分，哪怕考试时工具已经不在场。<b>这两个数字放在一起，很像一份完美的采购报告</b>：工具帮了两次忙，一次在被使用的时候，一次在被拿走之后。多数关于 AI 教育的新闻，就停在这里。</p>
+      <p class="zh-sum"><b>第五段把镜头往后推三周，画面就变了。</b>助手对所有人关闭三周之后，练习期用过助手的那批学生，比在答疑台前排队的那批低了 4.1 分；远迁移与错误检测这两项上的缺口，大小也差不多。<b>「五分进，四分退」——作者用六个字把整篇文章的算术说完了。</b>同一台工具，被测量两次，符号就变了；而这两次测量，中间只隔了一个「把工具拿走」的动作。</p>
+      <p class="zh-sum"><b>第六段是全文最见功力的一段，也是它区别于一般科普的地方。</b>作者立刻踩刹车：只有前半句是「发现」。那 4.1 分没能通过即时收益已经通过的检验——在全部可能的班级分配方案上做随机化推断，p 落在 0.208 到 0.333；wild cluster bootstrap 给出 p = 0.114。所以论文把它称为「尚未落定的估计」，而不是「一个效应」。紧接着，作者主动替读者算了一笔账：八个班、236 人，有效样本只剩八十九个；聚类分析能检测到的最小效应是 0.37 个标准差，比观测到的 0.31 还大。<b>换句话说，这次测不出来几乎是注定的——而作者选择把这件事写进正文，而不是藏进附录。</b></p>
+      <p class="zh-sum"><b>第七段给出唯一一条同向的行为痕迹。</b>在日志可用的受训学生里，提交步骤平均有 41.2% 与助手先前的输出大面积重叠；抄得越多的人，三周后考得越差，复制比例每升一个三分位组，成绩低 3.84 分。这条梯度是单调的，比单个相关系数更难被偶然解释。但作者随即声明：这个指标是观察性的，效度也未经检验，所以它只能支撑那么大的一句话——<b>一条线索，不是一个系数</b>。这句自我限权，是全文方法学的浓缩。</p>
+      <p class="zh-sum"><b>第八段讲的是那个「没有出现」的结果，也是最该让人难受的地方。</b>如果「更懂自己怎么学」的人掉得少，那干预就有救；而元认知意识完全没有缓冲这笔代价（b = 1.10，p = 0.814），学生原本爱依赖工具的倾向也不调节它。<b>这意味着所有人最容易提出的那条廉价补救——教学生自我监测——在这批数据里一文不值。</b>一个 p 值，把最省事的出口堵上了；这比「AI 有害」这种口号有说服力得多。</p>
+      <p class="zh-sum"><b>第九段收束，把两个数字摆回各自的格子里。</b>作者说：这不意味着助手买错了，但把 +5.1 与 −4.1 相加、算出一个「净收益 +1 分」，同样是错的。一个班在工具在手时多答对五分，学到的是「工具有用」；一个班在工具被拿走三周后少答对四分，学到的是「有用这件事可能在收费」。<b>最后一句是全文的判断句：支架与拐杖的区别不在工具本身，而在它被撤走的时机——而撤走，恰恰是这项设计唯一没能干净测到的那一格。</b>把「测不准」写成结论而不是遮掩，这篇文章的教学价值，几乎全在这一步上。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. A 2 &times; 2 experiment in eight vocational classes found that an LLM assistant raised immediate test scores by 5.1 points while practice with it was associated with a 4.1-point deficit three weeks later without the tool; yet the immediate gain passed every design-sensitive check while the delayed cost did not, so the author reads the study not as proof that AI tutoring harms learning but as a well-documented warning that the same tool can be a scaffold in one cell of the design and a crutch in another.<br>B. The experiment proves that AI assistants damage learning, since students who practised with one scored 4.1 points lower three weeks later, and schools should therefore ban such tools from vocational classrooms.<br>C. Because the assisted group outscored the answer-desk group by 5.1 points on the immediate post-test, the study shows that AI tutoring is strictly superior to conventional support and that the 4.1-point difference was a statistical error.<br>D. The study shows that students cannot learn from AI assistants at all, since metacognitive awareness failed to buffer the delayed cost and copying the assistant's output correlated negatively with later scores.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：机房里的助手与 2×2 表格（第 1 段）→ 盲区：只测在场、不测离场（第 2 段）→ 设计：8 个整班、两因子交叉、洗脱期与平行卷（第 3 段）→ 即时收益 +7.0 / +5.1（第 4 段）→ 延迟代价 −4.1 与远迁移缺口（第 5 段）→ 分寸：延迟代价未通过设计敏感检验，观测 0.31 小于可检测 0.37（第 6 段）→ 痕迹：复制采纳率 41.2%，梯度 −3.84 分（第 7 段）→ 失效的补救：元认知不缓冲（第 8 段）→ 落点：支架还是拐杖，看撤走的时机（第 9 段）」。A 同时保住了「两个方向相反的效应」「证据强度不对等」与「作者的重新框定」三层。B 把「未确认的估计」读成了「已证明的危害」，正是第 6 段用三种检验反驳的；C 把 5.1 分当成「严格优于」，且把 4.1 分说成「统计错误」——原文说的是「未能确认为效应」，不是「算错了」；D 与原文不符：文中没有「完全学不到」的结论，第 8 段讲的是补救无效，第 7 段讲的是相关而非因果。</div>
+
+      <div class="q"><b>2. Why does the author say that the delayed cost is 'not evasion' on the researcher's part?<br>A. Because the researcher was funded by a provincial education commission and therefore had no interest in reporting a negative result about a tool his own institution had adopted.<br>B. Because eight classes and 236 students leave an effective sample of only about 89, and the smallest effect the cluster analysis could detect (about 0.37 standard deviations) is larger than the 0.31 actually observed &mdash; so honestly labelling the finding an unresolved estimate is a description of the design's power, not a way of dodging an inconvenient conclusion.<br>C. Because the 4.1-point deficit was statistically significant (p = 0.006) in the primary model, which means the researcher could have claimed an effect and chose not to out of modesty.<br>D. Because randomisation tests and the wild cluster bootstrap are inappropriate for class-randomised designs and should be disregarded in favour of the individual-level ANCOVA.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>第 6 段的结构是「先自贬、再自证」：作者承认延迟代价没过检验，随即用两句话说明为什么这不是推脱——有效样本只剩八十九人，最小可检测效应 0.37 个标准差，比观测到的 0.31 还大。B 把这两条理由完整接上，并点明「未定」是对统计功效的陈述。A 是无中生有：文中没有以资助方推断动机，且作者本人就在该院任教；C 混淆了两个层面——p = 0.006 确实出现在模型里，但随机化推断与 bootstrap 未确认，作者恰恰是因为「只有模型层面成立」才降级；D 与原文相反：作者采用随机化推断正是为了尊重「按班随机」的设计结构，而不是认为它不适用。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>文章说，同一台工具在即时后测里值 +5.1 分，在三周后的无助手重考里值 −4.1 分，而作者拒绝把两者相加。请你用 120 字以内回答两件事：① 为什么「把两个效应相加算净收益」在这项研究里是错的？请从「测量条件不同」「证据强度不对等」两个角度各说一句。② 如果你是这所学校的教务负责人，看了这篇论文，你会怎么改下一学期的做法？请给出一个具体动作，并说明它可能被怎样反驳。提示：注意第 6 段的「最小可检测效应 0.37 > 观测 0.31」——这句话决定了你能不能说「AI 有害」。</div>
+      <div class="q"><b>仿写：</b>本文第 6 段把「一个没通过检验的结果」写得毫不心虚，骨架是「让步—对照—换算—定性」：<i>The ______ failed the checks that the ______ had passed: ______ gave p = ______, and a ______ gave p = ______, so the authors call it a ______ rather than a ______. Against the design's own limits that is not ______: ______ leave an effective sample near ______, and the smallest effect the analysis could detect was about ______, larger than the ______ that was observed.</i> 写的时候注意三件事：① 前半必须点明「同一批检验、两种命运」，用 had passed 的完成时把先后关系写出来，否则读者看不出这是对照；② 换算那一句要给<b>两个可比的数字</b>（可检测阈值与观测量），并明确谁大谁小——这是全文最有说服力的一处；③ 最后的定性用 <b>rather than</b> 连接两个同位名词（estimate / effect），不要用 but，因为这里要的不是转折，而是「同一个东西的两种强度」。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 730" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 9 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 9 段）</text>
+
+          <rect x="60" y="42" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="68" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：机房里的表格与助手；整班已被分进 2×2 的某一格</text>
+          <rect x="60" y="96" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="122" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">② 盲区：文献只测「工具在场」，几乎不测「工具离场之后」</text>
+          <rect x="60" y="150" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="176" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">③ 设计：272 人 / 8 个整班 / 两因子交叉 / 洗脱 + 平行卷</text>
+          <rect x="60" y="204" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="230" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">④ 即时：助手在场 +7.0 分；练习期用过 +5.1 分（全部通过）</text>
+          <rect x="60" y="258" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="284" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑤ 延迟：无助手重考 −4.1 分；远迁移、错误检测同向</text>
+          <rect x="60" y="312" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="338" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑥ 刹车：延迟代价未过检验；0.31 &lt; 可检测的 0.37</text>
+          <rect x="60" y="366" width="600" height="42" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="360" y="392" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#6d685e">⑦ 痕迹：复制采纳率 41.2%，每升一档 −3.84 分；只是线索</text>
+          <rect x="60" y="420" width="600" height="42" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="360" y="446" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#6d685e">⑧ 失效的补救：元认知意识不缓冲（b = 1.10，p = 0.814）</text>
+          <rect x="60" y="474" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f" stroke-width="2"/>
+          <text x="360" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1f3a5f">⑨ 落点：支架还是拐杖，看的是「何时撤走」，不是工具</text>
+
+          <line x1="360" y1="84" x2="360" y2="96" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="138" x2="360" y2="150" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="192" x2="360" y2="204" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="246" x2="360" y2="258" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="300" x2="360" y2="312" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="354" x2="360" y2="366" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="408" x2="360" y2="420" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="462" x2="360" y2="474" stroke="#9c2f16" stroke-width="1.5"/>
+
+          <rect x="60" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="76" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">工具在场的一格（+7.0 / +5.1）</text>
+          <text x="76" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">通过了随机化与 bootstrap 检验</text>
+          <rect x="372" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="388" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">工具撤走的一格（−4.1）</text>
+          <text x="388" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">只有模型层面成立，未被确认</text>
+
+          <rect x="60" y="628" width="600" height="76" rx="8" fill="#f3e4dc" stroke="#9c2f16"/>
+          <text x="360" y="654" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">全文一句话：同一个五分，在四个格子里是两句话；</text>
+          <text x="360" y="678" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">支架与拐杖的区别，在于它何时被撤走。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用一个具体动作破题，并把「整班已被随机分配」藏在日常细节里；第 2 段把文献的盲区点出来——只测在场、不测离场；第 3 段交代 2×2 设计与完整时间轴（基线、训练、后测、洗脱、平行卷）；第 4 段给出即时收益，两个数字都通过了全部设计敏感检验；第 5 段把镜头推到三周后，出现符号相反的 −4.1 分；第 6 段是全篇方法论的骨架，用随机化推断、wild bootstrap 与「最小可检测效应 0.37 ＞ 观测 0.31」说明这个负值仍是未定估计；第 7 段给出唯一同向的行为痕迹，并自我限权为「线索」；第 8 段报告那个没有出现的结果——元认知意识没有缓冲；第 9 段收束为一句可迁移的判断：<b>支架与拐杖的差别不在工具，而在撤走的时机</b>。</figcaption>
+      </figure>
+
+      <p class="muted" style="margin-top:26px;font-size:13px">本文据 Computers（MDPI，2026-11-13，第 15 卷 11 期，文章号 827）《Scaffold or Crutch? Immediate Benefits and an Unresolved Delayed Cost of LLM-Assisted Practice in Vocational Education》编写，作者李顺平（重庆财经职业学院商学院）；为教学需要对原文作了改写与压缩，数据与结论均据该文，原文自陈的限度（延迟代价未被设计敏感检验确认）已如实保留。</p>
+
+    </section>
+
+
+  <footer>
+    素材来源：Li, S., "Scaffold or Crutch? Immediate Benefits and an Unresolved Delayed Cost of LLM-Assisted Practice in Vocational Education", <i>Computers</i> 15(11): 827（2026-11-13，DOI 10.3390/computers15110827），重庆财经职业学院商学院｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+
+<script>
+(function(){
+  // 1) 生词点按：移动端用 tap 展开提示
+  document.querySelectorAll('.kw').forEach(function(el){
+    el.addEventListener('click', function(e){ e.stopPropagation(); el.classList.toggle('open'); });
+  });
+  document.addEventListener('click', function(){
+    document.querySelectorAll('.kw.open').forEach(function(el){ el.classList.remove('open'); });
+  });
+
+  // 2) 播放同步高亮：句子已用 <span class="s" data-t data-e> 包好
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
