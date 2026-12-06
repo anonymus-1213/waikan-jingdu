@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 板下的香草胖了三倍，也稀了一半</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Panel &amp; Row · 人与社会 / 科技与创新 / 农业光伏 / 土地利用</div>
+  <h1>板下的香草胖了三倍，也稀了一半</h1>
+  <div class="deck">In a plot outside Viterbo, three aromatic herbs grown under solar panels produced 2.4 to 3.4 times the fresh weight of an adjacent open field and up to twice the essential oil per plant; the authors suspect the switch was not the shade but a wind speed that fell by 91 per cent.</div>
+  <div class="byline"><span><b>来源</b> AgriEngineering（2026-11-03）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-06</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 529 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-06.jpg" alt="写实场景：意大利中部的一块田里，成排光伏板架在低矮的香草之上，板间条带露出成行的绿色植株">
+    <figcaption>配图：板与板之间的一条条窄地，就是这株香草整个生长季所处的位置——它得到的不是均匀的阴影，而是一块光与风的马赛克（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>「光伏板底下种东西」听上去像一笔已经算清楚的账：板上发电、板下种地，一亩地收两份钱。算不清的是另一头——被遮掉的那部分光，作物到底要付多少钱。</p>
+    <p>2026 年 11 月，MDPI 的《AgriEngineering》刊出一项在意大利维泰博完成的田间试验：同一片地里，500 平方米架上光伏板、另 500 平方米露天，滴灌、地膜、土壤完全一致。板下按三个位置种了三行百里香、鼠尾草、迷迭香，要回答的问题很窄——<b>阴影对一株植物的化学成分做了什么</b>。</p>
+    <p>结果指向两个方向。鲜重是对照的 2.4 到 3.4 倍，但干物质含量掉了一半——<b>胖的是水，不是干货</b>。真正值钱的是精油：按干物质算，升幅从 19% 到 112%；按单株算，迷迭香从 4.9 克变成 21.0 克。而作者给的机制不是"少晒太阳"，是"<b>没有风</b>"——风速从每秒 3.77 米掉到 0.34 米。</p>
+    <p>这篇文章的真正价值，是它把"遮阴"拆成了两件事：减光，和挡风。后者几乎没有试验报告过。本期重点熟词僻义：<b>plot</b>（地块，不是情节）、<b>yield</b>（产量，不是屈服）、<b>panel</b>（光伏板，不是专家组）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-06.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="9.537">Outside Viterbo, in central Italy, two rectangles of soil lie side by side, five hundred square metres each, and only one has a roof.</span> <span class="s" data-t="9.537" data-e="18.368">Above it, fixed <b class="kw" data-tip="n. 光伏板、电池板：能源与建筑文本里的固定说法，solar panel 指一整块组件，与 cell（单片电池片）区分。常见义 n. 专家小组（a panel of judges）、面板（the control panel）、镶板（a wooden panel）；v. 用板装饰。搭配：a solar panel／a panel of experts／panel discussion。">panels</b> tilt south at twenty-five degrees, and in the <b class="kw" data-tip="n. 狭长的一条、条带：此处指两排组件之间那条没被遮住的窄地，是全文的关键空间单位——作物不是种在“板下”，而是种在某一条带上。常见义 v. 剥去（strip the bark）、脱掉；n. 条纹（a strip of cloth）、连环画（comic strip）；n. 简易机场跑道（airstrip）。搭配：a strip of land／a narrow strip／strip sth away。">strips</b> beneath, thyme, sage and rosemary grow in half-light.</span></span></div>
+      <p class="para-tr">在意大利中部的维泰博城外，两块土地并排躺着，各五百平方米，只有一块有屋顶。屋顶之上，固定式光伏板朝南倾二十五度；而在板与板之间那一条条窄地里，百里香、鼠尾草和迷迭香长在半明半暗之中。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="18.368" data-e="28.974"><b class="kw" data-tip="n. 农业光伏：agri-（农业）+ voltaic（伏打的、与电有关的），指同一块地上既种作物又发电。构词可猜：photovoltaic 光伏的、voltage 电压。搭配：agrivoltaic systems／an agrivoltaic trial／agrivoltaics as a land-use strategy。">Agrivoltaics</b> has spent a decade promising that land can be paid for twice and a decade explaining why it usually cannot, since panels remove the light leaves are built to catch.</span> <span class="s" data-t="28.974" data-e="37.09">Trials from Europe to Asia have mostly reported a <b class="kw" data-tip="n. 产量：农业与经济学里的标准名词，a yield penalty 即“因某措施而少收的那部分”；注意它与动词“屈服”是同一个词的两条线。常见义 v. 屈服、让步（yield to pressure）、让路（yield the right of way）、出产（the tree yields fruit）；n. 收益率（bond yield）。搭配：crop yield／a yield penalty／yield to temptation。">yield</b> penalty growers accept because electricity earns more than the crop.</span></span></div>
+      <p class="para-tr">农业光伏——在同一公顷土地上既种作物又发电——十年来一直许诺：一块地可以收两次钱；也花了十年解释为什么它通常做不到，因为光伏板拿走的，恰恰是叶片生来要接住的那部分光。从欧洲到亚洲的试验大多报告了产量损失，而种植者之所以接受，是因为卖电比卖作物更赚钱。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="37.09" data-e="49.947">The experiment, published in <i>AgriEngineering</i> in November by Giorgia Di Domenico and seven colleagues at Tuscia, asked a narrower question: not whether shade is <b class="kw" data-tip="adj. 可忍受的、能承受的：-able 结尾表“可以被……”，tolerate 容忍；此处 tolerable 指“产量损失小到可以接受”，是农业经济判断而非生理判断。常见义 adj. 尚可的（a tolerable performance）；n. tolerance 容忍、耐受力（heat tolerance）；v. tolerate 忍受、耐受。搭配：a tolerable level of／be tolerable to／tolerable losses。">tolerable</b>, but what it does to a plant's chemistry.</span> <span class="s" data-t="49.947" data-e="62.539">Three rows of each species stood at 1.4, 2.2 and 3.0 metres north of a post, each at a different point on the shadow <b class="kw" data-tip="n. 梯度、渐变：指某个量随位置连续变化的那条“坡”，不是“等级”。文中 shadow gradient 即“从最暗到最亮的一条连续过渡”。常见义 n. 坡度（a steep gradient）、温度梯度；adj. gradual 逐渐的（形近词）。搭配：a gradient of／along the gradient／a steep gradient。">gradient</b>; a neighbouring open-field block was the control.</span></span></div>
+      <p class="para-tr">这项实验由图西亚大学的乔治娅·迪多梅尼科与七位同事完成，11 月发表在《AgriEngineering》上。它问的是一个更窄的问题：不是"阴影能不能忍"，而是"阴影对一株植物的化学成分做了什么"。每个物种三行，分别站在支撑柱以北 1.4 米、2.2 米、3.0 米处，各自落在遮阴梯度上的不同一点；旁边一块同样大小的露天地，作为对照。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="62.539" data-e="68.434">For seventeen months the instruments logged a modest change in light and a startling one in air.</span> <span class="s" data-t="68.434" data-e="81.59"><b class="kw" data-tip="n. 辐射：物理学与气候文本的基础名词，solar radiation 太阳辐射；此处指到达地面的短波辐射总量。常见义 n. 放射线（nuclear radiation）、辐射状扩散；v. radiate 散发、辐射（radiate heat）；adj. radiative 辐射的（radiative forcing 辐射强迫）。搭配：incoming radiation／solar radiation／radiation dose。">Radiation</b> fell 17.7 per cent, reference evaporation 6.8, mean temperature two tenths of a degree, and wind speed from 3.77 metres per second to 0.34.</span> <span class="s" data-t="81.59" data-e="87.224">Soil <b class="kw" data-tip="n. 含水量、湿度：soil moisture 是农学与气象的固定搭配，指土壤孔隙中水的多少，常用体积含水率表示。常见义 n. 潮湿（the moisture in the air）、水分；adj. moist 微湿的；v. moisten 使湿润。搭配：soil moisture／moisture content／retain moisture。">moisture</b> averaged 19.2 per cent higher without a drop of extra water.</span></span></div>
+      <p class="para-tr">十七个月里，仪器记录下光照的一点点变化，和空气的一场剧变。辐射少了 17.7%，参考蒸发量少了 6.8%，平均气温低 0.2 度——也就是没变；而风速从每秒 3.77 米掉到 0.34 米。土壤含水量平均高出 19.2%，却没有多浇一滴水。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="87.224" data-e="89.421">Light cannot explain that.</span> <span class="s" data-t="89.421" data-e="100.461">A <b class="kw" data-tip="n. 冠层、植株上部：植物学与生态学用语，指一棵或一片植物叶片交织成的那层“顶”。常见义 n. 华盖、遮篷（the canopy of a tree）、伞盖（a parachute canopy）；v. 用篷遮盖。搭配：a forest canopy／canopy cover／the canopy layer。">canopy</b> standing in still air holds a film of humid air against its leaves, which flattens the gradient pulling water out of the plant, so less is lost and less must be replaced.</span> <span class="s" data-t="100.461" data-e="107.579">The panels were working less as a roof than as a windbreak, and the gain was <b class="kw" data-tip="adj. 水力的、与水流有关的：hydraulic 来自希腊语“水”词根 hydr-，hydraulic conductivity 即“导水率”，说的是水在土壤里多容易走。常见义 adj. 液压的（hydraulic brakes 液压刹车）；n. hydraulics 水力学；n. hydration 补水。搭配：hydraulic conductivity／hydraulic lift／a hydraulic system。">hydraulic</b> before it was photosynthetic.</span></span></div>
+      <p class="para-tr">这一点用光解释不了。一丛站在静止空气里的植株，会在叶面外留住一层潮湿的空气，把"把水从叶子里拉出来"的那条梯度压平；水出去得少，需要补的也就少。换句话说，这些板子起的作用更像一道防风林，而不是一个屋顶——这份收益先是水力的，然后才是光合的。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="107.579" data-e="117.132">Fresh <b class="kw" data-tip="n. 生物量：生态与农学的核心名词，指一定面积上活体的总重量，分 fresh（鲜重，含水）与 dry（干重，去水）两种，两者差别正是本文的关键。常见义 n. 生物燃料（biomass fuel）；adj. biomass-based。搭配：fresh biomass／dry biomass／biomass yield。">biomass</b> per plant ran 2.4 to 3.4 times the control, and the three shaded positions differed so little that the gradient vanished.</span> <span class="s" data-t="117.132" data-e="128.461">Dry matter told another story: thyme lost half its dry-matter content at the deepest shade, sage 42 per cent and rosemary 29, so the plants were not denser but wetter.</span></span></div>
+      <p class="para-tr">单株鲜重达到对照的 2.4 到 3.4 倍；而板下三个位置之间的差别小到让遮阴梯度消失了。干物质讲的是另一个故事：在最深的阴影里，百里香的干物质含量掉了一半，鼠尾草掉 42%，迷迭香掉 29%——所以这些植株不是变得更"密"，而是变得更"水"。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="128.461" data-e="132.724">What the authors measured next was the product rather than the <b class="kw" data-tip="n. 体积、大批量：此处 rather than the bulk 指“重量与体积”这一类粗糙指标，与“有效成分”相对。常见义 n. 大部分（the bulk of the work）、散装货物（in bulk）；v. 显得庞大（bulk large）。搭配：in bulk／the bulk of／bulk buying。">bulk</b>.</span> <span class="s" data-t="132.724" data-e="147.722">Essential oil per gram of dry matter rose 69.2 per cent in thyme, 19.4 in sage and 112.2 in rosemary at the deepest shade, against the assumption that stress <b class="kw" data-tip="v. 浓缩、使集中：此处指“把风味物质聚集到更少的组织里”，是植物生理的常见说法。常见义 v. 集中（concentrate on the task）、专心；n. 浓缩物（orange concentrate）；n. concentration 浓度、专注。搭配：concentrate flavour／concentrate on／at high concentration。">concentrates</b> flavour and comfort dilutes it.</span> <span class="s" data-t="147.722" data-e="156.945">Estimated oil per plant, the number a grower would sell, reached 21.0 grams for rosemary against 4.9 in the open field.</span></span></div>
+      <p class="para-tr">作者接下来测的不是体积，而是产品。每克干物质所含的精油，在最深阴影处百里香升 69.2%、鼠尾草升 19.4%、迷迭香升 112.2%——这与"胁迫会浓缩风味、舒适会稀释风味"的常识正好相反。而折算到单株的精油产量，也就是种植者真正能卖的那个数字：迷迭香 21.0 克，露天对照 4.9 克。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="156.945" data-e="168.711">None of it survives as proof, and the paper says so first: one <b class="kw" data-tip="n. 地块、试验田：农学里的 plot 就是“划出来的一块地”，与小说里的“情节”（the plot of a novel）、“阴谋”（a plot against the king）同形而不同义。常见义 v. 密谋（plot to overthrow）、绘制（plot a curve）；n. 情节、阴谋。搭配：an experimental plot／a 500-square-metre plot／plot the data。">plot</b>, one control, each species in a single <b class="kw" data-tip="n. 走廊、狭长地带：生态学里指一条狭长的生境带（wildlife corridor 野生动物走廊），此处指两块板之间那条种作物的窄带。常见义 n. 走廊（a hotel corridor）；adj. corridor-based。搭配：a wildlife corridor／a single corridor／the corridor between rows。">corridor</b>, the three positions points on a gradient, not <b class="kw" data-tip="n. 重复、重复实验：统计学里的 replicate 是名词“重复单元”——同一处理做多次才算重复，本文三个位置只是梯度上的三个点，算不上重复，因此无法做推断统计。常见义 v. 复制、重现（replicate a result）、自我复制（cells replicate）；n. replication 重复、复制。搭配：biological replicates／fail to replicate／in triplicate。">replicates</b>.</span> <span class="s" data-t="168.711" data-e="180.013">With a sample of one they ran no <b class="kw" data-tip="adj. 推断的、推论性的：inferential statistics（推断统计）指“从样本推全体”的那一套方法（t 检验、方差分析），与之相对的是 descriptive statistics（描述统计，只报告数字）。常见义 v. infer 推断（infer from evidence）；n. inference 推论。搭配：inferential statistics／statistical inference／draw an inference。">inferential</b> statistics, drew oil yields from <b class="kw" data-tip="adj. 混合的、复合的：composite sample 指把多处材料混在一起测的那一份样品，只能给出平均值，给不出个体差异——这正是本研究的关键限制。常见义 n. 复合材料（carbon composite）；adj. 综合的（a composite index）。搭配：a composite sample／composite material／a composite of。">composite</b> samples, and took shade figures from a model that overestimated the reduction where the sensors stood.</span></span></div>
+      <p class="para-tr">但这一切都还不算证据，论文自己先把话说在前面：一块试验田、一块对照；每个物种只有一条走廊；三个位置只是梯度上的三个点，不是重复。样本量为 1，作者没有做任何推断统计；精油产量来自混合样品；遮阴数字来自一个几何模型，而模型在传感器所在的位置上恰好高估了减光幅度。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="180.013" data-e="192.671">The claim worth carrying away is not that herbs like solar farms, but that the shade inside one is a <b class="kw" data-tip="n. 马赛克、拼贴：此处是比喻——阴影不是均匀铺开的一层，而是明暗相间的一块拼图。常见义 n. 马赛克（floor mosaic）、镶嵌艺术；adj. mosaic-like 拼贴式的。搭配：a mosaic of／a mosaic pattern／a cultural mosaic。">mosaic</b> rather than a blanket, and that wind, which almost no trial reports, may decide where a row goes.</span> <span class="s" data-t="192.671" data-e="199.092">A field designed for light alone will keep discovering, at harvest, that it was designing for air.</span></span></div>
+      <p class="para-tr">真正值得带走的一句话，不是"香草喜欢光伏电站"，而是：电站内部的阴影是一块马赛克，不是一张毯子；而风——几乎没有试验报告过它——可能决定一行作物该种在哪里。一块只为光而设计的田，会在收获时不断发现：它其实一直在为空气做设计。</p>
+
+    </section>
+
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">plot</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /plɒt/ · 美 /plɑːt/</div>
+          <div class="wc-pos"><b>n.</b> <b>地块、试验田</b>：农学与实验设计里的基本单位，指"划出来的一块地"，可与 control（对照田）配对使用。这个义项与"情节""阴谋"同形，靠上下文分辨：出现面积、作物、处理，就是地块。<br>常见义：<b>n.</b> 情节（the plot of a novel）、阴谋（a plot against the king）；<b>v.</b> 密谋（plot to escape）、绘制（plot a curve）、标出（plot the points）。<br>搭配：an experimental plot／a 500-square-metre plot／plot the data／a plot of land。<br>为什么这里是僻义：学生见到 plot 先想到"情节"，而第一段就在说两块地；读不出这一层，后面"one plot, one control"就没有画面。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>one <b>plot</b>, one control</div>
+          <div class="wc-tr">一块试验田，一块对照田。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">yield</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /jiːld/ · 美 /jiːld/</div>
+          <div class="wc-pos"><b>n.</b> <b>产量</b>：农业、能源、投资三个领域共用的核心名词——crop yield 作物产量、energy yield 发电量、bond yield 债券收益率。文中 a yield penalty 是"因某项措施而少收的那部分"。<br>常见义：<b>v.</b> 屈服、让步（yield to pressure）、让路（yield the right of way）、出产（the tree yields fruit）；<b>n.</b> 收益（a high yield）。<br>搭配：crop yield／a yield penalty／yield to temptation／yield results。<br>为什么这里是僻义：学生背的多是动词"屈服"，而本文两处都是名词"产量"；同一个词在"让"与"产出"之间摆动，正是英语里最典型的一词两线。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>yield</b> penalty growers accept</div>
+          <div class="wc-tr">种植者愿意接受的产量损失。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">panel</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈpænl/ · 美 /ˈpænl/</div>
+          <div class="wc-pos"><b>n.</b> <b>光伏板、电池板</b>：solar panel 是一整块组件，由许多 cell（电池片）串起来，再若干块组成 array（阵列）。能源文本里 panel 几乎只指这个。<br>常见义：<b>n.</b> 专家小组（a panel of judges）、讨论会（a panel discussion）、控制面板（the control panel）、镶板（a wooden panel）；<b>v.</b> 用板镶饰。<br>搭配：a solar panel／a panel of experts／panel discussion／on the panel。<br>为什么这里是僻义：panel 在学生脑子里是"专家组"，而本文开头那块"屋顶"就是它；不理解 panel = 板，第一段的物理场景就立不起来。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>fixed <b>panels</b> tilt south</div>
+          <div class="wc-tr">固定的光伏板朝南倾斜。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">shade</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ʃeɪd/ · 美 /ʃeɪd/</div>
+          <div class="wc-pos"><b>n.</b> <b>荫、背光处</b>：不可数，指"照不到直射光的状态"；文中 the deepest shade 是"遮得最狠的那个位置"。区分 shadow（影子，可数，有形状）。<br>常见义：<b>n.</b> 色度（a shade of blue）、细微差别（shades of meaning）、灯罩（a lamp shade）；<b>v.</b> 遮蔽（trees shade the road）、渐变。<br>搭配：in the shade／light and shade／a shade of／shade-tolerant（耐阴的）。<br>提示：shade 与 shadow 的差别常考——树底下是 in the shade，墙上那道是 a shadow。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>not whether <b>shade</b> is tolerable</div>
+          <div class="wc-tr">不是阴影能不能忍受。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">strip</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /strɪp/ · 美 /strɪp/</div>
+          <div class="wc-pos"><b>n.</b> <b>狭长的一条</b>：指又窄又长的一片地、纸、布；文中 in the strips beneath 就是"板与板之间那一条条窄地"，是全文最重要的空间单位。<br>常见义：<b>v.</b> 剥去（strip the bark）、脱掉（strip off）、剥夺（strip sb of sth）；<b>n.</b> 条纹（a strip of cloth）、连环漫画（comic strip）、简易跑道（airstrip）。<br>搭配：a strip of land／a narrow strip／strip sth away／strip down。<br>提示：strip 作名词是"条"，作动词是"剥"，两者靠搭配分辨；a strip of 后面接物质名词最常见。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>in the <b>strips</b> beneath</div>
+          <div class="wc-tr">在（板）下面的一条条窄地里。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">bulk</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /bʌlk/ · 美 /bʌlk/</div>
+          <div class="wc-pos"><b>n.</b> <b>体积、总量</b>：此处 the product rather than the bulk 是"要的是有效成分，不是堆头"，与精油这类"少量高值"的产品相对。<br>常见义：<b>n.</b> 大部分（the bulk of the work）、散装（buy in bulk）；<b>v.</b> 显得重要（bulk large）；<b>adj.</b> 大批量的（bulk order）。<br>搭配：in bulk／the bulk of／bulk buying／bulk up。<br>提示：in bulk 是"大批、散装"，the bulk of 是"大部分"，两个高频搭配意思不同，别混。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the product rather than the <b>bulk</b></div>
+          <div class="wc-tr">（测的是）产品，而不是堆头。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">concentrate</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈkɒnsntreɪt/ · 美 /ˈkɑːnsntreɪt/</div>
+          <div class="wc-pos"><b>v.</b> <b>使浓缩、使聚集</b>：此处 stress concentrates flavour 指"胁迫把风味物质挤进更少的组织里"，浓度上升。及物用法，宾语多是成分而不是人。<br>常见义：<b>v.</b> 集中（concentrate on the task）、专心；<b>n.</b> 浓缩物（orange concentrate）；<b>n.</b> concentration 浓度、专注。<br>搭配：concentrate flavour／concentrate on／at high concentration／concentrate resources。<br>提示：注意文中与 dilutes（稀释）对举，一组反义动词把"胁迫 vs 舒适"的旧假设写得很省字。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>stress <b>concentrates</b> flavour</div>
+          <div class="wc-tr">胁迫会浓缩风味。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">radiation</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌreɪdiˈeɪʃn/ · 美 /ˌreɪdiˈeɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>辐射</b>：气候与农学文本里指到达地面的太阳短波辐射总量，单位常用 MJ/m²；文中 17.7 per cent 是整块地的年累计降幅。<br>常见义：<b>n.</b> 放射线（nuclear radiation）、辐射状散布；<b>v.</b> radiate 散发、辐射；<b>adj.</b> radiative 辐射的（radiative forcing）。<br>搭配：solar radiation／incoming radiation／radiation dose／thermal radiation。<br>提示：不要与 radioactivity（放射性）混用；radiation 是能量传递方式，本身不等于污染。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Radiation</b> fell 17.7 per cent</div>
+          <div class="wc-tr">辐射量下降 17.7%。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">penalty</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈpenəlti/ · 美 /ˈpenəlti/</div>
+          <div class="wc-pos"><b>n.</b> <b>（因某措施而付出的）代价、损失</b>：经济学与农学常用 a penalty on／a penalty for 表示"被扣掉的那部分"，与"罚款"同源但更抽象。<br>常见义：<b>n.</b> 罚款（a parking penalty）、点球（a penalty kick）、处罚（the death penalty）；<b>adj.</b> penal 刑罚的；<b>v.</b> penalise 处罚。<br>搭配：a yield penalty／pay a penalty for／a penalty on growth／impose a penalty。<br>提示：a penalty 在学术句里常等于"负面影响"，读成"罚款"会误解整句的因果。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a yield <b>penalty</b> growers accept</div>
+          <div class="wc-tr">种植者愿意接受的产量损失。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">moisture</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈmɔɪstʃə/ · 美 /ˈmɔɪstʃər/</div>
+          <div class="wc-pos"><b>n.</b> <b>水分、含水量</b>：不可数；soil moisture 是农学与气象的固定搭配，常用体积含水率（m³/m³）表示，文中从 0.215 升到 0.257。<br>常见义：<b>n.</b> 潮气（the moisture in the air）、水汽；<b>adj.</b> moist 微湿的；<b>v.</b> moisten 使湿润。<br>搭配：soil moisture／moisture content／retain moisture／moisture stress。<br>提示：moisture 是"水汽、水分"的总称，不能数；说"一点水"要用 a drop of water，文中正是这么写的。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Soil <b>moisture</b> averaged 19.2 per cent higher</div>
+          <div class="wc-tr">土壤含水量平均高出 19.2%。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">tolerable</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈtɒlərəbl/ · 美 /ˈtɑːlərəbl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>可承受的、尚可接受的</b>：此处指"减产幅度小到农户愿意接受"，是一个经济判断，不是生理判断——这正是作者要换掉的问题框架。<br>常见义：<b>adj.</b> 还过得去的（a tolerable performance）；<b>n.</b> tolerance 容忍、耐受力（heat tolerance）；<b>v.</b> tolerate 忍受、耐受。<br>搭配：a tolerable level of／be tolerable to／tolerable losses／within tolerable limits。<br>提示：-able 结尾表"可以被……的"，与 tolerant（主动容忍的）方向相反，考试常设这一对。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>whether shade is <b>tolerable</b></div>
+          <div class="wc-tr">阴影是否可以接受。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">composite</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈkɒmpəzɪt/ · 美 /kəmˈpɑːzɪt/</div>
+          <div class="wc-pos"><b>adj.</b> <b>混合的、复合的</b>：composite sample 指把多处材料混在一起测的那一份，只能给出平均值、给不出个体差异——本文最重要的方法学限制之一。<br>常见义：<b>n.</b> 复合材料（carbon composite）、合成物；<b>adj.</b> 综合的（a composite index）、拼合的。<br>搭配：a composite sample／composite material／a composite of／composite photograph。<br>提示：看到 composite 就要想到"混在一起、分不开"；本文用它来解释为什么没做统计检验。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>drew oil yields from <b>composite</b> samples</div>
+          <div class="wc-tr">精油产量取自混合样品。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">corridor</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈkɒrɪdɔː/ · 美 /ˈkɔːrɪdɔːr/</div>
+          <div class="wc-pos"><b>n.</b> <b>狭长地带、走廊</b>：生态学里指连接两块生境的窄带（wildlife corridor），本文指两块组件之间那条种作物的窄带——它既是空间单位，也是"同一处理只有一条"的统计学弱点。<br>常见义：<b>n.</b> 走廊（a hotel corridor）、通道（the corridor of power 权力走廊）。<br>搭配：a wildlife corridor／a single corridor／the corridor between rows／a transport corridor。<br>提示：本文的 corridor 一身两职——地理上的"条带"，和实验上的"没有重复"，读懂这层双关才读懂第 8 段。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>each species in a single <b>corridor</b></div>
+          <div class="wc-tr">每个物种只占一条走廊。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">agrivoltaic</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌæɡrɪvɒlˈteɪɪk/ · 美 /ˌæɡrɪvoʊlˈteɪɪk/</div>
+          <div class="wc-pos"><b>adj.</b> <b>农业光伏的</b>：agri-（农业，同 agriculture）+ voltaic（伏打的、与电有关的，来自物理学家 Volta）。指同一块地上既种作物又发电的系统，也叫 solar sharing（日光共享）。<br>构词可猜：photovoltaic 光伏的、voltage 电压、volt 伏特。<br>搭配：agrivoltaic systems／an agrivoltaic trial／agrivoltaics as a land-use strategy。<br>提示：这个词在近五年能源与农业政策文本里高频出现；拆成 agri + voltaic 两个熟词根就不难记。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Agrivoltaics</b> has spent a decade promising</div>
+          <div class="wc-tr">农业光伏十年来一直许诺。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">biomass</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈbaɪəʊmæs/ · 美 /ˈbaɪoʊmæs/</div>
+          <div class="wc-pos"><b>n.</b> <b>生物量</b>：指一定面积上活体的总重量，分 fresh biomass（鲜重，含水）与 dry biomass（干重，去水），两者差别正是本文第 6 段的全部意思。<br>构词可猜：bio-（生命）+ mass（质量、块体）；同族 biomass fuel 生物质燃料。<br>搭配：fresh biomass／dry biomass／biomass yield／biomass energy。<br>提示：看到 biomass 先问一句"湿的还是干的"——这正是作者对"三倍"这个漂亮数字的第一次质疑。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Fresh <b>biomass</b> per plant ran 2.4 to 3.4 times the control</div>
+          <div class="wc-tr">单株鲜重是对照的 2.4 到 3.4 倍。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">gradient</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈɡreɪdiənt/ · 美 /ˈɡreɪdiənt/</div>
+          <div class="wc-pos"><b>n.</b> <b>梯度、渐变</b>：指某个量随位置（或时间）连续变化形成的那条"坡"，不是"等级"。文中 shadow gradient 是"从最暗到最亮的一条连续过渡"。<br>构词可猜：grade（等级、坡度）+ -ient；同族 gradual 逐渐的、graduate 毕业（分级完成）。<br>搭配：a gradient of／along the gradient／a steep gradient／a temperature gradient。<br>提示：梯度意味着"中间是连续的"，所以本文三个位置不是三种处理，而是一条线上的三个点——这是它不能做统计的根本原因。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a different point on the shadow <b>gradient</b></div>
+          <div class="wc-tr">遮阴梯度上的不同一点。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">canopy</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈkænəpi/ · 美 /ˈkænəpi/</div>
+          <div class="wc-pos"><b>n.</b> <b>冠层</b>：植物学与生态学用语，指一棵或一片植物的叶片交织成的那一层"顶"，是拦截阳光、交换水汽的界面。<br>常见义：<b>n.</b> 华盖（the canopy of a tree）、遮篷、降落伞伞盖（a parachute canopy）；<b>v.</b> 用篷遮盖。<br>搭配：a forest canopy／canopy cover／the canopy layer／canopy temperature。<br>提示：canopy 在气候与农业文本里几乎等于"叶面那一层"，本文所有关于风与湿气的机制都发生在这一层。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>A <b>canopy</b> standing in still air</div>
+          <div class="wc-tr">立在静止空气中的冠层。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">hydraulic</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /haɪˈdrɒlɪk/ · 美 /haɪˈdrɔːlɪk/</div>
+          <div class="wc-pos"><b>adj.</b> <b>水力的、与水的流动有关的</b>：hydraulic conductivity 即"导水率"，说的是水在土壤里多容易走；文中 the gain was hydraulic 指"收益出在水这一环"。<br>构词可猜：hydr-（水，同 hydrate 水合物、dehydrate 脱水）+ -aulic（管道）。<br>搭配：hydraulic conductivity／hydraulic lift／a hydraulic system（液压系统）。<br>提示：同一个词在工程里是"液压的"，在生态水文里是"水力的"；靠搭配（conductivity／lift）判断。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the gain was <b>hydraulic</b> before it was photosynthetic</div>
+          <div class="wc-tr">这份收益先是水力的，然后才是光合的。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">inferential</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌɪnfəˈrenʃl/ · 美 /ˌɪnfəˈrenʃl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>推断的</b>：inferential statistics（推断统计）指"从样本推全体"的那一套方法（t 检验、方差分析、bootstrap），与之相对的是 descriptive statistics（描述统计，只报告数字、不下判断）。<br>构词可猜：infer（推断）+ -ence + -ial；同族 inference 推论、inferable 可推知的。<br>搭配：inferential statistics／statistical inference／draw an inference／infer from evidence。<br>提示：本文说"没做推断统计"，等于宣布全文是描述性的——这是学术写作里最重要的一句自我限权。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>they ran no <b>inferential</b> statistics</div>
+          <div class="wc-tr">他们没有做推断统计。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">replicate</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈreplɪkeɪt/ · 美 /ˈreplɪkeɪt/</div>
+          <div class="wc-pos"><b>n.</b> <b>重复（单元）</b>：统计学里的 replicate 是"同一处理的独立重复"，只有重复才能估计误差、才能做检验；本文三个位置只是梯度上的三个点，不构成重复。<br>常见义：<b>v.</b> 复制、重现（replicate a result）、自我复制（cells replicate）；<b>n.</b> replication 重复、复制；<b>adj.</b> replicated 有重复的（a replicated design）。<br>搭配：biological replicates／technical replicates／fail to replicate／in triplicate。<br>提示：科学写作里"能不能重复"与"有没有设重复"是两件事，本文用的是后者，别读混。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>points on a gradient, not <b>replicates</b></div>
+          <div class="wc-tr">是梯度上的点，不是重复。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">mosaic</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /məʊˈzeɪɪk/ · 美 /moʊˈzeɪɪk/</div>
+          <div class="wc-pos"><b>n.</b> <b>马赛克、拼贴</b>：此处是比喻——阴影不是均匀铺开的一层毯子，而是明暗相间、位置之间差别很大的拼图。生态学里 mosaic 也指"斑块镶嵌"的景观格局。<br>常见义：<b>n.</b> 马赛克（a floor mosaic）、镶嵌艺术；<b>adj.</b> 拼贴式的（a mosaic culture）。<br>搭配：a mosaic of／a mosaic pattern／a cultural mosaic／a landscape mosaic。<br>提示：与 blanket（毯子，均匀覆盖）对举使用，一个词就把"平均遮阴"这个直觉推翻了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>mosaic</b> rather than a blanket</div>
+          <div class="wc-tr">是一块马赛克，而不是一张毯子。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">lie side by side</span><span class="zh">并排躺着</span></li>
+          <li><span class="en">only one has a roof</span><span class="zh">只有一块有"屋顶"</span></li>
+          <li><span class="en">tilt south at twenty-five degrees</span><span class="zh">朝南倾斜二十五度</span></li>
+          <li><span class="en">grow in half-light</span><span class="zh">长在半明半暗里</span></li>
+          <li><span class="en">pay for land twice</span><span class="zh">一块地收两次钱</span></li>
+          <li><span class="en">remove the light leaves are built to catch</span><span class="zh">拿走叶片生来要接的光</span></li>
+          <li><span class="en">a yield penalty growers accept</span><span class="zh">种植者愿意接受的减产</span></li>
+          <li><span class="en">earn more than the crop</span><span class="zh">比作物更赚钱</span></li>
+          <li><span class="en">ask a narrower question</span><span class="zh">问一个更窄的问题</span></li>
+          <li><span class="en">what it does to a plant's chemistry</span><span class="zh">它对植物化学成分做了什么</span></li>
+          <li><span class="en">three rows of each species</span><span class="zh">每个物种三行</span></li>
+          <li><span class="en">at a different point on the gradient</span><span class="zh">在梯度上的不同一点</span></li>
+          <li><span class="en">an open-field block</span><span class="zh">一块露天地</span></li>
+          <li><span class="en">serve as the control</span><span class="zh">作为对照</span></li>
+          <li><span class="en">log a modest change in light</span><span class="zh">记录下光照的小变化</span></li>
+          <li><span class="en">a startling change in air</span><span class="zh">空气的惊人变化</span></li>
+          <li><span class="en">reference evaporation</span><span class="zh">参考蒸发量</span></li>
+          <li><span class="en">two tenths of a degree</span><span class="zh">零点二度</span></li>
+          <li><span class="en">metres per second</span><span class="zh">米每秒</span></li>
+          <li><span class="en">without a drop of extra water</span><span class="zh">没多浇一滴水</span></li>
+          <li><span class="en">light cannot explain that</span><span class="zh">光解释不了这一点</span></li>
+          <li><span class="en">hold a film of humid air</span><span class="zh">留住一层潮湿的空气</span></li>
+          <li><span class="en">flatten the gradient</span><span class="zh">把梯度压平</span></li>
+          <li><span class="en">pull water out of the plant</span><span class="zh">把水从植株里拉出来</span></li>
+          <li><span class="en">less is lost and less must be replaced</span><span class="zh">失去得少，要补的也少</span></li>
+          <li><span class="en">less as a roof than as a windbreak</span><span class="zh">与其说像屋顶，不如说像防风林</span></li>
+          <li><span class="en">hydraulic before photosynthetic</span><span class="zh">先是水力的，然后才是光合的</span></li>
+          <li><span class="en">run 2.4 to 3.4 times the control</span><span class="zh">达到对照的 2.4 到 3.4 倍</span></li>
+          <li><span class="en">the gradient vanished</span><span class="zh">梯度消失了</span></li>
+          <li><span class="en">dry matter tells another story</span><span class="zh">干物质讲的是另一个故事</span></li>
+          <li><span class="en">not denser but wetter</span><span class="zh">不是更密，而是更水</span></li>
+          <li><span class="en">the product rather than the bulk</span><span class="zh">是产品，不是堆头</span></li>
+          <li><span class="en">per gram of dry matter</span><span class="zh">每克干物质</span></li>
+          <li><span class="en">at the deepest shade</span><span class="zh">在最深的阴影处</span></li>
+          <li><span class="en">against the assumption that</span><span class="zh">与……的假设相反</span></li>
+          <li><span class="en">concentrate flavour and dilute it</span><span class="zh">浓缩风味与稀释风味</span></li>
+          <li><span class="en">estimated oil per plant</span><span class="zh">单株精油估计产量</span></li>
+          <li><span class="en">the number a grower would sell</span><span class="zh">种植者会拿去卖的那个数</span></li>
+          <li><span class="en">survive as proof</span><span class="zh">够格当证据</span></li>
+          <li><span class="en">say so first</span><span class="zh">先把话说明</span></li>
+          <li><span class="en">a gradient, not replicates</span><span class="zh">是梯度，不是重复</span></li>
+          <li><span class="en">with a sample of one</span><span class="zh">样本量只有一</span></li>
+          <li><span class="en">draw oil yields from composite samples</span><span class="zh">精油产量取自混合样品</span></li>
+          <li><span class="en">overestimate the reduction</span><span class="zh">高估了减光幅度</span></li>
+          <li><span class="en">the claim worth carrying away</span><span class="zh">值得带走的那句话</span></li>
+          <li><span class="en">a mosaic rather than a blanket</span><span class="zh">是马赛克，不是毯子</span></li>
+          <li><span class="en">decide where a row goes</span><span class="zh">决定一行作物种在哪里</span></li>
+          <li><span class="en">design for air</span><span class="zh">为空气做设计</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——维泰博的两块地，一块有"屋顶"，香草长在板间条带的半明半暗里。</li>
+          <li>第 2 段：背景——农业光伏的承诺（一地两收）与代价（板拿走光，产量掉，靠卖电补）。</li>
+          <li>第 3 段：问题与设计——不问"能不能忍"，问"化学成分"；三行对应遮阴梯度，露天为对照。</li>
+          <li>第 4 段：微气候——光少 17.7%、蒸发少 6.8%、温度几乎不变；风速掉 91%，土壤更湿。</li>
+          <li>第 5 段：机制——静止空气留住湿气层，梯度被压平；板子更像防风林，收益先是水力的。</li>
+          <li>第 6 段：产量——鲜重 2.4–3.4 倍，干物质却掉 29–50%：胖的是水，不是干货。</li>
+          <li>第 7 段：产品——精油按干物质升 19–112%，按单株迷迭香从 4.9 克到 21.0 克。</li>
+          <li>第 8 段：刹车——n = 1、无重复、混合样品、模型高估：只能叫描述，是假设。</li>
+          <li>第 9 段：落点——阴影是马赛克不是毯子；风，是被漏掉的那个设计变量。</li>
+        </ol>
+      </div>
+    </aside>
+
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Agrivoltaics has spent a decade promising that land can be paid for twice and a decade explaining why it usually cannot, since panels remove the light leaves are built to catch.</div>
+        <div class="row"><b>主干：</b>Agrivoltaics has spent a decade promising ... and a decade explaining ...（农业光伏花了十年许诺，又花了十年解释）——主语只有一个，谓语是 spend，后面挂两个动名词，一正一反。</div>
+        <div class="row"><b>难点：</b>① <b>spend + 时间 + doing</b> 是固定结构，"花十年做某事"；两个 decade 重复出现，形成对仗，是全文语调的定音；② <b>that land can be paid for twice</b> 是 promising 的宾语从句，pay for 用被动，字面是"土地能被付两次钱"，即"一地两收"；③ <b>why it usually cannot</b> 是 explaining 的宾语从句，cannot 后面省略了 be paid for twice，读时要补回；④ <b>since</b> 在此是"因为"，引导原因状语从句，不是"自从"；⑤ 最难的一处是 <b>the light leaves are built to catch</b>——leaves are built to catch 是修饰 the light 的定语从句，关系代词 that/which 被省略，而 catch 的宾语正是前面的 the light，等于 the light that leaves are built to catch；⑥ 全句 31 词，一对动名词、两个宾语从句、一个省略关系词的定语从句，把"承诺"与"物理事实"压在同一句里。</div>
+        <div class="row tr"><b>译文：</b>农业光伏花了十年许诺"一块地可以收两次钱"，又花了十年解释为什么它通常做不到——因为光伏板拿走的，恰恰是叶片生来要接住的那部分光。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Three rows of each species stood at 1.4, 2.2 and 3.0 metres north of a post, each at a different point on the shadow gradient; a neighbouring open-field block was the control.</div>
+        <div class="row"><b>主干：</b>Three rows stood at ...；a block was the control（三行站在某处；一块地是对照）——分号把"实验组"与"对照组"劈成两半，一正一反。</div>
+        <div class="row"><b>难点：</b>① <b>north of a post</b> 是方位短语后置，说明三行都在支撑柱以北，距离分别是 1.4、2.2、3.0 米；② <b>each at a different point</b> 是独立主格结构（each + 介词短语），逻辑主语是 three rows，补充说明"三行各在不同位置"；③ <b>on the shadow gradient</b> 用 on 而不用 in，因为梯度被当成一条"线"，点在线上的说法；④ <b>block</b> 在此是"一块地、一片田"，不是"街区"或"大楼"，与 plot 近义；⑤ 分号后 <b>was the control</b> 是全文的对照锚点，第 8 段的"one plot, one control"就是它的回声；⑥ 全句 36 词，一个独立主格、一个方位后置、一个分号并列，句式本身就在演示"梯度 + 对照"这个设计。</div>
+        <div class="row tr"><b>译文：</b>每个物种三行，分别站在支撑柱以北 1.4 米、2.2 米、3.0 米处，各自落在遮阴梯度上的不同一点；旁边一块同样大小的露天地，作为对照。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">A canopy standing in still air holds a film of humid air against its leaves, which flattens the gradient pulling water out of the plant, so less is lost and less must be replaced.</div>
+        <div class="row"><b>主干：</b>A canopy holds a film of humid air（一丛冠层留住一层潮湿的空气）——主语带一个分词定语，谓语后面挂一个 which 从句和一个 so 结果句，主干只有六个词。</div>
+        <div class="row"><b>难点：</b>① <b>standing in still air</b> 是现在分词短语作后置定语，等于 that stands in still air；still 在此是形容词"静止无风的"，不是副词"仍然"；② <b>which</b> 引导非限制性定语从句，指代"留住湿气层"这整件事，而不是 leaves——指代对象判断错，整句的因果就断了；③ <b>pulling water out of the plant</b> 是现在分词作 gradient 的后置定语，"把水从植株里拉出来的那条梯度"；④ <b>so</b> 引导结果，后面是两个并列的被动句，第二个多一个 must，语气从"事实"滑到"必然"；⑤ 全句 34 词，一个分词定语、一个 which 从句、一个分词定语、一个结果句，四层套叠，是全文机制段的骨架句。</div>
+        <div class="row tr"><b>译文：</b>一丛站在静止空气里的冠层，会在叶面外留住一层潮湿的空气；这层空气压平了那条把水从植株里拉出来的梯度，于是失去的水更少，需要补的也就更少。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">None of it survives as proof, and the paper says so first: one plot, one control, each species in a single corridor, the three positions points on a gradient, not replicates.</div>
+        <div class="row"><b>主干：</b>None of it survives as proof, and the paper says so first（这些都不足以成为证据，而论文自己先把这话说了）——冒号之后全是"为什么不算证据"的清单。</div>
+        <div class="row"><b>难点：</b>① <b>none of it</b> 的 it 指前文所有结果，none 表"一个都不"；② <b>survive as proof</b> 是"作为证据站得住"，survive 在此不是"存活"，而是"经受住（检验）"；③ <b>says so first</b> 的 so 代指"这些都不算证据"这件事，first 是"先于审稿人"；④ 冒号后四个名词短语全部省略了谓语，完整说法是 There is one plot, one control ...，读时要在心里补 is/are；⑤ 最容易误读的是 <b>the three positions points on a gradient</b>——points 是复数名词作同位语（"三个位置，即梯度上的三个点"），不是谓语动词；⑥ <b>not replicates</b> 用逗号引出否定同位，等于 and they are not replicates；⑦ 全句 31 词，一处省略谓语、一处名词同位、一处否定同位，是标准的"自我限权"句式。</div>
+        <div class="row tr"><b>译文：</b>这一切都还不够格当证据，而论文自己先把话说在前面：一块试验田、一块对照田；每个物种只占一条走廊；三个位置只是梯度上的三个点，不是重复。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The claim worth carrying away is not that herbs like solar farms, but that the shade inside one is a mosaic rather than a blanket, and that wind, which almost no trial reports, may decide where a row goes.</div>
+        <div class="row"><b>主干：</b>The claim is not that ..., but that ... and that ...（值得带走的说法不是……而是……并且……）——not ... but ... 把两个表语从句对举，第三个 that 与前一个并列。</div>
+        <div class="row"><b>难点：</b>① <b>worth carrying away</b> 是形容词短语作后置定语，修饰 the claim；② <b>not that ... but that ...</b> 中三个 that 都引导表语从句，第二个 that 不能省，否则并列关系断掉；③ <b>a mosaic rather than a blanket</b> 是名词对名词的比较，rather than 后不接句子；④ <b>wind, which almost no trial reports,</b> 用一对逗号把定语从句插在主语和谓语之间——这是阅读最大的障碍，跳过插入语才能看到 wind may decide；⑤ <b>where a row goes</b> 是 decide 的宾语从句，goes 在此是"被安置在"，不是"走"；⑥ 全句 39 词，一个 not-but 对举、三个表语从句、一个插入定语从句，是全文的判断句收尾。</div>
+        <div class="row tr"><b>译文：</b>真正值得带走的那句话，不是"香草喜欢光伏电站"，而是：电站内部的阴影是一块马赛克，而不是一张毯子；而风——几乎没有试验报告过它——可能决定一行作物该种在哪里。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从两块并排的地开始。</b>意大利中部维泰博城外，两块各五百平方米的土地躺在一起，只有一块有"屋顶"——板上朝南倾二十五度，板间的窄条带里，百里香、鼠尾草、迷迭香长在半明半暗之中。<b>作者第一句就立起一个视觉上的对照：同样的土、同样的灌溉，唯一的差别是一层玻璃与铝。</b>后面所有的数字，都是在这个对照里长出来的。</p>
+      <p class="zh-sum"><b>第二段把这件事放回它所属的争论。</b>农业光伏十年来一直许诺"一地两收"，也花了十年解释为什么通常做不到：板子拿走的，恰恰是叶片生来要接的那部分光。从欧洲到亚洲的试验大多报告了产量损失，种植者之所以接受，是因为卖电比卖作物更赚钱。<b>这句话点明了整个行业的隐性前提——作物在补贴电力，而不是反过来。</b>也正因为如此，"板下能不能种出更好的东西"才值得一问。</p>
+      <p class="zh-sum"><b>第三段交代研究本身，切口极窄。</b>论文由图西亚大学的乔治娅·迪多梅尼科与七位同事完成，2026 年 11 月发表在 MDPI 的《AgriEngineering》上。它不问"阴影能不能忍"，而问"阴影对一株植物的化学成分做了什么"——一个从农业经济转向植物生理的动作。设计上，每个物种三行，分别站在支撑柱以北 1.4、2.2、3.0 米处，各落在遮阴梯度的不同一点；旁边一块同样大小的露天地作为对照，滴灌、地膜、土壤全部一致。</p>
+      <p class="zh-sum"><b>第四段是全文最反常的一段，因为它测出了两件不相称的事。</b>十七个月里，光照只小幅变化：辐射少 17.7%，参考蒸发量少 6.8%，平均气温低 0.2 度——基本等于没变。而空气变了：风速从每秒 3.77 米掉到 0.34 米。与此同时，土壤含水量平均高出 19.2%，却没有多浇一滴水。<b>把这两组数字并排放，读者会立刻意识到：解释变量不在光里。</b></p>
+      <p class="zh-sum"><b>第五段给机制，只有一句半，却把整篇文章的因果翻了过来。</b>立在静止空气中的冠层，会在叶面外留住一层潮湿的空气，这层空气压平了"把水从植株里拉出来"的梯度：水出去得少，需要补的也就少，一株从不缺水的作物于是把整个生长季用来长组织，而不是用来抗旱。<b>所以这些板子起的作用，更像一道防风林，而不是一个屋顶；这份收益先是水力的，然后才是光合的。</b>这是全文最值得背下来的一句判断。</p>
+      <p class="zh-sum"><b>第六段给出产量，同时立刻拆掉它。</b>单株鲜重是对照的 2.4 到 3.4 倍，而且板下三个位置之间差别极小，遮阴梯度几乎消失——这本身就说明"越遮越好"或"越亮越好"都不成立。但干物质讲了另一个故事：最深的阴影里，百里香干物质含量掉了一半，鼠尾草掉 42%，迷迭香掉 29%。<b>换句话说，植株不是更"密"，而是更"水"；"胖了三倍"这个漂亮标题，测的其实是水。</b></p>
+      <p class="zh-sum"><b>第七段才是这篇论文真正的贡献所在。</b>作者接着测的不是重量，而是产品：每克干物质的精油含量，在最深阴影处百里香升 69.2%、鼠尾草升 19.4%、迷迭香升 112.2%——这与"胁迫浓缩风味、舒适稀释风味"的常识正好相反。折算到单株，迷迭香从 4.9 克升到 21.0 克。<b>一个"更水"的植株反而含更多精油，说明精油不是被稀释，而是被增量合成；这比"长得更大"有意思得多，也更需要机制解释。</b></p>
+      <p class="zh-sum"><b>第八段是刹车，也是全文方法学的重心。</b>论文自己先承认：一块试验田、一块对照；每个物种只有一条走廊；三个位置是梯度上的三个点，不是重复。样本量为 1，作者没有做任何推断统计；精油产量取自混合样品，只能给平均值、给不出个体差异；遮阴数字来自一个几何模型，而模型在传感器所在位置恰好高估了减光幅度。<b>把这些限制一次列完，等于宣布全文是描述性的——它给出的不是结论，而是一个带设计变量的假设。</b></p>
+      <p class="zh-sum"><b>第九段收束，把"阴影"这个词重新定义。</b>值得带走的不是"香草喜欢光伏电站"，而是：电站内部的阴影是一块马赛克，不是一张毯子——同一条走廊里，离柱子一米四和三米，是两个不同的世界；而风，那个几乎没人报告的变量，可能决定一行作物该种在哪里。<b>最后一句是全文的判断句：一块只为光而设计的田，会在收获时不断发现，它其实一直在为空气设计。</b>这句话可以搬到任何"只算了一个变量"的设计问题上，也是这篇文章留给读者的迁移点。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. A field experiment in central Italy found that three aromatic herbs grown under solar panels produced 2.4 to 3.4 times the fresh weight of an open-field control and considerably more essential oil per plant, but the authors attribute the gain less to reduced light than to a 91 per cent drop in wind speed, and they present the whole result as a descriptive hypothesis rather than proof, since the design had a single plot per treatment and no replicates.<br>B. The experiment proves that agrivoltaics can double crop yields without any cost, because herbs grown under panels produced three times the fresh weight of the control and therefore solar farms should replace open-field agriculture wherever land is scarce.<br>C. The study shows that shade is harmful to aromatic herbs, since dry-matter content fell by up to 50 per cent under the panels, which means the apparent gain in fresh weight was entirely an artefact of water uptake and the oil results should be disregarded.<br>D. The passage argues that wind speed is the only variable that matters in agrivoltaic design, and that light, temperature and evaporation can be ignored because they changed so little during the seventeen-month monitoring period.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：两块并排的地（第 1 段）→ 背景：农业光伏的承诺与减产代价（第 2 段）→ 设计与问题：不问能不能忍，问化学成分（第 3 段）→ 微气候：光几乎没变，风掉了 91%，土更湿（第 4 段）→ 机制：静止空气压平水汽梯度，板子像防风林（第 5 段）→ 产量：鲜重 2.4–3.4 倍，但干物质掉 29–50%（第 6 段）→ 产品：精油按干物质升 19–112%，单株迷迭香 4.9→21.0 克（第 7 段）→ 刹车：n = 1、无重复、混合样品、模型高估（第 8 段）→ 落点：阴影是马赛克，风是被漏掉的变量（第 9 段）」。A 同时保住了「产量与产品的双向结果」「机制归因于风」「作者的自我限权」三层。B 把描述性结果读成"已证明且无代价"，正是第 8 段否定的；C 只取干物质一段，且推论过头——原文说的是"更水"，并没有说精油结果可以作废，第 7 段恰恰把精油当作核心发现；D 把"风重要"夸成"只有风重要"，而第 5 段的机制是水汽梯度，光、温、蒸发仍是前提条件。</div>
+
+      <div class="q"><b>2. Why do the authors describe their own shade figures as coming from a model that 'overestimated the reduction'?<br>A. Because they wanted to show that the panels block less light than commonly assumed, which strengthens the case for agrivoltaics as a land-use strategy.<br>B. Because the canopy-level radiation figures were produced by a two-dimensional geometric model rather than measured at the plants, and at the position where the sensors stood the model's predicted reduction was larger than what the instruments recorded &mdash; so the shade values used for the crop rows should be read as an upper bound rather than a measurement.<br>C. Because the sensors were placed in the open field rather than under the panels, which means the recorded radiation values describe the control and not the treatment.<br>D. Because the model was built for a different panel tilt and row spacing, so its output cannot be compared with the 17.7 per cent figure recorded for the plot as a whole.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>第 8 段把三处限制并列：无重复、混合样品、模型高估。第三处的原文逻辑是"作物层的遮阴比例是用几何模型算的，而模型在传感器位置高估了减光幅度"，因此作物层数值应视为上限。B 完整复述了这一层，并保留了"上限"这个分寸词。A 把"高估"读成"其实没挡那么多光"，方向对了但目的错了——作者列它是为了限权，不是为了论证农业光伏可行；C 与原文相反：传感器就在板下走廊中央，文中说的正是"传感器所在位置"；D 是无中生有：文中没有说模型用于别的倾角或行距，17.7% 是整块地的实测累计值，与作物层模型值本就是两个口径。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>文章的核心机制是"风停了，水就留住了"，而不是"光少了，长得更好"。请你用 120 字以内回答两件事：① 为什么作者坚持把收益说成"先是水力的，然后才是光合的"，而不是直接说"遮阴促进生长"？请从"机制层次"与"可推广性"两个角度各说一句。② 如果让你在这个试验田里加一个处理来检验"风"这个解释，你会加什么？请写出具体做法，并说明它能排除哪一种替代解释。提示：注意第 4 段"温度几乎没变"与第 6 段"干物质掉了一半"——前者排除了热量，后者提醒你"重量"不等于"物质"。</div>
+      <div class="q"><b>仿写：</b>本文第 8 段把"自己的研究有多弱"写得毫不含糊，骨架是「总判—清单—同位—定性」：<i>None of it survives as ______, and the paper says so first: one ______, one ______, each species in a single ______, the three positions ______ on a gradient, not ______. With a sample of ______ they ran no ______ statistics, drew ______ from ______ samples, and took ______ from a model that ______ the reduction where the sensors stood.</i> 写的时候注意三件事：① 冒号后要写成<b>名词短语的清单</b>，主动省略谓语（There is ...），这是学术英语压缩信息的常用手法；② 清单里必须有一项是"看起来像谓语、其实是同位语"的结构（如 the three positions points on a gradient），让读者必须停顿一次才读对；③ 最后一句用 <b>a model that overestimated ...</b> 这种"把局限挂在方法上"的写法，而不是写 I am not sure，因为限权要限在具体环节，不能笼统。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 730" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 9 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 9 段）</text>
+
+          <rect x="60" y="42" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="68" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：两块并排的地，一块有"屋顶"，香草长在板间条带</text>
+          <rect x="60" y="96" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="122" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">② 背景：一地两收的承诺 vs 板拿走光、产量掉的代价</text>
+          <rect x="60" y="150" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="162" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">③ 设计：500 m² 板下 + 500 m² 露天；三行 = 三个梯度点</text>
+          <rect x="60" y="204" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="230" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">④ 微气候：光 −17.7%、蒸发 −6.8%、温度 ≈ 0；风 −91%</text>
+          <rect x="60" y="258" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="284" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑤ 机制：静止空气压平水汽梯度；板子更像防风林</text>
+          <rect x="60" y="312" width="600" height="42" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="360" y="338" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#6d685e">⑥ 产量：鲜重 2.4–3.4 倍，但干物质 −29% 至 −50%</text>
+          <rect x="60" y="366" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="392" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑦ 产品：精油/干物质 +19%～+112%；单株 4.9 → 21.0 克</text>
+          <rect x="60" y="420" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="446" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑧ 刹车：n = 1、无重复、混合样品、模型高估 → 只是假设</text>
+          <rect x="60" y="474" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f" stroke-width="2"/>
+          <text x="360" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1f3a5f">⑨ 落点：阴影是马赛克，不是毯子；风是漏掉的变量</text>
+
+          <line x1="360" y1="84" x2="360" y2="96" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="138" x2="360" y2="150" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="192" x2="360" y2="204" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="246" x2="360" y2="258" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="300" x2="360" y2="312" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="354" x2="360" y2="366" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="408" x2="360" y2="420" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="462" x2="360" y2="474" stroke="#9c2f16" stroke-width="1.5"/>
+
+          <rect x="60" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="76" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">看得到的变量（光）</text>
+          <text x="76" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">−17.7%，几乎解释不了产量</text>
+          <rect x="372" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="388" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">测到的变量（风）</text>
+          <text x="388" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">−91%，土壤水 +19.2%</text>
+
+          <rect x="60" y="628" width="600" height="76" rx="8" fill="#f3e4dc" stroke="#9c2f16"/>
+          <text x="360" y="654" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">全文一句话：板子遮掉的是光，先停下来的却是风；</text>
+          <text x="360" y="678" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">阴影不是一张毯子，而是一块马赛克。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用两块并排的地破题，把"唯一的差别是一层玻璃与铝"画出来；第 2 段把问题放回农业光伏的旧争论——板拿走光，产量掉，靠卖电补偿；第 3 段交代设计与切口，三行不是三种处理，而是梯度上的三个点；第 4 段给出两件不相称的测量结果，光几乎没变、风掉了九成，读者由此被引向"解释变量不在光里"；第 5 段是机制句，静止空气留住湿气层、压平水汽梯度，板子更像防风林；第 6 段给出鲜重与干物质的反差，"胖的是水"；第 7 段转向产品，精油按干物质与按单株都上升，这才是论文真正的发现；第 8 段一次性列出全部限制，宣布结论是描述而非证明；第 9 段把"阴影"重新定义为马赛克，并指出风这个几乎没人报告的变量——<b>落点是"设计变量选错了"，而不是"农业光伏好或不好"</b>。</figcaption>
+      </figure>
+
+      <p class="muted" style="margin-top:26px;font-size:13px">本文据 AgriEngineering（MDPI，2026-11-03，第 8 卷 11 期，文章号 469）《Species-Specific Biomass and Essential Oil Traits Across Spatial Positions in an Agrivoltaic System: An Exploratory Field Study of Mediterranean Aromatic Crops》编写，作者 Giorgia Di Domenico 等八人（意大利图西亚大学 DAFNE 与 DIBAF 系）；为教学需要对原文作了改写与压缩，数据与结论均据该文，原文自陈的限度（单一试验田、无重复、混合样品、几何模型高估减光）已如实保留。</p>
+
+    </section>
+
+
+  <footer>
+    素材来源：Di Domenico, G., De Santis, D., Rossi, A., Ferri, S., Modesti, M., Di Stefano, V., Bianchini, L., Colantoni, A., "Species-Specific Biomass and Essential Oil Traits Across Spatial Positions in an Agrivoltaic System: An Exploratory Field Study of Mediterranean Aromatic Crops", <i>AgriEngineering</i> 8(11): 469（2026-11-03，DOI 10.3390/agriengineering8110469），意大利图西亚大学｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+
+<script>
+(function(){
+  // 1) 生词点按：移动端用 tap 展开提示
+  document.querySelectorAll('.kw').forEach(function(el){
+    el.addEventListener('click', function(e){ e.stopPropagation(); el.classList.toggle('open'); });
+  });
+  document.addEventListener('click', function(){
+    document.querySelectorAll('.kw.open').forEach(function(el){ el.classList.remove('open'); });
+  });
+
+  // 2) 播放同步高亮：句子已用 <span class="s" data-t data-e> 包好
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
