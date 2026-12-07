@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 整首歌没变，它只改了最低的那一个音</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Note &amp; Mask · 人与自然 / 生态与可持续 / 动物行为 / 城市噪声</div>
+  <h1>整首歌没变，它只改了最低的那一个音</h1>
+  <div class="deck">Across forty-two Swainson's thrushes on a noise gradient running from 30.5 to 73.3 decibels, only the lowest note of the song rose with the traffic, by about eleven hertz per decibel; played realistic highway noise, fifteen birds lengthened their songs by sixteen per cent and lifted that one note 356 hertz, then slid back within five minutes.</div>
+  <div class="byline"><span><b>来源</b> Royal Society Open Science（2026-10-28）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-07</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 534 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-07.jpg" alt="写实场景：清晨的北美针叶林边缘，一只斯温氏夜鸫停在细枝上张口鸣唱，背景是雾中的公路">
+    <figcaption>配图：清晨的林缘，一只斯温氏夜鸫站在细枝上开口——它整首歌里最低的那个音，正好落在远处车流的频段里（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>「城市里的鸟唱得更高」——这句话在鸟类学里被重复了三十年，听上去也合情合理：低频被车流占满，鸟只好把嗓子往上挪。</p>
+    <p>2026 年 10 月，《Royal Society Open Science》刊出西华盛顿大学 Brigitta Mathews 与五位同事的一项研究。他们先做了一遍"笨"的调查：沿着一条从 30.5 分贝的密林到 73.3 分贝的州际公路肩的噪声梯度，录下 42 只斯温氏夜鸫的 328 首完整鸣唱；再把真实录下的公路噪声放给 15 只鸟听。</p>
+    <p>结果把"整首歌都变高"这个说法拆掉了：调查里，只有歌曲开头那个最低的引子音随噪声上升（每分贝 10.8 与 12.5 赫兹），后面的主句一动没动；回放时，歌曲被拉长 16%，那个引子音抬高 356 赫兹，而喇叭一停，长度立刻回到原样，音高也几乎落回原处。</p>
+    <p>也就是说，被噪声掩蔽的是<b>局部</b>，补偿的也是<b>局部</b>；录音里像"城市方言"的东西，可能只是一个随卡车开过而开关的反射。本期重点熟词僻义：<b>mask</b>（掩蔽，不是面具）、<b>note</b>（鸣声里的一个音，不是笔记）、<b>track</b>（跟随变化，不是轨道）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-07.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="7.379">On a hillside above Bellingham, Washington, a Swainson's thrush sings into a wall of traffic that never stops.</span> <span class="s" data-t="7.379" data-e="16.632">Its song is two sounds: a single low <b class="kw" data-tip="n. 哨音、尖细的长音：鸟类学里指一个音高稳定、不带颤音的短音，与 trill（颤音）、flute（笛音般的圆润音）相对。常见义 v. 吹哨（whistle a tune）、鸣笛（the train whistled）；n. 哨子（a referee's whistle）。搭配：give a whistle／a low whistle／whistle for a taxi。">whistle</b>, held just long enough to register, and then a spiral of flutes that most listeners hear without placing.</span> <span class="s" data-t="16.632" data-e="21.961">The whistle is the lowest sound the bird owns, and here it is the first to disappear.</span></span></div>
+      <p class="para-tr">在华盛顿州贝灵厄姆城外的山坡上，一只斯温氏夜鸫对着一堵永不真正停下的车流在唱。它的歌其实是两个声音：一个低低的哨音，只维持到刚好能被听见；然后是盘旋上升的一串笛音，多数人听得见，却说不清是什么。那个哨音是这只鸟能发出的最低的声音，而在这里，它是最先消失的那一个。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="21.961" data-e="30.145">For three decades urban birds have been reported to sing higher and faster than rural ones because traffic <b class="kw" data-tip="v. 挤占、占满（某个范围）：此处 traffic crowds the low frequencies 是“车流把低频这一段占满了”，把频谱当成一条拥挤的街道来写。常见义 n. 人群（a crowd of fans）、观众；v. 挤（crowd into a bus）、聚集（people crowded round）。搭配：crowd out／be crowded with／crowd into。">crowds</b> the low frequencies.</span> <span class="s" data-t="30.145" data-e="36.67">But a song is not one object; it is a sequence of parts, and the parts are not equally <b class="kw" data-tip="adj. 暴露的、易受影响的：此处 exposed 指某个音“暴露在掩蔽之下”，是“容易被盖住”的意思，不是“被人看见”。常见义 adj. 暴露于（exposed to radiation）、无遮蔽的（an exposed hillside）；v. expose 揭露、使接触；n. exposure 暴露、曝光。搭配：be exposed to／an exposed position／exposure to noise。">exposed</b>.</span></span></div>
+      <p class="para-tr">三十年来，人们一直报告城市里的鸟唱得比乡下的更高、更快，理由是车流挤占了低频。但一首歌并不是一个整体，它是一串部分，而这些部分所受的暴露并不相同。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="36.67" data-e="47.039">A study published in October in <i>Royal Society Open Science</i>, by Brigitta Mathews and five colleagues at Western Washington University, asked which parts move.</span> <span class="s" data-t="47.039" data-e="60.908">The team recorded forty-two males along a <b class="kw" data-tip="n. 梯度、渐变：指某个量随空间连续变化的那条“坡”。此处 noise gradient 是“沿一条路线噪声由低到高连续过渡”，不是“噪声等级”。常见义 n. 坡度（a steep gradient）；adj. 倾斜的。搭配：a gradient of／along the gradient／a noise gradient。">gradient</b> from 30.5 to 73.3 decibels, forest to highway shoulder, spacing individuals at least four hundred metres apart so that no bird was counted twice.</span> <span class="s" data-t="60.908" data-e="70.513">From five-minute recordings they took up to ten songs each, <b class="kw" data-tip="v. 积累、聚集：此处指“把录音一首首攒起来”，宾语是 songs，语气是“攒成一堆”。常见义 v. 积累财富（amass a fortune）、积攒证据（amass evidence）；n. mass 大量、块。搭配：amass data／amass a collection／amass evidence。">amassing</b> 328 complete songs and 357 introductory notes.</span></span></div>
+      <p class="para-tr">2026 年 10 月，《Royal Society Open Science》刊出西华盛顿大学布里吉塔·马修斯与五位同事的研究，问的正是：到底哪一部分在动。团队沿着一条从 30.5 分贝到 73.3 分贝的噪声梯度录下 42 只雄鸟——从密林一直排到州际公路的路肩——个体之间至少相隔四百米，以免把同一只鸟数两遍。从每段五分钟的录音里，他们取最多十首，最终攒下 328 首完整歌曲和 357 个引子音。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="70.513" data-e="82.553">Only one measure <b class="kw" data-tip="v. 与……同步变化、跟着走：此处 track the noise 是“随噪声一起升降”，说的是统计上的跟随关系，不是“追踪一只鸟”。常见义 n. 轨道（a railway track）、跑道（a running track）、曲目（the title track）；v. 追踪（track a parcel）、跟踪记录（track progress）。搭配：track changes／keep track of／track with。">tracked</b> the noise: the introductory <b class="kw" data-tip="n. 音、鸣声中的一个单元：鸟类学里 note 是歌曲里最小的可辨单位，introductory note 即“开唱前那个引子音”，与“笔记”“注意”无关。常见义 n. 笔记（take notes）、便条（a note on the door）、纸币（a ten-pound note）；v. 注意到（note that...）。搭配：a low note／introductory note／strike a note。">note</b> climbed 10.8 hertz per decibel at its floor and 12.5 at its ceiling, while the main phrase moved on nothing that reached <b class="kw" data-tip="n. 统计显著性：reach significance 是论文里的固定说法，指“差异大到不太可能是偶然”，与“重要性”无关。常见义 n. 意义、重要性（a matter of great significance）；adj. significant 显著的；adv. significantly 显著地。搭配：reach significance／statistical significance／fall short of significance。">significance</b>.</span> <span class="s" data-t="82.553" data-e="87.211">Noise accounted for a tenth of the variation: real, but small.</span></span></div>
+      <p class="para-tr">只有一项指标跟着噪声走：引子音的下限每分贝升高 10.8 赫兹，上限升高 12.5 赫兹，而主句的任何参数都没达到显著。噪声大约解释了一成的变异：是真的，但很小。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="87.211" data-e="95.933">To test whether that was habit or <b class="kw" data-tip="n. 反射、本能反应：生理学里指不经意识控制的快速反应（如膝跳反射），此处指鸟对噪声的即时声学调整，与“习惯”相对。常见义 n. 反应能力（quick reflexes）、倒影（the reflex of light）。搭配：a conditioned reflex／a reflex action／by reflex。">reflex</b>, the team played traffic to fifteen birds and recorded five minutes before, during and after.</span> <span class="s" data-t="95.933" data-e="109.592">The <b class="kw" data-tip="n. 回放（录音重放）：playback experiment 指“把录好的声音放给动物听、看它怎么反应”的标准实验范式；play back 是动词短语。常见义 n. 重播（a playback of the match）；v. play back 播放（play back the tape）。搭配：a playback experiment／during playback／play back a recording。">playback</b> reached 65 <b class="kw" data-tip="n. 分贝：声压级的单位，符号 dB；每增加 10 分贝，声能约为十倍。文中 30.5–73.3 dB 是等效连续声级（LAeq）。常见义 adj. 分贝的（a decibel level）。搭配：decibels of noise／a 65-decibel level。">decibels</b> at ten metres: songs stretched from 1.10 to 1.28 seconds, and the note jumped 356 hertz at its floor, 435 at its ceiling.</span> <span class="s" data-t="109.592" data-e="119.882">When the speaker stopped, song length returned to 1.10 seconds exactly, while the note fell back almost as far, its floor lingering a hundred hertz high.</span></span></div>
+      <p class="para-tr">为了弄清这是习惯还是反射，团队把车流声放给 15 只鸟听，播放前、播放中、播放后各录五分钟。扬声器在十米处达到约 65 分贝：歌曲从 1.10 秒被拉长到 1.28 秒，引子音的下限跳了 356 赫兹，上限跳了 435 赫兹。而喇叭一停，歌曲长度精确地回到 1.10 秒，音高也几乎落回原处，只有下限还残留着一百赫兹的高度。</p>
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="119.882" data-e="132.737">The asymmetry is the finding: the introductory note sits near 1.6 to 2.0 <b class="kw" data-tip="n. 千赫兹：频率单位，1 kHz = 1000 Hz。人耳可听到约 0.02–20 kHz；鸟鸣多在 1–8 kHz，而公路噪声的能量集中在 2 kHz 以下——两条曲线正好在这里重叠。搭配：kilohertz range／a 2-kilohertz tone。">kilohertz</b>, inside the <b class="kw" data-tip="n. 频段、波段：此处 band 指频率上的一段区间（the low-frequency band），是声学与通信里的固定说法，不是“乐队”或“带子”。常见义 n. 乐队（a rock band）、带子（a rubber band）、一群（a band of thieves）；v. 联合（band together）。搭配：frequency band／a narrow band／in the same band。">band</b> where road noise is loudest, while the fluted phrase runs above it and was never <b class="kw" data-tip="v. 掩蔽、盖住（声音）：声学里的 masking 指一个声音使另一个声音变得听不清，与“面具”无关；文中 was never masked 即“从来没被盖住过”。常见义 n. 面具（a surgical mask）、面罩（a gas mask）；v. 掩饰（mask one's disappointment）、遮掩（mask the taste）。搭配：mask a signal／be masked by noise／masking effect。">masked</b>.</span> <span class="s" data-t="132.737" data-e="139.434">A bird does not lift its whole voice; it lifts the part being covered, which is cheaper and more precise.</span></span></div>
+      <p class="para-tr">这种不对称本身就是发现：引子音落在 1.6 到 2.0 千赫兹之间，正好在公路噪声最响的那个频段里；而后面那串笛音跑在它之上，从来没有被盖住过。鸟并没有把整个嗓子抬起来，它抬的是被盖住的那一部分——这更省力，也更精确。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="139.434" data-e="150.145">The authors suspect the birds get louder before they get higher, a reflex anyone who has shouted in a bar knows; <b class="kw" data-tip="n. 振幅、（声音的）强弱：声学三要素之一（频率、振幅、时长），amplitude 决定响度；文中指“音量”，作者没有测它，所以“先变响再变高”只能是推测。常见义 n. 广大（the amplitude of the task）、摆幅。搭配：signal amplitude／at low amplitude／the amplitude of a wave。">amplitude</b> went unmeasured, so the link stays a <b class="kw" data-tip="n. 假设、有待检验的解释：科研文本里 hypothesis 与 theory 严格分级——前者未验证，后者已被反复支持。常见义 n. 假说（working hypothesis）；v. hypothesize 假设；adj. hypothetical 假设的。搭配：test a hypothesis／support a hypothesis／a working hypothesis。">hypothesis</b>.</span> <span class="s" data-t="150.145" data-e="163.197">The gap between methods is instructive: a survey catches a settled population, playback catches one bird in a five-minute problem, and what looks like a city dialect may be a reflex that switches off with the traffic.</span></span></div>
+      <p class="para-tr">作者推测这些鸟是先变响、再变高——任何在嘈杂酒吧里喊过话的人都熟悉这种反射；但音量并没有被测，所以这条因果只能停在假设上。两种方法之间的落差很说明问题：调查捕捉的是一个已经安顿下来的种群，回放捕捉的则是一只鸟在五分钟里遇到的麻烦；录音里那副像"城市方言"的样子，也许只是一个随车流开合的反射。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="163.197" data-e="174.474">The paper is <b class="kw" data-tip="adj. 坦率的、不加粉饰的：candid 强调“敢把对自己不利的话说出来”，学术论文里常用于作者自陈局限；比 honest 更书面。常见义 adj. 抓拍的（a candid photograph）；n. candour 坦率。搭配：be candid about／a candid assessment／to be candid。">candid</b>: noise never explained half the variation, the sample was fifteen birds, breeding stage was unknown, and two of ten models broke the equal-<b class="kw" data-tip="n. 方差、变异程度：统计学名词，variance 衡量数据偏离平均值的程度；equal variance 是许多检验的前提假设，一旦不成立，p 值就不可靠。常见义 n. 差异、不一致（a variance between two reports）；adj. variant 变体；v. vary 变化。搭配：analysis of variance／equal variance／at variance with。">variance</b> assumption.</span> <span class="s" data-t="174.474" data-e="179.868">One season, one species, and no measure of what a female actually hears.</span></span></div>
+      <p class="para-tr">论文自己说得很坦白：噪声在任何模型里都没能解释一半的变异；样本只有 15 只鸟；繁殖阶段未知；十个模型里有两个破坏了等方差的假设。一个季节、一个物种，而且完全没有测量一只雌鸟实际上听见了什么。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="179.868" data-e="193.0">What survives is a small correction with wide reach: <b class="kw" data-tip="n. 掩蔽（效应）：一个声音盖住另一个声音的现象，本身是中性词，好坏取决于被盖住的是什么。常见义 n. 掩盖、掩饰（the masking of bad news）；v. mask 掩饰。搭配：auditory masking／noise masking／masking effect。">masking</b> is partial, so is the <b class="kw" data-tip="n. 补偿、弥补：此处指鸟用改变音高与时长来“抵消”噪声造成的听不清，与“赔偿”无关。常见义 n. 赔偿金（claim compensation）、薪酬（a compensation package）；v. compensate 补偿（compensate for the loss）。搭配：in compensation for／compensate for／partial compensation。">compensation</b>; a city lifts not a bird's whole voice but one syllable by three and a half <b class="kw" data-tip="n. 半音：西方音乐里最小的人为音程单位，一个八度分十二个半音；356 Hz 相对于 1.6 kHz 约为三个半半音。常见义 adj. 半音的（a semitone step）。搭配：a semitone higher／raise by two semitones。">semitones</b>, only while a truck passes.</span> <span class="s" data-t="193.0" data-e="203.039">That argues for treating noise as a design problem rather than an adaptation problem: a quieter road returns the whole song, a louder bird only the missing note.</span></span></div>
+      <p class="para-tr">留下来的是一处很小、但适用范围很广的修正：掩蔽是局部的，补偿也是局部的；城市抬高的不是鸟的整个嗓子，而是一个音节，三个半音，而且只在卡车经过的时候。这更像是在说：噪声是一个设计问题，而不是一个适应问题——路安静下来，还回来的是整首歌；鸟叫得再响，还回来的也只是缺掉的那一个音。</p>
+
+    </section>
+
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">mask</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /mɑːsk/ · 美 /mæsk/</div>
+          <div class="wc-pos"><b>v.</b> <b>掩蔽、盖住（声音）</b>：声学里的 masking 指一个声音让另一个声音变得听不清，是被动的物理效应，不是"故意藏起来"。本文两处（was never masked／masking is partial）都是这个义项，是全文的因果枢纽。<br>常见义：<b>n.</b> 面具、口罩（a surgical mask）、面罩（a gas mask）；<b>v.</b> 掩饰（mask one's disappointment）、遮蔽（thick fog masked the road）。<br>搭配：mask a signal／be masked by noise／the masking effect／mask one's feelings。<br>为什么这里是僻义：学生一见 mask 就是"面具/口罩"，而本文讨论的是"噪声盖住鸟鸣"，把 mask 读成"遮挡"还勉强通，读成"掩蔽一个频段"就完全进入声学了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>was never <b>masked</b></div>
+          <div class="wc-tr">从来没有被盖住过。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">note</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /nəʊt/ · 美 /noʊt/</div>
+          <div class="wc-pos"><b>n.</b> <b>音、鸣声中的一个单元</b>：鸟类学里 note 是歌曲里最小的可分辨单位，introductory note 即"开唱前那个引子音"，可以单独测量频率与时长。全文的核心对象就是这个 note。<br>常见义：<b>n.</b> 笔记（take notes）、便条（a note on the door）、纸币（a ten-pound note）、语气（a note of apology）；<b>v.</b> 注意到（note that...）。<br>搭配：a low note／introductory note／strike a note／take note of。<br>为什么这里是僻义：note 在学生脑中几乎等于"笔记"，而这里它是可以数、可以量、可以抬高 356 赫兹的实物；不转换词义，第 4、5 段的全部数据都读不进去。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the introductory <b>note</b> climbed 10.8 hertz per decibel</div>
+          <div class="wc-tr">引子音的音高每分贝上升 10.8 赫兹。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">track</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /træk/ · 美 /træk/</div>
+          <div class="wc-pos"><b>v.</b> <b>与……同步变化、跟着走</b>：统计语境里 track 指"两个量一起升降"，是相关性描述而非因果关系；文中 Only one measure tracked the noise 即"只有一项指标随噪声同步变化"。<br>常见义：<b>n.</b> 轨道（a railway track）、跑道（a running track）、曲目（the title track）、足迹（animal tracks）；<b>v.</b> 追踪（track a parcel）、跟踪记录（track progress）。<br>搭配：track changes／keep track of／track with／lose track of。<br>为什么这里是僻义：日常 track 是"追踪一个具体东西"，而这里是"一个数值跟着另一个数值走"——从"追物"到"跟随趋势"，是学术英语最常见的引申。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Only one measure <b>tracked</b> the noise</div>
+          <div class="wc-tr">只有一项指标跟着噪声变化。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">whistle</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈwɪsl/ · 美 /ˈwɪsl/</div>
+          <div class="wc-pos"><b>n.</b> <b>哨音、尖细的长音</b>：鸟类学里指一个音高稳定、不带颤音的短音，与 trill（颤音）、flute（笛音）并列描述音色。<br>常见义：<b>n.</b> 哨子（a referee's whistle）、呼啸声（the whistle of a kettle）；<b>v.</b> 吹哨（whistle a tune）、鸣笛（the train whistled）。<br>搭配：give a whistle／a low whistle／blow the whistle on／whistle past。<br>提示：whistle 与 whisper 只差几个字母，前者出声、后者低声；本文的 whistle 是要穿过车流的那一声。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a single low <b>whistle</b></div>
+          <div class="wc-tr">一个低低的哨音。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">crowd</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /kraʊd/ · 美 /kraʊd/</div>
+          <div class="wc-pos"><b>v.</b> <b>挤占、占满（某个范围）</b>：此处 traffic crowds the low frequencies 是"车流把低频这一段占满了"，把频谱当成一条拥挤的街道来写。<br>常见义：<b>n.</b> 人群（a crowd of fans）、观众；<b>v.</b> 挤（crowd into a bus）、聚集（people crowded round）。<br>搭配：crowd out／be crowded with／crowd into／a capacity crowd。<br>提示：crowd out 是"挤出、排挤"，与本文的"挤占频段"同一个动作，只是对象从人换成了声波。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>traffic <b>crowds</b> the low frequencies</div>
+          <div class="wc-tr">车流挤占了低频。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">stretch</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /stretʃ/ · 美 /stretʃ/</div>
+          <div class="wc-pos"><b>v.</b> <b>拉长、延长</b>：本文 songs stretched from 1.10 to 1.28 seconds，指一个可测量的时长被"抻"长了 16%，而不是"伸展身体"。<br>常见义：<b>v.</b> 伸展（stretch your arms）、延伸（the road stretches for miles）、拉伸（stretch a rope）；<b>n.</b> 一段（a stretch of beach）、一段时间（a stretch of ten years）。<br>搭配：stretch out／stretch to／at a stretch／stretch the truth。<br>提示：stretch 的宾语如果是时间、距离、资源，一律译"拉长/延长"；本句的主语是 songs，所以是"歌曲被拉长"。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>songs <b>stretched</b> from 1.10 to 1.28 seconds</div>
+          <div class="wc-tr">歌曲从 1.10 秒被拉长到 1.28 秒。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">disappear</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˌdɪsəˈpɪə/ · 美 /ˌdɪsəˈpɪr/</div>
+          <div class="wc-pos"><b>v.</b> <b>消失、听不见</b>：本文 the first to disappear 说的是"在噪声里最先被吞掉的那一部分声音"，不是整个人不见了；英语里声音、光线、机会都可以 disappear。<br>常见义：<b>v.</b> 失踪（the child disappeared）、绝迹（the species disappeared）、不见（my keys have disappeared）。<br>搭配：disappear from view／disappear without trace／disappear into。<br>提示：disappear 是不及物动词，不能说 disappear sth；要表达"使消失"用 remove 或 wipe out。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the first to <b>disappear</b></div>
+          <div class="wc-tr">最先消失的那一个。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">frequency</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈfriːkwənsi/ · 美 /ˈfriːkwənsi/</div>
+          <div class="wc-pos"><b>n.</b> <b>频率</b>：声学里指每秒振动次数，单位赫兹；high／low frequency 即"高频/低频"，与"频繁程度"是同一个词的两条线。<br>常见义：<b>n.</b> 频繁、频次（the frequency of storms）；adj. frequent 频繁的；adv. frequently 经常。<br>搭配：high-frequency noise／the frequency of visits／increase in frequency。<br>提示：本文所有"高/低"都指音高，不是"声音大小"；论音量的是 amplitude，论长短的是 duration，三者不要混。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the low <b>frequencies</b></div>
+          <div class="wc-tr">低频。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">gradient</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈɡreɪdiənt/ · 美 /ˈɡreɪdiənt/</div>
+          <div class="wc-pos"><b>n.</b> <b>梯度、渐变</b>：某个量随空间连续变化的那条"坡"；a noise gradient 是"沿一条路线噪声由低到高连续过渡"，样本正是沿这条坡取的。<br>常见义：<b>n.</b> 坡度（a steep gradient）、温度梯度（a temperature gradient）；adj. 倾斜的。<br>搭配：a gradient of／along the gradient／a steep gradient／a gradient in。<br>提示：gradient 在生态学里几乎是"取样的空间轴"的同义词；读到它就该想到"作者在一条连续线上取点，而不是设几个离散处理"。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>gradient</b> from 30.5 to 73.3 decibels</div>
+          <div class="wc-tr">一条从 30.5 到 73.3 分贝的梯度。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">significance</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /sɪɡˈnɪfɪkəns/ · 美 /sɪɡˈnɪfɪkəns/</div>
+          <div class="wc-pos"><b>n.</b> <b>（统计）显著性</b>：reach significance 是论文固定说法，指"差异大到不太可能出于偶然"，与"重要性"无关；本文 nothing that reached significance 即"没有一项达到显著"。<br>常见义：<b>n.</b> 意义、重要性（a matter of great significance）；adj. significant 显著的、重要的；adv. significantly 显著地。<br>搭配：reach significance／statistical significance／fall short of significance／of great significance。<br>提示：读到 significantly 先问一句"是统计显著，还是仅仅'明显地'"——学术文本里九成是前者。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>nothing that reached <b>significance</b></div>
+          <div class="wc-tr">没有任何一项达到显著。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">reflex</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈriːfleks/ · 美 /ˈriːfleks/</div>
+          <div class="wc-pos"><b>n.</b> <b>反射、本能反应</b>：生理学里指不经意识控制的快速反应；本文把鸟对噪声的即时调整称为 reflex，是为了与"长期形成的习惯"对举。<br>常见义：<b>n.</b> 反应能力（quick reflexes）、倒影（the reflex of light on water）；adj. 反射的。<br>搭配：a conditioned reflex／a reflex action／by reflex／reflexes slow down。<br>提示：reflex 与 habit 的区别正是第 5、7 段的方法论核心——反射会随刺激消失而关闭，习惯不会。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>whether that was habit or <b>reflex</b></div>
+          <div class="wc-tr">这个规律是习惯还是反射。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">hypothesis</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /haɪˈpɒθəsɪs/ · 美 /haɪˈpɑːθəsɪs/</div>
+          <div class="wc-pos"><b>n.</b> <b>假设、待检验的解释</b>：科研文本里 hypothesis 与 theory 严格分级——前者尚未验证，后者已被反复支持；本文 the link stays a hypothesis 是作者主动降级。<br>常见义：<b>n.</b> 假说（a working hypothesis）；v. hypothesize 假设；adj. hypothetical 假设的。<br>搭配：test a hypothesis／support a hypothesis／a working hypothesis／reject the hypothesis。<br>提示：中文常说"理论上"，英文却要分清 hypothesis 与 theory；把未验证的说法写成 theory，是学术写作里最容易被扣分的越级。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the link stays a <b>hypothesis</b></div>
+          <div class="wc-tr">这条因果只能停在假设上。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">compensation</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌkɒmpenˈseɪʃn/ · 美 /ˌkɑːmpenˈseɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>补偿、弥补</b>：此处指鸟用改变音高与时长来"抵消"噪声造成的听不清，是功能上的对冲，与"赔偿金"无关。<br>常见义：<b>n.</b> 赔偿金（claim compensation）、薪酬（a compensation package）；v. compensate 补偿（compensate for the loss）。<br>搭配：in compensation for／compensate for／partial compensation／make compensation。<br>提示：compensate for 后面接"被补偿的损失"，不要写成 compensate the loss（那是"赔偿某人"的用法）。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>so is the <b>compensation</b></div>
+          <div class="wc-tr">补偿也是局部的。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">exposed</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪkˈspəʊzd/ · 美 /ɪkˈspoʊzd/</div>
+          <div class="wc-pos"><b>adj.</b> <b>暴露的、易受影响的</b>：此处 not equally exposed 指歌曲各部分"受掩蔽的程度不同"，是"暴露在风险之下"，不是"被人看见"。<br>常见义：<b>adj.</b> 暴露于（exposed to radiation）、无遮蔽的（an exposed hillside）；v. expose 揭露、使接触（expose sb to noise）；n. exposure 暴露、曝光。<br>搭配：be exposed to／an exposed position／exposure to noise。<br>提示：expose sb to sth 是"让人接触（常指有害之物）"，被动式 be exposed to 在公共卫生文本里出现频率极高。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the parts are not equally <b>exposed</b></div>
+          <div class="wc-tr">各部分所受的暴露并不相同。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">amass</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /əˈmæs/ · 美 /əˈmæs/</div>
+          <div class="wc-pos"><b>v.</b> <b>积累、聚集</b>：a-（向）+ mass（一堆），字面就是"堆成一堆"；宾语常是财富、证据、数据，本文是"把录音一首首攒起来"。<br>常见义：<b>v.</b> 积聚（amass a fortune）、收集（amass evidence）；n. mass 大量、块。<br>搭配：amass data／amass a collection／amass evidence／amass wealth。<br>提示：amass 的宾语必须是"可累积之物"；amass songs 是"攒下许多首歌"，不是"作曲"。构词可猜：mass 大量 → amass 使成大量。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>amassing</b> 328 complete songs</div>
+          <div class="wc-tr">攒下 328 首完整歌曲。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">playback</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈpleɪbæk/ · 美 /ˈpleɪbæk/</div>
+          <div class="wc-pos"><b>n.</b> <b>回放（录音重放）</b>：playback experiment 是行为生态学的标准范式——把录好的声音放给动物听，看它如何反应；本文的 15 只鸟就是被试。<br>常见义：<b>n.</b> 重播（a playback of the match）、回放质量；<b>v.</b> play back 播放（play back the tape）。<br>搭配：a playback experiment／during playback／play back a recording／playback trial。<br>提示：构词极直白，play + back = 放回去；读到 playback 要立刻想到"实验者按了播放键"，而不是"运动员回防"。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The <b>playback</b> reached 65 decibels</div>
+          <div class="wc-tr">回放的声响达到 65 分贝。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">decibel</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈdesɪbel/ · 美 /ˈdesɪbel/</div>
+          <div class="wc-pos"><b>n.</b> <b>分贝</b>：声压级的单位，符号 dB；每增加 10 分贝，声能约为十倍，所以 73 分贝听起来"只高一点"，实际能量差距巨大。文中 30.5–73.3 dB 是等效连续声级。<br>常见义：<b>adj.</b> 分贝的（a decibel level）；n. 噪声级（noise level in decibels）。<br>搭配：decibels of noise／a 65-decibel level／raise by three decibels。<br>提示：dB 是对数单位，不能直接说"两倍吵"；"高 10 分贝"约等于"能量十倍"，这是本段数据的读法。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>from 30.5 to 73.3 <b>decibels</b></div>
+          <div class="wc-tr">从 30.5 到 73.3 分贝。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">hertz</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /hɜːts/ · 美 /hɜːrts/</div>
+          <div class="wc-pos"><b>n.</b> <b>赫兹</b>：频率单位，每秒振动一次为 1 Hz；人耳可听约 20–20000 Hz，鸟鸣多在 1000–8000 Hz，而公路噪声能量集中在 2000 Hz 以下。<br>常见义：<b>n.</b> 赫（符号 Hz，来自物理学家 Hertz）；adj. 赫兹的。<br>搭配：kilohertz（kHz）／megahertz（MHz）／a 2,000-hertz tone。<br>提示：读数字时的换算——1 kHz = 1000 Hz；本文 1.6–2.0 kHz 即 1600–2000 Hz，正好与噪声峰值重叠。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>climbed 10.8 <b>hertz</b> per decibel</div>
+          <div class="wc-tr">每分贝上升 10.8 赫兹。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">amplitude</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈæmplɪtjuːd/ · 美 /ˈæmplɪtuːd/</div>
+          <div class="wc-pos"><b>n.</b> <b>振幅、（声音的）强弱</b>：声学三要素之一是振幅，它决定响度；作者没有测它，所以"先变响再变高"只能是推测。<br>常见义：<b>n.</b> 广大（the amplitude of the task）、摆幅（the amplitude of a wave）。<br>搭配：signal amplitude／at low amplitude／the amplitude of a wave／vary in amplitude。<br>提示：构词可猜——ample（充足）+ -itude（性质）= "充足的程度"；在声学里就是"振动的幅度"，与频率（快慢）、时长（长短）并列为三条独立轴。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>amplitude</b> went unmeasured</div>
+          <div class="wc-tr">音量并没有被测。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">variance</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈveəriəns/ · 美 /ˈveriəns/</div>
+          <div class="wc-pos"><b>n.</b> <b>方差、变异程度</b>：统计名词，衡量数据偏离平均值的程度；equal variance 是许多检验的前提，一旦不成立，p 值就不可靠。<br>常见义：<b>n.</b> 差异、不一致（a variance between two reports）；adj. variant 变体；v. vary 变化。<br>搭配：analysis of variance／equal variance／at variance with。<br>提示：variation（变异本身）与 variance（变异的量度）常被混用；本文两处都出现，前者是"变异"，后者是"统计量"。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the equal-<b>variance</b> assumption</div>
+          <div class="wc-tr">等方差的假设。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">semitone</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈsemitəʊn/ · 美 /ˈsemitəʊn/</div>
+          <div class="wc-pos"><b>n.</b> <b>半音</b>：西方音乐里最小的音程单位，一个八度分十二个半音；356 Hz 相对于 1.6 kHz 约为三点四个半音，作者换算成"三个半"是为了让读者听得出差别。<br>常见义：<b>adj.</b> 半音的（a semitone step）；adv. 半音地。<br>搭配：a semitone higher／raise by two semitones／a semitone apart。<br>提示：构词可猜——semi-（半）+ tone（音）；音乐里的"调高半音"与本文"抬高一个音节"是同一件事的两种说法。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>three and a half <b>semitones</b></div>
+          <div class="wc-tr">大约三个半半音。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">candid</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈkændɪd/ · 美 /ˈkændɪd/</div>
+          <div class="wc-pos"><b>adj.</b> <b>坦率的、不加粉饰的</b>：强调"敢把对自己不利的话说出来"，学术论文里常用于作者自陈局限；比 honest 更书面。<br>常见义：<b>adj.</b> 抓拍的（a candid photograph）；n. candour 坦率。<br>搭配：be candid about／a candid assessment／to be candid／candid remarks。<br>提示：candid 与 frank 近义，但 candid 更偏"不隐藏缺点"；本文用它评价论文，等于说"作者把自己的弱点一次列完"。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The paper is <b>candid</b></div>
+          <div class="wc-tr">论文自己说得很坦白。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">sing into a wall of traffic</span><span class="zh">对着一堵车流在唱</span></li>
+          <li><span class="en">never quite stops</span><span class="zh">永不真正停下</span></li>
+          <li><span class="en">held just long enough to register</span><span class="zh">只维持到刚好能被听见</span></li>
+          <li><span class="en">a spiral of flutes</span><span class="zh">盘旋上升的一串笛音</span></li>
+          <li><span class="en">the first to disappear</span><span class="zh">最先消失的那一个</span></li>
+          <li><span class="en">crowd the low frequencies</span><span class="zh">挤占低频</span></li>
+          <li><span class="en">not a single object but a sequence of parts</span><span class="zh">不是整体，而是一串部分</span></li>
+          <li><span class="en">not equally exposed</span><span class="zh">所受的暴露并不相同</span></li>
+          <li><span class="en">ask which parts actually move</span><span class="zh">问哪一部分真的在动</span></li>
+          <li><span class="en">along a noise gradient</span><span class="zh">沿着一条噪声梯度</span></li>
+          <li><span class="en">so that no bird was counted twice</span><span class="zh">以免把同一只鸟数两遍</span></li>
+          <li><span class="en">take up to ten songs each</span><span class="zh">每只取最多十首</span></li>
+          <li><span class="en">track the noise</span><span class="zh">随噪声同步变化</span></li>
+          <li><span class="en">per decibel</span><span class="zh">每分贝</span></li>
+          <li><span class="en">reach significance</span><span class="zh">达到统计显著</span></li>
+          <li><span class="en">account for a tenth of the variation</span><span class="zh">解释一成的变异</span></li>
+          <li><span class="en">a habit or a reflex</span><span class="zh">是习惯还是反射</span></li>
+          <li><span class="en">record five minutes before, during and after</span><span class="zh">播放前、中、后各录五分钟</span></li>
+          <li><span class="en">return to baseline</span><span class="zh">回到基线</span></li>
+          <li><span class="en">linger above the starting point</span><span class="zh">残留高于起点</span></li>
+          <li><span class="en">squarely inside the band</span><span class="zh">正好落在这个频段里</span></li>
+          <li><span class="en">lift the part being covered</span><span class="zh">抬起被盖住的那一部分</span></li>
+          <li><span class="en">a general shift</span><span class="zh">整体上移</span></li>
+          <li><span class="en">a settled population</span><span class="zh">一个已安顿下来的种群</span></li>
+          <li><span class="en">switch off with the traffic</span><span class="zh">随车流开合</span></li>
+          <li><span class="en">be candid about the limits</span><span class="zh">坦白说明局限</span></li>
+          <li><span class="en">the assumption of equal variance</span><span class="zh">等方差假设</span></li>
+          <li><span class="en">no measure of what a female hears</span><span class="zh">没有测量雌鸟听见什么</span></li>
+          <li><span class="en">a small correction with wide reach</span><span class="zh">一个很小但影响很广的修正</span></li>
+          <li><span class="en">a design problem rather than an adaptation problem</span><span class="zh">设计问题而非适应问题</span></li>
+          <li><span class="en">only the missing note</span><span class="zh">只是缺掉的那一个音</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——林缘山坡上的一只夜鸫，一首歌里两个声音，最低的那个最先被车流吞掉。</li>
+          <li>第 2 段：旧说——三十年"城市鸟唱得更高"，但歌不是整体，各部分暴露程度不同。</li>
+          <li>第 3 段：设计——42 只雄鸟沿 30.5–73.3 分贝梯度取样，328 首歌 / 357 个引子音。</li>
+          <li>第 4 段：调查结果——只有引子音跟着噪声升高（每分贝 10.8 / 12.5 赫兹），主句全不动。</li>
+          <li>第 5 段：回放实验——15 只鸟、65 分贝、歌变长 16%、引子音抬高 356 赫兹，停播即回落。</li>
+          <li>第 6 段：机制——引子音压在噪声最响的频段，主句跑在其上；鸟只抬被盖住的那一段。</li>
+          <li>第 7 段：方法论——调查看"已安顿的种群"，回放看"五分钟里的麻烦"；方言也许是反射。</li>
+          <li>第 8 段：刹车——解释不了一半变异、样本 15 只、未测音量、等方差假设被破坏。</li>
+          <li>第 9 段：落点——掩蔽局部、补偿局部；噪声是设计问题，不是适应问题。</li>
+        </ol>
+      </div>
+    </aside>
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Its song is two sounds: a single low whistle, held just long enough to register, and then a spiral of flutes that most listeners hear without placing.</div>
+        <div class="row"><b>主干：</b>Its song is two sounds（它的歌是两个声音）——冒号后面不是解释"为什么"，而是把这两个声音<b>逐个列出来</b>，一句话完成"总—分"。</div>
+        <div class="row"><b>难点：</b>① 冒号后的 two sounds 由两个名词短语并列承担：a single low whistle 与 a spiral of flutes，中间隔着一个过去分词短语，读时容易被切断；② <b>held just long enough to register</b> 是过去分词短语作 whistle 的后置定语，等于 which is held...，held 的逻辑主语是 whistle，不是 song；③ <b>just long enough to register</b> 是"刚好长到能被察觉"的不定式结果结构，register 在此是"被感知、留下印象"，不是"登记"；④ <b>that most listeners hear without placing</b> 是定语从句，修饰 flutes；placing 是"辨认出、定位"（place a sound = 听出它来自哪里），不是"放置"；⑤ without placing 是介词短语作状语，与 hear 形成"听见了但认不出"的对照，正是全文"两个声音、两种命运"的伏笔；⑥ 全句 31 词，冒号列举、分词定语、定语从句、介词状语四层叠加。</div>
+        <div class="row tr"><b>译文：</b>它的歌其实是两个声音：一个低低的哨音，只维持到刚好能被听见；然后是盘旋上升的一串笛音，多数人听得见，却说不清那是什么。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The team recorded forty-two males along a gradient from 30.5 to 73.3 decibels, forest to highway shoulder, spacing individuals at least four hundred metres apart so that no bird was counted twice.</div>
+        <div class="row"><b>主干：</b>The team recorded forty-two males（团队录下 42 只雄鸟）——主干只有五个词，其余全是"在哪里录、怎么隔开"的限定成分。</div>
+        <div class="row"><b>难点：</b>① <b>along a gradient from 30.5 to 73.3 decibels</b> 是方式状语，说明取样不是随机的，而是沿一条"噪声由低到高"的连续线；② <b>forest to highway shoulder</b> 是同位语，把抽象的分贝梯度翻译成两个具体地点——密林到公路路肩，读时要在心里补 from ... to ...；③ <b>spacing individuals at least four hundred metres apart</b> 是现在分词短语作伴随状语，逻辑主语是 team，不是 males；spacing 在此是"使……间隔"，动词用法；④ <b>so that no bird was counted twice</b> 是目的状语从句，说明"隔开四百米"的方法学理由——防止重复计数（伪重复）；⑤ 全句 38 词，一处同位、一处分词状语、一处目的从句，是标准的"方法段长句"，信息密度高而语法层级清楚。</div>
+        <div class="row tr"><b>译文：</b>团队沿着一条从 30.5 分贝到 73.3 分贝的梯度录下 42 只雄鸟——从密林一直排到州际公路的路肩——个体之间至少相隔四百米，以免把同一只鸟数两遍。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Only one measure tracked the noise: the introductory note climbed 10.8 hertz per decibel at its floor and 12.5 at its ceiling, while the main phrase moved on nothing that reached significance.</div>
+        <div class="row"><b>主干：</b>Only one measure tracked the noise（只有一项指标跟着噪声走）——冒号前是结论，冒号后是证据；这种"先给判断、再摆数据"的语序在结果段里极常见。</div>
+        <div class="row"><b>难点：</b>① <b>tracked</b> 在此不是"追踪"，而是"与……同步变化"，主语是抽象名词 measure，谓语是"跟随"，这是学术英语里典型的引申；② <b>at its floor ... at its ceiling</b> 是"在它的下限/上限"，floor 与 ceiling 在这里指频率范围的两端，不是"地板/天花板"；③ <b>and 12.5 at its ceiling</b> 后面省略了 climbed ... hertz per decibel，读时须补回；④ <b>while</b> 引导对比，等于 whereas，把"唯一动的"与"完全没动的"并置；⑤ 最难的是 <b>moved on nothing that reached significance</b>——move on 在此是"在……方面发生变化"，nothing 是介词宾语，that 从句修饰 nothing；直译"没有在任何达到显著的事情上发生变化"；⑥ 全句 33 词，冒号解释、两个省略、一个对比从句、一个定语从句。</div>
+        <div class="row tr"><b>译文：</b>只有一项指标跟着噪声走：引子音的下限每分贝升高 10.8 赫兹，上限升高 12.5 赫兹；而主句的任何参数都没有达到显著。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">When the speaker stopped, song length returned to 1.10 seconds exactly, while the note fell back almost as far, its floor lingering a hundred hertz high.</div>
+        <div class="row"><b>主干：</b>song length returned to 1.10 seconds, while the note fell back（歌长回到 1.10 秒，而音高也落了回来）——while 把"长度"与"音高"两条恢复曲线并排放在一起。</div>
+        <div class="row"><b>难点：</b>① <b>exactly</b> 放在句末，强调"精确到小数点后两位地回到原值"，不是"刚好、恰好"这种语气词；② <b>almost as far</b> 是"几乎同样远"，其中 far 指"回落幅度"，与前面的 climbed／jumped 呼应；③ <b>its floor lingering a hundred hertz high</b> 是独立主格结构（名词 + 现在分词），逻辑主语是 the note，lingering 说明"下限还悬在高处"这一残留现象；④ <b>a hundred hertz high</b> 是数量状语，high 在此是副词，等于 a hundred hertz above the baseline，不能译成"高一百赫兹的声音"；⑤ 全句 27 词，一个时间从句、一个对比从句、一个独立主格，把"即时恢复 + 部分残留"两层意思压在一句里，是全文最见功力的收束句。</div>
+        <div class="row tr"><b>译文：</b>喇叭一停，歌曲长度精确地回到 1.10 秒；音高也几乎落回原处，只有下限还残留着一百赫兹的高度。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">That argues for treating noise as a design problem rather than an adaptation problem: a quieter road returns the whole song, a louder bird only the missing note.</div>
+        <div class="row"><b>主干：</b>That argues for treating noise as A rather than B（这主张把噪声当作 A 而不是 B）——主语 That 指代前文全部发现，谓语 argues for 是"支持、主张"，不是"为……争辩"。</div>
+        <div class="row"><b>难点：</b>① <b>argue for doing</b> 是固定搭配，"主张做某事"；argue 在这里没有"争吵"的意味，是"论证上支持"；② <b>treat A as B</b> 的 B 是"设计问题"，rather than 后接"适应问题"，两个名词短语平行；③ 冒号后是两个省略句：a quieter road returns the whole song 与 a louder bird [returns] only the missing note，第二句省掉谓语，靠第一句补；④ <b>the missing note</b> 是"缺掉的那一个音"，不是"正在消失的音"——missing 是形容词"缺失的"，与全文"只改了最低一个音"形成闭环；⑤ 全句 32 词，一个 argue for doing、一个 treat as、一处省略谓语的对举，是全文的判断句。</div>
+        <div class="row tr"><b>译文：</b>这更像是在说：噪声是一个设计问题，而不是一个适应问题——路安静下来，还回来的是整首歌；鸟叫得再响，还回来的也只是缺掉的那一个音。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一只鸟的两个声音开始。</b>华盛顿州贝灵厄姆城外的山坡上，一只斯温氏夜鸫对着永不真正停下的车流在唱；它的歌不是一段旋律，而是两段拼接：先是一个低低的哨音，只维持到刚好能被听见，然后是一串盘旋上升的笛音。<b>作者在第一段就埋下了全文的悬念——这两个声音在噪声面前并不平等，最低的那个最先消失。</b>后面所有的分贝、赫兹与秒，都是在这个画面上长出来的。</p>
+      <p class="zh-sum"><b>第二段把这件事放回它所属的旧结论里。</b>三十年来，人们一直报告城市里的鸟唱得比乡下的更高、更快，通常的解释也很顺：车流挤占了低频，鸟想被听见就得往上挪。<b>作者在这里做了一个很小的动作，却改变了整篇文章的方向——他指出"歌"被当成了一个整体，而歌其实是一串各有分工的部分，各部分受掩蔽的程度并不相同。</b>换句话说，问题从"鸟有没有变调"变成了"鸟的哪一句变了"。</p>
+      <p class="zh-sum"><b>第三段交代研究本身，取样方式值得细看。</b>2026 年 10 月，《Royal Society Open Science》刊出西华盛顿大学布里吉塔·马修斯与五位同事的论文。他们沿着一条从 30.5 分贝到 73.3 分贝的噪声梯度录下 42 只雄鸟，从密林一直排到州际公路的路肩，个体之间至少相隔四百米，以免把同一只鸟数两遍；从每段五分钟的录音里取最多十首，最终得到 328 首完整歌曲、357 个引子音。<b>不是"把城里鸟和乡下鸟各抓几只来比"，而是沿着噪声这条连续线取点——这是本研究在方法上最扎实的一步。</b></p>
+      <p class="zh-sum"><b>第四段给出调查结果，而这个结果比标题小得多。</b>只有一项指标跟着噪声走：引子音的下限每分贝升高 10.8 赫兹，上限升高 12.5 赫兹；而主句的任何参数都没有达到显著。噪声大约解释了一成的变异。<b>"一成形"听上去像个小数字，但对野外声学数据来说，这已经是一个可重复的规律；真正值得注意的是它的"局部性"——变的是歌里最低的那一个音，不是整首歌。</b></p>
+      <p class="zh-sum"><b>第五段用实验把"相关"变成"因果"。</b>团队把真实录下的公路噪声放给 15 只鸟听，播放前、播放中、播放后各录五分钟，扬声器在十米处达到约 65 分贝。结果是三组数字：歌曲从 1.10 秒被拉长到 1.28 秒，约 16%；引子音的下限一次跳了 356 赫兹，上限跳了 435 赫兹；而喇叭一停，长度精确地回到 1.10 秒。<b>最后这一点最关键——如果是"城市方言"，它不会在五分钟内消失。</b></p>
+      <p class="zh-sum"><b>第六段给机制，只有两句，却把整件事解释干净。</b>引子音落在 1.6 到 2.0 千赫兹之间，正好压在公路噪声能量最集中的频段上；后面那串笛音跑在更高的位置，从来没有被盖住过。<b>所以鸟并没有"把嗓子抬高"，它抬的是被盖住的那一小段——这比整体上移更省力，也更精确；而"更省力"恰恰说明，这是一次成本核算，不是一次进化。</b></p>
+      <p class="zh-sum"><b>第七段讨论两种方法为什么给出两种答案。</b>作者推测鸟可能先变响、再变高——任何在嘈杂酒吧里喊过话的人都熟悉这种反射；但音量没有被测，这条因果只能停在假设上。更值得记的是方法论上的那句：调查捕捉的是一个已经安顿下来的种群，回放捕捉的则是一只鸟在五分钟里遇到的麻烦。<b>于是录音里那副像"城市方言"的样子，也许只是一个随车流开合的反射；而安静的林子之所以有更多雄鸟在唱，也可能是因为它们干脆避开了噪声，而不是唱得更响。</b></p>
+      <p class="zh-sum"><b>第八段是刹车，也是全文最该学的一段写法。</b>论文自己先说：噪声在任何模型里都没能解释一半的变异；回放样本只有 15 只鸟；繁殖阶段未知；个体没有标记；十个模型里有两个破坏了等方差的假设。<b>最后一句尤其狠——"一个季节、一个物种，而且完全没有测量一只雌鸟实际上听见了什么"。</b>这句把"声学参数变了"与"信息传到了"之间的那道缝，明确标了出来；没有这一步，前面所有赫兹都可能只是物理现象。</p>
+      <p class="zh-sum"><b>第九段收束，把结论压成一句可以搬走的话。</b>留下来的是一处很小、但适用范围很广的修正：掩蔽是局部的，补偿也是局部的。城市并没有抬高一只鸟的嗓子，它只把其中一个音节抬高了大约三个半音，而且只在卡车经过的时候。<b>因此噪声更像一个设计问题，而不是一个适应问题：路安静下来，还回来的是整首歌；鸟叫得再响，还回来的也只是缺掉的那一个音。</b>这句话可以搬到任何"让人去适应环境"的政策讨论里——凡是补偿只能补到局部的，就该回头改环境。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. A study of 42 Swainson's thrushes along a noise gradient from 30.5 to 73.3 decibels found that only the song's lowest introductory note rose with traffic noise, at roughly eleven hertz per decibel, and a playback experiment on 15 birds showed that the same note and the song's duration are adjusted within minutes and largely released when the noise stops &mdash; so the apparent urban shift is a partial, reversible response to local masking rather than a general raising of the voice.<br>B. The study proves that city birds have evolved a distinct dialect, since urban males sing higher than rural ones and the difference persists across the whole song, which means the change is inherited rather than learned.<br>C. The passage argues that traffic noise is harmless to birds because their songs lengthen by sixteen per cent during playback, which is enough to keep communication intact even beside a busy interstate.<br>D. The passage shows that the only way to protect birdsong is to ban cars from forests, since the experiment demonstrated that even a single passing truck permanently raises the pitch of every note a thrush sings.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：一首歌两个声音，最低的先消失（第 1 段）→ 旧说：城市鸟唱得更高，但歌是部分组成的（第 2 段）→ 设计：42 只沿噪声梯度取样（第 3 段）→ 调查：只有引子音随噪声升高，主句不显著（第 4 段）→ 实验：歌变长 16%、引子音 +356 赫兹、停播即回落（第 5 段）→ 机制：引子音压在噪声频段，鸟只抬被盖住的那段（第 6 段）→ 方法：调查看已安定的种群，回放看五分钟的麻烦（第 7 段）→ 刹车：解释不了一半变异、样本小、未测雌鸟听到什么（第 8 段）→ 落点：掩蔽局部、补偿局部，噪声是设计问题（第 9 段）」。A 同时保住了「变化的局部性」「可逆性」「由掩蔽驱动」三层。B 与第 5、7 段相反：变化在五分钟内回落，且只涉及一个音，谈不上"整首歌"的方言，更无遗传证据；C 把"变长 16%"读成"通信完好"，而第 8 段明确说没有测量雌鸟听见什么，第 6 段也指出被盖住的是低频段；D 把"局部、可逆"夸成"永久、每个音"，且原文的主张是降低噪声而非禁止车辆。</div>
+
+      <div class="q"><b>2. Why does the author treat the gap between the survey and the playback experiment as 'instructive' rather than as a contradiction to be explained away?<br>A. Because the survey used 42 birds while the experiment used only 15, so the survey should be regarded as the more reliable of the two and the experiment's results treated as anecdotal.<br>B. Because the two methods sample different things in time: the survey describes a population that has already settled &mdash; choosing where to hold a territory, and perhaps avoiding noisy sites altogether &mdash; whereas playback measures what one bird does during a five-minute disturbance, so a weak population-level pattern and a strong individual response can both be accurate, and their difference is itself evidence about how the response works.<br>C. Because the playback experiment was conducted at 65 decibels, which is louder than most of the surveyed sites, so the two datasets cannot be compared at all and the experiment should be discarded.<br>D. Because thrushes sing differently in the morning than in the afternoon, which means the survey and the experiment were measuring two unrelated behaviours and neither result can be generalised.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>第 7 段的原话把两种方法的分工讲得很清楚：调查捕捉"已经安顿下来的种群"，回放捕捉"一只鸟在五分钟里遇到的麻烦"；再加上第 7 段末尾"安静的林子有更多雄鸟在唱"这一观察，说明鸟类也可能用"选址"而非"变调"来应对噪声。<b>因此"调查里只有 12% 的解释力"与"实验里立刻 356 赫兹"并不矛盾：一个测的是稳定状态，一个测的是即时可塑性，两者共同说明这个反应是"按需开启"的。</b>A 用样本量大小做裁决，忽略了两种设计测的根本不是同一件事；C 把 65 分贝当成"不可比"的理由，而 65 分贝正落在调查梯度 30.5–73.3 的范围内；D 是无中生有，原文没有讨论早晚差异，其对照设计是同一只鸟的播放前/中/后。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>文章的核心是"掩蔽是局部的，补偿也是局部的"。请你用 120 字以内回答两件事：① 为什么作者坚持说"鸟抬的是被盖住的那一段"，而不是直接说"噪声让鸟唱得更高"？请从"机制精度"与"政策含义"两个角度各说一句。② 如果让你在这个实验里加一个处理来检验"选址而非变调"这个解释，你会加什么？请写出具体做法，并说明它能排除哪一种替代解释。提示：注意第 7 段末尾"安静区鸣唱的雄鸟更多"，以及第 8 段"没有测量雌鸟听见什么"——前者提示你去看"鸟在哪里"，后者提示你去测"信息有没有传到"。</div>
+      <div class="q"><b>仿写：</b>本文第 9 段把"局部"这个限定词用到了极致，骨架是「判断—对举—具体化—落点」：<i>A city does not ______ a bird's voice; it ______ one syllable by about ______, and only while ______. That argues for treating ______ as a ______ problem rather than an ______ problem: a quieter ______ returns the ______, a louder ______ only the ______.</i> 写的时候注意三件事：① 先用 <b>does not ... ; it ...</b> 把"看起来的"与"实际发生的"劈开，这是英文议论文最有效的纠偏句式；② 具体化那一句必须给出<b>可量化的幅度</b>（三个半音、356 赫兹、16%），没有数字的"更"字是空的；③ 最后用冒号引出两个省略谓语的分句（a quieter road returns..., a louder bird only...），第二句省掉动词，靠第一句补——这种"省一半"的写法会让判断句突然变得锋利。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 730" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 9 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 9 段）</text>
+
+          <rect x="60" y="42" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="68" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：一首歌两个声音，最低的哨音最先被车流吞掉</text>
+          <rect x="60" y="96" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="122" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">② 旧说：城市鸟唱得更高——但歌是一串部分，暴露不等</text>
+          <rect x="60" y="150" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="162" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">③ 设计：42 只雄鸟沿 30.5–73.3 dB 梯度，328 首歌 / 357 引子音</text>
+          <rect x="60" y="204" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="230" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">④ 调查：只有引子音跟着噪声升（10.8 / 12.5 Hz per dB）</text>
+          <rect x="60" y="258" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="284" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑤ 实验：歌 +16%、引子音 +356 Hz，停播即回落</text>
+          <rect x="60" y="312" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="338" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑥ 机制：引子音压在最吵的频段，鸟只抬被盖住那一段</text>
+          <rect x="60" y="366" width="600" height="42" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="360" y="392" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#6d685e">⑦ 方法：调查看稳定种群，回放看五分钟的麻烦</text>
+          <rect x="60" y="420" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="446" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑧ 刹车：解释不了一半变异、15 只、未测雌鸟听见什么</text>
+          <rect x="60" y="474" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f" stroke-width="2"/>
+          <text x="360" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1f3a5f">⑨ 落点：掩蔽局部、补偿局部——噪声是设计问题</text>
+
+          <line x1="360" y1="84" x2="360" y2="96" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="138" x2="360" y2="150" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="192" x2="360" y2="204" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="246" x2="360" y2="258" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="300" x2="360" y2="312" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="354" x2="360" y2="366" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="408" x2="360" y2="420" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="462" x2="360" y2="474" stroke="#9c2f16" stroke-width="1.5"/>
+
+          <rect x="60" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="76" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">被盖住的（低频）</text>
+          <text x="76" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">1.6–2.0 kHz：抬了 356 Hz</text>
+          <rect x="372" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="388" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">没被盖住的（高频）</text>
+          <text x="388" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">主句笛音：一动没动</text>
+
+          <rect x="60" y="628" width="600" height="76" rx="8" fill="#f3e4dc" stroke="#9c2f16"/>
+          <text x="360" y="654" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">全文一句话：城里没有抬高鸟的嗓子，只抬高了被盖住的那一个音；</text>
+          <text x="360" y="678" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">喇叭一停，它就把那个音还了回去。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用"一首歌两个声音"破题，把全文的物理对照（低频哨音 / 高频笛音）画出来；第 2 段把问题放回"城市鸟唱得更高"的旧结论，并指出歌是一串部分、暴露程度不同；第 3 段交代取样，沿噪声梯度取点而非城乡二分；第 4 段给出调查结果，只有一个参数随噪声上升，解释力约一成；第 5 段用回放实验把相关变成因果，并给出"停播即回落"这一关键证据；第 6 段给机制——引子音正好落在噪声最响的频段，鸟只抬被盖住的那段；第 7 段讨论两种方法为何给出两种答案，指出"选址"也可能是一种应对；第 8 段一次性列出全部限制，把"声学参数变了"与"信息传到了"分开；第 9 段把结论压成"掩蔽局部、补偿局部"，并把噪声定义为设计问题——<b>落点是"该改的是环境，不是让鸟去适应"，而不是"鸟会不会变调"</b>。</figcaption>
+      </figure>
+
+      <p class="muted" style="margin-top:26px;font-size:13px">本文据 <i>Royal Society Open Science</i>（2026-10-28，第 13 卷 10 期，文章号 252553）《Swainson's thrushes vary singing behaviour across ambient noise gradients and rapidly adjust songs in response to experimental traffic noise》编写，作者 Brigitta Mathews、Riley Crawford、Annika Dank、Jasper McCutcheon、Cvetana Ilic、Christopher N. Templeton（美国西华盛顿大学等）；为教学需要对原文作了改写与压缩，数据与结论均据该文，原文自陈的限度（解释力不足一半、回放样本 15 只、未测振幅、繁殖阶段未知、两处模型违反对方差假设）已如实保留。</p>
+
+    </section>
+
+
+  <footer>
+    素材来源：Mathews, B., Crawford, R., Dank, A., McCutcheon, J., Ilic, C., Templeton, C. N., "Swainson's thrushes vary singing behaviour across ambient noise gradients and rapidly adjust songs in response to experimental traffic noise", <i>R. Soc. Open Sci.</i> 13(10): 252553（2026-10-28，DOI 10.1098/rsos.252553），美国西华盛顿大学｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+
+<script>
+(function(){
+  // 1) 生词点按：移动端用 tap 展开提示
+  document.querySelectorAll('.kw').forEach(function(el){
+    el.addEventListener('click', function(e){ e.stopPropagation(); el.classList.toggle('open'); });
+  });
+  document.addEventListener('click', function(){
+    document.querySelectorAll('.kw.open').forEach(function(el){ el.classList.remove('open'); });
+  });
+
+  // 2) 播放同步高亮：句子已用 <span class="s" data-t data-e> 包好
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
