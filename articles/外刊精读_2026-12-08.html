@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 分数一样，油和引擎不一样</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Sleep &amp; Fuel · 人与自我 / 健康与身心 / 睡眠剥夺 / 记忆与学习</div>
+  <h1>分数一样，油和引擎不一样</h1>
+  <div class="deck">Fifty-four young adults stayed awake for thirty hours; twenty minutes of cycling and a ninety-minute nap each lifted later recall of photographs by roughly twenty-two per cent, yet scalp recordings suggest the nap restored the capacity the night had removed while the exercise only improved the efficiency with which what remained was spent.</div>
+  <div class="byline"><span><b>来源</b> PNAS（2026-11）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-08</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 533 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-08.jpg" alt="写实场景：深夜的大学睡眠实验室里，一名年轻受试者在固定自行车上踩踏板，旁边是记录脑电的设备">
+    <figcaption>配图：凌晨四点的实验室，一台固定自行车、一顶脑电帽、九十分钟的毯子——同一个三十小时没睡的下午，三种不同的救法（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>一个三十小时没睡的人，还能记住多少东西？这个问题在急诊、货运和消防的排班表上被问了三十年，答案一直很单一：去睡。</p>
+    <p>2026 年 11 月，《美国国家科学院院刊》刊出麦吉尔大学 Madhura Lotlikar 与六位同事的一项研究，把"去睡"换成了一个可以比较的形式。他们把 54 名健康年轻人关在实验室里连续三十小时不睡，然后分成三组：骑车二十分钟、小睡九十分钟、干坐着。</p>
+    <p>三天后测记忆。骑车的人和小睡的人，比干坐着的多认出约 <b>22%</b> 的照片——两种办法打平；但头皮电极显示，两者用的是完全不同的机器：小睡<b>补回了容量</b>，运动<b>只提高了效率</b>。一个是油箱变大，一个是引擎变好，而在这场考试里，两种好处刚好抵消。</p>
+    <p>这篇最有价值的不是"运动也能救记忆"，而是它示范了一种写法：先给出一个打平的数字，再把这个平局拆开。<b>熟词僻义</b>三个：<b>arm</b>（试验组，不是手臂）、<b>machinery</b>（内在机制，不是机械）、<b>frame</b>（把……表述为，不是相框）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-08.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="12.787">At four in the morning, in a basement laboratory in Montreal, a young woman who has not slept for twenty-nine hours climbs onto a <b class="kw" data-tip="adj. 固定的、不移动的：stationary bicycle 是健身房里那种“原地踩”的单车，与 mobile（可移动的）相对；科研里 stationary 常用来强调“位置不变”，如 a stationary camera（固定机位）。常见义 adj. 静止的（remain stationary）、不变的（a stationary population）。搭配：stationary bike／stationary phase／remain stationary。">stationary</b> bicycle and pedals, slightly out of breath, for exactly twenty minutes.</span> <span class="s" data-t="12.787" data-e="20.487">Down the corridor, behind a closed door, another volunteer is asleep under a blanket, ninety minutes, timed.</span> <span class="s" data-t="20.487" data-e="27.5">A third sits on an identical bicycle without turning the pedals, the hardest of the three conditions to <b class="kw" data-tip="v. 忍受、熬过：endure 强调“在不适中撑住”，宾语通常是痛苦、等待、无聊，而不是“容忍某人”（那是 tolerate）。此处 the hardest condition to endure 是“三种处境里最难熬的一种”。常见义 v. 持续（a tradition that has endured for centuries）；n. endurance 耐力。搭配：endure pain／endure the wait／cannot endure。">endure</b>.</span></span></div>
+      <p class="para-tr">凌晨四点，蒙特利尔一间地下实验室里，一个已经二十九小时没睡的年轻女性爬上一台固定自行车，微微喘着，精确地踩了二十分钟。走廊另一头，门关着，另一名受试者裹着毯子睡觉——九十分钟，掐着表。第三个人坐在同一台自行车上，却不踩踏板；三种处境里，这一种最难熬。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="27.5" data-e="37.395">The experiment behind this scene, published in November in the <i>Proceedings of the National Academy of Sciences</i>, asks a question <b class="kw" data-tip="n. 班次、轮班：shift 作名词时最常见的意思是“班”（the night shift 夜班、shift work 倒班），而不是“改变”；本文 shift workers 即“倒班工作者”。常见义 v. 移动（shift the box）、转变（shift attention）；n. 转变（a shift in policy）。搭配：night shift／shift work／work in shifts。">shift</b> workers have asked for years.</span> <span class="s" data-t="37.395" data-e="48.289">Sleep loss is <b class="kw" data-tip="adj. 例行的、司空见惯的：routine 作形容词是“平常的、常规的”（routine checks 常规检查），作名词才是“例行程序”；此处 is routine among nurses 即“在护士中间是常态”。常见义 n. 惯例（part of the daily routine）、固定节目。搭配：routine work／a routine check／become routine。">routine</b> among nurses, lorry drivers and firefighters, and so is the damage it does to the memory that records events, which researchers call <b class="kw" data-tip="adj. 情景的、事件性的：episodic memory 是心理学固定术语，指“对具体时间、地点、事件的记忆”，与 semantic memory（语义记忆，记事实）相对；episode 原义是“一段插曲”。常见义 n. episode（剧集的一集、一段经历）；adj. episodic 偶发的、零散的。搭配：episodic memory／an episodic structure。">episodic</b> memory.</span> <span class="s" data-t="48.289" data-e="55.026">A nap is the obvious <b class="kw" data-tip="n. 补救办法、疗法：remedy 指“纠正某个坏状况的手段”，可以是药，也可以是政策或技术；a nap is the obvious remedy 即“小睡是最显然的补救办法”。常见义 n. 药物（a herbal remedy）、法律上的救济（seek a legal remedy）；v. 纠正（remedy the situation）。搭配：a remedy for／the best remedy／remedy a fault。">remedy</b> and often the impossible one, because nobody sleeps through the middle of a shift.</span></span></div>
+      <p class="para-tr">这一幕背后的实验，发表在 11 月的《美国国家科学院院刊》上，问的是倒班工作者问了多年的一个问题。睡眠不足在护士、货车司机和消防员中间是常态，它对"记录事件的记忆"——研究者称之为情景记忆——造成的损耗也是常态。小睡是最显然的补救办法，也常常是最不可能实现的那一个：班上一半，没人能睡得着。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="55.026" data-e="64.658">Madhura Lotlikar and six colleagues at McGill University kept fifty-four healthy young adults awake, under supervision, for thirty <b class="kw" data-tip="adj. 连续的、不间断的：consecutive 只接“不间断的连续”（thirty consecutive hours 连续三十小时），不能换成 successive（一个接一个，中间可以有间隔）。常见义 adj. 连贯的（three consecutive wins）；adv. consecutively 连续地。搭配：consecutive days／for the third consecutive year。">consecutive</b> hours.</span> <span class="s" data-t="64.658" data-e="75.434">They were then divided into three <b class="kw" data-tip="n. 试验组、研究分组：临床试验里 arm 就是“一组受试者”（the exercise arm／the nap arm），因为一个试验像身体一样从主干伸出几条“臂”。常见义 n. 手臂（fold your arms）、武器（arms control）；v. 武装（arm the guards）。搭配：the treatment arm／a three-arm trial／arm in arm。">arms</b>: twenty minutes of <b class="kw" data-tip="adj. 中等强度的：moderate 在此修饰运动强度，指“不出汗到说不出话、但明显加快心跳”的档位；moderate-to-vigorous 是运动医学的强度分级用语。常见义 adj. 适度的（moderate exercise）、温和的（moderate views）；v. 缓和（moderate the tone）。搭配：moderate intensity／in moderation／moderate views。">moderate</b>-to-vigorous cycling, a ninety-minute nap in a darkened room, or twenty minutes sitting on the bicycle without pedalling.</span> <span class="s" data-t="75.434" data-e="85.382">Immediately afterwards they were shown a long series of photographs; three days later, without warning, they were asked how many of those images they could still describe.</span></span></div>
+      <p class="para-tr">麦吉尔大学的马杜拉·洛特利卡与六位同事让 54 名健康的年轻人在监督下连续三十小时不睡。随后把他们分成三个试验组：中等偏高强度骑车二十分钟、在暗室里小睡九十分钟、或者坐在自行车上二十分钟不踩踏板。干预一结束，就给他们看一长串照片；三天之后，不作预告地问他们还记得其中多少张。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="85.382" data-e="102.711">Both <b class="kw" data-tip="n. 干预措施：intervention 在医学与政策文本里指“人为加入、用来改变结果的那个动作”，可以是手术、药物，也可以是“骑车二十分钟”；与 control（对照）相对。常见义 n. 干涉（military intervention）；v. intervene 介入。搭配：an early intervention／intervention group／intervene in。">interventions</b> worked, and worked about equally: the cyclists and the nappers recognised roughly twenty-two per cent more images than the group that had merely sat; the cyclists, notably, reported no extra <b class="kw" data-tip="n. 疲劳、疲惫：fatigue 是医学与运动科学里的标准词，比 tiredness 正式，常与 report／experience 搭配；形容词是 fatigued，动词也是 fatigue（使疲劳）。常见义 n.（金属的）疲劳（metal fatigue）；v. 使劳累（fatigue the muscles）。搭配：mental fatigue／report fatigue／fatigue resistance。">fatigue</b> at all, which is not what one would predict of someone awake for thirty hours.</span></span></div>
+      <p class="para-tr">两种干预都有效，而且效果几乎一样：骑车的人和睡觉的人，比只是坐着的那组大约多认出 22% 的图片；值得注意的是，骑车的人完全没有报告额外的疲惫——对一个三十小时没睡的人来说，这并不是能预测到的结果。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="102.711" data-e="106.75">Identical scores, however, hid different <b class="kw" data-tip="n. 内在机制、运转方式：machinery 指“让一件事运转起来的那套部件与流程”，此处 the machinery of memory 即“记忆的内部机制”，与“机器设备”无关。常见义 n. 机械（farm machinery）、机构（the machinery of government）。搭配：the machinery of／ administrative machinery／set the machinery in motion。">machinery</b>.</span> <span class="s" data-t="106.75" data-e="116.105"><b class="kw" data-tip="n. 电极：贴在头皮上记录脑电的金属片；electroencephalography（EEG，脑电图）就是靠它采集信号。常见义 n. 电极（a carbon electrode）。搭配：scalp electrodes／electrode cap／attach electrodes。">Electrodes</b> on the <b class="kw" data-tip="n. 头皮：解剖学词，指覆盖头骨的那层皮肤；on the scalp 是“在头皮上”，不是“在头骨上”。常见义 v. 剥头皮（历史用法）；n. 头皮屑 dandruff。搭配：scalp electrodes／an itchy scalp／scalp hair。">scalp</b> suggested that the nap <b class="kw" data-tip="v. 恢复、补回：restore 强调“把被拿走的东西放回去”，宾语常是被剥夺的能力、秩序、信心；此处 restored what the night had removed 即“补回了那一夜拿走的东西”。常见义 v. 修复（restore a painting）、恢复（restore order）；n. restoration 修复。搭配：restore confidence／restore order／restore to its former state。">restored</b> what the sleepless night had removed, namely the brain's <b class="kw" data-tip="n. 容量、承载能力：capacity 在此不是“容量大小”，而是“能做到某事的潜能”（the capacity to learn），与 ability 近义但更强调“上限”。常见义 n. 容量（the capacity of the tank）、职位（in his capacity as judge）。搭配：the capacity to do／at full capacity／beyond capacity。">capacity</b> to take in and hold new material.</span> <span class="s" data-t="116.105" data-e="124.472">Exercise restored nothing of the kind; it appeared instead to change how efficiently the brain spent the resources it still had to <b class="kw" data-tip="adj. 剩余的、可动用的：spare 在此是“还能匀出来用的”（the resources it had to spare），不是“备用的轮胎”；动词 spare 是“腾出、省下”（spare ten minutes）。常见义 adj. 备用的（a spare key）、空闲的（spare time）；v. 饶恕（spare sb）。搭配：spare time／a spare room／to spare。">spare</b>.</span></span></div>
+      <p class="para-tr">相同的分数，掩盖的却是不同的机器。头皮上的电极显示，小睡补回了那一夜被拿走的东西，也就是大脑"接收并留住新信息"的能力本身；运动什么都没补回来，它改变的似乎是大脑花掉剩余资源的效率。</p>
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="124.472" data-e="133.197">Put <b class="kw" data-tip="adv. 粗略地、不加修饰地：put crudely 是“说得难听/简单一点”的固定说法，用来给一个精确但拗口的机制做一个粗糙的比喻；同类还有 to put it bluntly（直说吧）。常见义 adv. 残酷地（crudely built）、粗糙地（crudely made）；adj. crude 粗糙的、原油。搭配：put it crudely／crude oil／a crude estimate。">crudely</b>, the nappers were handed a larger fuel tank and the cyclists a better engine, and on this task the two advantages <b class="kw" data-tip="短语 cancel out：相互抵消、打平。cancel 常见义是“取消”（cancel a flight），但 cancel out 在数学与实验语境里指“两个效应正好互相抵消，净效果为零”；本文即“油箱变大”与“引擎变好”在这项任务上打平。常见义 v. 取消（cancel the order）、划掉（cancel the line）。搭配：cancel out／cancel a subscription／cancel each other out。">cancelled out</b>.</span> <span class="s" data-t="133.197" data-e="143.447">The distinction matters because the two fail in different places: a nap needs a dark room and ninety <b class="kw" data-tip="adj. 不被打断的：uninterrupted 由 un- + interrupt + -ed 构成，强调“从头到尾没被切断”，常与 period、sleep、flow 搭配；此处 ninety uninterrupted minutes 即“完整不断的九十分钟”。常见义 v. interrupt 打断（interrupt a speaker）；n. interruption 中断。搭配：an uninterrupted view／uninterrupted sleep／without interruption。">uninterrupted</b> minutes, cycling needs a corridor and a spare bicycle.</span></span></div>
+      <p class="para-tr">说得粗一点：睡觉的人拿到一个更大的油箱，骑车的人拿到一台更好的引擎，而在这项任务上，两种优势刚好抵消。这个区别之所以要紧，是因为两者失效的地方不同：小睡需要一间暗室和九十分钟不被打断，骑车只需要一条走廊和一辆空着的自行车。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="143.447" data-e="151.697">It matters, too, that the scores were collected three days later, long enough for an advantage to reflect <b class="kw" data-tip="n. 存储、（记忆的）保存：storage 在认知心理学里指“信息被留住并可供日后提取”，与 encoding（编码，进来的那一刻）、retrieval（提取，想起来）并列为记忆三环节；此处 reflect storage rather than mood 即“反映的是存住了，而不是当时的状态”。常见义 n. 仓库、储存空间（cloud storage）、仓储费。搭配：storage capacity／in storage／storage space。">storage</b> rather than mood.</span> <span class="s" data-t="151.697" data-e="162.684">A tired brain that feels briefly alert can do well on a test taken at once and lose the gain overnight, and earlier studies of exercise and memory were criticised for precisely that.</span></span></div>
+      <p class="para-tr">同样要紧的是，分数是三天后才收的，这个间隔足够长，以至于优势反映的是“存住了”而不是“当时心情好”。一个疲惫的大脑短暂地清醒起来，可以在立刻进行的测验里考得不错，然后一夜之间把收益丢掉——早先关于运动与记忆的研究，被批评的正是这一点。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="162.684" data-e="165.408">The <b class="kw" data-tip="n. 局限、不足之处：limits 在论文里几乎是一个固定小节名（the limits of the study），比 disadvantages 更中性；此处复数 limits 指“这项研究管不到的地方”。常见义 n. 极限（the limits of endurance）、边界（city limits）；v. 限制（limit access）。搭配：the limits of／within limits／know one's limits。">limits</b> deserve stating plainly.</span> <span class="s" data-t="165.408" data-e="179.75">Fifty-four students is a small sample, the follow-up stopped at three days, and the neural story is <b class="kw" data-tip="v. 推断、由证据推出：infer 强调“从已知推未知”，学术写作里常用被动 inferred from（由……推断而来），与 prove（证明）严格区分——推断不等于证实。常见义 v. 推论（infer a motive）；n. inference 推论。搭配：infer from／be inferred that／draw an inference。">inferred</b> from scalp recordings rather than observed; an older brain, or one short of sleep for months, may <b class="kw" data-tip="v. 分配、分派：allocate 指“把有限的资源按某种方案分出去”，宾语常是资源、时间、资金、注意力；此处 allocate what is left 即“把剩下的那点资源分配出去”。常见义 v. 拨（款）（allocate funds）、分配任务（allocate tasks）；n. allocation 分配。搭配：allocate resources／allocate time to／allocate seats。">allocate</b> what is left quite differently.</span> <span class="s" data-t="179.75" data-e="188.0">None of the authors proposes that twenty minutes of cycling <b class="kw" data-tip="v. 替代、代替：substitute A for B 是“用 A 代替 B”，注意介词是 for，方向常被学生弄反；此处 substitutes for sleep 中 substitute 是不及物用法，意为“充当睡眠的替代品”。常见义 n. 替代品（a sugar substitute）、替补（a substitute teacher）。搭配：substitute A for B／a substitute for／act as a substitute。">substitutes</b> for sleep, and the paper <b class="kw" data-tip="v. 把……表述为、框定为：frame 作动词时是“设定一个说法/框架，让人这样理解它”，新闻与学术写作里极常用（frame the issue as a security problem）；此处 the paper frames itself as damage limitation 即“论文把自己定位为‘减害’”。常见义 n. 框架（a picture frame）、体格（a slim frame）；v. 陷害（frame sb）。搭配：frame sth as／frame the debate／be framed as。">frames</b> itself as damage limitation.</span></span></div>
+      <p class="para-tr">局限值得直说。54 名学生是小样本，追踪只到第三天，而神经层面的解释是从头皮记录推断出来的，不是直接看到的；一个更老的大脑，或者一个连续几个月睡不够而不是只熬了一夜的大脑，可能会把剩下的资源分配得很不一样。作者没有一个人主张“二十分钟骑车可以替代睡眠”，论文把自己定位为“减害”。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="188.0" data-e="198.961">What survives is a smaller and more useful <b class="kw" data-tip="n. 主张、论断：claim 在学术语境里指“可以被检验、也可能被推翻的说法”，比 opinion 硬、比 fact 软；此处 a more useful claim 即“一个更有用的论断”。常见义 v. 声称（claim responsibility）、索取（claim a refund）；n. 索赔（file a claim）。搭配：make a claim／a claim about／claim that。">claim</b>: the same performance can be bought from two very different inputs, and knowing which input you are buying tells you what you have actually protected.</span></span></div>
+      <p class="para-tr">留下来的，是一个更小也更有用的论断：同样的表现，可以从两种完全不同的输入里买到；而知道自己在买哪一种输入，才能知道你到底保护住了什么。</p>
+
+    </section>
+
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">arm</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ɑːm/ · 美 /ɑːrm/</div>
+          <div class="wc-pos"><b>n.</b> <b>试验组、研究分组</b>：临床试验里 arm 就是“一组受试者”，一个试验从主干分出几条“臂”——the exercise arm（运动组）、a three-arm trial（三臂试验）。本文 It was divided into three arms 是全篇设计的关键词，读成“三条手臂”后面全乱。<br>常见义：<b>n.</b> 手臂（fold your arms）、扶手（the arm of a chair）、武器（arms control）；<b>v.</b> 武装（arm the guards）、配备（armed with data）。<br>搭配：the treatment arm／a two-arm trial／arm in arm／up in arms。<br>为什么这里是僻义：学生见到 arm 只会想到身体部位，而论文里的 arm 是一个统计单位，和组、队列（cohort）同级。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>divided into three <b>arms</b></div>
+          <div class="wc-tr">分成三个试验组。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">machinery</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /məˈʃiːnəri/ · 美 /məˈʃiːnəri/</div>
+          <div class="wc-pos"><b>n.</b> <b>内在机制、运转方式</b>：machinery 可指“让某件事运转起来的那套部件与流程”，如 the machinery of government（政府机构）、the machinery of memory（记忆机制）。本文 Identical scores hid different machinery 是全篇的转折句：分数一样，机器不一样。<br>常见义：<b>n.</b> 机械、机器（farm machinery）、机构（the machinery of the law）。<br>搭配：the machinery of／administrative machinery／set the machinery in motion。<br>为什么这里是僻义：machinery 是不可数名词，学生容易译成“许多机器”；而这里它一个机器也不是，是“机制”这个抽象概念。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>hid different <b>machinery</b></div>
+          <div class="wc-tr">掩盖的是不同的机制。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">frame</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /freɪm/ · 美 /freɪm/</div>
+          <div class="wc-pos"><b>v.</b> <b>把……表述为、框定为</b>：frame 作动词时是“给一件事设定说法，让人这样去理解它”，新闻与学术写作里高频（frame the issue as a security problem）。本文 the paper frames itself as damage limitation 即“论文把自己定位为减害”，是作者在替研究划边界。<br>常见义：<b>n.</b> 框架、相框（a picture frame）、体格（a slim frame）；<b>v.</b> 装框（frame the photo）、陷害（frame sb）。<br>搭配：frame sth as／frame the debate／be framed as／a frame of reference。<br>为什么这里是僻义：frame 的名词义太强势，学生读到 frames itself 会以为“给自己装了个框”，而它真正做的是“给自己定了一个说法”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the paper <b>frames</b> itself as damage limitation</div>
+          <div class="wc-tr">论文把自己定位为“减害”。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">nap</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /næp/ · 美 /næp/</div>
+          <div class="wc-pos"><b>n.</b> <b>小睡、打盹</b>：指白天短时间的睡眠，通常几十分钟；本文的 ninety-minute nap 已经是“长盹”，在实验里属于标准干预。<br>常见义：<b>v.</b> 打盹（nap on the sofa）；<b>n.</b>（布料的）绒毛（the nap of the velvet）。<br>搭配：take a nap／a power nap／an afternoon nap／catch a nap。<br>提示：nap 与 sleep 的分工是“时长”，与 doze（打瞌睡、半睡）、snooze（赖床、按掉闹钟）的分工是“姿态与情境”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>A <b>nap</b> is the obvious remedy</div>
+          <div class="wc-tr">小睡是最显然的补救办法。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">awake</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /əˈweɪk/ · 美 /əˈweɪk/</div>
+          <div class="wc-pos"><b>adj.</b> <b>醒着的</b>：只作表语，不能放在名词前（不说 an awake baby，要说 a waking baby 或 the baby is awake）；本文 kept ... awake 是“让……保持清醒”，实验里的标准说法。<br>常见义：<b>adj.</b> 察觉到的（be awake to the danger）；<b>v.</b> 唤醒（文学用法，awake the memory）。<br>搭配：stay awake／keep sb awake／wide awake／awake to。<br>提示：awake（醒着）、wake（醒来，动词）、awaken（唤起，书面）三个词同源，考试里最常考的是“形容词只能作表语”这一条。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>kept fifty-four healthy young adults <b>awake</b></div>
+          <div class="wc-tr">让 54 名健康年轻人保持清醒。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">damage</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈdæmɪdʒ/ · 美 /ˈdæmɪdʒ/</div>
+          <div class="wc-pos"><b>n.</b> <b>损害、损耗</b>：不可数，指“被弄坏的状态或程度”；本文 the damage it does to the memory 是“它对记忆造成的损耗”，损耗对象是能力而不是物品。<br>常见义：<b>n.</b> 损坏（storm damage）、赔偿金（复数 damages）；<b>v.</b> 损害（damage the reputation）。<br>搭配：do damage to／cause damage／damage limitation／the damage is done。<br>提示：do damage to 与 damage（动词）意思相同，但前者更常用于“抽象的损害”（信心、记忆、关系）。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>damage</b> it does to the memory</div>
+          <div class="wc-tr">它对记忆造成的损耗。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">describe</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /dɪˈskraɪb/ · 美 /dɪˈskraɪb/</div>
+          <div class="wc-pos"><b>v.</b> <b>描述、说出（细节）</b>：本文 asked how many of those images they could still describe 是记忆测验的实际操作——不是“认出”（recognise），而是“能说出画面里有什么”，难度更高。<br>常见义：<b>v.</b> 形容（describe sb as...）、画（describe a circle，几何用法）。<br>搭配：describe sth as／describe in detail／be described as／beyond description。<br>提示：recognise（认得“见过”）与 describe（能讲出细节）常被混译；实验里两者测的是不同的记忆强度。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>how many of those images they could still <b>describe</b></div>
+          <div class="wc-tr">他们还能描述出其中多少张。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">recognise</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈrekəɡnaɪz/ · 美 /ˈrekəɡnaɪz/</div>
+          <div class="wc-pos"><b>v.</b> <b>认出、辨识出</b>：认知心理学里 recognition 是“再认”——看到旧材料时判断“见过”，与 recall（回忆，凭空想起来）相对；本文用 recognised 而不是 recalled，说明测验给的是图片而不是空口回想。<br>常见义：<b>v.</b> 承认（recognise a mistake）、认可（recognised qualifications）。<br>搭配：recognise sb by／be recognised as／recognise the difference。<br>提示：英式拼写 recognise，美式 recognize；本站在英音体系里统一用 -ise。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>recognised</b> roughly twenty-two per cent more images</div>
+          <div class="wc-tr">大约多认出 22% 的图片。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">remedy</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈremədi/ · 美 /ˈremədi/</div>
+          <div class="wc-pos"><b>n.</b> <b>补救办法、纠正手段</b>：remedy 指“用来扭转一个坏状况的动作或手段”，可以是药，也可以是政策、技术、制度；a nap is the obvious remedy 即“小睡是最显然的补救”。<br>常见义：<b>n.</b> 药物（a herbal remedy）、法律救济（seek a legal remedy）；<b>v.</b> 纠正（remedy the situation）。<br>搭配：a remedy for／the best remedy／remedy a fault／beyond remedy。<br>提示：remedy 与 cure 的区别是“缓解”与“治愈”；本文的语境正是“缓解”，作者也没说运动能治睡眠债。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the obvious <b>remedy</b> and often the impossible one</div>
+          <div class="wc-tr">是最显然的补救，也常常是做不到的那一个。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">routine</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ruːˈtiːn/ · 美 /ruːˈtiːn/</div>
+          <div class="wc-pos"><b>adj.</b> <b>例行的、司空见惯的</b>：作形容词时 routine 表示“平常到不值得特别一提”，常用于描述风险、检查、操作；本文 is routine among nurses 即“在护士中间是常态”。<br>常见义：<b>n.</b> 惯例、日常程序（the morning routine）、固定节目（a comedy routine）。<br>搭配：routine work／a routine check／become routine／part of the routine。<br>提示：routine 作形容词时的语气很冷——“常态”在这里是一种批评：伤害天天发生，所以没人再提。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Sleep loss is <b>routine</b> among nurses</div>
+          <div class="wc-tr">睡眠不足在护士中间是常态。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">moderate</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈmɒdərət/ · 美 /ˈmɑːdərət/</div>
+          <div class="wc-pos"><b>adj.</b> <b>中等强度的、适度的</b>：运动医学把强度分为 light／moderate／vigorous，moderate 是“心跳明显加快但还能说话”的档位；本文 moderate-to-vigorous 即“中等偏高”。<br>常见义：<b>adj.</b> 温和的（moderate views）、中等的（a moderate income）；<b>v.</b> 缓和、主持（moderate a debate）。<br>搭配：moderate intensity／in moderation／moderate exercise／a moderate rise。<br>提示：注意发音——形容词重音在第一音节 /ˈmɒdərət/，动词重音在第二音节 /ˈmɒdəreɪt/。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>twenty minutes of <b>moderate</b>-to-vigorous cycling</div>
+          <div class="wc-tr">二十分钟中等偏高强度的骑车。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">restore</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /rɪˈstɔː/ · 美 /rɪˈstɔːr/</div>
+          <div class="wc-pos"><b>v.</b> <b>恢复、补回</b>：restore 强调“把被拿走的东西放回原处”，宾语常是被剥夺的能力、秩序、信心；本文 the nap restored what the night had removed 是全篇机制的支点——补回来的不是“分数”，是“容量”。<br>常见义：<b>v.</b> 修复（restore a painting）、重建（restore order）、归还（restore the land to its owner）。<br>搭配：restore confidence／restore order／restore sth to／be restored to health。<br>提示：restore 与 recover 的方向相反——recover 是“自己好起来”，restore 是“被放回去”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the nap <b>restored</b> what the sleepless night had removed</div>
+          <div class="wc-tr">小睡补回了那一夜拿走的东西。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">capacity</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /kəˈpæsəti/ · 美 /kəˈpæsəti/</div>
+          <div class="wc-pos"><b>n.</b> <b>能力上限、承载量</b>：此处不是“油箱容量”，而是“能做到某事的潜能”（the capacity to learn），与 ability 近义，但更强调“上限有多大”。本文 the brain's capacity to take in and hold new material 这一句区分了“容量”与“效率”。<br>常见义：<b>n.</b> 容量（the capacity of the hall）、身份（in his capacity as judge）。<br>搭配：the capacity to do／at full capacity／beyond capacity／in one's capacity as。<br>提示：in one's capacity as 是高考与考研都爱考的词组，意为“以……身份”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the brain's <b>capacity</b> to take in and hold new material</div>
+          <div class="wc-tr">大脑接收并留住新信息的能力。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">resource</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /rɪˈsɔːs/ · 美 /ˈriːsɔːrs/</div>
+          <div class="wc-pos"><b>n.</b> <b>（可动用的）资源</b>：在认知科学里 resource 指“注意力、能量这类有限的心理资本”，可以“花掉”（spend）、“分配”（allocate）、“剩下”（leave）；本文 the resources it still had to spare 即“它还匀得出来的那点资源”。<br>常见义：<b>n.</b> 自然资源（natural resources）、资料（learning resources）；<b>v.</b> 提供资源（resource the project）。<br>搭配：natural resources／allocate resources／a valuable resource／resource management。<br>提示：把大脑写成“有资源的机构”是认知心理学最常用的隐喻，本文的 fuel tank／engine 也属于同一套比喻。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>resources</b> it still had to spare</div>
+          <div class="wc-tr">它还匀得出来的那点资源。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">fatigue</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /fəˈtiːɡ/ · 美 /fəˈtiːɡ/</div>
+          <div class="wc-pos"><b>n.</b> <b>疲劳、疲惫</b>：医学与运动科学的正式用词，比 tiredness 更“可测量”，常与 report／experience／reduce 搭配；本文 reported no extra fatigue 是自我报告指标，不是生理测量。<br>常见义：<b>n.</b>（金属材料的）疲劳（metal fatigue）；<b>v.</b> 使疲劳（fatigue the muscles）。<br>搭配：mental fatigue／report fatigue／fatigue resistance／combat fatigue。<br>提示：本文这一句很关键——“不觉得更累”说明骑车不是靠“打起精神”来提分的。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>reported no extra <b>fatigue</b> at all</div>
+          <div class="wc-tr">完全没有报告额外的疲惫。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">substitute</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈsʌbstɪtjuːt/ · 美 /ˈsʌbstɪtuːt/</div>
+          <div class="wc-pos"><b>v.</b> <b>替代、充当替代品</b>：substitute A for B 是“用 A 代替 B”，介词 for 后面是被换掉的那个，方向最容易记反；本文 substitutes for sleep 是不及物用法，意为“当作睡眠的替代”。<br>常见义：<b>n.</b> 替代品（a sugar substitute）、替补（a substitute teacher）。<br>搭配：substitute A for B／a substitute for／act as a substitute／no substitute for。<br>提示：No substitute for 是高考作文的高频句型，如 There is no substitute for practice。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>twenty minutes of cycling <b>substitutes</b> for sleep</div>
+          <div class="wc-tr">二十分钟骑车可以替代睡眠。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">episodic</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌepɪˈsɒdɪk/ · 美 /ˌepɪˈsɑːdɪk/</div>
+          <div class="wc-pos"><b>adj.</b> <b>情景的、事件性的</b>：episodic memory 是心理学固定术语，指“对具体时间、地点、事件的记忆”（昨天在哪个站台等车），与 semantic memory（语义记忆，记事实与词义）相对；本文的记忆测验测的正是它。<br>构词：episode（一段插曲、一集）+ -ic；episode 原义是希腊悲剧中两段合唱之间的插入段落。<br>搭配：episodic memory／an episodic structure／episodic television。<br>提示：记住这个词，等于一次性拿下心理学里“记忆分类”这一整块。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>which researchers call <b>episodic</b> memory</div>
+          <div class="wc-tr">研究者称之为情景记忆。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">consecutive</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /kənˈsekjətɪv/ · 美 /kənˈsekjətɪv/</div>
+          <div class="wc-pos"><b>adj.</b> <b>连续不断的</b>：只修饰“中间没有间隔”的连续，如 thirty consecutive hours（连续三十小时）、three consecutive wins（三连胜）；换成 successive 则允许中间有空档。<br>常见义：<b>adv.</b> consecutively 连续地；<b>n.</b> succession 一连串。<br>搭配：consecutive days／for the third consecutive year／consecutive defeats。<br>提示：实验里“连续三十小时”是硬条件——一旦允许打盹，整个设计就失效了，所以这个词不能随便换成“三十个小时”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>for thirty <b>consecutive</b> hours</div>
+          <div class="wc-tr">连续三十小时。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">electrode</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ɪˈlektrəʊd/ · 美 /ɪˈlektroʊd/</div>
+          <div class="wc-pos"><b>n.</b> <b>电极</b>：贴在头皮上采集脑电信号的金属片；脑电图（EEG）就是在头皮上放一圈电极，记录大脑皮层的电位变化。本文的机制结论全部来自这些电极，而不是直接“看见”了大脑。<br>构词：electr-（电）+ -ode（通路），与 anode（阳极）、cathode（阴极）同族。<br>搭配：scalp electrodes／electrode cap／attach electrodes／a 64-electrode array。<br>提示：读到 electrode 要立刻想到“间接测量”——这是第 8 段“inferred rather than observed”的伏笔。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Electrodes</b> on the scalp suggested</div>
+          <div class="wc-tr">头皮上的电极显示。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">scalp</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /skælp/ · 美 /skælp/</div>
+          <div class="wc-pos"><b>n.</b> <b>头皮</b>：覆盖头骨的那层皮肤，解剖学用词；on the scalp 是“在头皮上”，on the skull 才是“在头骨上”，两者在实验里不能混。<br>常见义：<b>n.</b> 头皮屑（dandruff）；<b>v.</b> 剥头皮（历史上的暴力用法）、倒卖（scalp tickets，票贩子）。<br>搭配：scalp electrodes／an itchy scalp／scalp hair／a dry scalp。<br>提示：与 skull（头骨）、brain（脑）三个词一起记，读神经科学报道时能立刻分清“贴在哪一层”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Electrodes on the <b>scalp</b></div>
+          <div class="wc-tr">头皮上的电极。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">allocate</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈæləkeɪt/ · 美 /ˈæləkeɪt/</div>
+          <div class="wc-pos"><b>v.</b> <b>分配、分派</b>：指“把有限的资源按某种方案分出去”，宾语常是资金、时间、注意力、名额；本文 may allocate what is left quite differently 即“可能把剩下的那点资源分得很不一样”。<br>常见义：<b>v.</b> 划拨（allocate funds）、分配座位（allocate seats）；<b>n.</b> allocation 分配、配额。<br>搭配：allocate resources／allocate time to／allocate tasks／allocate seats。<br>提示：allocate 与 distribute 的区别在“有意的方案性”——allocate 一定是有人做了决定。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>may <b>allocate</b> what is left quite differently</div>
+          <div class="wc-tr">可能会把剩下的资源分配得很不一样。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">at four in the morning</span><span class="zh">凌晨四点</span></li>
+          <li><span class="en">slightly out of breath</span><span class="zh">微微喘着</span></li>
+          <li><span class="en">behind a closed door</span><span class="zh">在一扇关着的门后</span></li>
+          <li><span class="en">the hardest of the three conditions to endure</span><span class="zh">三种处境里最难熬的一种</span></li>
+          <li><span class="en">ask a question shift workers have asked for years</span><span class="zh">问一个倒班者问了多年的问题</span></li>
+          <li><span class="en">sleep loss is routine among</span><span class="zh">睡眠不足在……中间是常态</span></li>
+          <li><span class="en">the damage it does to the memory</span><span class="zh">它对记忆造成的损耗</span></li>
+          <li><span class="en">the obvious remedy and often the impossible one</span><span class="zh">最显然的补救，也常常是做不到的那一个</span></li>
+          <li><span class="en">sleep through the middle of a shift</span><span class="zh">在班次中间睡着</span></li>
+          <li><span class="en">keep sb awake under supervision</span><span class="zh">在监督下让某人保持清醒</span></li>
+          <li><span class="en">for thirty consecutive hours</span><span class="zh">连续三十小时</span></li>
+          <li><span class="en">be divided into three arms</span><span class="zh">被分成三个试验组</span></li>
+          <li><span class="en">a long series of photographs</span><span class="zh">一长串照片</span></li>
+          <li><span class="en">three days later, without warning</span><span class="zh">三天之后，不作预告</span></li>
+          <li><span class="en">work about equally</span><span class="zh">效果大致相当</span></li>
+          <li><span class="en">roughly twenty-two per cent more</span><span class="zh">大约多出 22%</span></li>
+          <li><span class="en">report no extra fatigue at all</span><span class="zh">完全没报告额外疲惫</span></li>
+          <li><span class="en">identical scores hid different machinery</span><span class="zh">相同的分数掩盖了不同的机制</span></li>
+          <li><span class="en">restore what the night had removed</span><span class="zh">补回那一夜拿走的东西</span></li>
+          <li><span class="en">take in and hold new material</span><span class="zh">接收并留住新信息</span></li>
+          <li><span class="en">nothing of the kind</span><span class="zh">完全没有这类作用</span></li>
+          <li><span class="en">the resources it had to spare</span><span class="zh">它还匀得出来的资源</span></li>
+          <li><span class="en">put it crudely</span><span class="zh">说得粗一点</span></li>
+          <li><span class="en">a larger fuel tank and a better engine</span><span class="zh">更大的油箱和更好的引擎</span></li>
+          <li><span class="en">the two advantages cancelled out</span><span class="zh">两种优势刚好抵消</span></li>
+          <li><span class="en">fail in different places</span><span class="zh">在不同的地方失效</span></li>
+          <li><span class="en">ninety uninterrupted minutes</span><span class="zh">不受打断的九十分钟</span></li>
+          <li><span class="en">long enough to reflect storage rather than mood</span><span class="zh">足够长，反映的是存住而非心情</span></li>
+          <li><span class="en">lose the gain overnight</span><span class="zh">一夜之间把收益丢掉</span></li>
+          <li><span class="en">the limits deserve stating plainly</span><span class="zh">局限值得直说</span></li>
+          <li><span class="en">be inferred from rather than observed</span><span class="zh">是推断的而非直接观察到的</span></li>
+          <li><span class="en">allocate what is left</span><span class="zh">分配剩下的那部分</span></li>
+          <li><span class="en">substitute for sleep</span><span class="zh">替代睡眠</span></li>
+          <li><span class="en">frame itself as damage limitation</span><span class="zh">把自己定位为“减害”</span></li>
+          <li><span class="en">bought from two very different inputs</span><span class="zh">从两种很不同的输入里买到</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——凌晨四点的实验室，骑车、小睡、干坐着三种处境并置，干坐着最难熬。</li>
+          <li>第 2 段：背景——睡眠不足在倒班行业是常态，它损耗的是“记录事件”的情景记忆；小睡显然有用，却常常做不到。</li>
+          <li>第 3 段：设计——54 名健康年轻人连续三十小时不睡，分三组（骑车 20 分钟 / 小睡 90 分钟 / 干坐），看照片，三天后无预告测验。</li>
+          <li>第 4 段：打平——两组都比对照组多认出约 22%，而骑车的人竟然没有更累。</li>
+          <li>第 5 段：转折——同样的分数，不同的机器：小睡补回“容量”，运动只提高“效率”。</li>
+          <li>第 6 段：比喻——油箱变大 vs 引擎变好，在这项任务上刚好抵消；两者失效的地方不同。</li>
+          <li>第 7 段：排雷——三天后才测，才排除了“短暂清醒”这种解释；早先研究正是栽在这里。</li>
+          <li>第 8 段：刹车——小样本、三天追踪、机制靠推断；更老或长期缺觉的大脑未必这样分配；作者自己只说“减害”。</li>
+          <li>第 9 段：落点——同样的表现可以买自两种输入；知道买的是哪一种，才知道自己护住了什么。</li>
+        </ol>
+      </div>
+    </aside>
+
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Both interventions worked, and worked about equally: the cyclists and the nappers recognised roughly twenty-two per cent more images than the group that had merely sat; the cyclists, notably, reported no extra fatigue at all, which is not what one would predict of someone awake for thirty hours.</div>
+        <div class="row"><b>主干：</b>Both interventions worked（两种干预都有效）——主干只有四个词，其余全是“有效到什么程度、谁跟谁比、还有哪个细节意外”的补语，是一句典型的“结论 + 三重证据”长句。</div>
+        <div class="row"><b>难点：</b>① 冒号后是第一层证据（多认出 22%），分号后是第二层证据（骑车的人没有更累），两个标点把一句话切成三段，读时要在心里给每一段贴一个标签；② <b>worked about equally</b> 里的 worked 不是“工作”，而是“奏效、起作用”，主语是“干预措施”，这是医学文本里极常见的引申；③ <b>the group that had merely sat</b> 是定语从句，merely 一词点明对照组的处境——他们不是“休息”，而是“干坐着”，这正是实验设计最不人道的地方；④ <b>notably</b> 是插入语，等于“值得注意的是”，它把一个次要发现提到了与主结果并列的位置；⑤ <b>which is not what one would predict of someone awake for thirty hours</b> 是非限制性定语从句，先行词不是某个名词，而是前面整个分句（“骑车的人没喊累”这件事），which 指代“整件事”是英语长句最容易被读错的一处；⑥ 全句 48 词，冒号、分号、插入语、定语从句、名词性从句五层叠加，但每一层都只加一个信息，结构其实很干净。</div>
+        <div class="row tr"><b>译文：</b>两种干预都有效，而且效果几乎一样：骑车的人和睡觉的人，比只是坐着的那组大约多认出 22% 的图片；值得注意的是，骑车的人完全没有报告额外的疲惫——对一个三十小时没睡的人来说，这并不是能预测到的结果。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Electrodes on the scalp suggested that the nap restored what the sleepless night had removed, namely the brain's capacity to take in and hold new material.</div>
+        <div class="row"><b>主干：</b>Electrodes suggested that...（电极显示……）——主语是“电极”，谓语是“显示”，真正的主张藏在宾语从句里，这是科学报道里最典型的“让仪器说话”的写法。</div>
+        <div class="row"><b>难点：</b>① <b>Electrodes on the scalp</b> 是“电极 + 介词短语作后置定语”，不是“头皮上的电极们显示”——真正的动词是 suggested，主语与谓语被一个介词短语隔开；② <b>restored what the sleepless night had removed</b> 中，what 引导的是宾语从句，同时充当 removed 的宾语，等于“补回了那一夜拿走的东西”，从句用过去完成时，因为“拿走”发生在“补回”之前；③ <b>namely</b> 引出同位语，把抽象的 what 具体化为“容量”，这一句的全部信息量都压在 namely 后面；④ <b>capacity to take in and hold</b> 是两个不定式并列，take in（接收、编码）与 hold（保持、巩固）正好对应记忆的前两个环节；⑤ 全句 28 词，一个后置定语、一个宾语从句、一个过去完成时、一个同位语——四个语法点各司其职，没有一处冗余。</div>
+        <div class="row tr"><b>译文：</b>头皮上的电极显示，小睡补回了那一夜被拿走的东西，也就是大脑接收并留住新信息的能力。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Exercise restored nothing of the kind; it appeared instead to change how efficiently the brain spent the resources it still had to spare.</div>
+        <div class="row"><b>主干：</b>Exercise restored nothing（运动什么都没补回来）——前半句是短促的否定，后半句才是真正的发现，这种“先否后立”的节奏是英文学术写作里最有效的对照手法。</div>
+        <div class="row"><b>难点：</b>① <b>nothing of the kind</b> 是固定短语，意为“根本没有这回事、完全不是这一类”，不是“这类东西里没有一个”；② <b>appeared instead to change</b> 中 instead 是副词，插在 appeared 与 to change 之间，表示“取而代之的是”；appear to do 是“似乎是”，作者用这个词而非 proved，是在为自己的结论留余地；③ <b>how efficiently the brain spent</b> 是 how 引导的宾语从句，efficiently 被提前到从句开头，正常语序是 the brain spent the resources how efficiently；④ <b>the resources it still had to spare</b> 里，it still had to spare 是省略了关系词的定语从句，修饰 resources；spare 在此是“匀得出”，不是“备用”；⑤ 全句 24 词，一个否定短语、一个副词插入、一个宾语从句、一个省略关系词的定语从句，四层，但读起来像口语。</div>
+        <div class="row tr"><b>译文：</b>运动什么都没补回来；它改变的似乎是大脑花掉剩余资源的效率。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Fifty-four students is a small sample, the follow-up stopped at three days, and the neural story is inferred from scalp recordings rather than observed; an older brain, or one short of sleep for months, may allocate what is left quite differently.</div>
+        <div class="row"><b>主干：</b>三个并列分句 + 一个推论分句：样本小、追踪短、机制是推的；所以换一个大脑，结论可能不同。这是论文“局限”段的标准骨架——先列三条，再给一句“因此不能外推”。</div>
+        <div class="row"><b>难点：</b>① <b>Fifty-four students is</b> 用单数 is，因为“五十四名学生”被当作一个样本量（一个数字），这是英语里“数量作整体”的规则；② <b>the follow-up stopped at three days</b> 中 follow-up 是名词（追踪随访），stop at 是“止于”，不是“停在某地”；③ <b>is inferred from ... rather than observed</b> 是被动语态的对举，inferred 与 observed 一个“推”一个“看”，这是全文最诚实的一句方法论；④ 分号后的 <b>an older brain, or one short of sleep for months</b> 中，one 是代词，替代 an older brain，short of 是“缺少”，for months 是时间状语；⑤ <b>may allocate what is left quite differently</b> 中 what is left 是宾语从句作 allocate 的宾语，quite differently 修饰 allocate，位置在句末而不是动词后；⑥ 全句 46 词，三个并列 + 一个分号转折，是“先列证据、再下判断”的典范。</div>
+        <div class="row tr"><b>译文：</b>54 名学生是小样本，追踪只到第三天，而神经层面的解释是从头皮记录推断出来的，不是直接看到的；一个更老的大脑，或者一个连续几个月睡不够的大脑，可能会把剩下的资源分配得很不一样。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">What survives is a smaller and more useful claim: the same performance can be bought from two very different inputs, and knowing which input you are buying tells you what you have actually protected.</div>
+        <div class="row"><b>主干：</b>What survives is a claim（留下来的是一条论断）——主语是一个主语从句，谓语是 is，表语是 a claim，冒号后面才是这条论断的内容。全文最后一句故意把“结论”本身当成一个物件来讨论。</div>
+        <div class="row"><b>难点：</b>① <b>What survives</b> 是主语从句，survive 在此是“经过筛选之后仍然成立”，不是“活下来”；② <b>smaller and more useful</b> 是双重比较，作者在承认“结论被缩小了”，同时主张“缩小之后反而更有用”——这是学术写作里最体面的自我克制；③ <b>can be bought from ... inputs</b> 把“表现”写成一笔交易：有输入才有产出，而两种输入价格不同、货也不同；④ <b>knowing which input you are buying</b> 是动名词短语作主语，which input you are buying 是它的宾语从句；⑤ <b>tells you what you have actually protected</b> 是双宾语结构（tells you + what 从句），actually 一词暗示：你以为你保护的和实际保护的可能不是一回事；⑥ 全句 34 词，主语从句、冒号、动名词主语、双宾语，四层，却是全文最好背的一句。</div>
+        <div class="row tr"><b>译文：</b>留下来的，是一个更小也更有用的论断：同样的表现，可以从两种完全不同的输入里买到；而知道自己在买哪一种输入，才能知道你到底保护住了什么。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个具体的凌晨开始。</b>蒙特利尔一间地下实验室里，凌晨四点，一个已经二十九小时没睡的年轻女性爬上一台固定自行车，微微喘着，精确地踩了二十分钟；走廊另一头，另一名受试者裹着毯子睡九十分钟；第三个人坐在同一台车上，却不踩踏板。<b>三种处境并置，干坐着的那一种最难熬——这不是修辞，而是实验设计：让一个极度缺觉的人坐着什么也不做，本身就是一种折磨。</b>后面所有的百分比、电极与追踪天数，都是从这个画面里长出来的。</p>
+      <p class="zh-sum"><b>第二段交代这件事为什么值得做。</b>论文发表在 11 月的《美国国家科学院院刊》上，问的是倒班工作者问了多年的问题：睡不上觉的时候，还有没有别的办法保住记忆。睡眠不足在护士、货车司机和消防员中间是常态，它对“记录事件的记忆”——研究者称为情景记忆——造成的损耗同样是常态。<b>小睡是最显然的补救，也常常是最不可能实现的那一个：班上一半，没人能睡得着。</b>于是问题就从“该不该睡”变成了“不能睡的时候还能做什么”。</p>
+      <p class="zh-sum"><b>第三段是设计，读的时候要留意三件事。</b>麦吉尔大学的马杜拉·洛特利卡与六位同事让 54 名健康年轻人在监督下连续三十小时不睡，然后分成三个试验组：中等偏高强度骑车二十分钟、暗室里小睡九十分钟、坐在车上二十分钟不踩踏板。<b>第一，对照组不是“回去睡觉”，而是“坐在车上不动”，这样三组的处境才可比；第二，学习发生在干预之后而不是之前，测的是“还能不能装进去”，不是“还记不记得住”；第三，测验推迟到三天后，且不作预告。</b>这三点决定了后面所有结论的分量。</p>
+      <p class="zh-sum"><b>第四段给出那个漂亮的平局。</b>骑车的人和睡觉的人，都比干坐着的那组大约多认出 22% 的图片；两种办法打平。<b>更意外的是后半句：骑车的人完全没有报告额外的疲惫。</b>按常理，一个三十小时没睡的人再踩二十分钟车，应该更累、更难以集中；可这个“应该”没有发生。这一句不是花边，它直接排除了一个解释——骑车不是靠“把自己弄精神”来提分的。</p>
+      <p class="zh-sum"><b>第五段是全文的转折，也是最难读的一段。</b>相同的分数，掩盖的是不同的机器。头皮电极显示，小睡补回了那一夜被拿走的东西，也就是大脑接收并留住新信息的能力本身；而运动什么都没补回来，它改变的似乎是大脑花掉剩余资源的效率。<b>换成日常的话：一个把油箱加满，一个把引擎调好，而在这段路上，两种好处刚好跑出同样的速度。</b>注意作者用的动词是 suggested 和 appeared——他从头到尾没说“证明”。</p>
+      <p class="zh-sum"><b>第六段把这个区别翻译成现实条件。</b>小睡需要一间暗室、九十分钟、以及没有人来叫你；骑车只需要一条走廊和一辆空着的自行车。<b>所以“哪种更有效”是个伪问题，真问题是“你现在能拿到哪一种”。</b>这一段也是全文的实用落点：在急诊、货运、消防这些岗位上，“二十分钟”往往是唯一被允许的剂量。</p>
+      <p class="zh-sum"><b>第七段解释为什么要把测验推到三天后。</b>如果当天就测，一个疲惫但短暂清醒的大脑可以考得很好，然后在当晚把收益全部丢掉；早先关于运动与记忆的研究，被批评的正是这一点——它们测的是“状态”，不是“存住”。<b>三天这个间隔，是这项研究在方法上最不显眼、也最关键的一次下注。</b></p>
+      <p class="zh-sum"><b>第八段是刹车，也是全文最该学的一段写法。</b>作者一次列出三条：54 名学生是小样本；追踪只到第三天；神经层面的解释是从头皮记录推断出来的，不是直接看到的。随后补一句更狠的：一个更老的大脑，或者一个连续几个月睡不够的大脑，可能会把剩下的资源分配得很不一样。<b>最后一句尤其重要——“作者没有一个人主张二十分钟骑车可以替代睡眠”，论文把自己定位为“减害”。</b>这句话把整篇文章的野心按了回去：它不承诺解决问题，只承诺把损失改小一点。</p>
+      <p class="zh-sum"><b>第九段收束，把结论压成一句可以搬走的话。</b>留下来的不是“运动能替代睡眠”，也不是“小睡更好”，而是一个更小、更有用的论断：同样的表现，可以从两种完全不同的输入里买到；而知道自己在买哪一种输入，才能知道你到底保护住了什么。<b>这句话可以搬到任何“效果一样”的比较里——两个人的分数一样，可能一个人换了更大的油箱，另一个人换了更好的引擎；分不清是哪一种，你就不知道下一次该往哪里加钱。</b>这也是本站选这篇文章的原因：它示范的不是一个结论，而是一种把“平局”拆开的读法。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. In a study of 54 young adults kept awake for thirty hours, twenty minutes of cycling and a ninety-minute nap each raised later recognition of photographs by about twenty-two per cent, and scalp recordings suggest the two worked through different routes &mdash; the nap restoring the capacity to take in new material, the exercise improving the efficiency with which what remained was spent &mdash; so the same score can be bought from two different inputs, with different practical costs and different things actually protected.<br>B. The study shows that twenty minutes of exercise is a full substitute for sleep, since the cyclists performed as well as the nappers and did not report any additional fatigue after the sleepless night.<br>C. The passage argues that napping is superior to exercise because it restores the brain's capacity to encode new information, whereas exercise merely makes a tired brain feel briefly alert and therefore inflates test scores that disappear overnight.<br>D. The passage demonstrates that memory cannot be protected without sleep, because the follow-up was too short, the sample too small, and the neural explanation inferred rather than observed.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：三种处境并置（第 1 段）→ 背景：倒班者睡不上，小睡显然有用却做不到（第 2 段）→ 设计：54 人、三十小时、三臂、三天后无预告测验（第 3 段）→ 打平：两组均 +22%，骑车者未更累（第 4 段）→ 转折：分数相同、机制不同，小睡补容量、运动提效率（第 5 段）→ 现实：两者所需条件不同（第 6 段）→ 方法：三天延迟才排除“短暂清醒”（第 7 段）→ 刹车：小样本、短追踪、机制靠推断，作者只说减害（第 8 段）→ 落点：同分可买自两种输入，知道买哪一种才知道护住了什么（第 9 段）」。A 同时保住了「打平的数字」「机制的分野」「落点的限定」三层。B 与第 8 段直接冲突：作者明确说二十分钟骑车不能替代睡眠；且“未报告更累”只排除了一种解释，不能说成“等同睡眠”。C 把“运动只提效率”读成“运动只是让人自我感觉良好”，而第 4 段恰恰用“没有额外疲惫”排除了这种解释，第 7 段也说明三天延迟正是为了排除“当时状态好”。D 把“局限”当成“结论”，第 8 段是刹车而不是否定——作者主张的是“损失可以改小”，不是“没有睡眠就保不住记忆”。</div>
+
+      <div class="q"><b>2. Why does the author describe the identical scores as hiding 'different machinery' rather than simply reporting that both methods worked?<br>A. Because the two methods produced the same average score, a single number cannot tell a nurse on a night shift which intervention to choose, and the difference in mechanism explains why the two succeed in different circumstances &mdash; a nap needs ninety uninterrupted minutes and a dark room, while cycling needs only twenty minutes and a corridor.<br>B. Because the machinery metaphor shows that the brain is literally a machine, and machines with different parts cannot be compared on the same test, so the twenty-two per cent figure should be treated as meaningless.<br>C. Because the exercise group's advantage was produced by increased alertness rather than by memory storage, which means their higher scores were an artefact that would vanish if the test had been given a week later.<br>D. Because the nap group restored the brain's capacity while the exercise group restored nothing at all, and a method that restores nothing cannot properly be called an intervention.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 5 段先说“相同分数掩盖不同机制”，第 6 段立刻给出这句话的用处：两者失效的地方不同，小睡要暗室与九十分钟，骑车只要走廊与一辆空车。<b>所以“拆开机制”不是为了炫技，而是为了让一个数字变成可执行的选择</b>——对一个夜班护士来说，“平均 +22%”没有信息量，“你需要九十分钟还是二十分钟”才有。B 把比喻当成本体，且“不可比较”是原文没有的推论，作者恰恰是在同一张测验上比较；C 与第 4 段相反：骑车者“没有报告额外疲惫”正是为了排除“靠清醒提分”这一解释，第 7 段也说明三天延迟就是为了滤掉这种短效；D 过度推字面——原文说运动 restored nothing of the kind（没有补回“容量”这类东西），而不是“什么都没做到”，它提高的是效率，效率本身就是一种干预效果。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>文章的核心是“相同的分数可以买自两种不同的输入”。请你用 120 字以内回答两件事：① 作者为什么坚持用“油箱 / 引擎”这个粗糙的比喻（put crudely），而不是直接写“容量 / 效率”？请从“读者”和“作者自保”两个角度各说一句。② 如果这篇论文要再做一次，只允许你加一个条件，你会加什么——把追踪延到三个月、把被试换成夜班护士、还是加一组“骑车 + 小睡”？请写出你的选择和它能回答的那个具体问题。提示：注意第 8 段作者如何用“一个更老的大脑，或者一个连续几个月睡不够的大脑”给自己留退路；也注意第 7 段“三天”这个数字承担了什么。</div>
+      <div class="q"><b>仿写：</b>本文第 9 段把“结论”本身当成一个物件来估价，骨架是「主语从句 + 冒号 + 对举 + 双宾语」：<i>What survives is a ______ and more ______ claim: the same ______ can be bought from two very different ______, and knowing which ______ you are buying tells you what you have actually ______.</i> 写的时候注意三件事：① 开头用 <b>What survives is...</b>（留下来的……），先承认前面的东西被削掉了，再给出剩下的那一点——这种“减法开头”比“我们认为”可信得多；② 冒号后必须出现一个<b>可替换的具体名词</b>（performance、score、result、saving），否则句子会空；③ 最后半句用 <b>tells you what you have actually...</b> 收尾，actually 是关键——它把“你以为的”和“实际的”劈开，正是全文的立场。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 730" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 9 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 9 段）</text>
+
+          <rect x="60" y="42" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="68" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：凌晨四点，骑车 / 小睡 / 干坐，三种处境并置</text>
+          <rect x="60" y="96" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="122" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">② 背景：倒班者睡不上——小睡显然有用，却常常做不到</text>
+          <rect x="60" y="150" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="162" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">③ 设计：54 人 / 三十小时不睡 / 三组 / 三天后无预告测验</text>
+          <rect x="60" y="204" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="230" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">④ 打平：两组都比对照组 +22%，骑车者竟未更累</text>
+          <rect x="60" y="258" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="284" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑤ 转折：分数相同、机制不同——补容量 vs 提效率</text>
+          <rect x="60" y="312" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="338" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑥ 比喻：油箱变大 vs 引擎变好，代价不同、可及性不同</text>
+          <rect x="60" y="366" width="600" height="42" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="360" y="392" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#6d685e">⑦ 方法：三天后才测，才排除了“短暂清醒”的解释</text>
+          <rect x="60" y="420" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="446" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑧ 刹车：小样本 / 三天 / 机制靠推断；只说“减害”</text>
+          <rect x="60" y="474" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f" stroke-width="2"/>
+          <text x="360" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1f3a5f">⑨ 落点：同分可买自两种输入，才知你护住了什么</text>
+
+          <line x1="360" y1="84" x2="360" y2="96" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="138" x2="360" y2="150" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="192" x2="360" y2="204" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="246" x2="360" y2="258" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="300" x2="360" y2="312" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="354" x2="360" y2="366" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="408" x2="360" y2="420" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="462" x2="360" y2="474" stroke="#9c2f16" stroke-width="1.5"/>
+
+          <rect x="60" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="76" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">小睡九十分钟</text>
+          <text x="76" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">油箱加满：容量被补回</text>
+          <rect x="372" y="540" width="288" height="70" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="388" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">骑车二十分钟</text>
+          <text x="388" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">引擎调好：效率被提高</text>
+
+          <rect x="60" y="628" width="600" height="76" rx="8" fill="#f3e4dc" stroke="#9c2f16"/>
+          <text x="360" y="654" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">全文一句话：一个把油加满，一个把引擎调好，这段路上跑出了同样的速度；</text>
+          <text x="360" y="678" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">分不清是哪一种，就不知道该往哪里加钱。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用三种处境并置破题，把“骑车 / 小睡 / 干坐”摆成一组可比较的对照；第 2 段交代动机——倒班者睡不上觉，而小睡在班上根本做不到；第 3 段是三处设计细节（对照是“坐着”不是“睡觉”、学习在干预之后、测验推到三天后），它们决定了后面所有结论的分量；第 4 段给出平局与那个意外（骑车者未更累）；第 5 段是全篇转折——分数相同，机制不同，小睡补容量、运动提效率；第 6 段把机制翻译成现实条件，说明“哪种更好”是伪问题；第 7 段解释三天延迟的方法学意义；第 8 段一次性列出限制，并把论文的野心按回“减害”；第 9 段把结论压成“同分可买自两种输入”——<b>落点是“知道自己在买哪一种输入”，而不是“哪种干预更有效”</b>。</figcaption>
+      </figure>
+
+      <p class="muted" style="margin-top:26px;font-size:13px">本文据 <i>PNAS</i>（2026 年，第 123 卷第 32 期）《Protecting episodic memory after sleep loss: Similar benefits of exercise and naps via distinct neural contributions》编写，作者 Madhura S. Lotlikar、Beatrice Ayotte、Amy Choi、Freddie Seo、Edwin M. Robertson、Fabien Dal Maso、Marc Roig（麦吉尔大学）；为教学需要对原文作了改写与压缩，数据与结论均据该文与麦吉尔大学新闻稿，原文自陈的限度（样本 54 人、仅追踪三天、机制由头皮记录推断、仅健康年轻人、作者明确不主张以运动替代睡眠）已如实保留。</p>
+
+    </section>
+
+
+  <footer>
+    素材来源：Lotlikar, M. S., Ayotte, B., Choi, A., Seo, F., Robertson, E. M., Dal Maso, F., Roig, M., "Protecting episodic memory after sleep loss: Similar benefits of exercise and naps via distinct neural contributions", <i>PNAS</i> 123(32), 2026（DOI 10.1073/pnas.2528246123），麦吉尔大学｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
