@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 认得出墙的人到场，读得懂墙的人上网</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Eaves &amp; Meaning · 人与社会 / 文化 / 地方生活 / 校园遗产教育</div>
+  <h1>认得出墙的人到场，读得懂墙的人上网</h1>
+  <div class="deck">Five hundred and sixteen teenagers in a Hakka county were asked how they read the walls of their own school; those who recognised the symbols turned up at ceremonies, those who understood what the symbols meant posted about them, and identity predicted sharing far more strongly than showing up.</div>
+  <div class="byline"><span><b>来源</b> PLOS One（2026-11）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-09</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 528 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-09.jpg" alt="写实场景：中国南方一所中学的校园，白墙与飞檐的教学楼，学生背着书包从廊下走过">
+    <figcaption>配图：白墙、飞檐、廊下的学生——同一段路，有人只看见墙，有人看见了墙在说什么（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>一所学校的墙，能不能当老师？福建长汀一中把这个问题变成了日常：白墙、雕花柱、祠堂式的门楼，学生每天从下面走过四次，走三年。</p>
+    <p>2026 年 11 月 17 日，《公共科学图书馆·综合》（<i>PLOS One</i>）刊出河南农业大学罗静、杨岚、孔德政的一项研究，把 516 名 15 至 18 岁的高中生请进问卷，用结构方程模型检验：这些景观到底有没有把人变成"客家人"。</p>
+    <p>答案是分岔的。认得出符号的人，走的是感官那条路——先有情绪，才有认同；读得懂含义的人，跳过情绪，直接抵达认同。而两种认同最后落的地方不同：<b>前一种人去了现场，后一种人发了朋友圈</b>。认同对线上参与的预测（0.54）远强于线下（0.34），这不是学生懒，而是墙只给了入口，没给脚本。</p>
+    <p>这篇的写法值得学：先给一个"两种路都通"的平局，再把平局拆成两种代价。<b>熟词僻义</b>三个：<b>read</b>（解读，不是阅读）、<b>address</b>（处理，不是地址）、<b>hold</b>（成立，不是握住）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-09.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="11.471">Every morning for three years, pupils at Changting No. 1 Middle School have walked past white walls, carved pillars and a gate shaped like an ancestral hall, and most cannot say why.</span> <span class="s" data-t="11.471" data-e="17.987">The school stands in a county that calls itself the capital of Hakka culture, and its buildings say so.</span> <span class="s" data-t="17.987" data-e="23.526">A recent study asked whether anyone learns from an <b class="kw" data-tip="n. 继承下来的东西、遗产：比 heritage 更强调“传下来”这个动作，可以指钱和房子，也可以指语言、习惯、建筑；此处 an inheritance that is already underfoot 指校园里那套看得见的客家传统。常见义 n. 遗产（leave a large inheritance）、遗传（genetic inheritance）；v. inherit 继承。搭配：come into an inheritance／cultural inheritance／inheritance tax。">inheritance</b> already <b class="kw" data-tip="adv. 在脚下、就在近旁：underfoot 原义是“在脚底下”（the ground underfoot），引申为“就在身边、随手可及”。本文 an inheritance that is already underfoot 即“一份就在脚下的遗产”——不是锁在博物馆展柜里的，而是每天踩着的。常见义 adv. 碍手碍脚（children getting underfoot）。搭配：the ground underfoot／be underfoot／trample sth underfoot。提示：中文没有对等词，读到时先想“脚底下的那块地”，全篇“校园即遗产”的立论就靠它。">underfoot</b>.</span></span></div>
+      <p class="para-tr">三年来的每个早晨，长汀一中的学生都从白墙、雕花柱和一座祠堂式门楼前走过，而大多数人说不出这些东西为什么在那里。学校所在的县自称客家首府，这些建筑就是为此而建的。最近一项研究问：当一份遗产已经就在脚下，真的有人从中学到什么吗？</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="23.526" data-e="31.658"><b class="kw" data-tip="n. 遗产、传统：heritage 指“从过去传下来、被认为值得保留的东西”，常与 cultural／national／world 连用，是政策与教育文本的高频词；它与 inheritance 的分工是——heritage 是集体共有的、被认定为“该保”的，inheritance 是个人或家族实际接手的。常见义 n. 继承物；adj. 遗产的（heritage site 遗产地）。搭配：cultural heritage／world heritage site／heritage education／heritage protection。提示：heritage 不可数，不说 a heritage。">Heritage</b> education normally arrives as an event: a museum visit, a workshop, a course with its own bus and timetable.</span> <span class="s" data-t="31.658" data-e="39.105">Such formats cost money, reach pupils once or twice a year, and treat culture as a subject, not a place.</span> <span class="s" data-t="39.105" data-e="44.461">A campus is different, because nobody can <b class="kw" data-tip="v. 跳过、略过：宾语通常是“本该做而没做”的事（skip breakfast 不吃早饭、skip a class 逃课），也可指跳过一段内容（skip a chapter）。本文 nobody can skip a wall 是反用：墙不是可以跳过的选项，而是必须经过的东西。常见义 v. 蹦跳（skip rope 跳绳）、跳跃（skip over the fence）。搭配：skip school／skip a meal／skip over／skip the details。">skip</b> a wall they pass four times a day.</span></span></div>
+      <p class="para-tr">遗产教育通常以“活动”的形式到来：一次博物馆参观、一场工作坊、一门自带大巴和课表的课程。这类形式要花钱，一年只能触及学生一两次，而且把文化当成一门科目，而不是一个地方。校园不一样：没有人能跳过一堵自己每天要经过四次的墙。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="44.461" data-e="54.605">Jing Luo, Lan Yang and De-zheng Kong, of Henan Agricultural University, put the question to 516 pupils aged fifteen to eighteen.</span> <span class="s" data-t="54.605" data-e="62.803">A third called themselves fully Hakka, a third partly Hakka, a third not at all, and seven in ten spoke some of the language.</span> <span class="s" data-t="62.803" data-e="74.421">The team then tested, with structural equation modelling, whether two kinds of <b class="kw" data-tip="n. 感知、看法：perception 指“你如何接收并理解眼前的东西”，比 view（观点）更强调“感官与解释之间那一步”；心理学里与 sensation（感觉，纯生理）相对。本文 two kinds of perception 即“两种看的方式”。常见义 n. 知觉（colour perception）、洞察力（a keen perception）。搭配：public perception／the perception that／a perception of／perception of risk。">perception</b>, recognising symbols and understanding what they mean, reached cultural <b class="kw" data-tip="n. 认同、身份：identity 在社科文本里几乎总是“认同”（文化认同、民族认同），而不是“身份证上的身份”；cultural identity 即“我认为自己属于哪个文化”。常见义 n. 身份（prove your identity）、特征（the identity of the brand）。搭配：cultural identity／a sense of identity／national identity／identity crisis。提示：identity 与 identification 不同，后者是“识别、辨认”这个动作。">identity</b> by the same road.</span></span></div>
+      <p class="para-tr">河南农业大学的罗静、杨岚与孔德政把这个疑问带给了该校 516 名 15 至 18 岁的学生。三分之一自认是纯客家，三分之一部分客家，三分之一完全不是客家；十人中有七人会说一些客家话。团队随后用结构方程模型检验：两种感知——识别符号，与理解符号的含义——是否沿着同一条路抵达文化认同。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="74.421" data-e="86.539">They did not: recognition worked through the senses, and pupils who noticed the white walls and carved pillars reported a stronger emotional <b class="kw" data-tip="n. 反应、回应：response 指“受到刺激之后作出的回应”，在问卷研究里指被试的自陈反应；emotional response 即“情绪上的回应”。常见义 n. 答复（in response to）、响应（emergency response）。搭配：in response to／a response rate／elicit a response／response time。提示：response 与 reply 不同，后者只用于言语答复。">response</b> to the place, which predicted a stronger sense of identity.</span> <span class="s" data-t="86.539" data-e="102.38">Understanding skipped that <b class="kw" data-tip="n. 绕路、弯路：detour 原指“为避开某段路而绕行的那一段”，引申为“多走的一步、不必要的中间环节”。本文 skipped that detour 即“跳过了那段绕路”，指的是“先有情绪、再有认同”这个中间步骤。常见义 v. 绕道（detour around the roadworks）。搭配：take a detour／make a detour／a long detour。">detour</b>, feeding straight into identity with no <b class="kw" data-tip="adj. 可测量的、显著到能被测出来的：measurable 在统计文本里是“大到能在数据里看出来”的意思；with no measurable help 即“没有能测出来的贡献”，等于“统计上不显著”，但作者没说“完全不存在”。常见义 adj. 明显的（a measurable improvement）。搭配：measurable progress／no measurable effect／measurable results。">measurable</b> help from the emotional middle step, and the two routes were not <b class="kw" data-tip="adj. 可互换的、能彼此替代的：由 inter-（相互）+ change（换）构成，指“两样东西可以互换位置而效果不变”。本文 were not interchangeable 是本文的核心判断——两条路都通向认同，但不能互相替代。常见义 adj. 通用的（interchangeable parts 标准件）。搭配：be interchangeable with／interchangeable terms／largely interchangeable。">interchangeable</b>, since a direct path from recognition to identity, bypassing experience, did not <b class="kw" data-tip="v. 成立、依然有效：hold 在学术与论证语境里常作不及物动词，意为“这个说法站得住”（the argument holds／the pattern holds for boys but not girls）。本文 did not hold in the data 即“在数据里不成立”，比 is wrong 客气得多。常见义 v. 握住（hold the handle）、容纳（hold 500 people）、举行（hold a meeting）；n. 抓握（catch hold of）。搭配：hold true／still holds／hold for／hold up。为什么这里是僻义：学生只记“握住”，遇到 The rule holds 就卡住。">hold</b> in the data.</span></span></div>
+      <p class="para-tr">并不是同一条。识别走的是感官：注意到白墙与雕花柱的学生，对这里有更强的情绪反应，而这种反应又预测了更强的认同感。理解则跳过了那段绕路，直接进入认同，中间那一步在统计上没有可测量的贡献；而两条路不能互换——绕过体验、从识别直达认同的路径，在数据里并不成立。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="102.38" data-e="116.038"><b class="kw" data-tip="v. 解读、理解为：read 除“阅读”外，还可指“把某个信号解释成某种意思”（I read his silence as refusal／the numbers read well）。本文 Read together 是分词状语，意为“把两个结果合起来解读”，不是“一起朗读”。常见义 v. 阅读（read a book）、写着（the sign reads “No Entry”）、攻读（read law at Oxford）。搭配：read sth as／read between the lines／read into／read out。为什么这里是僻义：read 的“阅读”义太强，学生看到 Read together 会以为在说朗读。">Read</b> together, the two results say something schools will not enjoy: identity predicted online <b class="kw" data-tip="n. 参与、参加：participation 是“实际投入其中”，比 attendance（到场）更强调投入；社科里常分 online participation（线上参与，如转发、评论）与 offline participation（线下参与，如参加仪式、做志愿）。常见义 n. 参与（public participation）。搭配：participation in／online participation／a participation rate／wider participation。">participation</b> far more strongly than offline, with standardised <b class="kw" data-tip="n. 系数：coefficient 是“乘在变量前面的那个数”，在结构方程模型里用来表示“一个变量变动一个标准差，另一个变量变动多少个标准差”。standardised coefficient（标准化系数）取值大致在 -1 到 1 之间，绝对值越大关系越强。常见义 n.（物理）系数（the coefficient of friction）。搭配：a correlation coefficient／a standardised coefficient／a coefficient of 0.54。">coefficients</b> of 0.54 and 0.34.</span> <span class="s" data-t="116.038" data-e="133.09">Traced back, the split sharpens: recognising symbols had a total effect of 0.15 on offline acts such as attending a <b class="kw" data-tip="n. 仪式、典礼：ceremony 指“有固定程序、被集体认可的仪式”，如开学典礼、祭祀、婚礼；本文 attending a ceremony 是线下参与的典型例子——它要求你到场、知道流程、穿上合适的衣服。常见义 n. 礼节（stand on ceremony 拘礼）。搭配：a opening ceremony／attend a ceremony／without ceremony／stand on ceremony。">ceremony</b>, and almost none on posting, while understanding meaning had a total effect of 0.27 on posting, and almost none on turning up.</span> <span class="s" data-t="133.09" data-e="141.632">The pupils' own <b class="kw" data-tip="n. 平均数；（复数）平均分：本文 the pupils' own averages 指“学生自己打分的平均值”，即问卷各项的均值，不是“平均而言”。常见义 adj. 平均的（the average age）、普通的（an average student）；v. 平均为（average 3.5）。搭配：on average／above average／average out。">averages</b> agreed: willingness to join in scored 3.49 out of five online, and 3.15 offline.</span></span></div>
+      <p class="para-tr">把两个结果合起来读，会发现一件学校不爱听的事：认同对线上参与的预测，远强于对线下的预测——标准化系数分别是 0.54 与 0.34。往回追溯，分野更清楚：识别符号对“参加仪式”这类线下行为的总效应是 0.15，对发帖几乎为零；理解含义对发帖的总效应是 0.27，对到场几乎为零。学生自己打出的平均分也一致：线上参与意愿 3.49 分，线下 3.15 分（满分 5）。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="141.632" data-e="151.592">The pattern is not mysterious: a post costs thirty seconds and needs only a photograph, while a ceremony costs an afternoon and needs you to know where to stand.</span> <span class="s" data-t="151.592" data-e="161.355">A wall can give a pupil the feeling that a place matters without giving the script for what to do about it, and that feeling alone makes sharing easy and attendance <b class="kw" data-tip="adj. 尴尬的、别扭的：awkward 描述“因为不知道该怎么办而不自在”的状态，主语可以是人，也可以是场合（an awkward silence）。本文 makes attendance awkward 即“让到场这件事变得别扭”——不是不能去，而是去了不知道做什么。常见义 adj. 笨拙的（an awkward movement）、难对付的（an awkward question）。搭配：an awkward silence／feel awkward／awkward to use／the awkward truth。">awkward</b>.</span></span></div>
+      <p class="para-tr">这个模式并不神秘：发一条动态只要三十秒，只需要一张照片；一场仪式却要一个下午，还需要你知道自己该站在哪里。墙能给学生“这个地方很重要”的感受，却从不给“那该做什么”的脚本；而只有感受，恰好让分享变容易、让到场变别扭。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="161.355" data-e="170.329">The authors are careful about what such a design can carry: one school, one county, one moment, and pupils’ answers about themselves.</span> <span class="s" data-t="170.329" data-e="178.303">Nothing here proves that walls cause identity, only that the two travel together, which is why the paper lists its own limits.</span></span></div>
+      <p class="para-tr">作者对这套设计能承载什么很谨慎：一所学校、一个县、一个时点，以及学生关于自己给出的回答。这里没有任何东西能证明墙导致了认同，只能说明两者同行——论文也因此把自己的局限列出来，而不是藏起来。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="178.303" data-e="187.237">The lesson is not that schools should build heritage, which most cannot <b class="kw" data-tip="v. 负担得起、有余力做：afford 除“付得起钱”，还常指“承担得起后果或代价”（can afford to wait／cannot afford to lose）。本文 which most cannot afford 省略了 to do，指“多数学校没有这个财力”。常见义 v. 提供（afford a view）。搭配：can afford to do／cannot afford the time／afford sb sth。">afford</b>, but that the gap between feeling and explanation is cheap to <b class="kw" data-tip="v. 处理、应对：address 作动词不是“写地址”，而是“着手处理某个问题”（address the issue／address a gap），是政策与学术文本的高频词。本文 cheap to address 即“补救起来很便宜”。常见义 n. 地址（a postal address）、演讲（deliver an address）；v. 称呼（address sb as）。搭配：address a problem／address concerns／address the gap／be addressed to。为什么这里是僻义：名词“地址”太强势，学生常把 address the gap 读成“给缺口写地址”。">address</b>.</span> <span class="s" data-t="187.237" data-e="193.697">A <b class="kw" data-tip="n. 匾额、铭牌：plaque 指嵌在墙上或挂在门上的那块板，上面刻着字——纪念牌、门牌、说明牌都算；本文 a plaque nobody reads 指校园里那块刻着堂号或训词的木匾。常见义 n.（牙）菌斑（dental plaque）。搭配：a memorial plaque／a brass plaque／unveil a plaque。">plaque</b> nobody reads and a plaque somebody explains once are the same stone and a different education.</span></span></div>
+      <p class="para-tr">实用的教训不是“学校都该造一批遗产景观”（多数学校负担不起），而是“感受与解释之间的那道缺口，补救起来很便宜”。一块没人读的匾额，和一块有人讲过一次的匾额，是同一块石头，却是两种教育。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="193.697" data-e="201.145">Walls can make a pupil stop; only a person can give them the <b class="kw" data-tip="n. 词汇、一套说法：vocabulary 不只指“单词量”，还指“一套能用来谈论某件事的词与说法”（the vocabulary of loss／a shared vocabulary）。本文 give them the vocabulary for why they stopped 即“给他们一套说法，讲清自己为什么停”，比 tell them why 更准确：不是给答案，而是给能自己表达的工具。常见义 n. 词汇表（a vocabulary list）、词汇量（a wide vocabulary）。搭配：build a vocabulary／the vocabulary of／a shared vocabulary／vocabulary size。">vocabulary</b> for why they stopped, and for what to do next.</span></span></div>
+      <p class="para-tr">墙能让学生停下来；只有人能给他们一套说法，讲清自己为什么停，以及接下来该做什么。</p>
+
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">read</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /riːd/ · 美 /riːd/（过去式 read 读 /red/）</div>
+          <div class="wc-pos"><b>v.</b> <b>解读、理解为</b>：read 的对象可以不是文字，而是一个信号、一个表情、一串数字——意思是“把它解释成什么”（I read his silence as refusal；the figures read well）。本文 <b>Read together</b> 是过去分词作状语，等于“把两个结果合起来解读”，不是“一起朗读”。<br>常见义：<b>v.</b> 阅读（read a novel）、写着（the sign reads “No Entry”）、攻读（read law）；<b>n.</b> 读物（a good read）。<br>搭配：read sth as／read between the lines／read into／read out／read the room。<br>为什么这里是僻义：学生只记“阅读”，遇到 Read together 会以为在说朗读；而在论文里，read 是“得出什么结论”的意思，全篇的转折句就靠它起头。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Read</b> together, the two results</div>
+          <div class="wc-tr">把两个结果合起来读。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">address</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /əˈdres/ · 美 /əˈdres/</div>
+          <div class="wc-pos"><b>v.</b> <b>处理、应对（问题）</b>：address 作动词时是“着手对付某个缺口、抱怨、风险”，宾语几乎总是问题类名词（address the gap／address concerns／address inequality），是政策文本与学术写作的高频词。本文 the gap ... is cheap to address 即“这道缺口补救起来很便宜”。<br>常见义：<b>n.</b> 地址（a postal address）、演讲（deliver an address）；<b>v.</b> 称呼（address sb as Dr Li）、寄给（address the letter to）。<br>搭配：address a problem／address the gap／be addressed to／address a meeting。<br>为什么这里是僻义：名词“地址”太强势，学生常把 address the gap 读成“给缺口写地址”；记住一个替换——address = deal with，句子立刻通。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>is cheap to <b>address</b></div>
+          <div class="wc-tr">补救起来很便宜。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">hold</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /həʊld/ · 美 /hoʊld/</div>
+          <div class="wc-pos"><b>v.</b> <b>（说法、规律）成立、依然有效</b>：hold 作不及物动词时是论证用语，等于“站得住”（the argument holds／the pattern holds for girls but not boys）。本文 did not hold in the data 即“在数据里不成立”，比 is wrong 客气得多，是学术写作的标准分寸。<br>常见义：<b>v.</b> 握住（hold the handle）、容纳（hold 500 people）、举行（hold a meeting）、保持（hold still）；<b>n.</b> 抓握（catch hold of）、掌控（take hold of）。<br>搭配：hold true／still holds／hold for／hold up／hold good。<br>为什么这里是僻义：学生只记“握住”，读到 The rule holds 就卡住；而在议论文里，这一用法出现的频率比“握住”高得多。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>did not <b>hold</b> in the data</div>
+          <div class="wc-tr">在数据里不成立。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">recognise</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈrekəɡnaɪz/ · 美 /ˈrekəɡnaɪz/</div>
+          <div class="wc-pos"><b>v.</b> <b>认出、识别出</b>：指“看到某个东西，知道它是什么、属于哪一类”，不需要理解它的意义；本文 recognising the symbols 正是这个层次——学生看得出这是白墙、这是雕花柱、这是祠堂式门楼，但说不出为什么。<br>常见义：<b>v.</b> 承认（recognise a mistake）、认可（a recognised qualification）。<br>搭配：recognise sb by／be recognised as／recognise the difference／widely recognised。<br>提示：英式拼写 recognise，美式 recognize；本站在英音体系里统一用 -ise。本文的关键区分是 recognise（认得出）与 understand（说得清）。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>recognising</b> symbols had a total effect</div>
+          <div class="wc-tr">识别符号有总效应。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ceremony</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈserəməni/ · 美 /ˈserəmoʊni/</div>
+          <div class="wc-pos"><b>n.</b> <b>仪式、典礼</b>：有固定程序、被集体认可的场合——开学典礼、祭祀、婚礼都算。本文 attending a ceremony 是“线下参与”的典型例子：它要求你到场、知道流程、穿合适的衣服，正是线上发帖做不到的那部分。<br>常见义：<b>n.</b> 礼节（stand on ceremony 拘礼、客气）。<br>搭配：an opening ceremony／attend a ceremony／without ceremony（不拘礼节地）／stand on ceremony。<br>提示：ceremony（仪式）与 celebration（庆祝）不同，前者重程序，后者重情绪；本文要的正是程序——程序才是门槛。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>such as attending a <b>ceremony</b></div>
+          <div class="wc-tr">比如参加一场仪式。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">average</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈævərɪdʒ/ · 美 /ˈævərɪdʒ/</div>
+          <div class="wc-pos"><b>n.</b> <b>平均数、（复数）平均分</b>：本文 the pupils' own averages 指“学生自己打分的各项平均值”，是一个统计量，不是“平均而言”这个副词短语。<br>常见义：<b>adj.</b> 平均的（the average age）、普通的（an average student）；<b>v.</b> 平均为（averages 3.5）。<br>搭配：on average／above average／average out／an average of。<br>提示：on average（平均而言）与 in average 不是一回事，后者是错的；写作里最常考的是 on average 与 an average of 的搭配。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The pupils' own <b>averages</b> agreed</div>
+          <div class="wc-tr">学生自己的平均分也一致。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">skip</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /skɪp/ · 美 /skɪp/</div>
+          <div class="wc-pos"><b>v.</b> <b>跳过、略过</b>：宾语通常是“本该做而没做”的事（skip breakfast 不吃早饭、skip a class 逃课），也可以指跳过一段内容（skip a chapter）。本文 nobody can skip a wall 是反用：墙不是可以跳过的选项，而是必须经过的东西。<br>常见义：<b>v.</b> 蹦跳（skip rope 跳绳）、轻快地走（skip down the path）。<br>搭配：skip school／skip a meal／skip over／skip the details。<br>提示：skip 与 ignore 的区别在“动作”——skip 是主动略过某一段，ignore 是假装没看见。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>nobody can <b>skip</b> a wall</div>
+          <div class="wc-tr">没人能跳过一堵墙。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">afford</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /əˈfɔːd/ · 美 /əˈfɔːrd/</div>
+          <div class="wc-pos"><b>v.</b> <b>负担得起、有余力做</b>：除“付得起钱”，还常指“承担得起后果或代价”（can afford to wait／cannot afford to lose）。本文 which most cannot afford 后省略了 to do，指“多数学校没有这个财力”。<br>常见义：<b>v.</b> 提供（afford a view）、给予（afford an opportunity）。<br>搭配：can afford to do／cannot afford the time／afford sb sth。<br>提示：afford 几乎只与 can／could／be able to 连用，不说 I afford it；这是高考语法填空的常考点。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>which most cannot <b>afford</b></div>
+          <div class="wc-tr">多数学校负担不起。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">heritage</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈherɪtɪdʒ/ · 美 /ˈherɪtɪdʒ/</div>
+          <div class="wc-pos"><b>n.</b> <b>遗产、传统</b>：指“从过去传下来、被集体认为值得保留的东西”，是政策与教育文本的高频词。它与 inheritance 的分工是——heritage 是集体共有、被官方认定“该保”的；inheritance 是个人或家族实际接手的。<br>常见义：<b>adj.</b> 遗产的（heritage site 遗产地）。<br>搭配：cultural heritage／world heritage site／heritage education／heritage protection。<br>提示：heritage 不可数，不说 a heritage；说“一处遗产”要用 a heritage site。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Heritage</b> education normally arrives as an event</div>
+          <div class="wc-tr">遗产教育通常以活动的形式到来。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">perception</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /pəˈsepʃn/ · 美 /pərˈsepʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>感知、看法</b>：指“你如何接收并理解眼前的东西”，比 view（观点）更强调“感官与解释之间那一步”；心理学里与 sensation（纯生理的感觉）相对。本文 two kinds of perception 即“两种看的方式”：看出符号，和看懂含义。<br>常见义：<b>n.</b> 知觉（colour perception）、洞察力（a keen perception）。<br>搭配：public perception／the perception that／perception of risk／a widespread perception。<br>提示：perception 常与 of 连用，且后面接的是“被感知的对象”，不是“感知者”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>two kinds of <b>perception</b></div>
+          <div class="wc-tr">两种感知。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">participation</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /pɑːˌtɪsɪˈpeɪʃn/ · 美 /pɑːrˌtɪsɪˈpeɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>参与、参加</b>：指“实际投入其中”，比 attendance（到场）更强调投入；社科里常分 online participation（转发、评论、发帖）与 offline participation（参加仪式、做志愿、办展览）。本文的全部结论就落在这两个词的差别上。<br>常见义：<b>n.</b> 参与（public participation）。<br>搭配：participation in／online participation／a participation rate／wider participation。<br>提示：动词 participate 后必须接 in，名词 participation 后也接 in；不能说 participate sth。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>identity predicted online <b>participation</b></div>
+          <div class="wc-tr">认同预测了线上参与。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">measurable</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈmeʒərəbl/ · 美 /ˈmeʒərəbl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>可测量的、（大到）测得出来的</b>：在统计文本里，measurable 的意思是“大到能在数据里看出来”；with no measurable help 即“没有测得出来的贡献”，等于“统计上不显著”，但作者没有说“完全不存在”——这是分寸。<br>常见义：<b>adj.</b> 明显的（a measurable improvement）。<br>搭配：measurable progress／no measurable effect／measurable results／within a measurable distance。<br>提示：读到 measurable 要立刻想到“有没有达到统计门槛”，而不是“能不能量”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>with no <b>measurable</b> help</div>
+          <div class="wc-tr">没有可测量的贡献。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">awkward</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈɔːkwəd/ · 美 /ˈɔːkwərd/</div>
+          <div class="wc-pos"><b>adj.</b> <b>尴尬的、别扭的</b>：描述“因为不知道该怎么办而不自在”的状态，主语可以是人，也可以是场合（an awkward silence）。本文 makes attendance awkward 即“让到场这件事变别扭”——不是不能去，而是去了不知道做什么。<br>常见义：<b>adj.</b> 笨拙的（an awkward movement）、难对付的（an awkward question）。<br>搭配：an awkward silence／feel awkward／awkward to use／the awkward truth。<br>提示：awkward 的尴尬来自“不合场合”，embarrassed 的尴尬来自“丢脸”；本文要的是前者。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>and attendance <b>awkward</b></div>
+          <div class="wc-tr">让到场变别扭。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">vocabulary</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /vəˈkæbjələri/ · 美 /voʊˈkæbjəleri/</div>
+          <div class="wc-pos"><b>n.</b> <b>词汇、（一套）说法</b>：不只指“单词量”，还指“一套能用来谈论某件事的词与说法”（the vocabulary of loss／a shared vocabulary）。本文 give them the vocabulary for why they stopped 即“给他们一套说法，讲清自己为什么停”——不是给答案，而是给能自己表达的工具。<br>常见义：<b>n.</b> 词汇表（a vocabulary list）、词汇量（a wide vocabulary）。<br>搭配：build a vocabulary／the vocabulary of／a shared vocabulary／vocabulary size。<br>提示：vocabulary 通常不可数，说“两个词”用 two words，不说 two vocabularies（除非指“两套术语体系”）。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>give them the <b>vocabulary</b> for why they stopped</div>
+          <div class="wc-tr">给他们一套说法，讲清自己为什么停。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">identity</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /aɪˈdentəti/ · 美 /aɪˈdentəti/</div>
+          <div class="wc-pos"><b>n.</b> <b>认同、身份</b>：在社科文本里几乎总指“认同”——我认为自己属于哪个群体、哪种文化；cultural identity 即“文化认同”，不是“文化身份证”。本文的全部因变量就是它。<br>常见义：<b>n.</b> 身份（prove your identity）、特征（the identity of the brand）、同一性（identity in mathematics）。<br>搭配：cultural identity／a sense of identity／national identity／identity crisis。<br>提示：identity（认同，内在感受）与 identification（识别，辨认动作）是两回事，考试里最容易被偷换。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>reached cultural <b>identity</b> by the same road</div>
+          <div class="wc-tr">沿同一条路抵达文化认同。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">response</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /rɪˈspɒns/ · 美 /rɪˈspɑːns/</div>
+          <div class="wc-pos"><b>n.</b> <b>反应、回应</b>：指“受到刺激之后作出的回应”，在问卷研究里指被试的自陈反应；emotional response 即“情绪上的回应”，是本文第一条路径的中间变量。<br>常见义：<b>n.</b> 答复（in response to）、响应（emergency response）、反应率（response rate）。<br>搭配：in response to／a response rate／elicit a response／response time。<br>提示：response（反应）与 reply（言语答复）不同，后者只用于说话和写信。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a stronger emotional <b>response</b></div>
+          <div class="wc-tr">更强的情感反应。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">underfoot</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌʌndəˈfʊt/ · 美 /ˌʌndərˈfʊt/</div>
+          <div class="wc-pos"><b>adv.</b> <b>在脚下、就在近旁</b>：underfoot 原义是“在脚底下”（the ground underfoot），引申为“就在身边、随手可及”。本文 an inheritance that is already underfoot 即“一份就在脚下的遗产”——不是锁在博物馆展柜里的，而是每天踩着的。<br>常见义：<b>adv.</b> 碍手碍脚（children getting underfoot）。<br>搭配：the ground underfoot／be underfoot／trample sth underfoot／keep sth underfoot。<br>提示：中文没有完全对等的词，读到时先想“脚底下那块地”，全篇“校园即遗产”的立论就靠它。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>already <b>underfoot</b></div>
+          <div class="wc-tr">已经在脚下。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">detour</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈdiːtʊə/ · 美 /ˈdiːtʊr/</div>
+          <div class="wc-pos"><b>n.</b> <b>绕路、多走的一步</b>：原指“为避开某段路而绕行的那一段”，引申为“不必要的中间环节”。本文 skipped that detour 即“跳过了那段绕路”，指“先有情绪、才有认同”这个中间步骤。<br>常见义：<b>v.</b> 绕道（detour around the roadworks）。<br>搭配：take a detour／make a detour／a long detour／without detour。<br>提示：这个词在方法论文章里很好用——凡是“中间还隔了一层”的设计，都可以说 there is a detour。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>skipped that <b>detour</b></div>
+          <div class="wc-tr">跳过了那段绕路。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">interchangeable</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌɪntəˈtʃeɪndʒəbl/ · 美 /ˌɪntərˈtʃeɪndʒəbl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>可互换的、能彼此替代的</b>：由 inter-（相互）+ change（换）+ -able 构成，指“两样东西互换位置而效果不变”。本文 were not interchangeable 是全文的核心判断：两条路都通向认同，但不能互相替代。<br>常见义：<b>adj.</b> 通用的（interchangeable parts 标准件）。<br>搭配：be interchangeable with／interchangeable terms／largely interchangeable。<br>提示：这个词一出现，作者通常就在否认“两者一样”这种偷懒读法——看到它要停下来找“差在哪”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>were not <b>interchangeable</b></div>
+          <div class="wc-tr">不能互相替代。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">coefficient</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌkəʊɪˈfɪʃnt/ · 美 /ˌkoʊɪˈfɪʃnt/</div>
+          <div class="wc-pos"><b>n.</b> <b>系数</b>：乘在变量前面的那个数，用来表示“一个变量变动一个标准差，另一个变量跟着变动多少个标准差”。standardised coefficient（标准化系数）大致落在 -1 到 1 之间，绝对值越大关系越强；本文的 0.54 与 0.34 就是两个这样的数。<br>常见义：<b>n.</b>（物理）系数（the coefficient of friction 摩擦系数）。<br>搭配：a correlation coefficient／a standardised coefficient／a coefficient of 0.54／a path coefficient。<br>提示：读论文时不必会算，但要会读——0.54 比 0.34 强，这就是本文全部结论的来源。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>standardised <b>coefficients</b> of 0.54</div>
+          <div class="wc-tr">标准化系数 0.54。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">plaque</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /plɑːk/ · 美 /plæk/</div>
+          <div class="wc-pos"><b>n.</b> <b>匾额、铭牌</b>：嵌在墙上或挂在门上的那块板，上面刻着字——纪念牌、门牌、说明牌都算；本文 a plaque nobody reads 指校园里那块刻着堂号或训词的木匾，是全篇最好的一个具体物件。<br>常见义：<b>n.</b>（牙）菌斑（dental plaque）、（医）斑块。<br>搭配：a memorial plaque／a brass plaque／unveil a plaque／a plaque on the wall。<br>提示：plaque 与 sign（标识）不同，plaque 一定是“固定的、有分量的、刻上去的”，所以它天然带着“该被读”的期待。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>A <b>plaque</b> nobody reads</div>
+          <div class="wc-tr">一块没人读的匾额。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">every morning for three years</span><span class="zh">三年来的每个早晨</span></li>
+          <li><span class="en">walk past</span><span class="zh">从……旁边走过</span></li>
+          <li><span class="en">a gate shaped like an ancestral hall</span><span class="zh">一座建成祠堂样式的门楼</span></li>
+          <li><span class="en">call itself the capital of Hakka culture</span><span class="zh">自称客家首府</span></li>
+          <li><span class="en">be designed to say so</span><span class="zh">就是为此而设计的</span></li>
+          <li><span class="en">arrive as an event</span><span class="zh">以“活动”的形式出现</span></li>
+          <li><span class="en">with its own bus and its own timetable</span><span class="zh">自带大巴和课表</span></li>
+          <li><span class="en">cost money</span><span class="zh">费钱</span></li>
+          <li><span class="en">once or twice a year</span><span class="zh">一年一两次</span></li>
+          <li><span class="en">treat culture as a subject rather than a place</span><span class="zh">把文化当成科目而非地方</span></li>
+          <li><span class="en">pass a wall four times a day</span><span class="zh">一天四次经过一堵墙</span></li>
+          <li><span class="en">put the question to sb</span><span class="zh">把这个问题提给某人</span></li>
+          <li><span class="en">aged fifteen to eighteen</span><span class="zh">年龄 15 至 18 岁</span></li>
+          <li><span class="en">seven in ten</span><span class="zh">十人中有七人</span></li>
+          <li><span class="en">structural equation modelling</span><span class="zh">结构方程模型</span></li>
+          <li><span class="en">reach identity by the same road</span><span class="zh">沿同一条路抵达认同</span></li>
+          <li><span class="en">work through the senses</span><span class="zh">通过感官起作用</span></li>
+          <li><span class="en">a stronger emotional response to the place</span><span class="zh">对这里有更强的情感反应</span></li>
+          <li><span class="en">predict a stronger sense of identity</span><span class="zh">预测更强的认同感</span></li>
+          <li><span class="en">skip the detour</span><span class="zh">跳过那段绕路</span></li>
+          <li><span class="en">feed straight into</span><span class="zh">直接进入、直接汇入</span></li>
+          <li><span class="en">with no measurable help from</span><span class="zh">从……那里没有得到可测量的贡献</span></li>
+          <li><span class="en">be interchangeable</span><span class="zh">可以互相替代</span></li>
+          <li><span class="en">bypass experience</span><span class="zh">绕过体验</span></li>
+          <li><span class="en">say something sb will not enjoy hearing</span><span class="zh">说出某人不爱听的话</span></li>
+          <li><span class="en">far more strongly than</span><span class="zh">远比……更强</span></li>
+          <li><span class="en">trace back</span><span class="zh">往回追溯</span></li>
+          <li><span class="en">the split sharpens</span><span class="zh">分野变得更清楚</span></li>
+          <li><span class="en">have almost none on</span><span class="zh">对……几乎没有作用</span></li>
+          <li><span class="en">rate one's willingness at</span><span class="zh">把意愿评为……分</span></li>
+          <li><span class="en">out of five</span><span class="zh">满分五分</span></li>
+          <li><span class="en">need only a photograph</span><span class="zh">只需要一张照片</span></li>
+          <li><span class="en">know where to stand</span><span class="zh">知道该站在哪里</span></li>
+          <li><span class="en">give the script for what to do</span><span class="zh">给出该做什么的脚本</span></li>
+          <li><span class="en">make sharing easy and attendance awkward</span><span class="zh">让分享变容易、让到场变别扭</span></li>
+          <li><span class="en">be careful about what a design can carry</span><span class="zh">对一套设计能承载什么很谨慎</span></li>
+          <li><span class="en">list its own limits</span><span class="zh">列出自身局限</span></li>
+          <li><span class="en">be cheap to address</span><span class="zh">补救起来很便宜</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——长汀一中的白墙、雕花柱、祠堂式门楼，学生每天走过，却说不出为什么；遗产就在脚下。</li>
+          <li>第 2 段：背景——遗产教育通常靠"活动"（博物馆、工作坊、专车专课），一年一两次、要花钱；校园不同，墙是躲不开的。</li>
+          <li>第 3 段：设计——516 名 15 至 18 岁学生，客家和非客家各三分之一；用结构方程模型检验"识别符号"与"理解含义"是否走同一条路。</li>
+          <li>第 4 段：发现一——两条路都通，但不同：识别走感官（情绪作中介），理解直达认同，中间那一步无贡献；两条路不能互换。</li>
+          <li>第 5 段：发现二——认同对线上参与的预测（0.54）远强于线下（0.34）；识别指向到场（0.15），理解指向发帖（0.27）。</li>
+          <li>第 6 段：解释——发帖三十秒、一张照片；仪式一个下午、还得知道站哪里。墙给感受，不给脚本。</li>
+          <li>第 7 段：刹车——一所学校、一个县、一个时点、自陈回答；不能证明因果，只能证明同行；作者自己列出局限。</li>
+          <li>第 8 段：落点一——不必都去造遗产景观（多数负担不起），要补的是"感受"与"说法"之间那道便宜的缺口。</li>
+          <li>第 9 段：落点二——墙让人停下，人给出说法；停在原地不等于懂了。</li>
+        </ol>
+      </div>
+    </aside>
+<section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Every morning for three years, pupils at Changting No. 1 Middle School have walked past white walls, carved pillars and a gate shaped like an ancestral hall, and most cannot say why.</div>
+        <div class="row"><b>主干：</b>pupils have walked past white walls... and most cannot say why（学生走过白墙……而多数说不出为什么）——两个并列分句用一个 and 接起来，前一句是动作，后一句是这个动作的结果：走了三年，等于没看见。</div>
+        <div class="row"><b>难点：</b>① <b>Every morning for three years</b> 是两个时间状语叠加：频率（每个早晨）+ 时长（三年），中文习惯说“三年来每个早晨”，英文把它拆成两块放在句首，读时先合成一个整体；② <b>walked past</b> 是“走过、从旁边经过”，past 是介词不是动词，学生常误读成“走过去”；③ <b>carved pillars</b> 与 <b>a gate shaped like an ancestral hall</b> 是三个并列宾语中的后两个，shaped like 是过去分词短语作后置定语，等于 which was shaped like；④ <b>ancestral hall</b> 是“祠堂”，ancestral（祖先的）来自 ancestor，是理解全篇“客家”背景的关键词；⑤ <b>most cannot say why</b> 中 most 是代词（大多数人），why 后面省略了 it is there，这是英语里极常见的“疑问词悬空”写法；⑥ 全句 32 词，两个时间状语、三个并列宾语、一个分词定语、一个省略句，但动词只有两个（have walked、cannot say），骨架极清楚——这正是“信息密、语法轻”的好句子。</div>
+        <div class="row tr"><b>译文：</b>三年来的每个早晨，长汀一中的学生都从白墙、雕花柱和一座祠堂式门楼前走过，而大多数人说不出这些东西为什么在那里。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The team then tested, with structural equation modelling, whether two kinds of perception, recognising symbols and understanding what they mean, reached cultural identity by the same road.</div>
+        <div class="row"><b>主干：</b>The team tested whether...（团队检验了是否……）——主语 team，谓语 tested，宾语是一个 whether 引导的从句；中间那个 with 短语是工具，不是主干。</div>
+        <div class="row"><b>难点：</b>① <b>with structural equation modelling</b> 用逗号隔开插入，是“用……方法”，不是“和……一起”，这是论文方法句的固定位置；② <b>whether</b> 从句内部的主干是 two kinds of perception reached cultural identity，中间的 <b>recognising the symbols and understanding what they mean</b> 是同位语，用两个动名词短语解释“哪两种感知”；③ 同位语里的 <b>what they mean</b> 是宾语从句，作 understanding 的宾语，they 指 the symbols；④ <b>by the same road</b> 是方式状语，road 是比喻（路径），在统计文本里指“变量之间的传导链条”；⑤ 全句 28 词，一个插入语、一个宾语从句、一个同位语、一个名词性从句，四层嵌套，但因为逗号切得干净，读起来像一句话说完的实验设计。</div>
+        <div class="row tr"><b>译文：</b>团队随后用结构方程模型检验：两种感知——识别符号，与理解符号的含义——是否沿着同一条路抵达文化认同。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">They did not: recognition worked through the senses, and pupils who noticed the white walls and carved pillars reported a stronger emotional response to the place, which predicted a stronger sense of identity.</div>
+        <div class="row"><b>主干：</b>They did not（它们并没有）——两个词回答上一段的问题，冒号后面才是解释。这种“先斩钉截铁、再慢慢讲”的写法，是英文学术写作里最有力的转折。</div>
+        <div class="row"><b>难点：</b>① <b>They did not</b> 是省略式回答，完整形式是 They did not reach identity by the same road；they 指 the two kinds of perception，读到代词要立刻回上文找先行词；② <b>worked through the senses</b> 中 through 是“通过、经由”，不是“穿过”；work 在这里是“起作用”，与第 6 段的 works 同源；③ <b>pupils who noticed...</b> 是定语从句，noticed（注意到）比 saw（看见）多一层“有意”，这是全句的分水岭——天天看见的人不算，注意到的人才算；④ <b>which predicted a stronger sense of identity</b> 是非限制性定语从句，先行词是前面整件事（“有更强的情感反应”），不是 the place；⑤ <b>a sense of identity</b> 是固定搭配“认同感”，sense of 后面接抽象名词，是高考高频结构；⑥ 全句 35 词，一个省略回答、一个定语从句、一个非限制性定语从句、一个固定搭配，四层，但每一层都只加一个信息，读起来毫不费力。</div>
+        <div class="row tr"><b>译文：</b>并不是同一条。识别走的是感官：注意到白墙与雕花柱的学生，对这里有更强的情绪反应，而这种反应又预测了更强的认同感。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Traced back, the split sharpens: recognising symbols had a total effect of 0.15 on offline acts such as attending a ceremony, and almost none on posting, while understanding meaning had a total effect of 0.27 on posting, and almost none on turning up.</div>
+        <div class="row"><b>主干：</b>the split sharpens（分野变得更清楚）——主干只有三个词，前面一个分词状语，后面一个冒号，冒号里是两组完全对称的比较。</div>
+        <div class="row"><b>难点：</b>① <b>Traced back</b> 是过去分词作状语，逻辑主语是 the split，等于 When it is traced back（往回追溯时），学生容易误读成“被追踪”；② <b>the split sharpens</b> 中 split 是名词（分裂、分野），sharpens 是“变清晰、变尖锐”，不是“磨快”；③ 冒号后是两组对称结构：A had 0.15 on offline acts ... and almost none on posting, while B had 0.27 on posting, and almost none on turning up——注意 <b>while</b> 在这里表对比（而），不是“当……时”；④ <b>such as attending a ceremony</b> 是举例，such as 后接动名词，与前面的 acts 保持同一语法层级；⑤ <b>turning up</b> 是短语动词，意为“到场、露面”，与前面的 attending 呼应，作者故意换词避免重复；⑥ 全句 43 词，一个分词状语、一个冒号、两组对称、一个 while 对比，是全文信息密度最高的一句，也是最能练“找对称”的一句。</div>
+        <div class="row tr"><b>译文：</b>往回追溯，分野更清楚：识别符号对“参加仪式”这类线下行为的总效应是 0.15，对发帖几乎为零；而理解含义对发帖的总效应是 0.27，对到场几乎为零。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">A wall can give a pupil the feeling that a place matters without giving the script for what to do about it, and that feeling alone makes sharing easy and attendance awkward.</div>
+        <div class="row"><b>主干：</b>A wall can give a pupil the feeling... and that feeling makes sharing easy（墙能给学生一种感受……而这种感受让分享变容易）——前半句是“给了什么”，后半句是“给了之后出了什么事”，是全篇的解释句。</div>
+        <div class="row"><b>难点：</b>① <b>give a pupil the feeling</b> 是双宾语结构（give sb sth），the feeling 后面跟 that 同位语从句，说明感受的内容；② <b>without giving the script for what to do about it</b> 是介词短语作状语，without + 动名词表“却没有”，是英语里最省力的转折；③ <b>the script for what to do</b> 中 script 原义是“剧本”，这里指“该怎么做的一套动作”，与第 2 段的 timetable 一样属于“把抽象事写成具体物件”的手法；④ <b>that feeling alone</b> 中 alone 是“仅仅、单靠”，放在名词后表示“只有这个、不带别的”，不是“独自”；⑤ <b>makes sharing easy and attendance awkward</b> 是 make + 宾语 + 形容词的复合结构，两个宾语两个形容词，一正一反，节奏极稳；⑥ 全句 32 词，双宾语、同位语从句、介词短语、复合结构，四层，但读起来像一句俗话——这就是“复杂句写得像口语”的功力。</div>
+        <div class="row tr"><b>译文：</b>墙能给学生“这个地方很重要”的感受，却从不给“那该做什么”的脚本；而只有感受，恰好让分享变容易、让到场变别扭。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个每天重复、却没人细看的场景开始。</b>福建长汀一中的学生，三年来每个早晨都从白墙、雕花柱和一座祠堂式门楼前走过；学校所在的县自称客家首府，这些建筑就是为此而建的。可大多数学生说不出这些东西为什么在那里。<b>“遗产就在脚下”这句话听上去很动人，问题恰恰在于：脚下太近了，近到没人抬头看。</b>作者用一个反问把整篇文章的动机立住——当一份遗产已经铺在你每天的路上，真的有人从中学到什么吗？</p>
+      <p class="zh-sum"><b>第二段解释为什么这个问题值得用一篇论文来回答。</b>遗产教育通常以“活动”的形式到来：一次博物馆参观、一场工作坊、一门自带大巴和课表的课程。这类形式要花钱，一年只能触及学生一两次，而且把文化当成一门科目，而不是一个地方。<b>校园的逻辑正好相反：没有人能跳过一堵自己每天要经过四次的墙。</b>这句话是全篇的支点——它把“教育”从“安排出来的事件”换成了“躲不开的环境”。</p>
+      <p class="zh-sum"><b>第三段是设计与样本，读的时候要留意三件事。</b>河南农业大学的罗静、杨岚与孔德政把问题带给长汀一中 516 名 15 至 18 岁的学生，发放问卷 523 份；三分之一自认纯客家，三分之一部分客家，三分之一完全不是客家，十人中有七人会说一些客家话。<b>第一，样本里“是客家人”和“不是客家人”各占三分之一，这意味着认同不是天生的，而是可以被环境影响的；第二，七成会说客家话，说明文化距离足够近，近到能测出差异；第三，方法用的是结构方程模型，它能同时估计几条路径，正好用来问“两条路是否同一条”。</b></p>
+      <p class="zh-sum"><b>第四段给出第一个发现，也是最容易被读错的一个。</b>两条路都通向认同，但走法完全不同：识别走的是感官，注意到白墙与雕花柱的学生，对这里有更强的情绪反应，而这种反应又预测了更强的认同；理解则跳过了那段绕路，直接进入认同，中间那一步在统计上没有可测量的贡献。<b>更关键的是最后一句：两条路不能互换——绕过体验、从识别直达认同的路径，在数据里并不成立。</b>也就是说，“看懂”不是“看多”的自然结果，它是另一条路。</p>
+      <p class="zh-sum"><b>第五段是全文的转折，也是学校最该读两遍的地方。</b>把两个结果合起来读：认同对线上参与的预测（0.54）远强于对线下的预测（0.34）。往回追溯，分野更清楚——识别符号对“参加仪式”这类线下行为的总效应是 0.15，对发帖几乎为零；理解含义对发帖的总效应是 0.27，对到场几乎为零。学生自己打出的平均分也一致：线上参与意愿 3.49 分，线下 3.15 分。<b>请注意这四个数字的排列方式：不是“线上比线下热”，而是“两种人分别去了两个地方”。</b></p>
+      <p class="zh-sum"><b>第六段解释这个模式，用的是最朴素的经济学。</b>发一条动态只要三十秒，只需要一张照片；一场仪式却要一个下午，还需要你知道自己该站在哪里。<b>所以墙给的东西是有偏的：它能给学生“这个地方很重要”的感受，却从不给“那该做什么”的脚本；而只有感受，恰好让分享变容易、让到场变别扭。</b>这不是学生懒，也不是手机害人，而是环境只提供了入口，没有提供下一步。</p>
+      <p class="zh-sum"><b>第七段是刹车，也是全文最该学的一段写法。</b>作者对这套设计能承载什么很谨慎：一所学校、一个县、一个时点，以及学生关于自己给出的回答。随后补一句更狠的：这里没有任何东西能证明墙导致了认同，只能说明两者同行。<b>横断面研究最大的问题就是分不清方向——也可能是认同强的学生更愿意注意墙，而不是墙让他们认同。</b>作者没有绕开这一点，而是把它写进局限里；这种“自己先说”的写法，比任何辩解都更能建立信任。</p>
+      <p class="zh-sum"><b>第八段把结论翻译成一件事，而且是一件便宜的事。</b>实用的教训不是“学校都该造一批遗产景观”（多数学校负担不起），而是“感受与解释之间的那道缺口，补救起来很便宜”。<b>一块没人读的匾额，和一块有人讲过一次的匾额，是同一块石头，却是两种教育。</b>这一句是全文的实用落点：不需要新建筑，只需要一次讲解、一节课、一个愿意停下来讲的人。</p>
+      <p class="zh-sum"><b>第九段收束，把结论压成一句可以搬走的话。</b>墙能让学生停下来；只有人能给他们一套说法，讲清自己为什么停，以及接下来该做什么。<b>“停下来”是环境能给的，“为什么”和“接下来”只能由人给。</b>这句话可以搬到任何“环境育人”的场合：一间布置得很好的教室、一条有故事的走廊、一座翻新的老宅，都只能把人留在原地；真正把“看见”变成“读懂”的，永远是那个开口解释的人。这也是本站选这篇文章的原因：它示范的不是一个结论，而是一种把“两种都对”拆成“两种代价”的读法。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. A survey of 516 teenagers at a school whose campus is built in Hakka style found that recognising cultural symbols and understanding their meaning both led to cultural identity, but by different routes &mdash; the first through emotional experience, the second directly &mdash; and that the two routes ended in different kinds of participation, with recognition predicting offline attendance and understanding predicting online posting, so that a landscape can supply a feeling but not the script for acting on it.<br>B. The study proves that school buildings cause students to feel Hakka, and that schools which want stronger cultural identity should therefore rebuild their campuses in traditional style, since the students who noticed the white walls and carved pillars scored highest on every measure of participation.<br>C. The passage argues that online participation is a shallow substitute for real involvement, and that students who post about heritage instead of attending ceremonies have failed to understand what their culture actually requires of them.<br>D. The passage shows that heritage education is a waste of money, because the museum visits and workshops that schools pay for reach students only once or twice a year and have no measurable effect on how they behave.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：遗产就在脚下，没人抬头看（第 1 段）→ 背景：遗产教育靠活动，一年一两次；校园的墙躲不开（第 2 段）→ 设计：516 人、两个三分之一、结构方程模型（第 3 段）→ 发现一：两条路都通，识别走感官、理解直达，且不可互换（第 4 段）→ 发现二：0.54 与 0.34，识别指向到场、理解指向发帖（第 5 段）→ 解释：发帖三十秒、仪式一下午，墙给感受不给脚本（第 6 段）→ 刹车：一所学校、一个时点、自陈回答，不能证因果（第 7 段）→ 落点一：缺口便宜，匾额同一块石头两种教育（第 8 段）→ 落点二：墙让人停，人给说法（第 9 段）」。A 同时保住了「两条路」「两种参与」「感受与脚本的分别」三层。B 与第 7 段直接冲突：作者明说不能证明因果，且没有建议所有学校重建校园；“每一项指标都最高”也是原文没有的。C 把“线上参与”读成“浅薄”，而原文的中性描述是“两种人去了两个地方”，第 6 段甚至替学生解释了原因（三十秒 vs 一个下午），并未做道德判断。D 把“活动式教育不够”读成“完全无效”，第 2 段的批评是“频率低、成本高、把文化当科目”，不是说它没有作用。</div>
+
+      <div class="q"><b>2. Why does the author insist that the two routes were 'not interchangeable' rather than simply saying that both worked?<br>A. Because the difference tells a school what it will actually get: a campus that only teaches students to recognise its symbols produces people who feel something and may turn up, while students who are also taught what the symbols mean can explain the place to others, and it is the second group that carries the culture outward online.<br>B. Because the two groups were drawn from different schools in different counties, and results from one cannot be applied to the other, so the study had to keep them separate in order to remain scientifically valid.<br>C. Because recognition produced a stronger total effect than understanding did, and the author wanted to show that feeling is more important than knowledge when it comes to preserving a local culture among teenagers.<br>D. Because the routes were measured with different questionnaires, and mixing them would have inflated the coefficients, so the author separated them for purely statistical reasons rather than for any practical purpose.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 4 段说“不能互换”，第 5 段立刻给出两条路各自通向哪里，第 6 段再解释为什么：墙给感受、不给脚本，所以只走感官那条路的人容易“到场但不知道做什么”，而读懂含义的人能把地方讲给别人听。<b>“不能互换”不是修辞上的强调，而是一个可执行的判断：你建什么样的校园，就会得到什么样的人。</b>B 与第 3 段矛盾：516 人全部来自同一所学校；C 把方向读反了——识别的总效应是 0.15（线下），理解是 0.27（线上），后者更大，且作者从未说“感受比知识重要”；D 把方法论理由当成唯一理由，原文的落点始终是实践（第 8、9 段），系数只是证据。</div>
+
+      <h2>八、思考与仿写</h2>
+      <div class="q"><b>思考题：</b>文章的核心是“墙给感受，人给说法”。请你用 120 字以内回答两件事：① 作者为什么把结论落在“一块匾额”这样具体的小物件上，而不是直接写“应加强文化解释”？请从“读者”和“证据强度”两个角度各说一句。② 如果这篇论文要再做一次，只允许你加一个条件，你会加什么——把问卷改成三年追踪、把样本扩到三所不同县城的学校、还是加一组“有讲解”与“无讲解”的对照？请写出你的选择和它能回答的那个具体问题。提示：注意第 7 段作者如何用“一所学校、一个县、一个时点”给自己留退路；也注意第 5 段四个数字（0.54 / 0.34 / 0.15 / 0.27）为什么必须成对出现才有意义。</div>
+      <div class="q"><b>仿写：</b>本文第 9 段用“分号对举”收尾，骨架是「A 能做 X；只有 B 能做 Y」：<i>______ can make a pupil ______; only a ______ can give them the ______ for why they ______, and for what to do next.</i> 写的时候注意三件事：① 前半句必须让“物”做主语、给一个有限的动作（make sb stop / keep sb quiet / hold sb's attention），不要写“环境很重要”这种没有动作的判断；② 分号是关键——它表示“前后不是递进，而是分工”，换成 and 就变成了“两者都”，意思全变；③ 后半句用 <b>give them the vocabulary for...</b> 收尾，把抽象落到“说法”上，这正是全文从“感受”走到“表达”的那一步。</div>
+
+      <h2>九、文章结构图解</h2>
+      <figure class="hero">
+        <svg viewBox="0 0 720 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文章段落结构图（共 9 段）">
+          <text x="360" y="26" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" fill="#1c1a17">文章段落结构（共 9 段）</text>
+
+          <rect x="60" y="42" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="68" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">① 场景：白墙、雕花柱、祠堂门楼，走过三年却说不出为什么</text>
+          <rect x="60" y="96" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="122" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#1f3a5f">② 背景：遗产教育靠“活动”，一年一两次；墙却躲不开</text>
+          <rect x="60" y="150" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f"/>
+          <text x="360" y="170" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">③ 设计：516 人 / 各三分之一客家 / 结构方程模型</text>
+          <rect x="60" y="204" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="230" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">④ 发现一：两条路都通，但不可互换——感官 vs 直达</text>
+          <rect x="60" y="258" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="284" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑤ 发现二：0.54 &gt; 0.34；识别→到场，理解→发帖</text>
+          <rect x="60" y="312" width="600" height="42" rx="8" fill="#eaf3ec" stroke="#2f5d3a" stroke-width="2"/>
+          <text x="360" y="338" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#2f5d3a">⑥ 解释：发帖三十秒、仪式一下午；给感受不给脚本</text>
+          <rect x="60" y="366" width="600" height="42" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="360" y="392" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#6d685e">⑦ 刹车：一所学校 / 一个县 / 一个时点，不能证因果</text>
+          <rect x="60" y="420" width="600" height="42" rx="8" fill="#fbeeea" stroke="#9c2f16" stroke-width="2"/>
+          <text x="360" y="446" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">⑧ 落点一：缺口便宜——同一块石头，两种教育</text>
+          <rect x="60" y="474" width="600" height="42" rx="8" fill="#eef3f8" stroke="#1f3a5f" stroke-width="2"/>
+          <text x="360" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1f3a5f">⑨ 落点二：墙让人停，人给说法</text>
+
+          <line x1="360" y1="84" x2="360" y2="96" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="138" x2="360" y2="150" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="192" x2="360" y2="204" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="246" x2="360" y2="258" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="300" x2="360" y2="312" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="354" x2="360" y2="366" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="408" x2="360" y2="420" stroke="#9c2f16" stroke-width="1.5"/>
+          <line x1="360" y1="462" x2="360" y2="474" stroke="#9c2f16" stroke-width="1.5"/>
+
+          <rect x="60" y="540" width="288" height="82" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="76" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">认得出符号</text>
+          <text x="76" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">情绪作中介 → 到场（0.15）</text>
+          <text x="76" y="608" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">停在原地，不知道站哪儿</text>
+          <rect x="372" y="540" width="288" height="82" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="388" y="564" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#6d685e">读得懂含义</text>
+          <text x="388" y="586" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">直达认同 → 发帖（0.27）</text>
+          <text x="388" y="608" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">讲得清，但不必在场</text>
+
+          <rect x="60" y="638" width="600" height="76" rx="8" fill="#f3e4dc" stroke="#9c2f16"/>
+          <text x="360" y="664" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">全文一句话：墙能让人停下来，却给不出“为什么停”和“接下来做什么”；</text>
+          <text x="360" y="688" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">那两句话，只能由人来说。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用“走过三年却说不出为什么”破题，把“遗产在脚下”这个浪漫说法变成一个可检验的疑问；第 2 段用“活动 vs 环境”的对比确立动机——博物馆一年去一次，墙每天过四次；第 3 段交代样本与方法，两个“三分之一”是后文能比较的前提；第 4 段给出第一个发现：两条路都通，但一条要经过情绪，一条不需要，且不能互换；第 5 段给出第二个发现：认同对线上参与的预测远强于线下，往回追溯则分成“识别→到场”与“理解→发帖”两股；第 6 段解释成本差异，把统计结果翻译成“三十秒 vs 一个下午”；第 7 段刹车，把一所学校、一个县的限度写在明处；第 8 段落到“一块匾额”这样便宜的东西上；第 9 段收在一句分工判断上——<b>落点是“谁给说法”，而不是“哪种参与更高级”</b>。</figcaption>
+      </figure>
+
+      <p class="muted" style="margin-top:26px;font-size:13px">本文据 <i>PLOS One</i>（2026 年 11 月 17 日，第 21 卷第 11 期，e0362944）《Cultural identity and behavioral participation: The role of Hakka landscapes in campus heritage education—A case study of a middle school in Changting County》编写，作者 Jing Luo、Lan Yang、De-zheng Kong（河南农业大学）；为教学需要对原文作了改写与压缩，样本量（523 份发放 / 516 份有效）、年龄（15–18 岁）、客家血统构成（34.30% / 33.33% / 32.36%）、路径系数（0.54 / 0.34 / 0.15 / 0.27）与均值（线上 3.49 / 线下 3.15）均据该文；原文自陈的限度（单一县区、横断面设计、自陈数据、共同方法偏差检验单一、未考虑血统与语言能力的调节作用）已如实保留。</p>
+
+    </section>
+
+
+  <footer>
+    素材来源：Luo, J., Yang, L., Kong, D., "Cultural identity and behavioral participation: The role of Hakka landscapes in campus heritage education—A case study of a middle school in Changting County", <i>PLOS One</i> 21(11): e0362944, 2026（DOI 10.1371/journal.pone.0362944），河南农业大学｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
