@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 楼修得一样了，差距留在了同一间教室</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Bricks &amp; Books · 人与社会 / 教育 / 教育公平 / 家庭读写</div>
+  <h1>楼修得一样了，差距留在了同一间教室</h1>
+  <div class="deck">Two thousand three hundred and sixty-three five-year-olds in two hundred Flemish pre-schools sat tablet tests while their parents filled in questionnaires about home: between the buildings the scores barely differ, inside them they differ a great deal, and the two family measures that follow those differences are income and a bookshelf, which hardly overlap at all.</div>
+  <div class="byline"><span><b>来源</b> Education Sciences（2026-08）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-10</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 533 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-10.jpg" alt="写实场景：幼儿园教室里，几个五岁孩子坐在地毯上翻看绘本，一位老师跪在旁边陪一个孩子看书，靠墙是低矮的木书架">
+    <figcaption>配图：同一间教室里的地毯、书架与孩子——楼可以修得一模一样，书架上的书不会（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>比利时的佛兰德地区花了二十年做一件事：把每一所早教中心修得一样好。同样的师生比、同样的课程、同样的瓷砖。政策的前提很朴素——门不该决定童年。</p>
+    <p>2026 年 8 月，《教育科学》（<i>Education Sciences</i>）刊出土耳其阿德亚曼大学 Orhan Hanbay 的一篇论文，用 OECD 2025 年佛兰德社区早期学习调查的数据检验这套逻辑：2363 名五岁儿童、200 所中心，孩子做平板测试，家长单独填家庭问卷。</p>
+    <p>结果不是"失败"，而是更奇怪的东西：<b>基础学习能力的差异只有 23% 发生在中心之间，执行功能只有 12%</b>。换句话说，四分之三以上的差距，是两个坐在同一块地毯上的孩子之间的差距。作者把它叫作"佛兰德悖论"。更让人意外的是第二层：家庭收入与"印刷类家庭读写"（共读频率、去图书馆频率、家里童书数量）对成绩的关联分别是 25.11 和 16.60，而这两者本身几乎不重叠——<b>相关系数只有 0.08</b>。书架说明不了钱包。</p>
+    <p>这篇的读法：先看一个"政策成功、结果没变"的悖论，再看第二个悖论——最便宜的杠杆恰好最不被使用。<b>熟词僻义</b>三个：<b>level</b>（拉平，不是水平）、<b>matter</b>（要紧，不是物质）、<b>practice</b>（做法、惯例，不是练习）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-10.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="11.616">At half past eight in Ghent, a hundred and fifty five-year-olds are <b class="kw" data-tip="v. 顺路放下、送到：drop 在这里不是“掉落”，而是“把人和东西放到某处就离开”（drop sb at the gate／drop the parcel at reception），是英式日常英语里“送孩子上学”的标准说法。常见义 v. 落下（tears dropped）、下降（prices dropped）、放弃（drop a plan）；n. 一滴（a drop of rain）。搭配：drop sb off／drop in on sb／drop out／a drop in。">dropped</b> at a gate that looks exactly like the one four streets away: the same blue tiles, the same two staff for every fourteen children.</span> <span class="s" data-t="11.616" data-e="19.882">Inside, beside the coat hooks, one child counts to twenty in two languages while another cannot hold a pencil the right way up.</span></span></div>
+      <p class="para-tr">八点半，根特。一百五十个五岁孩子被送到一扇门前，而这道门和隔四条街的那道门看起来一模一样：同样的蓝色瓷砖，同样每十四个孩子配两名老师。门里面，钩子旁，一个孩子能用两种语言数到二十，另一个还握不对一支铅笔。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="19.882" data-e="27.197">Flanders has spent twenty years trying to <b class="kw" data-tip="v. 使平等、把……拉平：level 作动词不是“使水平”，而是“把高低差削掉”——既可以指物理上推平（level the ground），也可以指制度上拉平（level the playing field 拉平起跑线）。本文 trying to level its pre-schools 指用统一标准把各中心的办学条件削齐。常见义 n. 水平（sea level）、层次（at every level）、程度；adj. 平的（a level surface）、平稳的（a level voice）。搭配：level the playing field／level with sb（对某人说实话）／level off／on a level with。为什么这里是僻义：学生只记名词“水平”，读到 level the schools 会以为在说“测量水平”。">level</b> its pre-schools, on the belief that a gate should not decide a childhood.</span> <span class="s" data-t="27.197" data-e="36.974">The logic was simple: <b class="kw" data-tip="v. 提高、提升到某一标准：raise 的宾语常是抽象的水平或指标（raise standards／raise attainment／raise the bar），是教育政策文本的核心动词；本文 raise every centre to the same standard 即“把每所中心都提到同一标准”。常见义 v. 举起（raise your hand）、筹集（raise money）、养育（raise children）、提出（raise a question）。搭配：raise standards／raise awareness／raise concerns／raise the bar。">raise</b> every centre to the same <b class="kw" data-tip="n. 标准、水准：standard 指“被公认为合格线的那条线”，常用复数表示整体水准（standards in schools）；本文 the same standard 指统一的质量门槛。常见义 n. 旗帜（the royal standard）；adj. 标准的（a standard model）、普通的（standard practice）。搭配：meet a standard／by any standard／raise standards／standard of living。">standard</b>, and the differences between children should narrow, because the only thing left to differ would be the children.</span></span></div>
+      <p class="para-tr">佛兰德花了二十年，试图把它的早教中心拉平，依据的是一个信念：一道门不该决定一个童年。这套逻辑很简单，而且被写进了整个欧洲的政策——把每所中心都提到同一标准，孩子之间的差异自然会收窄，因为剩下还能不同的，就只有孩子本身了。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="36.974" data-e="48.263">A paper published in August in <i>Education Sciences</i> tested that logic against the OECD’s 2025 <b class="kw" data-tip="n. 调查、普查：survey 指“按统一问题系统地问一大群人”，是社会科学里最重要的数据来源之一；本文 the OECD’s 2025 survey 指经合组织的国际早期学习与儿童福祉调查。常见义 v. 俯瞰（survey the valley）、审视（survey the damage）、测量（survey the land）。搭配：carry out a survey／a survey of／survey the evidence／a national survey。">survey</b> of the Flemish Community, and found something stranger than failure.</span> <span class="s" data-t="48.263" data-e="59.959">Two thousand three hundred and sixty-three five-year-olds in two hundred centres sat tablet tests of <b class="kw" data-tip="n. 基本计算能力：numeracy 与 literacy 是一对，前者指“用数字生活和思考的能力”（算账、看图表、估量），后者指读写能力；英国和欧洲的教育政策文件几乎总是把这两个词并列。记忆：number + -acy。搭配：numeracy and literacy／adult numeracy／a numeracy test／poor numeracy。提示：中文没有单一对等词，别译成“数学”，它比数学窄，也比数学实用。">numeracy</b>, <b class="kw" data-tip="n. 读写能力：literacy 原指“能读会写”，现在常引申为“某一领域的入门素养”（digital literacy／media literacy／financial literacy）。本文 print-focused home literacy 指以印刷读物为中心的家庭读写环境。常见义 n. 识字率（adult literacy）。搭配：literacy rate／digital literacy／health literacy／a literacy programme。提示：literate 是“识字的”，illiterate 是“文盲的”，均为高频考词。">literacy</b> and executive function, while their parents answered a questionnaire about the home.</span> <span class="s" data-t="59.959" data-e="71.697">When the total <b class="kw" data-tip="n. 方差、差异量：variance 是统计里衡量“数据散得有多开”的指标——方差大，说明个体之间差别大；本文 the total variance 指所有孩子成绩的总差异。常见义 n. 分歧、不一致（a variance between two accounts）；短语 at variance with 表示“与……不一致”。搭配：analysis of variance／explain the variance／at variance with。提示：读论文看到 variance 就想“差多少”，不要想“变化”。">variance</b> was partitioned by level, only 23 per cent of it in foundational learning, and just under 12 per cent of it in executive function, sat between one centre and another.</span></span></div>
+      <p class="para-tr">今年 8 月，《教育科学》上的一篇论文用经合组织 2025 年佛兰德社区调查检验了这套逻辑，结果比"失败"更奇怪。2363 名五岁儿童、分布在 200 所中心，参加计算、读写与执行功能的平板测试；与此同时，家长单独填写一份关于家庭情况的问卷。把总方差按层级拆开之后，基础学习能力里只有 23% 落在中心之间，执行功能里则不到 12%。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="71.697" data-e="81.0">Reverse the figure: three-quarters of the difference between any two five-year-olds in Flanders lies between children who share a room, a teacher and a morning.</span> <span class="s" data-t="81.0" data-e="89.645">Orhan Hanbay, of Adıyaman University, calls this the Flemish <b class="kw" data-tip="n. 悖论、看似自相矛盾的现象：paradox 指“两个各自成立的前提推出一个说不通的结果”，或者“表面矛盾其实为真”的情形；学术写作里常用它给一个反常发现命名（the paradox of plenty）。常见义 n. 悖论式的人或事。搭配：a paradox of／the paradox is that／resolve a paradox。提示：paradox 与 contradiction 不同——contradiction 是逻辑上真的冲突，paradox 往往只是“与直觉相反”。">paradox</b>, and notes that the name is his own, not an established theory.</span> <span class="s" data-t="89.645" data-e="94.066">The buildings had been levelled; the <b class="kw" data-tip="n. 差距、缺口：gap 指两个事物之间空出来的那一段，可以是物理的（a gap in the fence）、时间的（a gap year）、也可以是抽象的（the gap between rich and poor／the attainment gap 成绩差距）。本文 the gap had moved indoors 即“那道差距搬进了室内”。常见义 n. 间隔、空白（fill a gap）。搭配：bridge the gap／close the gap／a widening gap／the gap between A and B。">gap</b> had simply moved indoors.</span></span></div>
+      <p class="para-tr">把数字反过来看，整幅图就倒过来了：佛兰德任意两个五岁孩子之间的差异，四分之三以上是两个共用一间教室、一位老师、一个上午的孩子之间的差异。阿德亚曼大学的 Orhan Hanbay 把这种现象叫做"佛兰德悖论"，并特意说明：这个词是他自己的描述，不是学界已有的理论。楼已经被拉平了；差距只是搬进了室内。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="94.066" data-e="104.197">Family social and economic position predicted foundational learning with a <b class="kw" data-tip="n. 系数：coefficient 是回归模型里“一个变量变动一个单位，结果变动多少”的那个数，正负表示方向、绝对值表示强度；本文 25.11 与 16.60 都是这种数，可以直接比大小。常见义 n.（物理）系数（the coefficient of friction 摩擦系数）。搭配：a regression coefficient／a coefficient of／a correlation coefficient。提示：读论文不必会算，但要会读——系数越大，关联越强，这是本文第二层结论的全部依据。">coefficient</b> of 25.11, the largest association in the analysis.</span> <span class="s" data-t="104.197" data-e="117.551">Print-focused home literacy, an <b class="kw" data-tip="n. 指数、复合指标：index 是“把几项测量合成一个数”的做法，复数写 indices；本文 an index built from... 指用三项合成的一个分数。常见义 n. 索引（look it up in the index）、标志（an index of health）；v. 按指数调整（index pensions）。搭配：a composite index／an index of／index funds。提示：读论文时看到 index，先问“它由哪几项合成”，这往往就是作者最想让你接受的那个选择。">index</b> built from how often someone reads to the child, how often the child visits a library and how many children’s books the house holds, predicted the same score at 16.60.</span></span></div>
+      <p class="para-tr">家庭的社会经济地位对基础学习能力的预测系数是 25.11，是整个分析里最强的一项关联。以印刷读物为中心的家庭读写环境——由"多久给孩子读一次书""多久去一次图书馆""家里有多少童书"三项合成的一个指数——对同一成绩的预测系数是 16.60。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="117.551" data-e="122.289">What <b class="kw" data-tip="v. 要紧、有关系：matter 作动词是“有重要性”，主语通常是事情而不是人（it matters／details matter／does it matter?）。本文 What matters 是主语从句，“真正要紧的东西”。常见义 n. 物质（dark matter）、事情（a matter of time）、问题（What’s the matter?）；v. 化脓（the wound mattered，罕用）。搭配：it matters to sb／matter of fact／no matter how／a matter of。为什么这里是僻义：学生只记名词“物质、事情”，遇到 It doesn’t matter 还能猜，遇到 What matters is… 就卡住；而这个句型在议论文里几乎每篇都有。">matters</b> is the distance between the two numbers, not their size.</span> <span class="s" data-t="122.289" data-e="132.947">The literacy index and family income <b class="kw" data-tip="v. 重叠、部分相同：overlap 指两个集合有一部分共同区域；本文指“读书习惯好的家庭”与“收入高的家庭”这两群人只小部分重合。常见义 v. 部分重叠、时间上冲突（the two meetings overlap）；n. 重叠部分（an overlap of interests）。搭配：overlap with／little overlap／considerable overlap／overlapping responsibilities。">overlap</b> so slightly, a correlation of 0.08, that a shelf of picture books says nothing about a household’s bank balance.</span> <span class="s" data-t="132.947" data-e="143.368">Nor is the <b class="kw" data-tip="n. 做法、惯例：practice 作名词不指“练习”，而指“人们反复这样做的那套做法”，常用复数（teaching practices／child-rearing practices）；本文 the practice 指“在家读书给孩子听”这件反复做的事。常见义 n. 练习（piano practice）、（医生、律师的）业务（a legal practice）；v. 练习（practise the piano，英式动词拼 -ise）。搭配：in practice（实际上）／put sth into practice／common practice／best practice。为什么这里是僻义：学生一见 practice 就想“练习”，于是把这句读成“这个练习不只是装饰”，全句的“习惯”义就丢了。">practice</b> <b class="kw" data-tip="adv. 仅仅、只不过：merely 是“只是、不过如此”，常用来压低一个说法的重要性（not merely a game／merely decorative），比 only 更书面；本文 Nor is the practice merely decorative 是倒装，“这件事也不只是装饰”。常见义 adv. 纯粹（merely by chance）。搭配：not merely…but also／merely a matter of／merely because。">merely</b> decorative: part of its association with learning travels through executive function, the skills that let a child hold a plan while the room is loud.</span></span></div>
+      <p class="para-tr">真正要紧的不是这两个数字各自多大，而是它们之间的距离。读写指数与家庭收入的<b>重叠少得惊人</b>——相关系数只有 0.08——一架绘本几乎说明不了这个家庭的银行账户。这件事也不只是装饰：它与学习成绩的关联，有一部分似乎是经由执行功能传导的，也就是让孩子在一间吵闹的屋子里仍能把计划记在脑中的那组能力。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="143.368" data-e="148.737">A careful reader has three <b class="kw" data-tip="n. 反对意见、异议：objection 是“提出反对的理由”，常与 raise／have／meet／overrule 连用；本文 three objections 指读者会对这篇论文提出的三条质疑。常见义 n. 反对（have no objection to）、异议（a formal objection）。搭配：raise an objection／have no objection to／meet an objection／overrule an objection。提示：object（反对，动词）重音在后，object（物体，名词）重音在前，这是听力常考点。">objections</b> ready, and the paper <b class="kw" data-tip="v. 承认（往往是不情愿地）：concede 指“在争论中承认对方某一点成立”，是学术写作里表示诚实的标准动词（the authors concede that…）。本文 the paper concedes all of them 即“论文把这三点全部认下来”。常见义 v. 让与、割让（concede territory）、认输（concede defeat）。搭配：concede that／concede a point／concede defeat／concede to sb。">concedes</b> all of them.</span> <span class="s" data-t="148.737" data-e="167.895">The design is one cross-section, so a child who is read to may simply be a child already easier to read to; a quarter of parents never answered, and their children scored 29 points lower; and the index covers print alone at a <b class="kw" data-tip="n. 信度、可靠性：reliability 在测量学里指“同一件事反复测，结果是否稳定”，与 validity（效度，测的是不是它该测的东西）是一对；本文 a reliability of 0.55 指这个三项指数内部一致性偏低。常见义 n. 可靠性（the reliability of a car）。搭配：high reliability／inter-rater reliability／a reliability of。提示：0.55 在心理测量里算低，作者自己因此称它为“简略复合指数”。">reliability</b> of 0.55, so it cannot speak for bedtime arithmetic.</span></span></div>
+      <p class="para-tr">谨慎的读者手里已经备好三条反对意见，而论文把这三条全部认了下来。第一，这是一次横断面调查，所以"有人读给他听的孩子"可能本来就是"比较好读的孩子"；第二，四分之一的家长根本没有回答，而这些孩子得分低 29 分；第三，这个指数只覆盖印刷读物，信度只有 0.55，所以它连睡前的算术都代表不了。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="167.895" data-e="173.171">None of this weakens the practical point, which is about cost, not proof.</span> <span class="s" data-t="173.171" data-e="188.274">Concrete is expensive, a smaller <b class="kw" data-tip="n. 比率、配比：ratio 指两个数量之间的对应关系（a ratio of one teacher to fourteen children），常与 of／to 连用；它与 rate（速率）不同，ratio 比的是两个量。常见义 n. 比例（in the ratio 3:1）。搭配：the ratio of A to B／a high ratio／staff-student ratio。">ratio</b> of children to staff is expensive, and both take a decade, whereas a library card is free, twenty minutes after dinner costs nothing to <b class="kw" data-tip="v. 编制预算、为……留出钱：budget 作动词是“把某笔支出算进预算”，常用于否定与疑问（budget for a new car／can’t budget for that）。本文 costs nothing a ministry must budget for 即“不需要任何部门为此编预算”。常见义 n. 预算（a tight budget）；adj. 廉价的（a budget hotel）。搭配：budget for／within budget／over budget／a budget of。">budget</b> for, and a shelf can be filled at a charity shop for two coffees.</span></span></div>
+      <p class="para-tr">这些都不削弱那个实用层面的要点——它关乎成本，而不是关乎证明。混凝土很贵，把师生比降下来很贵，而且这两件事都要十年才能到位；而一张借书证是免费的，晚饭后二十分钟不需要任何部门为它编预算，一个书架在慈善商店里用两杯咖啡的钱就能填满。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="188.274" data-e="195.816">Buildings can be made equal by decree; shelves are filled one evening at a time, so the second lever lies untouched.</span></span></div>
+      <p class="para-tr">楼可以靠一纸法令变得平等；书架只能一个晚上一个晚上地填满——这就是第二根杠杆一直搁着没人动的原因。</p>
+
+    </section>
+
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">level</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈlevl/ · 美 /ˈlevl/</div>
+          <div class="wc-pos"><b>v.</b> <b>使平等、把高低差削掉</b>：level 作动词时，宾语是“本来不平的东西”——地面（level the ground）、场地（level the pitch）、起跑线（level the playing field）。本文 trying to level its pre-schools 指用统一标准把各中心的办学条件削齐，不是“测水平”。<br>常见义：<b>n.</b> 水平（sea level）、层次（at every level）、水平仪；<b>adj.</b> 平的（a level surface）、平稳的（a level voice）、不相上下的（level with）。<br>搭配：level the playing field／level off／level with sb（对某人说实话）／be level with。<br>为什么这里是僻义：名词“水平”太强势，学生读到 level the schools 会以为在说“给学校测水平”；记住一个替换——level = make equal，句子立刻通。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>trying to <b>level</b> its pre-schools</div>
+          <div class="wc-tr">试图把它的早教中心拉平。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">matter</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈmætə/ · 美 /ˈmætər/</div>
+          <div class="wc-pos"><b>v.</b> <b>要紧、有关系</b>：matter 作不及物动词时只有“有重要性”一义，主语通常是事情、细节、选择（it matters／details matter／does it matter?）。本文 What matters 是主语从句，等于“真正要紧的东西”。<br>常见义：<b>n.</b> 物质（dark matter）、事情（a matter of time）、问题（What’s the matter?）；<b>v.</b> 化脓（罕用）。<br>搭配：it matters to sb／no matter how／as a matter of fact／a matter of。<br>为什么这里是僻义：学生只记名词“物质、事情”，遇到 It doesn’t matter 还能猜，遇到 What matters is… 就卡住；而这个句型在议论文里几乎每篇都有。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>What <b>matters</b> is the distance</div>
+          <div class="wc-tr">真正要紧的是那段距离。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">practice</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈpræktɪs/ · 美 /ˈpræktɪs/</div>
+          <div class="wc-pos"><b>n.</b> <b>做法、惯例</b>：practice 作名词时常指“一群人反复这样做的那套做法”，常用复数（teaching practices／child-rearing practices／common practice），近似中文的“做法、惯例、风气”。本文 the practice 指“在家读书给孩子听”这件反复做的事。<br>常见义：<b>n.</b> 练习（piano practice）、（医生、律师的）业务（a legal practice）；<b>v.</b> 练习（英式拼 practise，美式 practice）。<br>搭配：in practice（实际上）／put sth into practice／common practice／best practice。<br>为什么这里是僻义：学生一见 practice 就想“练习”，于是把这句读成“这个练习不只是装饰”，全句的“习惯”义就丢了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>practice</b> merely decorative</div>
+          <div class="wc-tr">这件事只是装饰。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">gap</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ɡæp/ · 美 /ɡæp/</div>
+          <div class="wc-pos"><b>n.</b> <b>差距、缺口</b>：gap 指两件事之间空出来的那一段，可以是物理的（a gap in the fence）、时间的（a gap year）、抽象的（the gap between rich and poor／the attainment gap 成绩差距）。本文 the gap had moved indoors 是全篇的转折句：差距没有消失，只是换了地方。<br>常见义：<b>n.</b> 空白、间断（fill a gap）、山口。<br>搭配：bridge the gap／close the gap／a widening gap／the gap between A and B。<br>提示：中文的“差距”与“缺口”在英语里是同一个词，这正是 gap 好用的原因——它把“不平等”说成了一个可以补的空。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>gap</b> had simply moved indoors</div>
+          <div class="wc-tr">差距只是搬进了室内。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">standard</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈstændəd/ · 美 /ˈstændərd/</div>
+          <div class="wc-pos"><b>n.</b> <b>标准、水准</b>：指“被公认为合格线的那条线”，常用复数表示整体水准（standards in schools／raise standards）。本文 the same standard 指统一的质量门槛——政策相信，门槛一样，结果就该一样。<br>常见义：<b>n.</b> 旗帜（the royal standard）；<b>adj.</b> 标准的（a standard model）、普通的（standard practice）。<br>搭配：meet a standard／by any standard／raise standards／standard of living。<br>提示：standard 与 criterion 不同，criterion 是“判断依据”，standard 是“要达到的高度”；政策文本里几乎只用 standard。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>to the same <b>standard</b></div>
+          <div class="wc-tr">提到同一标准。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">survey</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈsɜːveɪ/ · 美 /ˈsɜːrveɪ/</div>
+          <div class="wc-pos"><b>n.</b> <b>调查</b>：指“按统一问题系统地询问一大群人”，是社会科学最重要的数据来源之一；本文 the OECD’s 2025 survey 指经合组织的国际早期学习与儿童福祉调查。<br>常见义：<b>v.</b> 俯瞰（survey the valley）、审视（survey the damage）、测量（survey the land）。<br>搭配：carry out a survey／a survey of／a national survey／survey the evidence。<br>提示：名词重音在前 /ˈsɜːveɪ/，动词重音在后 /səˈveɪ/ ——这一对重音变化是听力与语音题的常客，与 record、present、object 同一套路。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the OECD’s 2025 <b>survey</b></div>
+          <div class="wc-tr">经合组织 2025 年的调查。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">drop</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /drɒp/ · 美 /drɑːp/</div>
+          <div class="wc-pos"><b>v.</b> <b>顺路送到、放下就走</b>：drop 的核心动作是“松手、放下”，因此“送孩子到校门口”就是 drop sb at the gate／drop sb off at school——车不停留，人下车。<br>常见义：<b>v.</b> 落下（tears dropped）、下降（prices dropped）、放弃（drop a plan）、删掉（drop a paragraph）；<b>n.</b> 一滴（a drop of rain）、下降（a drop in sales）。<br>搭配：drop sb off／drop in on sb／drop out／a drop in the ocean。<br>提示：drop out（退学）、drop off（打瞌睡、下降）、drop by（顺路拜访）三个短语方向完全不同，是完形填空的高频陷阱。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>are <b>dropped</b> at a gate</div>
+          <div class="wc-tr">被送到一扇门前。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">raise</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /reɪz/ · 美 /reɪz/</div>
+          <div class="wc-pos"><b>v.</b> <b>提高、提升到某一水平</b>：raise 的宾语常是抽象的水平或指标（raise standards／raise attainment／raise the bar），是教育政策文本的核心动词；本文 raise every centre to the same standard 即“把每所中心都提到同一标准”。<br>常见义：<b>v.</b> 举起（raise your hand）、筹集（raise money）、养育（raise children）、提出（raise a question）。<br>搭配：raise standards／raise awareness／raise concerns／raise the bar。<br>提示：raise 是及物动词，rise 是不及物动词（prices rose／raise prices），这是写作改错的第一号考点。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>raise</b> every centre to the same</div>
+          <div class="wc-tr">把每所中心提到同一标准。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">overlap</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌəʊvəˈlæp/ · 美 /ˌoʊvərˈlæp/</div>
+          <div class="wc-pos"><b>v.</b> <b>（部分）重叠</b>：两个集合有一部分共同区域；本文指“读书习惯好的家庭”与“收入高的家庭”这两群人只小部分重合——这一句是全文最反直觉的地方。<br>常见义：<b>v.</b> 时间上冲突（the two meetings overlap）、职责交叉（overlapping duties）；<b>n.</b> 重叠部分（an overlap of interests）。<br>搭配：overlap with／little overlap／considerable overlap／overlapping responsibilities。<br>提示：overlap 描述的是“交集”，不是“相同”；统计文本里说 two variables overlap little，意思是“它们测的几乎是两件事”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>family income <b>overlap</b> so slightly</div>
+          <div class="wc-tr">家庭收入重叠得如此之少。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">concede</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /kənˈsiːd/ · 美 /kənˈsiːd/</div>
+          <div class="wc-pos"><b>v.</b> <b>（不情愿地）承认</b>：concede 指“在争论中承认对方某一点成立”，是学术写作里表示诚实的标准动词（the authors concede that…）；本文 the paper concedes all of them 即“论文把这三条质疑全部认了下来”。<br>常见义：<b>v.</b> 让与、割让（concede territory）、认输（concede defeat）。<br>搭配：concede that／concede a point／concede defeat／concede to sb。<br>提示：concede 与 admit 的区别在“姿态”——admit 是说出事实，concede 是承认自己在这场争论里输了一分。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the paper <b>concedes</b> all of them</div>
+          <div class="wc-tr">论文把三条全部认了下来。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">objection</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əbˈdʒekʃn/ · 美 /əbˈdʒekʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>反对意见、异议</b>：指“提出反对的理由”，常与 raise／have／meet／overrule 连用；本文 three objections 指读者会对这篇论文提出的三条质疑，作者主动替读者把它们列出来。<br>常见义：<b>n.</b> 反对（have no objection to）。<br>搭配：raise an objection／have no objection to／meet an objection／overrule an objection。<br>提示：object 作动词（反对）重音在后 /əbˈdʒekt/，作名词（物体）重音在前 /ˈɒbdʒɪkt/，与 survey、record 同一套路。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>three <b>objections</b> ready</div>
+          <div class="wc-tr">备好三条反对意见。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">merely</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈmɪəli/ · 美 /ˈmɪrli/</div>
+          <div class="wc-pos"><b>adv.</b> <b>仅仅、只不过</b>：merely 用来压低一个说法的重要性（not merely a game／merely decorative），比 only 更书面；本文 Nor is the practice merely decorative 是否定词前置的倒装，“这件事也不只是装饰”。<br>常见义：<b>adv.</b> 纯粹（merely by chance）。<br>搭配：not merely…but also／merely a matter of／merely because。<br>提示：merely 与 only 意思相近，但 merely 几乎不用于“只有几个”这种数量句；说 only three people 不说 merely three people。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>practice <b>merely</b> decorative</div>
+          <div class="wc-tr">这件事不只是装饰。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">budget</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈbʌdʒɪt/ · 美 /ˈbʌdʒɪt/</div>
+          <div class="wc-pos"><b>v.</b> <b>为……编预算、留出钱</b>：budget 作动词是“把某笔支出预先算进去”，常用于否定与疑问（budget for a new car／can’t budget for that）；本文 costs nothing to budget for 即“不需要为它编一笔预算”。<br>常见义：<b>n.</b> 预算（a tight budget）；<b>adj.</b> 廉价的（a budget hotel）。<br>搭配：budget for／within budget／over budget／a budget of。<br>提示：这句话的修辞力量全在动词上——它把“每天二十分钟”从“一项支出”改写成“不需要预算的事”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>nothing to <b>budget</b> for</div>
+          <div class="wc-tr">不需要为它编预算。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ratio</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈreɪʃiəʊ/ · 美 /ˈreɪʃioʊ/</div>
+          <div class="wc-pos"><b>n.</b> <b>比率、配比</b>：指两个数量之间的对应关系（a ratio of one teacher to fourteen children），常与 of／to 连用；它与 rate（速率）不同，ratio 比的是两个量。<br>常见义：<b>n.</b> 比例（in the ratio 3:1）。<br>搭配：the ratio of A to B／a high ratio／staff-student ratio／a ratio of。<br>提示：教育政策里最贵的一项就是师生比（staff-child ratio），所以作者把它当成本的代表，与“借书证”对照。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a smaller <b>ratio</b> of children to staff</div>
+          <div class="wc-tr">更小的师生比。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">correlation</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌkɒrəˈleɪʃn/ · 美 /ˌkɔːrəˈleɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>相关、相关系数</b>：correlation 指两个变量“同时变动”的程度，取值 -1 到 1；0 表示毫无关系，0.08 就是“几乎无关”。本文用它说明“书架不 proxy 钱包”。<br>常见义：<b>n.</b> 关联（a correlation between diet and health）。<br>搭配：a correlation between A and B／a strong correlation／a correlation of／correlate with。<br>提示：相关不等于因果（correlation is not causation）——这句话是全篇第 7 段的全部内容，读统计类文章时请一直带着它。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>correlation</b> of 0.08</div>
+          <div class="wc-tr">相关系数 0.08。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">literacy</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈlɪtərəsi/ · 美 /ˈlɪtərəsi/</div>
+          <div class="wc-pos"><b>n.</b> <b>读写能力</b>：原指“能读会写”，现在常引申为“某一领域的入门素养”（digital literacy／media literacy／financial literacy）；本文 print-focused home literacy 指以印刷读物为中心的家庭读写环境。<br>常见义：<b>n.</b> 识字率（adult literacy）。<br>搭配：literacy rate／digital literacy／health literacy／a literacy programme。<br>提示：literate（识字的）与 illiterate（文盲的）是同一家族的高频词；注意 literacy 不可数，不说 a literacy。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>numeracy, <b>literacy</b> and executive function</div>
+          <div class="wc-tr">计算、读写与执行功能。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">paradox</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈpærədɒks/ · 美 /ˈpærədɑːks/</div>
+          <div class="wc-pos"><b>n.</b> <b>悖论、看似矛盾的现象</b>：指“两个各自成立的前提推出一个说不通的结果”，或“表面矛盾其实为真”的情形；学术写作常用它给一个反常发现命名（the paradox of plenty）。本文 the Flemish paradox 是作者为“机构拉平了、差距没变”这件事造的名字。<br>常见义：<b>n.</b> 悖论式的人或事。<br>搭配：a paradox of／the paradox is that／resolve a paradox。<br>提示：paradox 与 contradiction 不同——contradiction 是逻辑上真的冲突，paradox 往往只是“与直觉相反”，所以科学家敢用它，而不敢用 contradiction。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the Flemish <b>paradox</b></div>
+          <div class="wc-tr">佛兰德悖论。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">variance</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈveəriəns/ · 美 /ˈveriəns/</div>
+          <div class="wc-pos"><b>n.</b> <b>方差、差异量</b>：统计里衡量“数据散得有多开”的指标——方差大，说明个体之间差别大；本文 the total variance 指所有孩子成绩的总差异，随后被拆成“中心之间”与“中心之内”两部分。<br>常见义：<b>n.</b> 分歧、不一致（a variance between two accounts）；短语 at variance with 表示“与……不一致”。<br>搭配：analysis of variance／explain the variance／at variance with。<br>提示：读论文看到 variance 就想“差多少”，不要想“变化”；variation 是“变化、变异”，variance 是“差异的量”，两者在统计文本里分工严格。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the total <b>variance</b> was partitioned</div>
+          <div class="wc-tr">总方差被拆开。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">coefficient</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌkəʊɪˈfɪʃnt/ · 美 /ˌkoʊɪˈfɪʃnt/</div>
+          <div class="wc-pos"><b>n.</b> <b>系数</b>：回归模型里“一个变量变动一个单位，结果变动多少”的那个数，正负表示方向、绝对值表示强度；本文 25.11 与 16.60 都是这种数，可以直接比大小。<br>常见义：<b>n.</b>（物理）系数（the coefficient of friction 摩擦系数）。<br>搭配：a regression coefficient／a coefficient of／a correlation coefficient。<br>提示：读论文不必会算，但要会读——系数越大关联越强，这是本文第二层结论的全部依据。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>with a <b>coefficient</b> of 25.11</div>
+          <div class="wc-tr">系数为 25.11。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">reliability</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /rɪˌlaɪəˈbɪləti/ · 美 /rɪˌlaɪəˈbɪləti/</div>
+          <div class="wc-pos"><b>n.</b> <b>信度、测量稳定性</b>：测量学里指“同一件事反复测，结果是否稳定”，与 validity（效度，测的是不是它该测的东西）是一对；本文 a reliability of 0.55 指这个三项指数内部一致性偏低，作者自己因此称它为“简略复合指数”。<br>常见义：<b>n.</b> 可靠性（the reliability of a car）。<br>搭配：high reliability／inter-rater reliability／a reliability of。<br>提示：心理测量里 0.7 以上才算可接受，0.55 属于“能用但别太当真”——这个词一出现，往往就是作者在自我限制。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>at a <b>reliability</b> of 0.55</div>
+          <div class="wc-tr">信度为 0.55。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">numeracy</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈnjuːmərəsi/ · 美 /ˈnuːmərəsi/</div>
+          <div class="wc-pos"><b>n.</b> <b>基本计算能力</b>：numeracy 与 literacy 是一对，前者指“用数字生活和思考的能力”（算账、看图表、估量），后者指读写能力；欧洲的教育政策文件几乎总把这两个词并列。<br>常见义：<b>n.</b> 算术素养。<br>搭配：numeracy and literacy／adult numeracy／a numeracy test／poor numeracy。<br>提示：中文没有单一对等词，别译成“数学”，它比数学窄，也比数学实用——会算折扣、会读图表就算 numerate。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>tests of <b>numeracy</b></div>
+          <div class="wc-tr">计算能力测试。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">index</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈɪndeks/ · 美 /ˈɪndeks/（复数 indices /ˈɪndɪsiːz/）</div>
+          <div class="wc-pos"><b>n.</b> <b>指数、复合指标</b>：指“把几项测量合成一个数”的做法；本文 an index built from... 指用“共读频率、去图书馆频率、藏书量”三项合成的一个分数——它把三件不同的事压成了一个数，这本身就是一种学术选择。<br>常见义：<b>n.</b> 索引（look it up in the index）、标志（an index of health）；<b>v.</b> 按指数调整（index pensions）。<br>搭配：a composite index／an index of／index funds。<br>提示：读论文看到 index，先问“它由哪几项合成、权重怎么给”，这往往就是作者最想让你接受的那个选择。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>an <b>index</b> built from</div>
+          <div class="wc-tr">一个由……合成的指数。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">at half past eight</span><span class="zh">八点半</span></li>
+          <li><span class="en">four streets away</span><span class="zh">隔四条街</span></li>
+          <li><span class="en">two staff for every fourteen children</span><span class="zh">每十四个孩子配两名老师</span></li>
+          <li><span class="en">count to twenty in two languages</span><span class="zh">用两种语言数到二十</span></li>
+          <li><span class="en">hold a pencil the right way up</span><span class="zh">用正确姿势握笔</span></li>
+          <li><span class="en">spend twenty years doing sth</span><span class="zh">花二十年做某事</span></li>
+          <li><span class="en">on the belief that</span><span class="zh">基于这样一个信念</span></li>
+          <li><span class="en">be written into policy</span><span class="zh">被写进政策</span></li>
+          <li><span class="en">raise every centre to the same standard</span><span class="zh">把每所中心提到同一标准</span></li>
+          <li><span class="en">the only thing left to differ</span><span class="zh">剩下唯一还会不同的东西</span></li>
+          <li><span class="en">test that logic against</span><span class="zh">用……来检验那套逻辑</span></li>
+          <li><span class="en">something stranger than a simple failure</span><span class="zh">比单纯的失败更奇怪的东西</span></li>
+          <li><span class="en">sit tablet tests</span><span class="zh">参加平板测试</span></li>
+          <li><span class="en">executive function</span><span class="zh">执行功能</span></li>
+          <li><span class="en">answer a separate questionnaire</span><span class="zh">单独填写一份问卷</span></li>
+          <li><span class="en">be partitioned by level</span><span class="zh">按层级拆分</span></li>
+          <li><span class="en">just under 12 per cent</span><span class="zh">略低于 12%</span></li>
+          <li><span class="en">sit between one centre and another</span><span class="zh">落在中心与中心之间</span></li>
+          <li><span class="en">reverse the figure</span><span class="zh">把数字反过来看</span></li>
+          <li><span class="en">three-quarters or more</span><span class="zh">四分之三以上</span></li>
+          <li><span class="en">the picture inverts</span><span class="zh">整幅图倒了过来</span></li>
+          <li><span class="en">move indoors</span><span class="zh">搬进室内</span></li>
+          <li><span class="en">behave in almost opposite ways</span><span class="zh">表现几乎相反</span></li>
+          <li><span class="en">the largest single association</span><span class="zh">最大的单项关联</span></li>
+          <li><span class="en">be built from</span><span class="zh">由……构成</span></li>
+          <li><span class="en">overlap so slightly</span><span class="zh">重叠得如此之少</span></li>
+          <li><span class="en">tell you nothing about</span><span class="zh">说明不了……的任何情况</span></li>
+          <li><span class="en">travel through</span><span class="zh">经由……传导</span></li>
+          <li><span class="en">hold a plan in mind</span><span class="zh">把计划记在脑中</span></li>
+          <li><span class="en">have three objections ready</span><span class="zh">备好三条反对意见</span></li>
+          <li><span class="en">a quarter of parents never answered</span><span class="zh">四分之一的家长从未作答</span></li>
+          <li><span class="en">score 29 points lower</span><span class="zh">得分低 29 分</span></li>
+          <li><span class="en">speak for</span><span class="zh">代表、说明</span></li>
+          <li><span class="en">about cost rather than proof</span><span class="zh">关乎成本而非证明</span></li>
+          <li><span class="en">take a decade to arrive</span><span class="zh">要十年才能到位</span></li>
+          <li><span class="en">for the price of two coffees</span><span class="zh">两杯咖啡的价钱</span></li>
+          <li><span class="en">be made equal by decree</span><span class="zh">靠一纸法令变得平等</span></li>
+          <li><span class="en">one evening at a time</span><span class="zh">一个晚上一个晚上地</span></li>
+          <li><span class="en">lie untouched</span><span class="zh">搁着没动过</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——根特八点半，一百五十个五岁孩子被送到两扇一模一样门前；门内，一个能双语数到二十，一个握不对铅笔。</li>
+          <li>第 2 段：政策逻辑——佛兰德花二十年"拉平"早教中心：门槛一样，孩子之间的差异就该收窄，剩下唯一不同的只能是孩子。</li>
+          <li>第 3 段：检验——2363 名五岁儿童、200 所中心，平板测试 + 家长问卷；方差按层级拆开：中心之间只占 23% 与 12%。</li>
+          <li>第 4 段：悖论——反过来读，四分之三以上的差距发生在同一间教室里；作者自造"佛兰德悖论"一词，并说明它只是描述。</li>
+          <li>第 5 段：两个家庭变量——社会经济地位 25.11，家庭读写指数 16.60；后者由共读、图书馆、藏书三项合成。</li>
+          <li>第 6 段：反直觉的一层——两者相关系数只有 0.08，书架说明不了钱包；且关联有一部分经由执行功能传导。</li>
+          <li>第 7 段：刹车——横断面分不清方向、四分之一家长未答、指数只覆盖印刷且信度 0.55；作者三条全部认下。</li>
+          <li>第 8 段：落点一——成本差：混凝土与师生比要十年；借书证、二十分钟、二手书架几乎不要预算。</li>
+          <li>第 9 段：落点二——楼可以靠法令拉平，书架只能一晚一晚填满；所以第二根杠杆至今没人动。</li>
+        </ol>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">At half past eight in Ghent, a hundred and fifty five-year-olds are dropped at a gate that looks exactly like the one four streets away: the same blue tiles, the same two staff for every fourteen children.</div>
+        <div class="row"><b>主干：</b>a hundred and fifty five-year-olds are dropped at a gate（一百五十个五岁孩子被送到一扇门前）——一个被动句，后面所有内容都在描述“那道门”。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>At half past eight in Ghent</b> 是两个地点/时间状语叠在一起，中文习惯“八点半，在根特”，英文先时间后地点；② <b>a hundred and fifty</b> 修饰的是 five-year-olds，别读成“一百五十年”；five-year-old 作名词时复数要加 s（five-year-olds），作定语时不加（a five-year-old boy）；③ <b>dropped</b> 是“送到、放下就走”，不是“掉落”——这是全句的第一个坑；④ <b>that looks exactly like the one four streets away</b> 是定语从句，the one 替代前面的 a gate，four streets away 是后置定语，等于 which is four streets away；⑤ 冒号后面两个 <b>the same</b> 是并列列举，冒号的功能是“把前面抽象的‘一模一样’变成两件看得见的东西”，这种“先概括、再逐个落实”的写法，是英语说明文最标准的一段开场。</div>
+        <div class="row tr"><b>译文：</b>八点半，根特。一百五十个五岁孩子被送到一扇门前，而这道门和隔四条街的那一道看起来一模一样：同样的蓝色瓷砖，同样每十四个孩子配两名老师。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">When the total variance was partitioned by level, only 23 per cent of it in foundational learning, and just under 12 per cent of it in executive function, sat between one centre and another.</div>
+        <div class="row"><b>主干：</b>only 23 per cent ... sat between one centre and another（只有 23% 落在中心与中心之间）——主干是“比例 + 动词 + 位置”，中间那两段 of it 都是插入成分。</div>
+        <div class="row"><b>难点：</b>① <b>When the total variance was partitioned by level</b> 是时间状语从句，partition 是“把整体切成几块”，by level 是“按层级”（不是“按水平高低”）；② <b>variance</b> 是统计词，指“差异的总量”，不译“变化”；③ 主句真正的主语是 <b>only 23 per cent of it</b>，it 指 the total variance，后面 in foundational learning 是范围限定，等于“在基础学习能力这一项里，那 23% 的部分”；④ 第二个 <b>and just under 12 per cent of it in executive function</b> 与前面并列，共用一个谓语 sat——这种“两个主语、一个谓语”的写法压缩得很狠，读时要在 sat 前面把两半合起来；⑤ <b>sat between one centre and another</b> 中的 sat 不是“坐”，而是“位于、处在”（the fault lies/sits between...），这是全文最关键的一个方位隐喻：差异“位于”哪里，就说明它属于哪一层。</div>
+        <div class="row tr"><b>译文：</b>把总方差按层级拆开之后，基础学习能力里只有 23% 落在中心与中心之间，执行功能里则略低于 12%。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Print-focused home literacy, an index built from how often someone reads to the child, how often the child visits a library and how many children’s books the house holds, predicted the same score at 16.60.</div>
+        <div class="row"><b>主干：</b>home literacy predicted the same score at 16.60（家庭读写环境预测了同一成绩，系数 16.60）——主语被一个长达 33 词的同位语隔开，谓语在很后面，这是学术句最典型的“主语悬空”结构。</div>
+        <div class="row"><b>难点：</b>① <b>Print-focused home literacy</b> 是复合形容词 + 名词，print-focused 指“以印刷读物为中心的”，与 screen-based 相对；② <b>an index built from...</b> 是同位语，解释 literacy 具体怎么测，built from 是过去分词短语作后置定语；③ 同位语内部并列了三个 <b>how often / how often / how many</b> 引导的宾语从句，前两个是频率、第三个是数量——注意第三个换了疑问词，说明这个指数混装了两种不同的东西；④ <b>the house holds</b> 是定语从句修饰 books，hold 在这里是“容纳、收藏”，不是“握住”；⑤ <b>at 16.60</b> 的 at 是统计写法，“系数为……”，与前面的 with a coefficient of 25.11 是同义换写——同一篇论文里换着说，是为了避免重复，读时要把它们认成同一件事。</div>
+        <div class="row tr"><b>译文：</b>以印刷读物为中心的家庭读写环境——由"多久给孩子读一次书""多久去一次图书馆""家里有多少童书"三项合成的一个指数——对同一成绩的预测系数是 16.60。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The design is one cross-section, so a child who is read to may simply be a child already easier to read to; a quarter of parents never answered, and their children scored 29 points lower; and the index covers print alone at a reliability of 0.55, so it cannot speak for bedtime arithmetic.</div>
+        <div class="row"><b>主干：</b>三个分句用分号串起来：The design is one cross-section ... ; a quarter of parents never answered ... ; and the index covers print alone ...（设计是横断面；四分之一家长没答；指数只覆盖印刷）——这是标准的“三条并列质疑”句。</div>
+        <div class="row"><b>难点：</b>① <b>one cross-section</b> 指“只在一个时间点上切一刀”的研究设计，横断面最大的问题是分不清先后；② <b>a child who is read to may simply be a child already easier to read to</b> 是全句最漂亮的一处：同一个 read to，前一个是“被读给他听”，后一个是“好读、省心”，一个短语两种意思，靠 already easier 点破——这就是英文里“用同一个词反转”的手法；③ <b>a quarter of parents never answered</b> 后面用 and 引出后果，不是并列第三件事，而是“因此”；④ <b>at a reliability of 0.55</b> 又是 at 的统计用法；⑤ <b>speak for</b> 是“代表、说明”，cannot speak for X 等于“说明不了 X”——比 cannot measure X 更口语，也更狠；⑥ 全句 53 词，三个分号、两个 so、一处同词反转，但每个分句只讲一件事，所以不难读——这正是“长句不等于难句”的样本。</div>
+        <div class="row tr"><b>译文：</b>第一，这是一次横断面调查，所以"有人读给他听的孩子"可能本来就是"比较好读的孩子"；第二，四分之一的家长根本没有回答，而这些孩子得分低 29 分；第三，这个指数只覆盖印刷读物，信度只有 0.55，所以它连睡前的算术都代表不了。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Concrete is expensive, a smaller ratio of children to staff is expensive, and both take a decade, whereas a library card is free, twenty minutes after dinner costs nothing to budget for, and a shelf can be filled at a charity shop for two coffees.</div>
+        <div class="row"><b>主干：</b>Concrete is expensive, ... and both take a decade, whereas a library card is free ... （混凝土贵、师生比贵、都要十年，而借书证免费……）——一个 whereas 把全句劈成“贵的一半”和“免费的一半”。</div>
+        <div class="row"><b>难点：</b>① <b>Concrete</b> 大写在这里不是特指，而是“混凝土”作为一类东西的代表——用最笨重的材料代指“硬件投入”；② <b>a smaller ratio of children to staff</b> 中 ratio of A to B 是固定搭配，指“孩子对老师的比例变小”，即“多配老师”；③ <b>both</b> 回指前两项，说明作者把它们当成同一类支出；④ <b>whereas</b> 表对比（而），比 but 正式，后面必须接完整分句；⑤ <b>costs nothing to budget for</b> 是“动词 + 宾语 + 不定式”的压缩写法，budget for 的宾语被提到了前面，等于 there is nothing to budget for；⑥ 结尾 <b>for two coffees</b> 是全文唯一的比喻，把“一个书架”折成“两杯咖啡”，让抽象的“便宜”立刻有了价钱——说明文的结尾最需要的就是这种可换算的具体。</div>
+        <div class="row tr"><b>译文：</b>混凝土很贵，把师生比降下来很贵，而且这两件事都要十年才能到位；而一张借书证是免费的，晚饭后二十分钟不需要任何部门为它编预算，一个书架在慈善商店里用两杯咖啡的钱就能填满。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个几乎看不出问题的场景开始。</b>八点半，比利时根特，一百五十个五岁孩子被送到一扇门前；这道门和隔四条街的那一道一模一样：同样的蓝色瓷砖，同样每十四个孩子配两名老师，同样的蓝色瓷砖与师生比。可是门里面有差别——钩子旁边，一个孩子已经能用两种语言数到二十，另一个还握不对一支铅笔。<b>作者用这两句话就把整篇论文的问题立住了：门可以修得一样，门里面的人不会。</b></p>
+      <p class="zh-sum"><b>第二段交代政策逻辑，而且刻意把它写得很讲道理。</b>佛兰德花了二十年"拉平"它的早教中心，依据的信念是"一道门不该决定一个童年"。这套逻辑简单、正当，而且被写进了整个欧洲的政策：把每所中心提到同一标准，孩子之间的差异自然会收窄，因为剩下还能不同的，就只有孩子本身了。<b>请注意这段的写法：作者没有把政策写成一个愚蠢的错误，而是写成一个合理却漏了一环的推论。</b>只有把前提写得足够可信，后面那个悖论才有分量。</p>
+      <p class="zh-sum"><b>第三段是设计与数据，要留意三件事。</b>论文 2026 年 8 月发表于《教育科学》，用的是经合组织 2025 年佛兰德社区早期学习调查：2363 名五岁儿童，分布在 200 所中心，孩子做计算、读写与执行功能的平板测试，家长单独填一份家庭问卷。<b>第一，孩子测、家长报，两条数据来源分开，这是为了减少"同一个人既打分又解释"的偏差；第二，样本覆盖 200 所中心，才有可能比较"中心之间"与"中心之内"；第三，把总方差按层级拆开之后，基础学习能力里只有 23% 落在中心之间，执行功能里则不到 12%。</b></p>
+      <p class="zh-sum"><b>第四段把这个数字反过来读，于是出现了全文的核心。</b>反向一算：佛兰德任意两个五岁孩子之间的差异，四分之三以上是两个共用一间教室、一位老师、一个上午的孩子之间的差异。作者 Orhan Hanbay 把它命名为"佛兰德悖论"，并特意说明这个词只是他自己的描述，不是学界已有的理论——<b>这个补充很重要，它把"命名"和"定论"分开了。</b>接着是一句极短的判断：楼已经被拉平了，差距只是搬进了室内。<b>"搬"这个动词是全篇的枢纽：它承认了政策的成功，同时指出成功并没有解决问题，只是把问题挪了地方。</b></p>
+      <p class="zh-sum"><b>第五段转向家庭，给出两个数字。</b>家庭的社会经济地位对基础学习能力的预测系数是 25.11，是整个模型里最强的一项关联；以印刷读物为中心的家庭读写环境——由"多久给孩子读一次书""多久去一次图书馆""家里有多少童书"三项合成的指数——对同一成绩的预测系数是 16.60。<b>读到这里容易得出一个悲观的结论：钱最重要。但下一段立刻把它推翻。</b></p>
+      <p class="zh-sum"><b>第六段是全文最反直觉、也最值得抄下来的一段。</b>作者说，真正要紧的不是这两个数字各自多大，而是它们之间的距离：读写指数与家庭收入的相关系数只有 0.08，也就是说，"家里书多"和"家里有钱"几乎是两件互不相干的事，一架绘本说明不了一个家庭的银行账户。<b>这一句为什么重要？因为它把"家庭背景"这个听起来无法改变的词，拆成了两半——一半是钱，一半是习惯，而习惯这一半几乎与钱无关。</b>论文还指出，这个习惯与成绩的关联有一部分经由执行功能传导：读书这件事，先练的是"在一间吵闹的屋子里仍把计划记在脑中"的能力，再落到分数上。</p>
+      <p class="zh-sum"><b>第七段是刹车，也是全文最该学的一段写法。</b>作者替读者把三条质疑摆出来，然后全部认下。第一，这是横断面，只能看到同时发生，看不到先后，"被读给他听的孩子"可能本来就是"比较好读的孩子"；第二，四分之一的家长没有回答，而这些孩子得分低 29 分，意味着最穷的家庭恰恰最看不见；第三，指数只覆盖印刷读物，信度只有 0.55，连睡前的算术都代表不了。<b>注意这一条里的具体场景——睡前的算术——它是作者给自己划的边界，比"存在局限"这四个字有用一百倍。</b></p>
+      <p class="zh-sum"><b>第八段把论证翻成成本，这是全文最实用的一段。</b>混凝土很贵，把师生比降下来很贵，而且这两件事都要十年才能到位；而一张借书证是免费的，晚饭后二十分钟不需要任何部门为它编预算，一个书架在慈善商店里用两杯咖啡的钱就能填满。<b>作者没有说"所以不要修学校"，他说的是"两根杠杆的成本差了几百倍，而便宜的那根几乎没人去拉"。</b>这也是判断一篇政策类文章好坏的简易标准：它有没有把"该做什么"换算成"要花多少"。</p>
+      <p class="zh-sum"><b>第九段只有一句话，却把整篇收住了。</b>楼可以靠一纸法令变得平等；书架只能一个晚上一个晚上地填满——这正是第二根杠杆至今搁着没人动的原因。<b>这句话之所以有力，是因为它没有把责任推给任何一方：法令快，所以被用了；习惯慢，所以被忘了。</b>慢不等于不重要，只是慢的东西不会自己出现在年度报告里。对读这篇文章的高中生来说，落点也很直接：你改变不了家里的收入结构，但你今晚可以打开一本书——而且按这篇论文的说法，这两件事在你的成绩上并不共享同一个来源。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. A study of 2,363 five-year-olds in 200 Flemish pre-schools found that, once the centres themselves had been brought to a common standard, less than a quarter of the variation in children's scores lay between centres and the rest lay within them, where it tracked both family income and a print-focused home literacy index that barely overlaps with income &mdash; so that equalising buildings moves the gap indoors rather than closing it, and the cheapest remaining lever is the one nobody has pulled.<br>B. The study proves that pre-school quality makes no difference to how children perform, and that governments should therefore stop spending on buildings, staff ratios and curricula and put the whole early-years budget into free books and library cards instead.<br>C. The passage argues that parents, not schools, are entirely responsible for the achievement gap, since the two family measures it reports predict scores far better than anything that happens inside a pre-school, and the author's own figures show that income matters most of all.<br>D. The passage reports that the Flemish Community has successfully equalised its early-years provision, that children in the region now differ from one another far less than children elsewhere, and that the remaining differences are simply natural differences between individual five-year-olds.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：两扇一模一样的门，门内差别已现（第 1 段）→ 政策：拉平门槛，差异自会收窄（第 2 段）→ 数据：2363 人 / 200 所，中心之间只占 23% 与 12%（第 3 段）→ 悖论：四分之三的差距在同一间教室里，作者自造名称（第 4 段）→ 两个家庭变量 25.11 与 16.60（第 5 段）→ 反直觉：两者相关系数仅 0.08，且部分经由执行功能（第 6 段）→ 刹车：横断面、无应答、信度 0.55（第 7 段）→ 成本：混凝土十年 vs 借书证免费（第 8 段）→ 收束：楼靠法令，书架靠一个个晚上（第 9 段）」。A 同时保住了「差距搬进室内」「两个家庭变量且互不重叠」「最便宜的杠杆没人拉」三层。B 把"中心间差异小"读成"质量完全无用"，而原文的 23% 恰恰说明中心仍有作用，作者也从未主张取消硬件投入。C 与第 6 段直接冲突：原文明确说收入与读书习惯几乎不重叠，且第 7 段承认不能证明因果，"收入最重要"是把系数大小当成了解释力。D 把"区域内差异较小"夸成"差异远小于其他地区"，而原文只说"相对多数参与地区有限"，并明确否认自己证明了制度平等。</div>
+
+      <div class="q"><b>2. Why does the author call the overlap between the literacy index and family income "the distance between the two numbers" rather than simply comparing their sizes?<br>A. Because the two coefficients are close enough in size to look like the same finding twice, and what separates them is not their magnitude but how little the two family measures share: a bookshelf tells you almost nothing about a bank balance, so the habit is not merely a proxy for money and can be changed without changing income.<br>B. Because the second coefficient was calculated with a different statistical method, so the two numbers cannot be placed on the same scale and should not be compared at all.<br>C. Because the author wants to show that income is the stronger of the two and therefore the only one worth acting on, since a coefficient of 25.11 is by definition more important than one of 16.60.<br>D. Because the difference of roughly nine points between the coefficients is the study's main estimate of how much a single extra year of pre-school adds to a child's score.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 6 段第一句是"真正要紧的不是这两个数字各自多大，而是它们之间的距离"，紧接着的 0.08 才是那句话的落点：两个系数大小相近，容易被读成"同一件事说了两遍"，而作者要说明的是——它们测的是两件几乎不相干的事（收入 vs 读书习惯）。A 准确复述了这条推理，并点出它的实践含义（不必先改收入才能改习惯）。B 是虚构的方法差异，原文两个系数出自同一模型、同一量表。C 恰好说反：作者全篇都在防止读者把 25.11 读成"只有钱重要"，第 7 段还专门承认因果不明。D 把系数之差当成"多读一年早教的收益"，原文没有任何关于年限的估计。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 700" width="100%" role="img" aria-label="文章结构图：从政策拉平到差距搬进室内，再到两根杠杆的成本对比">
+          <rect x="0" y="0" width="660" height="700" fill="#fffdf9"/>
+
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">佛兰德悖论：差距没有消失，只是换了地方</text>
+
+          <rect x="60" y="52" width="252" height="64" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="76" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景</text>
+          <text x="76" y="98" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">两扇一模一样的门</text>
+
+          <rect x="348" y="52" width="252" height="64" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="364" y="76" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">② 政策逻辑</text>
+          <text x="364" y="98" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">门槛一样 → 差异自会收窄</text>
+
+          <rect x="60" y="140" width="540" height="72" rx="8" fill="#fffcf5" stroke="#9c2f16" stroke-width="1.5"/>
+          <text x="76" y="166" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">③ 检验（2026-08, Education Sciences）</text>
+          <text x="76" y="190" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">2363 名五岁儿童 · 200 所中心 · 平板测试 + 家长问卷</text>
+
+          <line x1="330" y1="116" x2="330" y2="140" stroke="#c9c2b4" stroke-width="1.5"/>
+          <line x1="60" y1="124" x2="600" y2="124" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <text x="76" y="238" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">方差放在哪里</text>
+
+          <rect x="60" y="250" width="252" height="58" rx="8" fill="#eef3ee" stroke="#c4dcc8"/>
+          <text x="76" y="274" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#2f5d3a">中心之间</text>
+          <text x="76" y="296" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">23%（学习）/ 12%（执行功能）</text>
+
+          <rect x="348" y="250" width="252" height="58" rx="8" fill="#f3e4dc" stroke="#9c2f16"/>
+          <text x="364" y="274" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">同一间教室之内</text>
+          <text x="364" y="296" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">77% / 88% ← 差距搬到了这里</text>
+
+          <line x1="330" y1="212" x2="330" y2="250" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <text x="76" y="344" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">家庭侧的两个变量</text>
+
+          <rect x="60" y="356" width="252" height="76" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="76" y="380" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">社会经济地位</text>
+          <text x="76" y="402" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1c1a17">系数 25.11</text>
+          <text x="76" y="422" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">改不了，也不该由学校改</text>
+
+          <rect x="348" y="356" width="252" height="76" rx="8" fill="#fffcf5" stroke="#e2ded2"/>
+          <text x="364" y="380" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">家庭读写指数</text>
+          <text x="364" y="402" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1c1a17">系数 16.60</text>
+          <text x="364" y="422" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">共读 · 图书馆 · 童书数量</text>
+
+          <line x1="330" y1="308" x2="330" y2="356" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="456" width="540" height="56" rx="8" fill="#f7f3ea" stroke="#9c2f16" stroke-dasharray="4 3"/>
+          <text x="330" y="480" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#9c2f16">两者相关系数仅 0.08 —— 书架不等于钱包，习惯可以单独改变</text>
+          <text x="330" y="500" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">（部分关联还经由执行功能传导）</text>
+
+          <line x1="330" y1="432" x2="330" y2="456" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="536" width="252" height="70" rx="8" fill="#f3e4dc" stroke="#9c2f16"/>
+          <text x="76" y="560" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">贵的那根杠杆</text>
+          <text x="76" y="582" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">混凝土 · 师生比 · 十年</text>
+
+          <rect x="348" y="536" width="252" height="70" rx="8" fill="#eef3ee" stroke="#2f5d3a"/>
+          <text x="364" y="560" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#2f5d3a">便宜的那根杠杆</text>
+          <text x="364" y="582" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">借书证 · 二十分钟 · 二手书架</text>
+
+          <line x1="330" y1="512" x2="330" y2="536" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="628" width="540" height="56" rx="8" fill="#fffcf5" stroke="#9c2f16"/>
+          <text x="330" y="652" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">全文一句话：楼可以靠一纸法令拉平，书架只能一个晚上一个晚上地填满；</text>
+          <text x="330" y="672" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">慢的那根杠杆，至今没人拉。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用"两扇一模一样的门"破题，把政策成就与门内差异同框；第 2 段交代政策逻辑，且刻意写得讲道理——前提越可信，悖论越有分量；第 3 段是设计与数据，两条数据来源分开（孩子测、家长报）是后文能谈"家庭"的前提；第 4 段把 23% 与 12% 反过来读，得到"四分之三以上的差距在同一间教室里"，并由作者自造名称、自我限定；第 5 段给出两个家庭变量；第 6 段用 0.08 把"家庭背景"拆成钱与习惯两半，这是全文最反直觉的一层；第 7 段把三条质疑全认下来，并用"睡前的算术"这个具体场景划出边界；第 8 段换算成本；第 9 段收在"法令快、习惯慢"这一句分工判断上——<b>落点是"哪根杠杆还没被拉"，而不是"学校无用"或"父母有罪"</b>。</figcaption>
+      </figure>
+
+      <p class="muted" style="margin-top:26px;font-size:13px">本文据 <i>Education Sciences</i>（2026 年 8 月 20 日，第 16 卷第 8 期，文章号 1335）《When Schools Are Equal but Children Are Not: A Multilevel Analysis of Home-Driven Variance and Cumulative Disadvantage in Early Childhood》编写，作者 Orhan Hanbay（土耳其阿德亚曼大学）；为教学需要对原文作了改写与压缩，样本量（2363 名五岁儿童 / 200 所中心，每中心平均 11.81 人）、中心间方差占比（基础学习 23.14%、执行功能 11.91%）、系数（SES 25.11、PHLI 16.60，均 p&lt;0.001）、两项相关系数（PHLI 与基础学习 0.355、与 SES 0.0814）与信度（Cronbach’s α = 0.55）均据该文；原文自陈的限度（横断面设计不能确立因果、27.6% 家长未应答且具选择性、指数仅覆盖印刷类资源、测量误差与自报偏差、累积劣势需纵向数据才能检验）已如实保留。</p>
+
+    </section>
+
+
+  <footer>
+    素材来源：Hanbay, O., "When Schools Are Equal but Children Are Not: A Multilevel Analysis of Home-Driven Variance and Cumulative Disadvantage in Early Childhood", <i>Education Sciences</i> 16(8): 1335, 2026（DOI 10.3390/educsci16081335），阿德亚曼大学｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
+
