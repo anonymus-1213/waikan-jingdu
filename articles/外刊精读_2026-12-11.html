@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 多煮的那一锅，是给“万一”准备的</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Feast &amp; Arithmetic · 人与自然 / 生态与可持续 / 食物浪费 / 消费行为</div>
+  <h1>多煮的那一锅，是给“万一”准备的</h1>
+  <div class="deck">Eight hundred and seventy-nine American households were asked what they threw away during Thanksgiving week, and set against households that stayed out of the holiday entirely, the ones that hosted discarded 78 per cent more once-edible food while those that both hosted and attended discarded 140 per cent more — not because anyone ate badly, but because the size of the meal was fixed days earlier, by nobody in particular.</div>
+  <div class="byline"><span><b>来源</b> Waste（2026-10）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-11</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 488 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-11.jpg" alt="写实场景：感恩节前夜的美国家庭厨房，一位中年女性系着围裙把一只大烤盘往塞满的冰箱里挤，台面上堆着汤锅与苹果派，暖黄灯光">
+    <figcaption>配图：节日前夜的厨房，冰箱先于客人到达极限（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>每年十一月的最后一个星期四，美国家庭都要面对同一道题：一只十几斤的火鸡、六道配菜、两个派，和一台容量有限的冰箱。感恩节前的那个星期三，很多厨房会先做一件事——把冰箱里原有的东西扔掉一些，给火鸡腾地方。</p>
+    <p>2026 年 10 月 16 日，期刊《废弃物》（<i>Waste</i>）刊出宾夕法尼亚州立大学 Ran Li 与俄亥俄州立大学 Brian Roe 的论文《Talking Turkey: Residential Food Waste and Thanksgiving》。他们在感恩节当周调查了 879 户美国家庭，又把同样的问题在 12 月的一个普通周里问了其中 437 户——同一批人，两种周。结果：<b>只去作客的家庭多丢 59%，只做东的多丢 78%，既做东又赴宴的多丢 140%</b>；与自己的普通周相比，重量多 39%、价值多 40%。</p>
+    <p>真正值得学的是它给出的机制：<b>74% 的下厨者承认自己做的比需要的多</b>，四分之一归因于"客人能吃多少没人知道"，八分之一归因于"丰盛就是待客之道"；另有 19% 的人为了腾冰箱，在开饭前就先丢了一批。也就是说，浪费不在餐桌上发生，而在几天前的采买清单里就被写好了。</p>
+    <p>这篇的读法：先看一个"没人测量"的盲区，再看两组数字怎样把责任从"贪吃"移到"没有停止点"。<b>熟词僻义</b>三个：<b>host</b>（做东，不是主人）、<b>clear</b>（清空，不是清楚）、<b>ground</b>（理由，不是地面）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-11.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="12.063">On the Wednesday before Thanksgiving, an American fridge becomes a game of Tetris: a turkey that will not <b class="kw" data-tip="v. 放得下、装得进：fit 指“尺寸上刚好装得进去”，主语常是被放的东西，宾语是容器（the turkey will not fit the oven／these books fit the shelf）。本文 a turkey that will not fit 后面省略了宾语，等于“塞不进去”。常见义 v. 合身（the coat fits）、适合（fit the description）、安装（fit a new lock）；n. 一阵发作（a fit of coughing）；adj. 健康的（keep fit）。搭配：fit in／fit into／fit sb up（诬陷）／be fit for。提示：fit 的三种词性都高频，读到时先看它后面有没有宾语——没有宾语又跟着介词，多半是“装得下”。">fit</b>, a pot of soup with nowhere to go, a bag of apples bought for a pie nobody has started.</span> <span class="s" data-t="12.063" data-e="17.645">Long before the <b class="kw" data-tip="n. 客人、（被邀请的）宾客：guest 在英语里专指“被邀请而来的人”，因此与 customer（付钱的顾客）、visitor（来访者）分工严格；本文 the guests arrive 指赴宴的亲友。常见义 n. 特邀嘉宾（a guest on the show）、旅客（a hotel guest）；v. 客串（guest on a podcast）。搭配：be my guest（请便）／guest list／guest room／a guest appearance。提示：be my guest 与“你是我的客人”无关，它的真实意思是“你请便、随你”，是口语里最容易误读的一句。">guests</b> arrive, something has to go, and what goes is never the turkey.</span></span></div>
+      <p class="para-tr">感恩节前的那个星期三，一台美国家用冰箱会变成一局俄罗斯方块：一只塞不进去的火鸡、一锅无处安放的汤、一袋为某个还没人动手的派买回来的苹果。客人还没到，就有东西必须先出去——而出去的从来不是那只火鸡。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="17.645" data-e="28.434">Food-waste researchers have measured ordinary weeks for two decades, and most have kept holidays out of their samples on the reasonable <b class="kw" data-tip="n. 理由、根据：ground 作名词的抽象义是“立论的基础”，常见于 on the ground(s) that（理由是）、on what grounds（凭什么）、grounds for complaint（投诉的理由），学术与法律文本里尤其多。本文 on the reasonable ground that a feast is not a typical Tuesday 即“理由也算说得过去——一顿宴席不是普通的星期二”。常见义 n. 地面（on the ground）、场地（a football ground）、阵地；v. 使停飞（the plane was grounded）、使（孩子）受罚禁足。搭配：on the grounds that／on what grounds／grounds for／gain ground／lose ground。为什么这里是僻义：学生只记“地面”，读到 on the ground that 会以为是“在地面上”，其实整个短语是“以……为理由”，后面必须跟一个完整的同位语从句。">ground</b> that a feast is not a typical Tuesday.</span> <span class="s" data-t="28.434" data-e="34.789">The result is an odd blind spot: the weeks that produce the most waste are the weeks we know least about.</span></span></div>
+      <p class="para-tr">二十年来，食物浪费的研究者一直在测量“普通的一周”，而多数人把节假日排除在样本之外，理由也说得过去——一顿宴席不是普通的星期二。结果是一个奇怪的盲区：产生浪费最多的那几周，恰恰是我们知道得最少的那几周。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="34.789" data-e="43.329">Ran Li, of Pennsylvania State University, and Brian Roe, of Ohio State, went the other way and looked for the feast itself.</span> <span class="s" data-t="43.329" data-e="56.5">They <b class="kw" data-tip="v. 对……做问卷调查：survey 作动词是“按统一问题系统地询问一群人”，宾语是人或人群（survey 900 households／survey students about their habits），不是“看一遍”。本文 surveyed 879 American households 即“调查了 879 户”。常见义 v. 俯瞰（survey the valley from the hill）、审视（survey the damage）、测量（survey the land）；n. 调查（carry out a survey）、概览（a survey of modern art）。搭配：survey sb about sth／a national survey／survey the evidence。提示：名词重音在前 /ˈsɜːveɪ/，动词重音在后 /səˈveɪ/，与 record、present、object 是同一套路，听力里常靠重音辨词性。">surveyed</b> 879 American <b class="kw" data-tip="n. 家庭、（统计上的）一户：household 在社会科学里是个技术词，指“共用一口锅、一本账的一群人”，可能是一个人，也可能是三代同堂，与 family（血缘家庭）不重合；本文 879 American households 明确指“受访的户”，不是“879 个家庭的人口”。常见义 n. 一家人（the whole household）；adj. 家用的（household goods）、家喻户晓的（a household name）。搭配：a household of four／household income／household chores／a household name。提示：统计数据里 household 与 person 是两个口径，读到 per household 与 per person 时要立刻分开——这是本文后面所有百分比的分母。">households</b> during Thanksgiving week, weighted to match the national population, and put the same questions to 437 of them again in an <b class="kw" data-tip="adj. 普通的、平常的：ordinary 指“没有任何特殊之处”，常用来给一个特殊事件找对照——本文 an ordinary week of December 就是那个对照组：同样的家庭、同样的季节，只是没有节日。常见义 adj. 平凡的（an ordinary man）、通常的（in the ordinary way）。搭配：out of the ordinary（不寻常）／ordinary people／an ordinary day。提示：ordinary 与 common 不同：common 是“常见”，ordinary 是“不特别”；说 an ordinary Tuesday 强调的是“没有节日”，不是说“星期二很常见”。">ordinary</b> week of December.</span></span></div>
+      <p class="para-tr">宾夕法尼亚州立大学的 Ran Li 与俄亥俄州立大学的 Brian Roe 走了相反的方向：直接去找那顿宴席。他们在感恩节那一周调查了 879 户美国家庭，按全国人口结构加权，又在 12 月的一个普通周里，把同样的问题向其中 437 户再问了一遍。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="56.5" data-e="69.592">Against households that neither <b class="kw" data-tip="v. 做东、招待：host 作动词是“在自己这一方办一场活动并招待来的人”，宾语是活动（host a dinner／host the Olympics），不是“当主人”这个身份。本文 households that hosted a meal 即“自己在家办了一桌”，与 attended（去别人家吃）正好相对。常见义 n. 主人、东道主（the host of the party）、主持人（the host of a show）、寄主（a host cell）；v. 主持（host a programme）。搭配：host a dinner／host a conference／play host to／a host of（大量）。为什么这里是僻义：学生熟的是名词“主人”，看到 hosted a meal 容易读成“有一顿饭的主人”，而它其实是一个动作——把饭办在自己家里。记住这个对立：host（办）对 attend（去）。">hosted</b> nor attended a holiday meal, <b class="kw" data-tip="n. 客人、赴宴者：guest 在英语里专指“被邀请而来的人”，与 customer（付钱的顾客）、visitor（来访者）分工严格；本文 guests discarded 59 per cent more 指“只去别人家吃、自己没办”的那批人。常见义 n. 特邀嘉宾（a guest on the show）、旅客（a hotel guest）；v. 客串。搭配：be my guest（请便）／guest list／guest room。提示：这句里的 guests 是名词当作句子的主语，与上一段的 the guests arrive 指同一批人，读时要把两处并起来看。">guests</b> <b class="kw" data-tip="v. 丢弃、扔掉：discard 比 throw away 正式，强调“当作没用的东西处理掉”，常用于报告与论文（discarded food／discarded packaging）；本文 discarded 59 per cent more once-edible food 是学术写法，比 threw away 更适合统计句。常见义 v. 抛弃（discard an old habit）、打出（discard a card）。搭配：discard sth as／be discarded／discarded materials。提示：discard 的宾语通常是物品或想法，不能是人；说“开除某人”要用 dismiss，不能用 discard。">discarded</b> 59 per cent more once-<b class="kw" data-tip="adj. 可食用的：edible 指“吃了不会有害、本来可以吃”，与 poisonous（有毒的）、inedible（不可食用的）相对；食品浪费研究里 once-edible 是个固定说法，指“本来能吃、后来被扔了”的那部分，剔除了骨头、果皮、蛋壳。常见义 adj. 可以吃的（edible mushrooms）；n. 食物（复数 edibles，口语）。搭配：edible oil／edible fungus／barely edible。提示：注意 once-edible 的 once 不是“一次”，而是“曾经”——“曾经可食用的”，这个词组是全篇统计口径的关键：它把“厨余”缩到了“本来能吃的”。">edible</b> food, hosts 78 per cent more, and households that did both 140 per cent more.</span> <span class="s" data-t="69.592" data-e="77.763">The same families, set against their own ordinary week, <b class="kw" data-tip="v. 扔、抛（throw 的过去式）：throw 的核心是“用手甩出去”，因此 throw away／throw out 都表示“当垃圾处理掉”，是口语里最常用的“扔”，比 discard 随意得多；本文 threw out 39 per cent more 用的是短语动词，宾语被省略。常见义 v. 投（throw a ball）、举办（throw a party）、使陷入（throw sb into confusion）；n. 投掷（a stone’s throw，一箭之遥）。搭配：throw away／throw out／throw up（呕吐）／throw light on（阐明）。提示：过去式 threw、过去分词 thrown，与 through（穿过）只差一个字母，写作时最容易混；另外 a stone’s throw 是“很近”，不是“扔石头”。">threw</b> out 39 per cent more by <b class="kw" data-tip="n. 重量：by weight 是“按重量计”，与 by value（按价值计）成对出现，是统计与贸易文本里最常见的两个口径；本文 39 per cent more by weight and 40 per cent more by value 说明两件事：扔的东西更多，扔的也更好。常见义 n. 分量（the weight of evidence）、体重（lose weight）、重担（a weight on his mind）；v. 加权（weight the results）。搭配：by weight／carry weight（有分量、有影响）／lose weight／put on weight／worth its weight in gold。提示：by weight 与 in weight 不同，前者是“按重量计”，后者是“在重量上”，中文都可能译成“按重量”，要看后面的百分数是“计量方式”还是“变化幅度”。">weight</b> and 40 per cent more by value.</span></span></div>
+      <p class="para-tr">以既没做东也没赴宴的家庭为基准：只去作客的多丢了 59% 的“本可食用”食物，只做东的多丢 78%，既做东又赴宴的多丢 140%。而同一批家庭，与自己在普通一周里的表现相比，扔掉的重量多 39%、价值多 40%。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="77.763" data-e="92.474">The mechanism turns out to be <b class="kw" data-tip="n. 算术、算法：arithmetic 指“加减乘除那套算法”，引申为“一笔算得清的账”；本文 arithmetic rather than appetite 是个对照——浪费的原因不在嘴，而在“该做多少”这道除法。常见义 n. 算术（mental arithmetic）、计算过程（the arithmetic of the deal）；adj. 算术的（arithmetic mean）。搭配：do the arithmetic／mental arithmetic／the arithmetic does not add up（账算不平）。提示：arithmetic 与 mathematics 不同，前者是小学那点运算，后者是整套数学；作者用这个词，是要把事情说小、说具体，而不是说抽象。">arithmetic</b> rather than <b class="kw" data-tip="n. 胃口、食欲：appetite 指“想吃东西的欲望”，引申为“对某类事物的渴求”（an appetite for risk／an appetite for change）；本文 rather than appetite 是说：浪费不是“吃不下”造成的，而是“做多了”造成的。常见义 n. 欲望（whet one’s appetite 吊胃口）。搭配：lose one’s appetite／a good appetite／whet sb’s appetite／an appetite for。提示：appetite 与 hunger 不同，hunger 是生理的饿，appetite 是“想吃”的意愿——病人可以没有 appetite 但不一定不饿。">appetite</b>: 74 per cent of the people who cooked said they had made more than was needed, a quarter of them because nobody can know how much guests will eat, one in eight because <b class="kw" data-tip="n. 丰盛、充裕：abundance 指“多到过剩”的状态，带一点褒义（丰收、富足），因此它很适合用来解释为什么“多做”在文化上不算错；本文 because abundance is how welcome is proved 即“因为丰盛就是欢迎的证明”。常见义 n. 大量（an abundance of evidence）。搭配：in abundance（大量地）／an abundance of／a life of abundance。提示：abundance 与 plenty 近义，但 abundance 更书面、更常出现在学术与文化评论里；它的形容词 abundant 是阅读高频词。">abundance</b> is how welcome is proved.</span> <span class="s" data-t="92.474" data-e="98.737">Nobody at the table was measuring; the number had been fixed days earlier, in a supermarket aisle.</span></span></div>
+      <p class="para-tr">机制不是胃口，而是算术：下厨的人里有 74% 说自己做的比需要的多——其中四分之一是因为没人能知道客人能吃多少，八分之一是因为“丰盛”本身就是“欢迎”的证明。餐桌旁没有人在计量；那个数字早在几天前、在超市的某条货架通道里就被定下了。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="98.737" data-e="108.882">Waste also happens before the meal begins: 19 per cent of cooks reported that <b class="kw" data-tip="v. 清空、腾出：clear 作动词是“把里面的东西弄走，让空间空出来”，宾语是空间或障碍（clear the table／clear the road／clear a space），不是“变清楚”。本文 clearing space for the holiday provisions 即“为了给年节食材腾地方而清冰箱”。常见义 adj. 清楚的（a clear sky）、明白的（a clear answer）、无障碍的（clear of）；adv. 完全地（clear across）；v. 批准（clear the plan）、结清（clear a debt）。搭配：clear out／clear up／clear the air（消除误会）／clear the way for。为什么这里是僻义：学生最熟的是形容词“清楚”，读到 clearing space 会以为在说“把空间弄明白”；记一个替换——clear＝make empty，句子立刻通。">clearing</b> space for the holiday <b class="kw" data-tip="n. 储备、（为特定用途准备的）物资：provision 指“提前备好的东西”，常用复数，尤指食物与必需品（holiday provisions／provisions for the journey）；本文 the holiday provisions 指为感恩节大餐买回来的一堆食材。常见义 n. 供给（the provision of housing）、条款（under the provisions of the contract）；v. 为……做准备（provision a ship）。搭配：make provision for／provisions for the winter／under the provisions of。提示：provision 的两个义（物资 vs 条款）在法律文本里都很常见，判断靠上下文——出现 food、winter、journey 就是物资，出现 contract、law 就是条款。">provisions</b> produced substantial discards of its own.</span> <span class="s" data-t="108.882" data-e="118.934">The only <b class="kw" data-tip="n. 缓解措施、减轻：mitigation 指“把已经发生的坏事弄轻一点”，与 prevention（防止它发生）是一对；本文 the only mitigation the study records 即“研究记录到的唯一一种减损办法”，作者特意用 mitigation 而不是 solution，是在承认它治不了根。常见义 n. 缓和（the mitigation of climate change）。搭配：mitigation measures／in mitigation／mitigate the effects of。提示：环境文本里 mitigation（减排、减缓）与 adaptation（适应）并列出现，是最常考的一对术语。">mitigation</b> the study records is social: 37 per cent of hosts sent guests home with food, which relocates the <b class="kw" data-tip="n. 剩饭、剩菜：leftovers 几乎总用复数，指“这一顿没吃完、留到下一顿的东西”；本文 relocates the leftovers 指把剩菜“搬家”到别人家的冰箱，而不是让它消失。常见义 n. 残留物（leftovers of a meal）、遗留物。搭配：eat the leftovers／leftover food（作定语时不加 s）／a leftover from。提示：作定语时要写 leftover rice，不能写 leftovers rice；另外 leftover 作形容词还表示“遗留的”，如 a leftover problem。">leftovers</b> rather than removing them.</span></span></div>
+      <p class="para-tr">浪费还发生在开饭之前：19% 的下厨者说，为了给年节的食材腾出空间，他们自己制造了一笔可观的丢弃。研究记录到的唯一一种缓解办法是社会性的：37% 的东道主让客人带菜回家——这只是在搬运剩饭，不是消灭它。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="118.934" data-e="132.947">None of this is only a moral <b class="kw" data-tip="n. 账本、（逐笔记录的）账：ledger 原指“把每一笔进出都记下来的那本簿子”，因此引申为“一本要算清的账”；本文 a moral ledger 是比喻——浪费不只是道德账，它还有一本物质与气候的账。常见义 n. 总账（the national ledger）、分类账。搭配：on the ledger／a ledger of／keep the ledger。提示：ledger 与 account 不同，account 可以是抽象的“账户”，ledger 一定是“逐笔记录的那本”，所以 a moral ledger 这个搭配才显得有分量：它把道德说成了一笔笔可以核对的流水。">ledger</b>: discarded food carries the land, water, fuel and labour that produced it, and what reaches a <b class="kw" data-tip="n. 垃圾填埋场：landfill 指“把垃圾压实埋进地里的大坑”，是城市固体废物的主要去向；本文 what reaches a landfill returns as methane 指埋进去的有机物在缺氧条件下发酵产气。常见义 n. 填埋（waste going to landfill）；v. 填埋（landfill the site）。搭配：go to landfill／a landfill site／landfill gas。提示：landfill 在气候话题里几乎总与 methane 同时出现，是“垃圾—甲烷—升温”这条链的固定搭配；与 dump（露天垃圾堆）不同，landfill 是工程化的。">landfill</b> returns as <b class="kw" data-tip="n. 甲烷：methane 是天然气的主要成分，也是最强效的温室气体之一，在二十年尺度上锁热能力约为二氧化碳的八十倍；它在大气中寿命短，因此削减它的收益来得快——这是本文把食物浪费与气候连起来的关键。常见义 n. 沼气（methane from rice fields）。搭配：methane emissions／methane hydrate（可燃冰）／cut methane。提示：methane（CH₄）、carbon dioxide（CO₂）、nitrous oxide（N₂O）是三大温室气体，阅读里常以缩写或全称轮换出现。">methane</b>, which traps far more heat than the carbon dioxide it displaces.</span> <span class="s" data-t="132.947" data-e="145.026">Multiplied across a country, one holiday week comes to roughly 166,000 tonnes, and the annual totals that agencies publish, built from ordinary weeks, never see it.</span></span></div>
+      <p class="para-tr">这并不只是一本道德账：被丢掉的食物身上带着生产它所用的土地、水、燃料与劳动；而进入填埋场的那部分会以甲烷的形式回来，其锁热能力远高于它替代的二氧化碳。乘上一整个国家，一个节日周大约是 16.6 万吨——而各国机构发布的年度总量是用普通周推算出来的，永远看不到这一块。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="145.026" data-e="159.303">The authors are <b class="kw" data-tip="adj. 坦率的、直言不讳的：candid 指“把不好说的也照实说出来”，常用于形容对自己研究局限的交代（a candid assessment／a candid admission）；本文 are candid about the limits 是在夸作者没有藏短。常见义 adj. 抓拍的（a candid photograph）、公正的（a candid opinion）。搭配：be candid about／to be candid（说实话）／a candid assessment。提示：candid 与 frank 近义，但 candid 更强调“不设防地暴露”，frank 更强调“不绕弯子”；写书评时形容作者自陈局限，用 candid 最准。">candid</b> about the limits: the figures are self-reported and therefore probably too low, the design compares groups rather than following households over time, and one holiday in one country is a narrow base for a theory of abundance.</span> <span class="s" data-t="159.303" data-e="166.013">What the data can support is narrower and more useful: the waste was decided before anyone sat down.</span></span></div>
+      <p class="para-tr">作者对限度很坦率：数字是自报的，因此很可能偏低；设计比较的是不同组，而不是长时间跟踪同一批家庭；一个国家的一个节日，也不足以支撑一套关于“丰盛”的理论。数据能支持的结论更窄，也更有用：浪费在任何人坐下之前就已经被决定了。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="166.013" data-e="176.447">A feast has no natural stopping point, so the stopping point has to be set from outside the kitchen: a number agreed before the shopping, not a virtue discovered at the table.</span></span></div>
+      <p class="para-tr">一顿宴席没有天然的停止点，所以那个停止点只能从厨房外面定下来：一个在采买之前就讲好的数字，而不是开席之后才想起的美德。</p>
+
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">host</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /həʊst/ · 美 /hoʊst/</div>
+          <div class="wc-pos"><b>v.</b> <b>做东、在自己这一方办（一场活动并招待来客）</b>：host 作动词时，宾语是<b>活动</b>，不是人——host a dinner（办一桌饭）、host the Olympics（主办奥运）、host a show（主持节目）。本文 households that hosted a meal 即“自己在家办了一桌”，与 attended（去别人家吃）构成一组对立。<br>常见义：<b>n.</b> 主人、东道主（the host of the party）、主持人；<b>n.</b> 寄主（a host cell）、大量（a host of problems）；<b>v.</b> 主持、托管（host a website）。<br>搭配：host a dinner／host a conference／play host to／a host of。<br>为什么这里是僻义：学生熟的是名词“主人”，看到 hosted a meal 容易读成“有一顿饭的主人”，而它其实是一个动作。记住这组对立就能读懂全文：<b>host＝办，attend＝去</b>；本文四组人正是由这两个词交叉分出来的。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>neither <b>hosted</b> nor attended</div>
+          <div class="wc-tr">既没做东也没赴宴。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">clear</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /klɪə/ · 美 /klɪr/</div>
+          <div class="wc-pos"><b>v.</b> <b>清空、腾出（空间）</b>：clear 作动词的核心动作是“把里面的东西弄走，让容器空出来”——clear the table（收桌子）、clear the road（清路障）、clear a space（腾出一块地方）。本文 clearing space for the holiday provisions 即“为了给年节食材腾地方而清冰箱”，是全篇最扎心的一处细节。<br>常见义：<b>adj.</b> 晴朗的（a clear sky）、清楚的（a clear answer）、无障碍的（clear of traffic）；<b>v.</b> 批准（clear the plan）、结清（clear a debt）、越过（clear the bar）。<br>搭配：clear out／clear up／clear the air（消除误会）／clear the way for。<br>为什么这里是僻义：学生最熟的是形容词“清楚”，读到 clearing space 会以为在说“把空间弄明白”。记一个替换：<b>clear＝make empty</b>，句子立刻通；这条替换也能解 clear the table、clear the inbox 这类高频搭配。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>clearing</b> space for the holiday provisions</div>
+          <div class="wc-tr">为年节的食材腾出空间。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ground</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ɡraʊnd/ · 美 /ɡraʊnd/</div>
+          <div class="wc-pos"><b>n.</b> <b>理由、根据</b>：抽象义的 ground 是“立论所站的地方”，因此 on the ground(s) that 就等于“理由是”，后面必须跟一个完整的同位语从句；on what grounds 则是“凭什么”。本文 on the reasonable ground that a feast is not a typical Tuesday 是全篇的转折支点：研究者排除节假日，不是偷懒，而是有一个说得过去的理由。<br>常见义：<b>n.</b> 地面（sit on the ground）、场地（a football ground）、阵地、基础（ground for suspicion）；<b>v.</b> 使停飞（the plane was grounded）、禁足（be grounded）。<br>搭配：on the grounds that／on what grounds／grounds for complaint／gain ground／lose ground。<br>为什么这里是僻义：学生只记“地面”，读到 on the ground that 会以为是“在地面上”，于是整句话读不通。判断方法很简单：<b>ground 后面跟 that 从句，就一定不是地面</b>。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>on the reasonable <b>ground</b> that a feast is not a typical Tuesday</div>
+          <div class="wc-tr">理由也说得过去：一顿宴席不是普通的星期二。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">fit</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /fɪt/ · 美 /fɪt/</div>
+          <div class="wc-pos"><b>v.</b> <b>放得下、装得进</b>：fit 指“尺寸上刚好能进某个空间”，主语是被放的东西，宾语是容器（the turkey will not fit the oven／the books fit the shelf）。本文 a turkey that will not fit 后面省略了宾语，等于“塞不进去”。<br>常见义：<b>v.</b> 合身（the coat fits you）、适合（fit the description）、安装（fit a new lock）；<b>n.</b> 一阵发作（a fit of coughing）；<b>adj.</b> 健康的（keep fit）、合适的（fit for purpose）。<br>搭配：fit in／fit into／be fit for／fit sb up（诬陷）。<br>提示：fit 三词性都高频，判断靠位置——后面跟宾语是“装／合”，单独出现且前面有 be 多半是形容词“健康、合适”。这句用它开场，是为了让读者立刻看见一个塞不下的物理困境。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a turkey that will not <b>fit</b></div>
+          <div class="wc-tr">一只塞不进去的火鸡。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">guest</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ɡest/ · 美 /ɡest/</div>
+          <div class="wc-pos"><b>n.</b> <b>客人、宾客</b>：guest 专指“被邀请而来的人”，与 customer（付钱的顾客）、visitor（来访者）分工严格。本文两处 guests 指同一批人：一段是“客人还没到”，一段是“只去作客、自己没办”的那组家庭——读时要把两处并起来。<br>常见义：<b>n.</b> 特邀嘉宾（a guest on the show）、旅客（a hotel guest）；<b>v.</b> 客串（guest on a podcast）。<br>搭配：be my guest（请便）／guest list／guest room／a guest appearance。<br>提示：be my guest 与“你是我的客人”无关，真实意思是“你请便、随你”，是口语里最容易误读的一句；另外本文 guests 与 hosts 是一对反义，掌握这一对就掌握了整篇的分组逻辑。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Long before the <b>guests</b> arrive</div>
+          <div class="wc-tr">早在客人到达之前。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">weight</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /weɪt/ · 美 /weɪt/</div>
+          <div class="wc-pos"><b>n.</b> <b>重量</b>：by weight 是“按重量计”，与 by value（按价值计）成对出现，是统计与贸易文本里最常见的两个口径；本文 39 per cent more by weight and 40 per cent more by value 说的是两件事：扔得更多，扔掉的也更好。<br>常见义：<b>n.</b> 分量（the weight of evidence）、体重（lose weight）、重担（a weight on his mind）；<b>v.</b> 加权（weight the results）、使偏重。<br>搭配：by weight／carry weight（有影响力）／lose weight／worth its weight in gold。<br>提示：by weight 与 in weight 不同——前者是“以重量为计量方式”，后者是“在重量这一项上”；中文都可能译成“按重量”，要看后面的百分数说的是口径还是幅度。这一对是数据类阅读的常考点。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>39 per cent more by <b>weight</b></div>
+          <div class="wc-tr">重量多 39%。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">throw</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /θrəʊ/ · 美 /θroʊ/（threw /θruː/ · thrown /θrəʊn/）</div>
+          <div class="wc-pos"><b>v.</b> <b>扔、抛</b>：核心是“用手甩出去”，因此 throw away／throw out 都表示“当垃圾处理掉”，是口语里最常用的“扔”，比 discard 随意得多；本文用了短语动词 threw out，宾语被承前省略。<br>常见义：<b>v.</b> 投（throw a ball）、举办（throw a party）、使陷入（throw sb into confusion）；<b>n.</b> 投掷（a stone’s throw，一箭之遥）。<br>搭配：throw away／throw out／throw up（呕吐）／throw light on（阐明）。<br>提示：过去式 threw、过去分词 thrown，与 through（穿过）只差一个字母，写作时最容易混；a stone’s throw 是“很近”，不是“扔石头”。本文故意让口语的 threw out 与学术的 discarded 并置，是同一件事的两种说法。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>threw</b> out 39 per cent more</div>
+          <div class="wc-tr">多扔了 39%。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">survey</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈsɜːveɪ/（n.）· /səˈveɪ/（v.）</div>
+          <div class="wc-pos"><b>v.</b> <b>对……做问卷调查</b>：宾语是<b>人或人群</b>（survey 900 households／survey students about their habits），不是“看一遍”。本文 surveyed 879 American households 即“调查了 879 户”。<br>常见义：<b>v.</b> 俯瞰（survey the valley）、审视（survey the damage）、测量（survey the land）；<b>n.</b> 调查（carry out a survey）、概览（a survey of modern art）。<br>搭配：survey sb about sth／a national survey／survey the evidence。<br>提示：名词重音在前 /ˈsɜːveɪ/，动词重音在后 /səˈveɪ/，与 record、present、object 同一套路，听力里常靠重音辨词性；这类“名动重音对立”是高考听力与语音题的固定考点。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>They <b>surveyed</b> 879 American households</div>
+          <div class="wc-tr">他们调查了 879 户美国家庭。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ordinary</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈɔːdnri/ · 美 /ˈɔːrdneri/</div>
+          <div class="wc-pos"><b>adj.</b> <b>普通的、平常的</b>：ordinary 指“没有任何特殊之处”，因此最适合用来给一个特殊事件找对照；本文 an ordinary week of December 就是那个对照组——同样的家庭、同样的季节，只是没有节日。<br>常见义：<b>adj.</b> 平凡的（an ordinary man）、通常的（in the ordinary way）。<br>搭配：out of the ordinary（不寻常）／ordinary people／an ordinary day。<br>提示：ordinary 与 common 不同：common 是“常见”，ordinary 是“不特别”。说 an ordinary Tuesday 强调的是“没有节日”，而不是“星期二很常见”——这一层差别，正是本文研究设计的关键。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>in an <b>ordinary</b> week of December</div>
+          <div class="wc-tr">在 12 月的一个普通周里。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">discard</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /dɪsˈkɑːd/ · 美 /dɪsˈkɑːrd/</div>
+          <div class="wc-pos"><b>v.</b> <b>丢弃、扔掉</b>：比 throw away 正式，强调“当作没用的东西处理掉”，常用于报告与论文（discarded food／discarded packaging）；本文 guests discarded 59 per cent more once-edible food 用学术动词配统计句，比口语的 threw away 更贴体裁。<br>常见义：<b>v.</b> 抛弃（discard an old habit）、打出（discard a card）；<b>n.</b> 被丢弃的东西。<br>搭配：discard sth as／be discarded／discarded materials。<br>提示：discard 的宾语通常是物品或想法，<b>不能是人</b>；说“开除某人”要用 dismiss。本文的 discards 作名词复数，指“被丢弃的那一堆东西”，是统计文本里的常见名词化用法。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>discarded</b> 59 per cent more once-edible food</div>
+          <div class="wc-tr">多丢弃了 59% 的本可食用食物。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">appetite</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈæpɪtaɪt/ · 美 /ˈæpɪtaɪt/</div>
+          <div class="wc-pos"><b>n.</b> <b>胃口、食欲</b>：本文 rather than appetite 是全篇的立论句——“机制不是胃口，而是算术”。这一句把责任从“吃不下”移到了“做太多”，是整篇文章的转折点。<br>常见义：<b>n.</b> 欲望、渴求（an appetite for risk／an appetite for change）。<br>搭配：lose one’s appetite／a good appetite／whet sb’s appetite（吊胃口）／an appetite for。<br>提示：appetite 与 hunger 不同——hunger 是生理的饿，appetite 是“想吃”的意愿，病人可以没有 appetite 却依然 hunger。学术写作里 appetite 还常被借去说“对风险、对增长的胃口”，这个引申义在财经报道里几乎天天出现。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>arithmetic rather than <b>appetite</b></div>
+          <div class="wc-tr">是算术，而不是胃口。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">provision</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /prəˈvɪʒn/ · 美 /prəˈvɪʒn/</div>
+          <div class="wc-pos"><b>n.</b> <b>储备物资、（为特定用途准备的）食物</b>：常用复数，尤指为一段日子或一场活动备好的东西（holiday provisions／provisions for the journey）；本文 the holiday provisions 指为感恩节大餐买回来的一堆食材。<br>常见义：<b>n.</b> 供给（the provision of housing）、条款（under the provisions of the contract）；<b>v.</b> 为……备货（provision a ship）。<br>搭配：make provision for／provisions for the winter／under the provisions of。<br>提示：两个义项（物资 vs 条款）在法律与政策文本里都高频，判断靠上下文——出现 food、winter、journey 就是物资，出现 contract、law、act 就是条款。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>space for the holiday <b>provisions</b></div>
+          <div class="wc-tr">为年节食材腾出空间。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">leftover</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈleftəʊvə/ · 美 /ˈleftoʊvər/</div>
+          <div class="wc-pos"><b>n.</b> <b>剩饭、剩菜</b>：几乎总用复数，指“这一顿没吃完、留到下一顿的东西”；本文 relocates the leftovers 指把剩菜“搬家”到别人家的冰箱，而不是让它消失——一个动词就点破了这种缓解办法的局限。<br>常见义：<b>n.</b> 残留物、遗留物；<b>adj.</b> 剩余的（leftover food）。<br>搭配：eat the leftovers／leftover rice（作定语不加 s）／a leftover from。<br>提示：作定语时写 leftover rice，不能写 leftovers rice；作形容词它还表示“遗留的”，如 a leftover problem（一个遗留问题），这个义项在时政报道里很常见。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>relocates the <b>leftovers</b></div>
+          <div class="wc-tr">把剩饭搬了个地方。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">arithmetic</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əˈrɪθmətɪk/ · 美 /əˈrɪθmətɪk/</div>
+          <div class="wc-pos"><b>n.</b> <b>算术、一笔算得清的账</b>：指“加减乘除那套算法”，引申为“按数算出来的结果”；本文 arithmetic rather than appetite 是个对照——浪费的原因不在嘴，而在“该做多少”这道除法。<br>常见义：<b>n.</b> 算术（mental arithmetic）、计算（the arithmetic of the deal）；<b>adj.</b> 算术的（arithmetic mean）。<br>搭配：do the arithmetic／mental arithmetic／the arithmetic does not add up（账算不平）。<br>提示：arithmetic 与 mathematics 不同——前者是小学那点运算，后者是整套数学。作者特意用这个词，是要把事情说小、说具体：不是“文化”出问题，是一道除法没人做。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>turns out to be <b>arithmetic</b></div>
+          <div class="wc-tr">结果是算术。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">household</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈhaʊshəʊld/ · 美 /ˈhaʊshoʊld/</div>
+          <div class="wc-pos"><b>n.</b> <b>家庭、（统计上的）一户</b>：在社会科学里是技术词，指“共用一口锅、一本账的一群人”，可能是一个人，也可能是三代同堂，与 family（血缘家庭）并不重合；本文 879 American households 明确指“受访的户”。<br>常见义：<b>n.</b> 一家人（the whole household）；<b>adj.</b> 家用的（household goods）、家喻户晓的（a household name）。<br>搭配：a household of four／household income／household chores／a household name。<br>提示：统计数据里 household 与 person 是两个口径，读到 per household 与 per person 要立刻分开——这是本文所有百分比的分母问题，也是人口类阅读最容易出错的地方。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>879 American <b>households</b></div>
+          <div class="wc-tr">879 户美国家庭。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">edible</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈedəbl/ · 美 /ˈedəbl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>可食用的</b>：指“吃了不会有害、本来是可以吃的”，与 inedible（不可食用的）、poisonous（有毒的）相对。食品浪费研究里的 once-edible 是固定说法，指“本来能吃、后来被扔了”的那部分，剔除了骨头、果皮、蛋壳。<br>常见义：<b>adj.</b> 可以吃的（edible mushrooms）；<b>n.</b> 食物（复数 edibles，口语）。<br>搭配：edible oil／edible fungus／barely edible。<br>提示：once-edible 里的 once 不是“一次”，而是“曾经”——“曾经可食用的”。这个词组是全篇统计口径的关键：它把“厨余”缩小到了“本来能吃的”，因此所有百分比都比“垃圾总量”更严厉。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>once-<b>edible</b> food</div>
+          <div class="wc-tr">本可食用的食物。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">abundance</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /əˈbʌndəns/ · 美 /əˈbʌndəns/</div>
+          <div class="wc-pos"><b>n.</b> <b>丰盛、充裕</b>：指“多到过剩”的状态，带一点褒义（丰收、富足），因此特别适合用来解释为什么“多做”在文化上不算错；本文 because abundance is how welcome is proved 即“因为丰盛就是欢迎的证明”。<br>常见义：<b>n.</b> 大量（an abundance of evidence）。<br>搭配：in abundance（大量地）／an abundance of／a life of abundance。<br>提示：abundance 与 plenty 近义，但更书面、更常出现在文化评论里；形容词 abundant 是阅读高频词。注意本文的论证结构：作者不否认 abundance 是一种美德，他只是指出这份美德没有上限。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>abundance</b> is how welcome is proved</div>
+          <div class="wc-tr">丰盛就是欢迎的证明。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">landfill</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈlændfɪl/ · 美 /ˈlændfɪl/</div>
+          <div class="wc-pos"><b>n.</b> <b>垃圾填埋场</b>：指“把垃圾压实埋进地里的大坑”，是城市固体废物的主要去向；本文 what reaches a landfill returns as methane 指埋进去的有机物在缺氧条件下发酵产气。<br>常见义：<b>n.</b> 填埋（waste going to landfill）；<b>v.</b> 填埋（landfill the site）。<br>搭配：go to landfill／a landfill site／landfill gas。<br>提示：landfill 在气候话题里几乎总与 methane 同时出现，是“垃圾—甲烷—升温”这条链的固定搭配；与 dump（露天垃圾堆）不同，landfill 是工程化、有防渗层的，所以作者才敢说“进入填埋场的那部分”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>what reaches a <b>landfill</b></div>
+          <div class="wc-tr">进入填埋场的那部分。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">methane</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈmiːθeɪn/ · 美 /ˈmeθeɪn/</div>
+          <div class="wc-pos"><b>n.</b> <b>甲烷</b>：天然气的主要成分，也是最强效的温室气体之一——在二十年尺度上，它的锁热能力约为二氧化碳的八十倍；它在大气中寿命短，因此削减它的收益来得快，这正是本文把食物浪费与气候连起来的原因。<br>常见义：<b>n.</b> 沼气（methane from rice fields）。<br>搭配：methane emissions／methane hydrate（可燃冰）／cut methane。<br>提示：methane（CH₄）、carbon dioxide（CO₂）、nitrous oxide（N₂O）是三大温室气体，阅读里常以全称与缩写轮换出现；看到“二十年尺度”这类限定，说明作者在强调“短期见效”，是气候类文章的关键论证手法。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>returns as <b>methane</b></div>
+          <div class="wc-tr">以甲烷的形式回来。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">mitigation</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌmɪtɪˈɡeɪʃn/ · 美 /ˌmɪtɪˈɡeɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>缓解措施、减轻</b>：指“把已经发生的坏事弄轻一点”，与 prevention（防止它发生）是一对；本文 the only mitigation the study records 即“研究记录到的唯一一种减损办法”，作者特意用 mitigation 而不是 solution，是在承认它治不了根。<br>常见义：<b>n.</b> 缓和（the mitigation of climate change）。<br>搭配：mitigation measures／in mitigation／mitigate the effects of。<br>提示：环境文本里 mitigation（减缓）与 adaptation（适应）几乎总是并列出现，是最常考的一对术语；两者都承认问题已发生，区别在于一个对付原因、一个对付后果。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The only <b>mitigation</b> the study records</div>
+          <div class="wc-tr">研究记录到的唯一一种缓解办法。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">ledger</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈledʒə/ · 美 /ˈledʒər/</div>
+          <div class="wc-pos"><b>n.</b> <b>账本、（逐笔记录的）账</b>：原指“把每一笔进出都记下来的那本簿子”，引申为“一本要算清的账”；本文 a moral ledger 是比喻——浪费不只是一笔道德账，它还有一本物质与气候的账。<br>常见义：<b>n.</b> 总账（the national ledger）、分类账。<br>搭配：on the ledger／a ledger of／keep the ledger。<br>提示：ledger 与 account 不同——account 可以是抽象的“账户”，ledger 一定是“逐笔记录的那本”，所以 a moral ledger 这个搭配才有分量：它把道德说成了一笔笔可以核对的流水。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>only a moral <b>ledger</b></div>
+          <div class="wc-tr">只是一本道德账。</div>
+        </div>
+
+        <div class="wc">
+          <div class="wc-top"><span class="wc-word">candid</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈkændɪd/ · 美 /ˈkændɪd/</div>
+          <div class="wc-pos"><b>adj.</b> <b>坦率的、直言不讳的</b>：指“把不好说的也照实说出来”，常用于形容作者对自己研究局限的交代（a candid assessment／a candid admission）；本文 are candid about the limits 是在夸作者没有藏短。<br>常见义：<b>adj.</b> 抓拍的（a candid photograph）、公正的（a candid opinion）。<br>搭配：be candid about／to be candid（说实话）／a candid assessment。<br>提示：candid 与 frank 近义，但 candid 更强调“不设防地暴露”，frank 更强调“不绕弯子”。写书评时形容作者自陈局限，用 candid 最准——它也常出现在论文的 limitations 段落里。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The authors are <b>candid</b> about the limits</div>
+          <div class="wc-tr">作者对限度很坦率。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">a game of Tetris</span><span class="zh">一局俄罗斯方块</span></li>
+          <li><span class="en">with nowhere to go</span><span class="zh">无处安放</span></li>
+          <li><span class="en">long before</span><span class="zh">早在……之前</span></li>
+          <li><span class="en">what goes is never the turkey</span><span class="zh">被拿出去的从来不是那只火鸡</span></li>
+          <li><span class="en">keep holidays out of their samples</span><span class="zh">把节假日排除在样本之外</span></li>
+          <li><span class="en">on the reasonable ground that</span><span class="zh">理由也说得过去：</span></li>
+          <li><span class="en">a feast is not a typical Tuesday</span><span class="zh">一顿宴席不是普通的星期二</span></li>
+          <li><span class="en">an odd blind spot</span><span class="zh">一个奇怪的盲区</span></li>
+          <li><span class="en">know least about</span><span class="zh">对……知道得最少</span></li>
+          <li><span class="en">go the other way</span><span class="zh">走相反的路子</span></li>
+          <li><span class="en">look for the feast itself</span><span class="zh">直接去找那顿宴席</span></li>
+          <li><span class="en">weighted to match the national population</span><span class="zh">按全国人口结构加权</span></li>
+          <li><span class="en">put the same questions to sb again</span><span class="zh">把同样的问题再问一遍</span></li>
+          <li><span class="en">neither hosted nor attended</span><span class="zh">既没做东也没赴宴</span></li>
+          <li><span class="en">once-edible food</span><span class="zh">本可食用的食物</span></li>
+          <li><span class="en">set against</span><span class="zh">与……相比</span></li>
+          <li><span class="en">by weight / by value</span><span class="zh">按重量／按价值计</span></li>
+          <li><span class="en">turn out to be</span><span class="zh">结果是</span></li>
+          <li><span class="en">rather than</span><span class="zh">而不是</span></li>
+          <li><span class="en">make more than was needed</span><span class="zh">做得比需要的多</span></li>
+          <li><span class="en">one in eight</span><span class="zh">八分之一</span></li>
+          <li><span class="en">how welcome is proved</span><span class="zh">欢迎怎样被证明</span></li>
+          <li><span class="en">days earlier</span><span class="zh">几天前</span></li>
+          <li><span class="en">clear space for</span><span class="zh">为……腾出空间</span></li>
+          <li><span class="en">produce substantial discards</span><span class="zh">造成可观的丢弃</span></li>
+          <li><span class="en">send sb home with food</span><span class="zh">让客人带菜回家</span></li>
+          <li><span class="en">rather than removing them</span><span class="zh">而不是消灭它们</span></li>
+          <li><span class="en">a moral ledger</span><span class="zh">一本道德账</span></li>
+          <li><span class="en">carry the land, water, fuel and labour</span><span class="zh">带着土地、水、燃料与劳动</span></li>
+          <li><span class="en">trap far more heat</span><span class="zh">锁住更多热量</span></li>
+          <li><span class="en">multiplied across a country</span><span class="zh">乘上一整个国家</span></li>
+          <li><span class="en">come to roughly 166,000 tonnes</span><span class="zh">约为 16.6 万吨</span></li>
+          <li><span class="en">built from ordinary weeks</span><span class="zh">用普通周推算出来的</span></li>
+          <li><span class="en">be candid about the limits</span><span class="zh">对限度很坦率</span></li>
+          <li><span class="en">self-reported</span><span class="zh">自报的</span></li>
+          <li><span class="en">follow households over time</span><span class="zh">长期跟踪同一批家庭</span></li>
+          <li><span class="en">a narrow base for</span><span class="zh">……的狭窄基础</span></li>
+          <li><span class="en">before anyone sat down</span><span class="zh">在任何人坐下之前</span></li>
+          <li><span class="en">set from outside the kitchen</span><span class="zh">从厨房外面定下来</span></li>
+          <li><span class="en">a virtue discovered at the table</span><span class="zh">开席之后才想起的美德</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——感恩节前的星期三，冰箱像一局俄罗斯方块：火鸡塞不进去、汤没处放；客人未到，先进垃圾桶的从来不是那只火鸡。</li>
+          <li>第 2 段：盲区——二十年研究只测“普通一周”，节假日被排除在外，理由也说得过去；于是浪费最多的那几周，恰恰是数据最少的几周。</li>
+          <li>第 3 段：设计——宾州州立 Ran Li 与俄亥俄州立 Brian Roe 反向取材：感恩节周 879 户（按人口加权），其中 437 户在 12 月普通周再答一次。</li>
+          <li>第 4 段：数字——只赴宴 +59%、只做东 +78%、两者都参与 +140%；与自己的普通周相比，重量 +39%、价值 +40%。</li>
+          <li>第 5 段：机制一——74% 的下厨者做得比需要的多：四分之一因为不知道客人吃多少，八分之一因为丰盛就是待客之道；那个数字几天前就在超市里定好了。</li>
+          <li>第 6 段：机制二——19% 的人为腾冰箱在饭前先丢一批；唯一的缓解办法是让客人带菜回家，那只是把剩饭搬了个地方。</li>
+          <li>第 7 段：账本——被丢的食物带着土地、水、燃料与劳动；进入填埋场则变成甲烷。乘上一个国家约 16.6 万吨，而年度统计用普通周推算，看不到这块。</li>
+          <li>第 8 段：刹车——自报所以偏低、组间比较而非长期跟踪、一国一节不足以支撑“丰盛”理论；能支持的结论更窄：浪费在坐下之前就被决定了。</li>
+          <li>第 9 段：落点——宴席没有天然的停止点，停止点必须从厨房外面定：采买之前讲好的数字，而不是开席之后才想起的美德。</li>
+        </ol>
+      </div>
+    </aside>
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">On the Wednesday before Thanksgiving, an American fridge becomes a game of Tetris: a turkey that will not fit, a pot of soup with nowhere to go, a bag of apples bought for a pie nobody has started.</div>
+        <div class="row"><b>主干：</b>an American fridge becomes a game of Tetris（一台美国家用冰箱变成了一局俄罗斯方块）——主句只有六个词，后面用冒号挂出三样东西，全部是这场“游戏”的具体内容。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>On the Wednesday before Thanksgiving</b> 是时间状语，On + 具体某一天是固定用法（on Monday／on the morning of May 1），不要用 in；② <b>a game of Tetris</b> 是比喻：俄罗斯方块的玩法就是“把形状不同的东西硬塞进有限空间”，作者不解释，让读者自己完成这个类比——这是英文说明文最省字的开场方式；③ 冒号后面三个名词短语并列，结构完全一致（a turkey ...／a pot of soup ...／a bag of apples ...），但每个后面跟的修饰不同：一个是定语从句（that will not fit）、一个是介词短语（with nowhere to go）、一个是过去分词（bought for a pie）；④ <b>bought for a pie nobody has started</b> 里，bought 是过去分词作后置定语（＝which were bought），a pie 后面又跟了一个省略了关系词的定语从句（nobody has started），两层修饰叠在一起，是这句唯一的理解障碍；⑤ <b>will not fit</b> 后面省略了宾语（the fridge），因为上文已经出现，英文里这种“承前省略”极常见，读时要在心里补回“塞不进去（冰箱）”。</div>
+        <div class="row tr"><b>译文：</b>感恩节前的那个星期三，一台美国家用冰箱会变成一局俄罗斯方块：一只塞不进去的火鸡、一锅无处安放的汤、一袋为某个还没人动手的派买回来的苹果。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Against households that neither hosted nor attended a holiday meal, guests discarded 59 per cent more once-edible food, hosts 78 per cent more, and households that did both 140 per cent more.</div>
+        <div class="row"><b>主干：</b>guests discarded 59 per cent more ... , hosts 78 per cent more, and households ... 140 per cent more（客人多丢 59%，东道主多丢 78%，两者都做的多丢 140%）——三个主语共用一个谓语 discarded，后两个的谓语被省略。</div>
+        <div class="row"><b>难点：</b>① <b>Against households ...</b> 句首的 Against 不是“反对”，而是统计写法“以……为基准／与……对照”，等于 compared with，这是读数据句的第一道门槛；② <b>neither hosted nor attended</b> 是否定并列，neither...nor 本身已含否定，不能再加 not；③ <b>hosted</b> 是“做东、在家办”，<b>attended</b> 是“去别人家吃”，两个动词把全体家庭切成四类，这是全文的分组逻辑，也是四个百分比的来源；④ <b>hosts 78 per cent more</b> 与 <b>households that did both 140 per cent more</b> 都省略了谓语 discarded，英文靠逗号并列就能省，中文必须把“多丢”补回来，否则读成“东道主 78%”就完全错了；⑤ <b>once-edible</b> 的 once 是“曾经”（once a teacher＝曾经是老师），不是“一次”——“曾经可食用”，即剔除了骨头果皮之后“本来能吃”的那部分，这个限定决定了 59% 有多严重。</div>
+        <div class="row tr"><b>译文：</b>以既没做东也没赴宴的家庭为基准：只去作客的多丢了 59% 的本可食用食物，只做东的多丢 78%，既做东又赴宴的多丢 140%。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The mechanism turns out to be arithmetic rather than appetite: 74 per cent of the people who cooked said they had made more than was needed, a quarter of them because nobody can know how much guests will eat, one in eight because abundance is how welcome is proved.</div>
+        <div class="row"><b>主干：</b>The mechanism turns out to be arithmetic rather than appetite（机制原来是算术，而不是胃口）——一个极短的主句，冒号后面全部是它的证据。</div>
+        <div class="row"><b>难点：</b>① <b>turns out to be</b> 是“原来是、结果是”，常用来引出与预期相反的发现，比 is 多一层“查了才知道”的意思；② <b>arithmetic rather than appetite</b> 是全文的立论：把“浪费”从道德问题（贪吃、不珍惜）改写成技术问题（一道除法没人做），一词之差，责任归属就变了；③ <b>a quarter of them because ...</b> 与 <b>one in eight because ...</b> 都是省略句，完整形式是 a quarter of them said so because ...，英文允许在并列结构里省掉重复的主谓，中文却必须补出“是因为”；④ <b>nobody can know how much guests will eat</b> 是宾语从句，注意这里的 can 表“能力上的不可能”，而不是“不允许”——“没人能知道”，不是“没人可以知道”；⑤ <b>abundance is how welcome is proved</b> 是全句最难的一处：表语是一个由 how 引导的名词性从句（＝the way in which welcome is proved），直译是“丰盛就是欢迎被证明的方式”，中文习惯说“丰盛就是待客之道的证明”。这一句之所以重要，是因为它把“多做”从失误升格为一种文化正确——而文化正确恰恰没有上限。</div>
+        <div class="row tr"><b>译文：</b>机制不是胃口，而是算术：下厨的人里有 74% 说自己做的比需要的多——其中四分之一是因为没人能知道客人能吃多少，八分之一是因为“丰盛”本身就是“欢迎”的证明。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The authors are candid about the limits: the figures are self-reported and therefore probably too low, the design compares groups rather than following households over time, and one holiday in one country is a narrow base for a theory of abundance.</div>
+        <div class="row"><b>主干：</b>The authors are candid about the limits（作者对限度很坦率）——主句只有七个词，冒号后是三条并列的“限度”，每条一个分句。</div>
+        <div class="row"><b>难点：</b>① <b>candid about</b> 是固定搭配，“对……坦率”，后面接的是“不好看的事实”，不是“优点”；② 三条限度的排列有内在顺序：先攻<b>测量</b>（self-reported，自报会偏低）、再攻<b>设计</b>（compares groups 而非 following households，能比不能追）、最后攻<b>外推</b>（one holiday in one country，样本的边界）；这是论文 limitations 段的标准三步；③ <b>compares groups rather than following households over time</b> 用了 rather than 连接两个动名词，注意 rather than 两边形式要一致（compares ... rather than following ... 这里其实是 compares groups 与 following households 对比，属宽松并列，考试中更规范的是 comparing ... rather than following ...）；④ <b>a narrow base for</b> 是“做……的狭窄基础”，base 在这里是“立论的地基”，与上一段 ground（理由）是同一条隐喻链；⑤ 全句的真正力量在语气：作者没有辩解，而是把三条全部摆出来——<b>承认局限不是示弱，而是让剩下的那句结论更可信</b>。</div>
+        <div class="row tr"><b>译文：</b>作者对限度很坦率：数字是自报的，因此很可能偏低；设计比较的是不同组，而不是长时间跟踪同一批家庭；一个国家的一个节日，也不足以支撑一套关于“丰盛”的理论。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">A feast has no natural stopping point, so the stopping point has to be set from outside the kitchen: a number agreed before the shopping, not a virtue discovered at the table.</div>
+        <div class="row"><b>主干：</b>the stopping point has to be set from outside the kitchen（那个停止点必须从厨房外面定下来）——前半句给理由，后半句给方案，冒号后面是两个并列名词短语，一正一反。</div>
+        <div class="row"><b>难点：</b>① <b>natural stopping point</b> 是全文的核心概念：一顿饭没有“饱了就不再上菜”的机制，因为上菜的人不是吃饭的人；② <b>be set from outside</b> 是被动语态 + 方位，意思是“由外部设定”，暗示厨房里的人无权决定；③ <b>a number agreed before the shopping</b> 是名词 + 过去分词短语作定语（＝a number that is agreed），与后半 <b>not a virtue discovered at the table</b> 严格对称：都是“名词 + 过去分词”，一个 before、一个 at，一个 shopping、一个 table，把“事先的算术”与“临场的美德”对得干干净净；④ <b>a virtue discovered at the table</b> 带一点反讽：美德若要到开席后才被发现，就已经晚了——发现得越晚，能改的越少；⑤ 句末没有破折号、没有感叹号，语气冷静，这正是本站所说“判断句要短、要平”的样本。</div>
+        <div class="row tr"><b>译文：</b>一顿宴席没有天然的停止点，所以那个停止点只能从厨房外面定下来：一个在采买之前就讲好的数字，而不是开席之后才想起的美德。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个几乎所有做过节的人都熟悉的画面开始。</b>感恩节前的那个星期三，一台美国家用冰箱会变成一局俄罗斯方块：一只塞不进去的火鸡、一锅无处安放的汤、一袋为某个还没人动手的派买回来的苹果。<b>请注意作者选择的三个物件——火鸡、汤、苹果：一个是主角，一个是配角，一个是“想象中的自己”。</b>紧接着一句是全篇的第一个判断：“客人还没到，就有东西必须先出去——而出去的从来不是那只火鸡。”这句话没有任何数据，却已经把整篇论文的结论说完了：被扔掉的不是那顿宴席，而是宴席之外的一切。</p>
+      <p class="zh-sum"><b>第二段交代研究空白，而且它给的理由是很讲道理的。</b>二十年来，食物浪费的研究者一直在测量“普通的一周”，多数人把节假日排除在样本之外，理由是“一顿宴席不是普通的星期二”。<b>这个理由本身没有错——正因为没错，后面的盲区才显得刺眼。</b>作者用了一个很克制的说法：产生浪费最多的那几周，恰恰是我们知道得最少的那几周。这句话的写法值得学：它没有指责谁偷懒，只是把一个“合理的取舍”推到了它的逻辑尽头。</p>
+      <p class="zh-sum"><b>第三段是设计与样本，要留意两件事。</b>宾夕法尼亚州立大学的 Ran Li 与俄亥俄州立大学的 Brian Roe 反向取材，直接去找那顿宴席：在感恩节那一周调查 879 户美国家庭，按全国人口结构加权；又把同样的问题在 12 月的一个普通周里，问给其中 437 户。<b>第一，加权（weighted to match the national population）是为了让样本的年龄、收入、地区分布贴近全国，这是网络样本能做“全国性描述”的前提；第二，437 户的复测是关键——它让“节日周 vs 普通周”的比较发生在同一批家庭内部，而不是两批不同的人之间。</b>这一点很重要：跨组比较容易被“谁更爱过节”这类差异污染，同一批人自己比自己，就把这层干扰削掉了大半。</p>
+      <p class="zh-sum"><b>第四段是全文最硬的一组数字，也是最能直接考的一组。</b>以既没做东也没赴宴的家庭为基准：只去作客的多丢 59% 的本可食用食物，只做东的多丢 78%，既做东又赴宴的多丢 140%。<b>这组数字的排列不是随意的——它按“参与强度”递增：不参与 &lt; 只赴宴 &lt; 只做东 &lt; 两者都做。</b>也就是说，浪费与“你在这件事里投入了多少”成正比，而不是与“你有多少钱”成正比。同一批家庭与自己的普通周相比，扔掉的重量多 39%、价值多 40%——<b>两个数字几乎一样，说明多扔的不是便宜货，而是与平时同等档次的食物。</b></p>
+      <p class="zh-sum"><b>第五段给出机制，一句话就把责任挪了位置。</b>“机制不是胃口，而是算术。”——这是全篇最值得抄下来的一句。<b>它把浪费从道德问题（贪吃、不珍惜）改写成了技术问题（一道除法没人做）。</b>证据是：74% 的下厨者说自己做的比需要的多；其中四分之一是因为没人能知道客人能吃多少，八分之一是因为“丰盛”本身就是“欢迎”的证明。<b>注意这两个原因的差别：前者是信息缺口（不知道），后者是文化规范（不愿少）。</b>作者在结论里特意说，这两类要用完全不同的办法对付——前者靠份量计算器，后者靠重新定义“慷慨”。而最后那句“餐桌旁没有人在计量；那个数字早在几天前、在超市的某条货架通道里就被定下了”，把时间轴一拉，整件事就清楚了：<b>浪费不是在餐桌上发生的，它是在采买清单上被写好的。</b></p>
+      <p class="zh-sum"><b>第六段补上餐桌之外的另一半，也很少有人注意。</b>浪费还发生在开饭之前：19% 的下厨者说，为了给年节的食材腾出空间，他们自己制造了一笔可观的丢弃。<b>这就是第一段那个“冰箱俄罗斯方块”的数据版本——作者用场景开篇，到这里才给出它的比例，前后咬得很紧。</b>而研究记录到的唯一一种缓解办法是社会性的：37% 的东道主让客人带菜回家。作者的措辞很讲究，用了 mitigation（缓解）而不是 solution（解决），并且用一个动词点破了它的局限——relocate（搬家）：<b>剩饭没有消失，只是换了一台冰箱。</b></p>
+      <p class="zh-sum"><b>第七段把账从道德翻到物质，这是全文视野最大的一段。</b>被丢掉的食物身上带着生产它所用的土地、水、燃料与劳动；进入填埋场的那部分会以甲烷的形式回来，而甲烷的锁热能力远高于它替代的二氧化碳。<b>这一段的作用不是渲染，而是扩大“成本”的定义</b>：一锅倒掉的土豆泥，账单要分别记在家计簿、水账、能源账和气候账上。乘上一整个国家，一个节日周大约是 16.6 万吨——而各国机构发布的年度总量是用普通周推算的，<b>永远看不到这一块。这句话其实是对整个统计体系的一句批评，但它说得非常轻：不是“统计错了”，而是“统计看不见”。</b></p>
+      <p class="zh-sum"><b>第八段是刹车，也是全篇最该学的一段写法。</b>作者对限度很坦率：数字是自报的，因此很可能偏低；设计比较的是不同组，而不是长时间跟踪同一批家庭；一个国家的一个节日，也不足以支撑一套关于“丰盛”的理论。<b>三条分别打在测量、设计、外推上，正是论文 limitations 段的标准三步。</b>而紧接着那句才是真正的收束：“数据能支持的结论更窄，也更有用：浪费在任何人坐下之前就已经被决定了。”<b>这句话的写法值得单独记：它先承认“更窄”（诚实），再说“更有用”（价值），两个词一退一进，把局限变成了焦点。</b></p>
+      <p class="zh-sum"><b>第九段只有一句，却把整篇收住了。</b>一顿宴席没有天然的停止点，所以那个停止点只能从厨房外面定下来：一个在采买之前就讲好的数字，而不是开席之后才想起的美德。<b>这句话之所以有力，是因为它没有骂任何人：不是东道主不珍惜，也不是传统不好，而是一顿饭这个形式本身没有“够了”的刻度。</b>上菜的人不是吃饭的人，所以“饱了”这个信号永远不会传回厨房；能传回去的只有一个事先算好的数。<b>对读这篇文章的高中生来说，落点也很直接：过年那桌菜，多半也是这么定下来的——不是谁贪心，而是没人提前说出那个数字。</b>把“美德”换成“数字”，听着不浪漫，但它真的能把一锅土豆泥留在冰箱里。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. A survey of 879 American households found that Thanksgiving participation was associated with far more discarded once-edible food &mdash; 78 per cent more for hosts and 140 per cent for those who both hosted and attended, against households outside the holiday &mdash; and that the mechanism was not appetite but arithmetic, since three-quarters of cooks deliberately made more than was needed and the quantity had been settled days earlier, before anyone reached the table.<br>B. The study proves that Americans waste more food than people in any other country, that holidays are responsible for the majority of national food waste, and that the only effective remedy is for governments to ban oversized turkeys and require supermarkets to sell food in smaller packages.<br>C. The passage argues that hosts, not guests, are to blame for holiday waste, since hosting households discarded 78 per cent more than non-participants while guests discarded only 59 per cent more, and it concludes that people who both host and attend should be publicly criticised for their extravagance.<br>D. The passage reports that food-waste researchers have now solved the measurement problem by replacing self-reported surveys with physical weighing of household bins, and that the resulting figures show holiday waste to be far lower than annual estimates had suggested.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：冰箱里的俄罗斯方块（第 1 段）→ 盲区：假期被排除在样本外，浪费最多的周数据最少（第 2 段）→ 设计：879 户 + 437 户同批复测（第 3 段）→ 数字：+59% / +78% / +140%，同批家庭 +39% 重量、+40% 价值（第 4 段）→ 机制一：74% 多煮，四分之一因信息缺口、八分之一因文化规范；数字几天前在超市定好（第 5 段）→ 机制二：19% 为腾冰箱先丢，37% 让客人带走只是搬家（第 6 段）→ 账本：土地水燃料劳动 + 甲烷，一国 16.6 万吨且年度统计看不见（第 7 段）→ 刹车：自报偏低、组间比较、单一国家（第 8 段）→ 落点：停止点必须从厨房外定（第 9 段）」。A 保住了「关联而非因果」「机制是算术不是胃口」「数字早已定好」三层。B 把「一国一节」夸成「全球最多」「全国多数」，且原文从未提出禁售火鸡这类政策建议。C 把 78% 与 59% 读成「谁有罪」，而原文明确两组都以「未参与」为基准、且反复强调是关联不是归因，更没有主张公开批评。D 与第 8 段直接冲突：作者明说数字是自报、可能偏低，也呼吁未来用实物称重来验证，而非「已经解决」。</div>
+
+      <div class="q"><b>2. Why does the author say the mechanism is "arithmetic rather than appetite"?<br>A. Because the extra food was never going to be eaten: the quantity was decided before the meal, largely out of uncertainty about how much guests would eat and a cultural belief that abundance proves welcome, so the waste is a planning failure rather than a failure of self-control at the table &mdash; which is why the fix has to be a number agreed before the shopping.<br>B. Because the study measured how much each guest actually ate, and found that appetite at the table was normal while the amount cooked was excessive, so the researchers could calculate precisely how many grammes per person were thrown away.<br>C. Because arithmetic is a more academic word than appetite, and the author wanted the passage to sound like a statistical report rather than a piece of moral commentary about wasteful Americans.<br>D. Because hosts who could do simple arithmetic wasted less food than hosts who could not, which suggests that numeracy training for home cooks would be the most effective way to cut household waste.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 5 段的结构是「一句立论 + 两条证据 + 一句时间线的回拨」：立论把责任从「胃口」（餐桌上的自我控制）移到「算术」（开席前的数量决策）；证据是 74% 多煮、其中四分之一因不知客人能吃多少、八分之一因丰盛即待客之道；时间线的回拨——「餐桌旁没有人在计量，那个数字早在几天前、在超市的某条货架通道里就被定下了」——把「算术」落到具体时点。A 完整复述了这条推理，并接上第 9 段的解法（采买前讲好的数字）。B 虚构了「逐人测量食量」的方法，原文所有数据都是家庭自报的丢弃量，没有测客人吃了多少。C 把用词动机说成文体偏好，忽略了 arithmetic / appetite 是一对实质性的因果解释。D 把 arithmetic 误读成「户主的计算能力」，原文的 arithmetic 指「份量这道除法由谁、在何时做」，与算术水平无关。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 708" width="100%" role="img" aria-label="文章结构图：从节日冰箱的场景，到四组家庭的丢弃比例、两条机制、一本物质账，最后落在停止点必须由厨房之外设定">
+          <rect x="0" y="0" width="660" height="708" fill="#fffdf9"/>
+
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">感恩节的食物浪费：不是胃口，是算术</text>
+
+          <rect x="60" y="52" width="252" height="64" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="76" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景</text>
+          <text x="76" y="98" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">冰箱是一局俄罗斯方块</text>
+
+          <rect x="348" y="52" width="252" height="64" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="364" y="76" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">② 盲区</text>
+          <text x="364" y="98" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">假期被排除在样本外</text>
+
+          <line x1="330" y1="116" x2="330" y2="140" stroke="#c9c2b4" stroke-width="1.5"/>
+          <line x1="60" y1="124" x2="600" y2="124" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="140" width="540" height="72" rx="8" fill="#fffcf5" stroke="#9c2f16" stroke-width="1.5"/>
+          <text x="76" y="166" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">③ 设计（2026-10, Waste）</text>
+          <text x="76" y="190" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">879 户（按全国人口加权）· 其中 437 户在普通周复测</text>
+
+          <text x="76" y="238" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">④ 以「既没做东也没赴宴」为基准，同一周内</text>
+
+          <rect x="60" y="250" width="126" height="62" rx="8" fill="#eef3ee" stroke="#c4dcc8"/>
+          <text x="123" y="272" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#2f5d3a">都没参与</text>
+          <text x="123" y="296" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1c1a17">基准</text>
+
+          <rect x="198" y="250" width="126" height="62" rx="8" fill="#fdf3e3" stroke="#c9a45c"/>
+          <text x="261" y="272" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#8a6a2a">只赴宴</text>
+          <text x="261" y="296" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1c1a17">+59%</text>
+
+          <rect x="336" y="250" width="126" height="62" rx="8" fill="#f8e7dd" stroke="#c1734a"/>
+          <text x="399" y="272" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#9c4a1e">只做东</text>
+          <text x="399" y="296" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1c1a17">+78%</text>
+
+          <rect x="474" y="250" width="126" height="62" rx="8" fill="#f3e4dc" stroke="#9c2f16" stroke-width="1.4"/>
+          <text x="537" y="272" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#9c2f16">既办又赴</text>
+          <text x="537" y="296" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1c1a17">+140%</text>
+
+          <line x1="330" y1="212" x2="330" y2="246" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <text x="76" y="344" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 机制：浪费不在餐桌上发生</text>
+
+          <rect x="60" y="356" width="252" height="72" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="76" y="380" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">74% 下厨者做得比需要多</text>
+          <text x="76" y="402" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#1c1a17">¼ 不知客人能吃多少</text>
+          <text x="76" y="420" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#1c1a17">⅛ 丰盛就是待客之道</text>
+
+          <rect x="348" y="356" width="252" height="72" rx="8" fill="#fffcf5" stroke="#e2ddd2"/>
+          <text x="364" y="380" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">19% 为腾冰箱先丢一批</text>
+          <text x="364" y="402" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#1c1a17">37% 让客人带走 ＝ 只是搬家</text>
+          <text x="364" y="420" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">数字几天前就在超市定好了</text>
+
+          <line x1="330" y1="312" x2="330" y2="352" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="452" width="540" height="60" rx="8" fill="#eef3ee" stroke="#2f5d3a"/>
+          <text x="330" y="476" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#2f5d3a">⑥ 一本物质账：39% 重量 · 40% 价值 · 一国一周 16.6 万吨</text>
+          <text x="330" y="498" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">土地 · 水 · 燃料 · 劳动 → 填埋场 → 甲烷（锁热远高于 CO₂）</text>
+
+          <line x1="330" y1="428" x2="330" y2="448" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="536" width="540" height="60" rx="8" fill="#f7f3ea" stroke="#9c2f16" stroke-dasharray="4 3"/>
+          <text x="330" y="560" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#9c2f16">⑦ 刹车：自报偏低 · 组间比较非长期跟踪 · 一国一节</text>
+          <text x="330" y="582" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">能支持的结论更窄，也更有用：浪费在坐下之前已决定</text>
+
+          <line x1="330" y1="512" x2="330" y2="532" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="620" width="540" height="60" rx="8" fill="#fffcf5" stroke="#9c2f16"/>
+          <text x="330" y="644" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" fill="#9c2f16">全文一句话：宴席没有天然的停止点，</text>
+          <text x="330" y="666" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">所以那个数字必须在采买之前、由厨房之外定下来。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用“冰箱里的俄罗斯方块”破题，三样东西（火鸡、汤、苹果）分别代表主角、配角与“想象中的自己”；第 2 段把“假期被排除在样本外”写成一个人人都能理解的研究取舍，再指出它的代价；第 3 段是设计与样本，879 户与 437 户同批复测是后文能谈“自己比自己”的前提；第 4 段四个百分比按参与强度递增排列，同一批家庭的 39% 与 40% 说明多扔的不是便宜货；第 5 段一句话把责任从“胃口”移到“算术”，并用“几天前在超市”把时间轴拉回采买现场；第 6 段补上餐桌之外的 19% 与“搬家式”的缓解办法；第 7 段把账从道德翻到物质与气候；第 8 段三条限度分别打在测量、设计、外推上，再用“更窄、更有用”一退一进；第 9 段收在“停止点必须从厨房外面定”——<b>落点是“这是算术问题，不是品德问题”，而不是“美国人浪费”</b>。</figcaption>
+      </figure>
+
+      <p class="muted" style="margin-top:26px;font-size:13px">本文据 <i>Waste</i>（2026 年 10 月 16 日，第 4 卷第 4 期，文章号 36）《Talking Turkey: Residential Food Waste and Thanksgiving》编写，作者 Ran Li（宾夕法尼亚州立大学农业科学学院）与 Brian E. Roe（俄亥俄州立大学）；为教学需要对原文作了改写与压缩，样本量（感恩节周 879 户，其中 437 户另报 12 月普通周）、四组丢弃比例（未参与为基准，只赴宴 +59%、只做东 +78%、两者都做 +140%）、同批家庭对比（重量 +39%、价值 +40%）、下厨者比例（74% 多煮，其中 25% 归因于客人食量不确定、12% 归因于丰盛传统）、缓解行为（37% 让客人带走剩菜、19% 为腾冰箱而产生丢弃）与全国外推（约 16.6 万吨，作者自称为下限估计）均据该文；原文自陈的限度（自报数据会低估真实量、横断面式组间比较不能确立因果、单一国家单一节日的外推有限、未覆盖不可食用部分与非家庭来源）已如实保留。</p>
+
+    </section>
+
+
+  <footer>
+    素材来源：Li, R. &amp; Roe, B. E., "Talking Turkey: Residential Food Waste and Thanksgiving", <i>Waste</i> 4(4): 36, 2026（DOI 10.3390/waste4040036），宾夕法尼亚州立大学 / 俄亥俄州立大学｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
