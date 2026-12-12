@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 名单上的那个红叉，早就划下去了</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Roster &amp; Cost · 人与自我 / 成长叙事与代际 / 青少年发展 / 体育与心理健康</div>
+  <h1>名单上的那个红叉，早就划下去了</h1>
+  <div class="deck">Eight hundred and sixty-four competitive adolescent athletes were measured while they were still training, then checked against enrolment records a year later: those who left were nearly four times as likely to have started in a cluster of burnout, amotivation and anxiety — and the largest share of departures came not from the visibly exhausted but from the moderate group nobody was watching.</div>
+  <div class="byline"><span><b>来源</b> Frontiers in Psychology（2026-10）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-12</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 525 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-12.jpg" alt="写实场景：傍晚的中学体育馆，一名穿训练服的少女背着运动包独自站在场边，木地板上还留着训练痕迹，教练在远处收球">
+    <figcaption>配图：赛季开始不久的傍晚，一个名字从名单上消失（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>每年秋天，一支青少年队伍都会少几个人。没有人开会宣布，也没有人写退队说明；某个周二之后，一个名字就再没出现在名单上。教练和家长往往在很久以后才知道理由，而且那理由总是很体面：作业多了、想专心考试、兴趣变了。</p>
+    <p>2026 年 10 月 2 日，期刊《心理学前沿》（<i>Frontiers in Psychology</i>）刊出江苏师范大学詹天智、刘璐的论文，做法与过去的访谈相反：<b>在所有人还在训练的时候先测七项心理指标，一年后再去查注册记录</b>。864 名竞技青少年运动员，来自 21 所学校与俱乐部。结果，三个“画像”浮出水面：低风险 52.8%、中风险 33.4%、高风险 13.8%；一年后的退出率依次是 <b>8.6%、19.4%、35.3%</b>；控制年龄、性别与每周训练时长后，最终离开的人起初落在高风险组的可能性是低风险组的 <b>3.86 倍</b>。</p>
+    <p>但作者真正想说的不是那个 3.86。<b>高风险组 119 人走了 42 个，中风险组 289 人走了 56 个</b>——更安静的那一群，贡献了更多的离开。只盯“看得见的疲惫”，就会漏掉大多数真正走掉的人。另有两个背景变量在动：年龄每大一岁，高风险几率高 21%；每周多训练一小时，高 14%；而<b>性别完全没有差别</b>。</p>
+    <p>这篇的读法：先看它怎样把“为什么退出”换成一个可以提前测的问题，再看“三个人一群”这种统计手法怎样把责任从个人品格移到结构。<b>熟词僻义</b>三个：<b>season</b>（赛季，不是季节）、<b>court</b>（球场，不是法庭）、<b>load</b>（负荷，不是装载）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-12.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="7.708">The winter <b class="kw" data-tip="n. 赛季：在体育语境里 season 指“一段有固定起止的比赛期”，而不是自然界的季节——the winter season（冬季赛季）、out for the season（整个赛季报销）、a season ticket（季票）。本文 the winter season opens on a Tuesday 是典型用法。常见义 n. 季节（the rainy season）、时节（the holiday season）；v. 给食物调味（season the soup）。搭配：in season／out of season／season with。为什么这里是僻义：学生只记“季节”，读到 season opens 会以为在说天气；体育报道里 season 几乎总是“赛季”，判断线索是同段出现 training、coach、roster 这类词。">season</b> opens on a Tuesday, and by the second week a name on the board beside the <b class="kw" data-tip="n. 球场：court 指“划定了边线的比赛场地”，因此 tennis court、basketball court 都是“球场”；in court 才是“在法庭”。本文 beside the court 即“球场边”。常见义 n. 法庭（appear in court）、宫廷（the royal court）；v. 追求（court voters）、招致（court disaster）。搭配：on court／off court／take sb to court。为什么这里是僻义：学生最先学的是“法庭”，而运动语境里的 court 一定是“场地”；另一个高频僻义是动词“争取、讨好”，如 court young voters。">court</b> has been crossed out in red.</span> <span class="s" data-t="7.708" data-e="14.803">Nobody announces it; the girl simply stops coming, and a fortnight later her locker belongs to someone younger.</span></span></div>
+      <p class="para-tr">冬季赛季在一个周二开始，到第二周，球场边那块名单板上的一个名字已经被红笔划掉了。没有人宣布这件事；那个女孩只是不再来了，两周之后，她的储物柜归了一位更小的队员。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="14.803" data-e="22.353">Coaches and parents usually learn the reason afterwards, in a conversation that begins with <b class="kw" data-tip="n. 天赋、才能：talent 指“天生的能力”，因此在体育与艺术语境里常替代 ability，但两者并不等价——talent 是“有”，ability 是“能做到”。本文 begins with talent and ends with homework 是一句概括：谈话开始于“孩子有天赋”，结束于“作业太多”。常见义 n. 人才（talent pool／recruit talent）、有才者（the talent of the team）。搭配：have a talent for／a pool of talent／talent show。提示：talent 与 gift 近义，但 gift 更强调“天赐”，talent 更强调“可被训练、可被发现”，所以球探找的是 talent。">talent</b> and ends with homework.</span> <span class="s" data-t="22.353" data-e="35.171">Researchers have collected such conversations for decades, one variable at a time — too much training, too little playing time, an <b class="kw" data-tip="n. 伤病、损伤：injury 指“身体受到的伤害”，在体育报道里是最常见的退场原因；它与 wound（伤口，多指外来的创伤）不同，injury 多由运动、事故造成。本文 an injury 是那个“一次只测一个变量”清单里的一项。常见义 n. 伤害（injury to reputation）、损害。搭配：suffer an injury／a knee injury／injury time（补时）／do sb an injury。提示：injury 与 hurt 不同，hurt 可以只是疼，injury 一定是“有伤在身”，所以新闻里写 injury 往往意味着要停训。">injury</b>, a coach who shouted — and the list grew long without becoming useful.</span> <span class="s" data-t="35.171" data-e="47.053">Systematic reviews put annual <b class="kw" data-tip="n. 退出、中途放弃：dropout 是动词短语 drop out（退出、辍学）的名词化，指“没走完就离开的人或比例”——在教育里是“辍学率”，在体育里是“退队率”。本文 annual dropout among youth participants 即“青少年参与者每年的退出比例”。常见义 n. 辍学者（a college dropout）、信号丢失（signal dropout）。搭配：dropout rate／school dropout／drop out of（从……退出）。提示：dropout 与 quitting 的分寸不同——quit 是“主动不干了”，dropout 更像“从系统里消失”，后者不带责备，所以论文更愿意用它。">dropout</b> among youth participants near one in three, and the rate climbs through adolescence, when the body, the timetable and the selection system tighten together.</span></span></div>
+      <p class="para-tr">教练和家长通常是在事后才知道理由的，那是一场以“天赋”开头、以“作业”结尾的谈话。研究者收集这类谈话已有几十年，一次只测一个变量——训练过量、上场时间太少、一次伤病、一个爱吼人的教练——清单越来越长，却没有变得更有用。系统综述给出的数字是：青少年体育参与者每年约有三分之一退出，而这个比例在青春期一路上升——那正是身体、课表与选拔制度同时收紧的阶段。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="47.053" data-e="55.053">A study published in Frontiers in Psychology on 2 October 2026 reversed the order of the questions.</span> <span class="s" data-t="55.053" data-e="73.445">Tianzhi Zhan and Lu Liu, of Jiangsu Normal University, followed 864 competitive adolescent <b class="kw" data-tip="n. 运动员：athlete 专指“参加竞技体育的人”，因此在中学生词汇里常与 player 混用，但两者有分工——athlete 强调“训练与比赛”，player 只说明“在某队里打球”。本文 864 competitive adolescent athletes 中 competitive 是关键限定：他们都是走竞技路线、要参加选拔与比赛的，不是兴趣班。常见义 n. 田径运动员（track-and-field athlete）。搭配：a professional athlete／athlete’s foot（脚气）／elite athletes。提示：athletics（田径）与 athlete 同源，但 athlete 早已泛化到所有竞技项目，只有 athletics 还保留“田径”这个窄义。">athletes</b> — mean age 14.6, 46.5 per cent girls, drawn from 21 schools and clubs — and measured seven psychological indicators while everyone was still training.</span> <span class="s" data-t="73.445" data-e="87.274">The components of <b class="kw" data-tip="n. 倦怠、燃尽：burnout 在心理学里是个专门概念，指“长期压力下精力被耗尽、并且开始否定这件事本身”的状态，不只是“累”。本文 the components of burnout 后面跟着三项：耗竭、成就感萎缩、对运动本身的贬低。常见义 n. 烧毁（the burnout of a rocket）、烧坏（engine burnout）。搭配：burnout rate／suffer burnout／burn out（动词短语）。提示：burnout 与 fatigue 不同，fatigue 是生理上的疲倦，睡一觉可解；burnout 含“意义感消失”，休假也未必能解——这正是它能预测退出的原因。">burnout</b> — <b class="kw" data-tip="n. 耗竭、极度疲惫：exhaustion 指“被用尽”的状态，常与 physical／emotional 搭配；它与 tiredness 的差别在程度与不可逆性，是 burnout 的核心成分之一。本文 exhaustion 是七项指标中的第一项。常见义 n. 耗尽（the exhaustion of resources）、详尽论述（in the exhaustion of）。搭配：physical exhaustion／nervous exhaustion／to the point of exhaustion。提示：exhaust 既是“使疲惫”也是“耗尽资源”，所以 exhaustion 在环境文本里常指“资源枯竭”，读时看主语是人还是物。">exhaustion</b>, a shrunken sense of accomplishment and the <b class="kw" data-tip="n. 贬低、贬损：devaluation 指“把原本看重的东西看轻”，在运动倦怠里是一项具体指标——运动员开始觉得“这项运动没有意义、不值得”。本文 the devaluation of the sport 即“对这项运动本身的贬低”。常见义 n. 贬值（currency devaluation）、贬职。搭配：devaluation of／self-devaluation。提示：经济文本里的 devaluation 是“货币贬值”，心理文本里是“价值感下降”，同一词根 value 的两条线，靠语境分野。">devaluation</b> of the sport — alongside <b class="kw" data-tip="n. 无动机状态：amotivation 是自我决定理论里的术语，指“既没有内在兴趣、也不认可外在理由”的状态，比“不想练”更彻底——不是不愿，而是找不到任何理由。本文 amotivation 是七项指标之一，也是预测退出最强的动机变量。常见义：（无日常义，属学术术语）。搭配：amotivation scale／state of amotivation。提示：前缀 a- 表示“无”，motivation 是“动机”，合起来就是“无动机”；同构词还有 atypical（非典型）、asymmetric（不对称），见到 a- 开头先试“无、非”。">amotivation</b> and three <b class="kw" data-tip="n. （线、绳的）股；引申为（论述、情感的）一条线：strand 的本义是“把许多细丝拧成的一股绳”，因此抽象用法里指“若干并列成分中的一条”。本文 three strands of competitive anxiety 即“竞赛焦虑的三个维度”（躯体反应、担忧、注意涣散）。常见义 n. 海滨（on the strand，文学用法）；v. 搁浅（the ship was stranded）、使滞留（stranded passengers）。搭配：a strand of hair／strands of thought／be stranded in。提示：be stranded 是高频僻义——“被困在某处走不了”，与“绳子”无关，机场滞留新闻里几乎天天出现。">strands</b> of competitive <b class="kw" data-tip="n. 焦虑、忧虑：anxiety 指“对未来不确定之事的紧张”，与 fear（对眼前具体危险的害怕）分工不同；竞赛焦虑因此是一个可测量的心理指标，而不是一句形容。本文 three strands of competitive anxiety 指它的三个维度。常见义 n. 渴望（anxiety to please）、焦虑症（anxiety disorder）。搭配：suffer from anxiety／anxiety about／test anxiety。提示：anxious 后接 about 是“担心”，接 to do 是“急于”，两个意思差别很大：anxious about the exam 是怕考不好，anxious to leave 是急着走。">anxiety</b> were allowed to <b class="kw" data-tip="v. 聚集、成簇：cluster 作动词是“若干个东西自己聚在一起”，因此常用于统计与医学——“病例聚集”就是 cases cluster。本文 were allowed to cluster 是全篇方法的关键：不把七项指标拆开逐一相关，而是让它们自己组队。常见义 n. 一簇、一群（a cluster of grapes／a cluster of stars）；v. 聚集（students clustered around the screen）。搭配：cluster around／cluster in／cluster analysis。提示：cluster 与 gather 不同，gather 有“被召集”的意味，cluster 强调“自发地挨在一起”，所以统计分析里用它来描述“自然形成的组”。">cluster</b> rather than being tested one against another.</span> <span class="s" data-t="87.274" data-e="93.064">Twelve months later the researchers checked enrolment records to see who was still on the <b class="kw" data-tip="n. 花名册、名单：roster 指“一份写着谁在队里、谁当班的正式名单”，是体育与人事管理的常用词；on the roster 就是“在册、在队”，off the roster 是“被移出名单”。本文 who was still on the roster 是判断退出的操作口径——不看学生自己怎么说，只看名单上还有没有这个名字。常见义 n. 值勤表（the duty roster）、候选名单（a roster of candidates）；v. 列入名单（roster a player）。搭配：on the roster／make the roster（进入正式名单）／a roster spot（一个名额）。提示：roster 与 list 不同，list 可以是任何清单，roster 一定与“人、岗位、名额”有关，且通常由组织维护，这正是研究者能拿到它的原因。">roster</b>.</span></span></div>
+      <p class="para-tr">2026 年 10 月 2 日，期刊《心理学前沿》刊出一项研究，把提问的顺序倒了过来。江苏师范大学的詹天智与刘璐跟踪了 864 名竞技青少年运动员——平均年龄 14.6 岁，女生占 46.5%，来自 21 所学校与俱乐部——并在所有人还在训练的时候就测了七项心理指标。“倦怠”的三个成分（耗竭、成就感的萎缩、对这项运动本身的贬低），加上“无动机”与三个维度的竞赛焦虑，被允许自己聚成组，而不是被拆开互相对打。十二个月后，研究者去查注册记录，看谁还在名单上。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="93.064" data-e="105.855">Three <b class="kw" data-tip="n. （风险／人群的）画像、剖面：profile 在统计与医学里指“一组特征的组合形状”，如 risk profile（风险画像）、a patient profile；本文 three profiles emerged 就是说“数据里浮出了三种典型组合”。常见义 n. 侧面像（a profile of the president）、简介（a company profile）；v. 简介某人（profile a candidate）。搭配：keep a low profile（低调）／a high profile／risk profile／in profile。提示：学生熟的是“侧影、简介”，而这里的 profile 是“把几项指标画在同一张图上形成的类型”，不能译成“简介”；记住搭配就能辨——出现 risk、patient、consumer 就是“画像”。">profiles</b> emerged: 52.8 per cent of the athletes sat in a low-risk group, 33.4 per cent in a <b class="kw" data-tip="adj. 中等的、适度的：moderate 指“处在两端之间、不极端”，因此 the moderate group 是“中间那一组”，而不是“温和的一派”。本文 moderate one 是全篇最反常识的地方——人数最多、也最容易漏掉的一群。常见义 adj. 温和的（moderate views）、适度的（moderate exercise）；v. 缓和（moderate the debate）、主持（moderate a panel）。搭配：in moderation（适度地）／a moderate view。提示：moderate 作动词时重音在后 /ˈmɒdəreɪt/，作形容词时重音在前，与 record、present 同一套路。">moderate</b> one, and 13.8 per cent carried seven elevated scores at once.</span> <span class="s" data-t="105.855" data-e="121.209">Dropout rose in the same order — 8.6, 19.4 and 35.3 per cent — and with age, sex and weekly training hours held <b class="kw" data-tip="adj. 保持不变的、恒定的：constant 在统计句里几乎总与 held、kept 连用，意思是“把这个变量固定住，不让它干扰比较”，等于中文的“控制变量”。本文 with age, sex and weekly training hours held constant 即“在控制年龄、性别与每周训练时长之后”。常见义 adj. 持续不断的（constant noise）、忠诚的（a constant friend）；n. 常数。搭配：held constant／remain constant／constant temperature／a constant stream of。提示：控制变量句的读法是“先看控制了谁，再看剩下的差异归给谁”——这一步决定结论能不能算因果，本文第 7 段正是从这里开始刹车。">constant</b>, those who left were 3.86 times as likely to have begun in the high-risk group.</span></span></div>
+      <p class="para-tr">三个“画像”浮出水面：52.8% 的运动员落在低风险组，33.4% 在中风险组，13.8% 的人同时背着七项偏高的分数。退出率沿着同一个顺序上升——8.6%、19.4%、35.3%——而在年龄、性别与每周训练时长被控制之后，一个最终离开的人，起初落在高风险组的可能性是低风险组的 3.86 倍。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="121.209" data-e="125.829">The number that matters is not the 3.86 but the middle row.</span> <span class="s" data-t="125.829" data-e="137.618">The high-risk group lost 42 of its 119 athletes, yet the moderate group lost 56 of 289, so the quieter profile produced the larger share of departures.</span> <span class="s" data-t="137.618" data-e="143.053">A rule that watches only the visibly exhausted will miss most of the people who go.</span></span></div>
+      <p class="para-tr">真正要紧的数字不是 3.86，而是中间那一行。高风险组 119 人里走了 42 个，但中风险组 289 人里走了 56 个——更安静的那一类，贡献了更多的离开。只盯“看得见的疲惫”的规则，会漏掉大多数真正走掉的人。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="143.053" data-e="155.103">Two background variables moved: each extra year of age raised the <b class="kw" data-tip="n. 几率、可能性（复数）：odds 指“某事发生的相对可能性”，因此 odds of X 后面跟的是“概率式”的说法，而不是“赔率”。本文 raised the odds of the high-risk profile by about 21 per cent 即“进入高风险画像的几率高出约 21%”。常见义 n. 赔率（odds of 5 to 1）、不利条件（against all odds 逆势）。搭配：the odds of／against the odds／odds ratio（优势比）／at odds with（与……不一致）。提示：odds 与 chance 不同——chance 可以是好处也可以是坏处，odds 常暗示“不利的那一面”，所以 against all odds 才有“明知不敌仍成事”的味道。">odds</b> of the high-risk profile by about 21 per cent, each additional weekly training hour by 14, while sex made no difference.</span> <span class="s" data-t="155.103" data-e="164.814">Competitive sport is built to narrow — the older the athlete, the fewer the spots — and the training <b class="kw" data-tip="n. （承担的）负荷、负担：load 作名词本义是“装上车的货物”，因此抽象用法里是“压在身上、系统要承受的量”——training load（训练负荷）、cognitive load（认知负荷）、work load（工作负担）。本文 the training load needed to hold one 即“保住一个名额所需的训练负荷”。常见义 n. 一车货（a load of sand）、大量（a load of work）；v. 装载（load the truck）、装填（load a gun）。搭配：a load of／load up／bear the load／peak load。为什么这里是僻义：学生最熟的是动词“装载”，而运动科学里的 load 是可测量、可调控的“负荷”，它与第 8 段“负荷能不能被调整”直接对应——读懂这个词，才读得懂全文的方案部分。">load</b> needed to hold one rises just as the school day lengthens.</span></span></div>
+      <p class="para-tr">另有两个背景变量也在动：年龄每大一岁，进入高风险画像的几率高出约 21%；每周训练每多一小时，高出 14%；而性别没有任何差别。竞技体育的结构本来就是收窄的——运动员越大，名额越少——而保住一个名额所需的训练负荷，恰好在课业变长的时候往上走。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="164.814" data-e="174.961">The authors are careful about what this cannot show: the design is <b class="kw" data-tip="adj. 观察性的：observational 指“不干预、只记录”的研究设计，与 experimental（实验性、由研究者主动改变条件）相对。本文 the design is observational 是全篇最重要的一句刹车——它意味着所有结果都只能叫“关联”，不能叫“因果”。常见义 adj. 观察的（observational skills）、善于观察的（an observational child）。搭配：observational study／observational data／observational learning（观察学习）。提示：论文里只要出现 observational，后面几乎必跟着 cannot establish causation，这是一对固定搭配，读到时可以直接预判下一句。">observational</b>, the measures were taken once, and the records establish that someone left but never why.</span> <span class="s" data-t="174.961" data-e="182.419">Coaching behaviour and family support went unmeasured, and one province is a narrow base for a theory of adolescence.</span></span></div>
+      <p class="para-tr">作者对这项研究“不能证明什么”交代得很谨慎：设计是观察性的，心理测量只做了一次，记录只能确立“有人走了”，永远说不清“为什么”。教练行为与家庭支持都没有测，而一个省对于一套关于青春期的理论来说，基础太窄。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="182.419" data-e="195.0">What the study changes is the question a coach asks in October: not which warning sign to look for, but which combination is <b class="kw" data-tip="v. 累积、逐渐积累：accumulate 指“一点一点加上去”，因此它描述的是过程而不是瞬间；本文 which combination is accumulating 强调“几种压力正在同时叠加”，这正是 person-centered 方法想抓的东西。常见义 v. 积攒（accumulate wealth）、堆积（dust accumulated on the shelf）。搭配：accumulate over time／accumulated evidence／accumulate debt。提示：accumulate 与 collect 不同，collect 是“有意识地去收”，accumulate 可以是“不知不觉地堆起来”，所以用来说压力、债务、疲劳最准确。">accumulating</b>, and whether load, <b class="kw" data-tip="n. 胜任力、能力感：competence 指“做得成事的能力”，在自我决定理论里是三大基本心理需要之一（另两个是 autonomy 自主、relatedness 归属）；本文 whether load, competence and choice can be adjusted 把三者并列，实际上是把“训练量、能力感、选择权”当作可调控的三个旋钮。常见义 n. 权限（within the competence of the court）、能力（professional competence）。搭配：a sense of competence／professional competence／beyond one’s competence。提示：competence 与 ability 不同，ability 是“能不能做”，competence 是“够不够格”，所以法律文本里它常指“管辖权”。">competence</b> and choice can be <b class="kw" data-tip="v. 调整、调节：adjust 指“为了适应新情况而做小幅改动”，宾语常是数值、装置或做法（adjust the load／adjust the plan）；本文 can be adjusted before a name is crossed off 强调“还来得及改”。常见义 v. 适应（adjust to college life）、校准（adjust the clock）。搭配：adjust to／adjust for（为……做校正）／adjust oneself to。提示：adjust to 的 to 是介词，后面接名词或动名词，不要接动词原形——这是高中生最常错的一处。">adjusted</b> in time.</span></span></div>
+      <p class="para-tr">这项研究改变的，是教练在十月要问的那个问题：不是“该盯哪一个警告信号”，而是“哪几种信号正在一起累积”，以及负荷、胜任感与选择权能不能在一个名字被划掉之前就被调整。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="195.0" data-e="201.197">A <b class="kw" data-tip="n. 赛季：此处与第 1 段同一个词，首尾呼应——开头是 season opens（赛季开始），结尾是 season is lost（赛季已经输掉），中间隔着一整年的名单变化。常见义 n. 季节、时节；v. 调味。搭配：out for the season／in season／a season of change。提示：同一个词在首尾各出现一次、意思相同而语气相反，是英文评论最常用的“闭环”手法；读到结尾重复开头的词，就该停下来想一想作者在收什么。">season</b> is lost long before the form is signed, in the weeks when nobody counted what it was costing.</span></span></div>
+      <p class="para-tr">一个赛季在退队表被签下之前很久就已经输了——输在那几个星期里，没有人算过它正在花掉什么。</p>
+
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">season</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈsiːzn/ · 美 /ˈsiːzn/</div>
+          <div class="wc-pos"><b>n.</b> <b>赛季（一段有固定起止的比赛期）</b>：在体育语境里，season 指的是一整季的比赛安排，而不是自然界的四季——the winter season（冬季赛季）、out for the season（整个赛季报销）、a season ticket（季票）、the season opener（赛季首战）。本文 The winter season opens on a Tuesday 与结尾 A season is lost 首尾呼应，同一个词把“开始”和“失去”扣在一起。<br>常见义：<b>n.</b> 季节（the rainy season）、时节（the holiday season）、当季（in season）；<b>v.</b> 给食物调味（season the soup）、使习惯（seasoned athletes 老练的运动员）。<br>搭配：in season／out of season／a season of change／season with。<br>为什么这里是僻义：学生只记“季节”，读到 season opens 会以为在说天气转凉。判断线索很简单——<b>同段出现 coach、training、roster、athlete，season 就一定是“赛季”</b>；而出现 weather、harvest，才是“季节”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The winter <b>season</b> opens on a Tuesday</div>
+          <div class="wc-tr">冬季赛季在一个周二开始。</div>
+        </div>
+
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">court</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /kɔːt/ · 美 /kɔːrt/</div>
+          <div class="wc-pos"><b>n.</b> <b>球场（划定了边线的比赛场地）</b>：court 的原义是“围起来的院子”，因此凡是“有边线的场地”都叫 court——tennis court、basketball court、squash court；on court 是“在场上”，off court 是“场外”。本文 a name on the board beside the court 即“球场边那块名单板”。<br>常见义：<b>n.</b> 法庭（appear in court）、宫廷（the royal court）、院子（a courtyard）；<b>v.</b> 追求、争取（court young voters）、招致（court disaster）、讨好（court favour）。<br>搭配：on court／off court／take sb to court（起诉某人）／court popularity。<br>为什么这里是僻义：学生最先学的义项是“法庭”，于是 in court 与 on court 常被混为一谈——<b>法庭用 in，球场用 on</b>。另一个高频僻义是动词“争取、讨好”：court disaster 不是“追求灾难”，而是“招来灾难”，这类搭配在新闻评论里极多。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a name on the board beside the <b>court</b></div>
+          <div class="wc-tr">球场边那块名单板上的一个名字。</div>
+        </div>
+
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">load</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ləʊd/ · 美 /loʊd/</div>
+          <div class="wc-pos"><b>n.</b> <b>（系统要承受的）负荷、负担</b>：load 的本义是“装上车的一批货”，因此抽象用法里指“压在身上、可以被测量的量”——training load（训练负荷）、cognitive load（认知负荷）、workload（工作量）、peak load（用电高峰负荷）。本文 the training load needed to hold one 即“保住一个名额所需的训练负荷”，与第 8 段“负荷能不能被调整”直接对应。<br>常见义：<b>n.</b> 一车货（a load of sand）、大量（a load of work）、（枪炮的）装填；<b>v.</b> 装载（load the truck）、装填（load a gun）、载入（load a file）。<br>搭配：a load of／loads of／load up／bear the load／lighten the load。<br>为什么这里是僻义：学生最熟的是动词“装载”，而运动科学与心理学里的 load 是一个<b>可测量、可调控</b>的名词——它是本文唯一“能被改”的东西。读懂这个词，才读得懂作者给出的方案：不是劝孩子坚持，而是调低那个数值。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the training <b>load</b> needed to hold one</div>
+          <div class="wc-tr">保住一个名额所需的训练负荷。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">athlete</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈæθliːt/ · 美 /ˈæθliːt/</div>
+          <div class="wc-pos"><b>n.</b> <b>运动员（参加竞技体育的人）</b>：athlete 与 player 的分工常被忽略——athlete 强调“训练与比赛”，player 只说明“在某队里打球”。本文 864 competitive adolescent athletes 中的 competitive 是关键限定：他们走竞技路线、要参加选拔和比赛，不是兴趣班学员。<br>常见义：<b>n.</b> 田径运动员（a track-and-field athlete）、运动健将（a natural athlete）。<br>搭配：a professional athlete／elite athletes／athlete's foot（脚气）／student-athlete（学生运动员）。<br>提示：athletics 与 athlete 同源，但 athlete 早已泛化到所有项目，只有 athletics 在英式英语里仍保留“田径”这个窄义；美式英语则用 track and field 表示田径。写作时若强调“校队队员”，用 player 更自然。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>864 competitive adolescent <b>athletes</b></div>
+          <div class="wc-tr">864 名竞技青少年运动员。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">talent</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈtælənt/ · 美 /ˈtælənt/</div>
+          <div class="wc-pos"><b>n.</b> <b>天赋、才能</b>：talent 指“天生的能力”，在体育与艺术语境里常替代 ability，但两者并不等价——talent 是“有”，ability 是“能做到”。本文 begins with talent and ends with homework 是一句高度概括的转述：谈话开始于“这孩子有天赋”，结束于“作业太多”。<br>常见义：<b>n.</b> 人才（recruit talent／a pool of talent）、有才者（the talent of the team）。<br>搭配：have a talent for／a pool of talent／talent show／talent scout（星探、球探）。<br>提示：talent 与 gift 近义，但 gift 更强调“天赐、不可解释”，talent 更强调“可被训练、可被发现”——所以球探叫 talent scout，而不叫 gift scout。这句话用 talent 开头，本身就在暗示：<b>被谈论的是“值不值得留”，而不是“孩子开不开心”</b>。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>begins with <b>talent</b> and ends with homework</div>
+          <div class="wc-tr">以“天赋”开头，以“作业”结尾。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">injury</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈɪndʒəri/ · 美 /ˈɪndʒəri/</div>
+          <div class="wc-pos"><b>n.</b> <b>伤病、损伤</b>：injury 指“身体受到的实际伤害”，在体育报道里是最常见的退场原因；它与 wound（多指刀枪造成的外来创伤）不同，injury 多由运动、事故、过度使用造成。本文 an injury 是那个“一次只测一个变量”清单里的一项。<br>常见义：<b>n.</b> 伤害、损害（injury to reputation）、委屈（do sb an injury）。<br>搭配：suffer an injury／a knee injury／injury time（足球补时）／serious injuries。<br>提示：injury 与 hurt 不同——hurt 可以只是“疼”，injury 一定是“有伤在身”，所以新闻里写 injury 往往意味着要停训。另外 injury time 是“伤停补时”，不是“受伤的时间”，看球时最容易被误读。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>an <b>injury</b>, a coach who shouted</div>
+          <div class="wc-tr">一次伤病、一个爱吼人的教练。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">anxiety</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /æŋˈzaɪəti/ · 美 /æŋˈzaɪəti/</div>
+          <div class="wc-pos"><b>n.</b> <b>焦虑、忧虑</b>：anxiety 指“对未来不确定之事的紧张”，与 fear（对眼前具体危险的害怕）分工不同；正因为它是“对不确定的反应”，才能被做成量表、变成可测量的指标。本文 three strands of competitive anxiety 指竞赛焦虑的三个维度：躯体反应、担忧、注意涣散。<br>常见义：<b>n.</b> 渴望（anxiety to please）、焦虑症（anxiety disorder）。<br>搭配：suffer from anxiety／anxiety about／test anxiety／with anxiety／anxiety levels。<br>提示：anxious 后接 about 是“担心”，接 to do 是“急于”，两个意思差别很大：anxious about the exam 是怕考不好，anxious to leave 是急着走。这一条在完形填空里反复出现。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>competitive <b>anxiety</b> were allowed to cluster</div>
+          <div class="wc-tr">竞赛焦虑（的三个维度）被允许聚成组。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">adjust</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /əˈdʒʌst/ · 美 /əˈdʒʌst/</div>
+          <div class="wc-pos"><b>v.</b> <b>调整、调节（为适应新情况做小幅改动）</b>：adjust 的宾语常是数值、装置或做法——adjust the load（调负荷）、adjust the plan（改方案）、adjust the seat（调座椅）。本文 can be adjusted in time 强调“还来得及改”，与第 7 段的“记录只说明有人走了”形成对照：一个说太晚，一个说还早。<br>常见义：<b>v.</b> 适应（adjust to college life）、校准（adjust the clock）、理算（adjust a claim）。<br>搭配：adjust to／adjust for（为……做校正）／adjust oneself to／well-adjusted（适应良好的）。<br>提示：adjust to 的 to 是介词，后面要接名词或动名词，不能接动词原形——adjust to live 是错的，应写 adjust to living。这是高中生最高频的一处失误。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>can be <b>adjusted</b> in time</div>
+          <div class="wc-tr">还来得及调整。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">exhaustion</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪɡˈzɔːstʃən/ · 美 /ɪɡˈzɔːstʃən/</div>
+          <div class="wc-pos"><b>n.</b> <b>耗竭、极度疲惫</b>：exhaustion 指“被用尽”的状态，常与 physical／emotional 搭配，是 burnout 的第一项成分。它与 tiredness 的差别在程度与不可逆性——tiredness 睡一觉可解，exhaustion 不一定。<br>常见义：<b>n.</b> 耗尽（the exhaustion of resources）、详尽论述（in the exhaustion of the subject）。<br>搭配：physical exhaustion／nervous exhaustion／to the point of exhaustion／collapse from exhaustion。<br>提示：exhaust 既是“使疲惫”也是“耗尽资源”，所以 exhaustion 在环境文本里常指“资源枯竭”——读时看主语：主语是人，是“累”；主语是资源、矿藏，是“用完”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>exhaustion</b>, a shrunken sense of accomplishment</div>
+          <div class="wc-tr">耗竭、萎缩的成就感。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">cluster</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈklʌstə/ · 美 /ˈklʌstər/</div>
+          <div class="wc-pos"><b>v.</b> <b>聚集、成簇（若干东西自己聚在一起）</b>：cluster 强调“自发地挨在一起”，因此统计学与流行病学常用它描述“自然形成的组”——cases cluster（病例聚集）、symptoms cluster（症状成群出现）。本文 were allowed to cluster 是全篇方法的关键：不把七项指标拆开逐一相关，而是让它们自己组队。<br>常见义：<b>n.</b> 一簇、一群（a cluster of grapes／a cluster of stars）、集群（an industrial cluster）；<b>v.</b> 聚集（students clustered around the screen）。<br>搭配：cluster around／cluster in／cluster analysis（聚类分析）／a cluster of。<br>提示：cluster 与 gather 不同，gather 含“被召集”的意味，cluster 是“被动地挤在一起”。所以论文说 symptoms cluster，意思不是“有人把症状叫到一起”，而是“它们本来就一起出现”——这一层差别，正是本文能提出“看组合而不是看单项”的语言基础。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>were allowed to <b>cluster</b></div>
+          <div class="wc-tr">被允许自己聚成组。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">odds</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɒdz/ · 美 /ɑːdz/</div>
+          <div class="wc-pos"><b>n.</b> <b>几率、可能性（复数）</b>：odds 指“某事发生的相对可能性”，因此 the odds of X 后面跟的是一个概率式的说法；统计里的 odds ratio 译作“优势比”，本文的 3.86 就是一个优势比。注意 odds 恒为复数，不能写 an odd。<br>常见义：<b>n.</b> 赔率（odds of 5 to 1）、不利条件（against all odds 逆势）、分歧（at odds with 与……不一致）。<br>搭配：the odds of／against the odds／at odds with／odds ratio／beat the odds。<br>提示：odds 与 chance 不同——chance 中立，可好可坏；odds 常暗示“不利的那一面”，所以 against all odds 才有“明知不敌仍然成事”的味道。读数据句时还要分清：<b>raised the odds by 21 per cent 是“相对变化”，不是“增加了 21 个百分点”</b>。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>raised the <b>odds</b> of the high-risk profile</div>
+          <div class="wc-tr">提高了进入高风险画像的几率。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">moderate</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈmɒdərət/ · 美 /ˈmɑːdərət/</div>
+          <div class="wc-pos"><b>adj.</b> <b>中等的、居中的</b>：moderate 指“处在两端之间、不极端”，所以 the moderate group 是“中间那一组”，而不是“温和的一派”。本文 moderate one 是全篇最反常识的地方——人数最多、也最容易被漏掉的一群。<br>常见义：<b>adj.</b> 温和的（moderate views）、适度的（moderate exercise）；<b>v.</b> 缓和（moderate the debate）、主持（moderate a panel）。<br>搭配：in moderation（适度地）／a moderate view／moderate success／moderately priced。<br>提示：作形容词时重音在第一音节 /ˈmɒdərət/，作动词时重音移到第三音节 /ˈmɒdəreɪt/，与 record、present、object 是同一套路。听力里常靠重音辨词性，这一点比记词义更实用。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>33.4 per cent in a <b>moderate</b> one</div>
+          <div class="wc-tr">33.4% 落在中间那一组。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">constant</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈkɒnstənt/ · 美 /ˈkɑːnstənt/</div>
+          <div class="wc-pos"><b>adj.</b> <b>保持不变的、恒定的</b>：在统计句里 constant 几乎总与 held、kept 连用，意思是“把这个变量固定住，不让它干扰比较”，等于中文的“控制变量”。本文 with age, sex and weekly training hours held constant 即“在控制年龄、性别与每周训练时长之后”。<br>常见义：<b>adj.</b> 持续不断的（constant noise）、忠诚的（a constant friend）；<b>n.</b> 常数（a mathematical constant）。<br>搭配：held constant／remain constant／constant temperature／a constant stream of／constant vigilance。<br>提示：控制变量句的读法是“<b>先看控制了谁，再看剩下的差异归给谁</b>”。这一步决定结论能不能算因果——本文第 7 段正是从这句话开始踩刹车，提醒读者：控制住的只是三个变量，没控制住的还有很多。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>weekly training hours held <b>constant</b></div>
+          <div class="wc-tr">在每周训练时长被控制之后。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">strand</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /strænd/ · 美 /strænd/</div>
+          <div class="wc-pos"><b>n.</b> <b>（线、绳的）股；引申为（论述、情感的）一条线</b>：strand 的本义是“把许多细丝拧成的一股绳”，因此抽象用法里指“若干并列成分中的一条”——strands of thought（几条思路）、different strands of opinion（几种意见）。本文 three strands of competitive anxiety 即竞赛焦虑的三个维度。<br>常见义：<b>n.</b> 海滨（on the strand，文学用法）；<b>v.</b> 搁浅（the ship was stranded）、使滞留（stranded passengers）。<br>搭配：a strand of hair／strands of thought／be stranded in／stranded at the airport。<br>提示：be stranded 是高频僻义——“被困在某处走不了”，与“绳子”毫无关系。机场大面积延误的新闻里几乎天天出现 stranded passengers；读到它时不要往“股、缕”上想。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>three <b>strands</b> of competitive anxiety</div>
+          <div class="wc-tr">竞赛焦虑的三个维度。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">competence</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈkɒmpɪtəns/ · 美 /ˈkɑːmpɪtəns/</div>
+          <div class="wc-pos"><b>n.</b> <b>胜任力、能力感</b>：在自我决定理论里，competence 是三大基本心理需要之一（另两个是 autonomy 自主、relatedness 归属）；它不只是“会做”，更是“我感到自己会做”。本文 whether load, competence and choice can be adjusted 把三者并列，实际上是把“训练量、能力感、选择权”当作三个可调控的旋钮。<br>常见义：<b>n.</b> 权限（within the competence of the court）、能力（professional competence）。<br>搭配：a sense of competence／professional competence／beyond one's competence／core competence。<br>提示：competence 与 ability 不同——ability 是“能不能做”，competence 是“够不够格”，所以法律与医学文本里它常指“职权范围”。另外注意拼写：英式常用 competence，美式也常见 competency。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>whether load, <b>competence</b> and choice</div>
+          <div class="wc-tr">负荷、胜任感与选择权。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">accumulate</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əˈkjuːmjəleɪt/ · 美 /əˈkjuːmjəleɪt/</div>
+          <div class="wc-pos"><b>v.</b> <b>累积、逐渐堆积</b>：accumulate 指“一点一点加上去”，描述的是过程而不是瞬间；本文 which combination is accumulating 强调“几种压力正在同时叠加”，这正是“以人为中心”的统计方法想抓的东西。<br>常见义：<b>v.</b> 积攒（accumulate wealth）、堆积（dust accumulated on the shelf）、积累（accumulated evidence）。<br>搭配：accumulate over time／accumulate debt／accumulate experience／an accumulating body of evidence。<br>提示：accumulate 与 collect 不同——collect 是“有意识地去收”，accumulate 可以是“不知不觉地堆起来”。所以用来说压力、债务、疲劳最准：没有人“收集”疲劳，它自己就堆上去了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>which combination is <b>accumulating</b></div>
+          <div class="wc-tr">哪几种信号正在一起累积。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">profile</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈprəʊfaɪl/ · 美 /ˈproʊfaɪl/</div>
+          <div class="wc-pos"><b>n.</b> <b>（风险／人群的）画像、剖面</b>：profile 在统计与医学里指“一组特征的组合形状”——risk profile（风险画像）、a patient profile（患者画像）、a psychological profile。本文 Three profiles emerged 意思是“数据里浮出了三种典型组合”，不是“三份简介”。<br>常见义：<b>n.</b> 侧面像（a profile of the president）、简介（a company profile）；<b>v.</b> 简介某人（profile a candidate）、 profiling（画像分析）。<br>搭配：keep a low profile（保持低调）／a high profile（高调）／risk profile／in profile（侧面的）。<br>提示：学生熟的是“侧影、简介”，容易把 three profiles 译成“三份自我介绍”。辨法看搭配：<b>出现 risk、patient、consumer、psychological，就是“画像”</b>；出现 company、personal，才是“简介”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Three <b>profiles</b> emerged</div>
+          <div class="wc-tr">三个“画像”浮出水面。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">dropout</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈdrɒpaʊt/ · 美 /ˈdrɑːpaʊt/</div>
+          <div class="wc-pos"><b>n.</b> <b>退出、中途放弃（的人或比例）</b>：dropout 是动词短语 drop out 的名词化，指“没走完就离开”——在教育里是“辍学率”，在体育里是“退队率”。本文 annual dropout among youth participants 即“青少年参与者每年的退出比例”。<br>常见义：<b>n.</b> 辍学者（a college dropout）、信号丢失（signal dropout）、退出者（a high-school dropout）。<br>搭配：dropout rate／school dropout／drop out of（从……退出）／drop out of sight（消失不见）。<br>提示：dropout 与 quitting 的分寸不同——quit 是“主动不干了”，带一点责备；dropout 更像“从系统里消失”，语气体面，所以学术论文更愿意用它。作者用 dropout 而不用 quitting，本身就是在替这些孩子说话。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>annual <b>dropout</b> among youth participants</div>
+          <div class="wc-tr">青少年参与者每年的退出比例。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">burnout</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈbɜːnaʊt/ · 美 /ˈbɜːrnaʊt/</div>
+          <div class="wc-pos"><b>n.</b> <b>倦怠、燃尽（长期压力下精力耗尽并开始否定这件事本身）</b>：burnout 在心理学里是个专门概念，不只是“累”。本文 the components of burnout 后面跟着三项：耗竭、成就感萎缩、对运动本身的贬低——三项齐全才算 burnout。<br>常见义：<b>n.</b> 烧毁（the burnout of a rocket）、烧坏（engine burnout）、职业倦怠（occupational burnout）。<br>搭配：burnout rate／suffer burnout／burn out（动词短语，烧尽、耗尽）／burnout syndrome。<br>提示：burnout 与 fatigue 不同——fatigue 是生理疲倦，睡一觉可解；burnout 含“意义感消失”，休假也未必能解。正因为这一层，它才能预测“一年后还在不在名单上”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The components of <b>burnout</b></div>
+          <div class="wc-tr">“倦怠”的三个成分。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">amotivation</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌeɪməʊtɪˈveɪʃn/ · 美 /ˌeɪmoʊtɪˈveɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>无动机状态（既无内在兴趣、也不认可外在理由）</b>：amotivation 是自我决定理论里的术语，比“不想练”更彻底——不是不愿，而是找不到任何理由。本文 amotivation 是七项指标之一，也是预测退出最强的动机变量。<br>常见义：无日常义，属学术术语；日常口语里对应的是“没劲、提不起兴趣”。<br>搭配：amotivation scale（无动机量表）／a state of amotivation／amotivated learners。<br>提示：前缀 a- 表示“无、非”，motivation 是“动机”，合起来就是“无动机”；同构词还有 atypical（非典型）、asymmetric（不对称）、amoral（无道德感的）。见到 a- 开头又不像常见词，先试“无、非”这条思路。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>alongside <b>amotivation</b> and three strands</div>
+          <div class="wc-tr">以及“无动机”与三个维度。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">devaluation</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌdiːvæljuˈeɪʃn/ · 美 /ˌdiːvæljuˈeɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>贬低、贬损（把原本看重的东西看轻）</b>：在运动倦怠里，devaluation 是一项具体指标——运动员开始觉得“这项运动没有意义、不值得”。本文 the devaluation of the sport 即“对这项运动本身的贬低”，注意它的宾语是“运动”，不是“人”。<br>常见义：<b>n.</b> 贬值（currency devaluation）、贬职（the devaluation of a role）。<br>搭配：devaluation of／self-devaluation（自我贬低）／currency devaluation。<br>提示：经济文本里的 devaluation 是“货币贬值”，心理文本里是“价值感下降”——同一词根 value 的两条线，靠语境分野。这一条与“耗竭”合起来，才是 burnout 的完整形状：又累，又觉得不值。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>devaluation</b> of the sport</div>
+          <div class="wc-tr">对这项运动本身的贬低。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">roster</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈrɒstə/ · 美 /ˈrɑːstər/</div>
+          <div class="wc-pos"><b>n.</b> <b>花名册、名单（谁在队里、谁当班的正式名册）</b>：on the roster 就是“在册、在队”，off the roster 是“被移出名单”。本文 who was still on the roster 是判断退出的操作口径——不看学生自己怎么说，只看名单上还有没有这个名字。<br>常见义：<b>n.</b> 值勤表（the duty roster）、候选名单（a roster of candidates）；<b>v.</b> 列入名单（roster a player）。<br>搭配：on the roster／make the roster（进入正式名单）／a roster spot（一个名额）／a roster of speakers。<br>提示：roster 与 list 不同——list 可以是任何清单，roster 一定与“人、岗位、名额”有关，而且通常由组织维护。正因为它是“组织维护的”，研究者才拿得到、才敢拿它当结局变量。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>who was still on the <b>roster</b></div>
+          <div class="wc-tr">谁还在名单上。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">observational</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌɒbzəˈveɪʃənl/ · 美 /ˌɑːbzərˈveɪʃənl/</div>
+          <div class="wc-pos"><b>adj.</b> <b>观察性的（不干预、只记录的研究设计）</b>：observational 与 experimental 相对——后者由研究者主动改变条件，前者只是“看着它发生”。本文 the design is observational 是全篇最重要的一句刹车：它意味着所有结果都只能叫“关联”，不能叫“因果”。<br>常见义：<b>adj.</b> 观察的（observational skills）、善于观察的（an observational child）。<br>搭配：observational study／observational data／observational learning（观察学习）／a purely observational design。<br>提示：论文里只要出现 observational，后面几乎必跟着 cannot establish causation——这是一对固定搭配，读到前半句就能预判后半句，也是高考阅读里判断“过度推断”选项的第一把尺子。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the design is <b>observational</b></div>
+          <div class="wc-tr">设计是观察性的。</div>
+        </div>
+
+      </div>
+
+      <div class="side-box">
+        <h3>三、实用短语</h3>
+        <ul class="phrases">
+          <li><span class="en">by the second week</span><span class="zh">到第二周</span></li>
+          <li><span class="en">crossed out in red</span><span class="zh">用红笔划掉</span></li>
+          <li><span class="en">a fortnight later</span><span class="zh">两周之后</span></li>
+          <li><span class="en">learn the reason afterwards</span><span class="zh">事后才知道理由</span></li>
+          <li><span class="en">one variable at a time</span><span class="zh">一次只测一个变量</span></li>
+          <li><span class="en">the list grew long without becoming useful</span><span class="zh">清单变长，却没有变得更有用</span></li>
+          <li><span class="en">put the rate near one in three</span><span class="zh">把这个比例估在三分之一左右</span></li>
+          <li><span class="en">climb through adolescence</span><span class="zh">在青春期一路上升</span></li>
+          <li><span class="en">tighten together</span><span class="zh">同时收紧</span></li>
+          <li><span class="en">reverse the order of the questions</span><span class="zh">把提问的顺序倒过来</span></li>
+          <li><span class="en">drawn from 21 schools and clubs</span><span class="zh">取自 21 所学校与俱乐部</span></li>
+          <li><span class="en">while everyone was still training</span><span class="zh">在所有人还在训练的时候</span></li>
+          <li><span class="en">one against another</span><span class="zh">互相对打、逐一对比</span></li>
+          <li><span class="en">checked enrolment records</span><span class="zh">查了注册记录</span></li>
+          <li><span class="en">a shrunken sense of accomplishment</span><span class="zh">萎缩的成就感</span></li>
+          <li><span class="en">carry seven elevated scores at once</span><span class="zh">同时背着七项偏高的分数</span></li>
+          <li><span class="en">rise in the same order</span><span class="zh">沿着同一个顺序上升</span></li>
+          <li><span class="en">times as likely to</span><span class="zh">是……的若干倍可能</span></li>
+          <li><span class="en">the middle row</span><span class="zh">中间那一行</span></li>
+          <li><span class="en">produce the larger share of</span><span class="zh">贡献了更大的一份</span></li>
+          <li><span class="en">the visibly exhausted</span><span class="zh">看得见的疲惫者</span></li>
+          <li><span class="en">two background variables</span><span class="zh">两个背景变量</span></li>
+          <li><span class="en">make no difference</span><span class="zh">没有任何差别</span></li>
+          <li><span class="en">be built to narrow</span><span class="zh">结构上就是收窄的</span></li>
+          <li><span class="en">the training load needed to hold one</span><span class="zh">保住一个名额所需的训练负荷</span></li>
+          <li><span class="en">as the school day lengthens</span><span class="zh">随着课业变长</span></li>
+          <li><span class="en">be careful about what this cannot show</span><span class="zh">对“不能证明什么”很谨慎</span></li>
+          <li><span class="en">the measures were taken once</span><span class="zh">测量只做了一次</span></li>
+          <li><span class="en">establish that someone left but never why</span><span class="zh">确立“有人走了”，却说不清“为什么”</span></li>
+          <li><span class="en">go unmeasured</span><span class="zh">没有被测量</span></li>
+          <li><span class="en">a narrow base for</span><span class="zh">……的狭窄基础</span></li>
+          <li><span class="en">the question a coach asks in October</span><span class="zh">教练在十月要问的那个问题</span></li>
+          <li><span class="en">which warning sign to look for</span><span class="zh">该盯哪一个警告信号</span></li>
+          <li><span class="en">a combination that is accumulating</span><span class="zh">正在累积的一组组合</span></li>
+          <li><span class="en">before a name is crossed off</span><span class="zh">在一个名字被划掉之前</span></li>
+          <li><span class="en">long before the form is signed</span><span class="zh">在退队表被签下之前很久</span></li>
+          <li><span class="en">count what it was costing</span><span class="zh">算过它正在花掉什么</span></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h3>四、段落主旨一图流</h3>
+        <ol class="gist-list">
+          <li>第 1 段：场景——冬季赛季在一个周二开始，到第二周名单板上一个名字已被红笔划掉；没有人宣布，女孩只是不来了，两周后储物柜归了更小的队员。</li>
+          <li>第 2 段：盲区——理由总是在事后才被知道，那场谈话以“天赋”开头、以“作业”结尾；三十年研究一次只测一个变量，清单变长却不管用；每年约三分之一退出，且在青春期一路上升。</li>
+          <li>第 3 段：设计——2026-10-02《心理学前沿》：江苏师大詹天智、刘璐跟踪 864 名竞技青少年运动员（均龄 14.6、女生 46.5%、21 所机构），在训练仍在进行时测七项指标，一年后查注册记录。</li>
+          <li>第 4 段：三个画像——低风险 52.8%、中风险 33.4%、高风险 13.8%；退出率依次 8.6%、19.4%、35.3%；控制年龄、性别与每周训练时长后，离开者的优势比为 3.86。</li>
+          <li>第 5 段：反常识——真正的重点不是 3.86，而是中间那一行：高风险组 119 人走 42，中风险组 289 人走 56；只盯“看得见的疲惫”会漏掉多数离开的人。</li>
+          <li>第 6 段：背景变量——年龄每大一岁高风险几率高 21%，每周多练一小时高 14%，性别无差别；竞技体育结构上就是收窄的，名额越少而所需负荷越高。</li>
+          <li>第 7 段：刹车——观察性设计、单次测量、记录只说明“有人走了”；教练行为与家庭支持没测，一个省的基础太窄。</li>
+          <li>第 8 段：方案——该问的不是“盯哪一个信号”，而是“哪几种信号正在累积”，以及负荷、胜任感、选择权能否及时调整。</li>
+          <li>第 9 段：落点——一个赛季在退队表被签下之前很久就已经输了：输在没人算过它正在花掉什么的那几周。</li>
+        </ol>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">The winter season opens on a Tuesday, and by the second week a name on the board beside the court has been crossed out in red.</div>
+        <div class="row"><b>主干：</b>the winter season opens ..., and ... a name ... has been crossed out（冬季赛季开始，而一个名字已被划掉）——两个并列分句，一前一后，把“开始”与“消失”放在同一句里。</div>
+        <div class="row"><b>难点：</b>① 句首的 <b>season</b> 不是“季节”，而是“赛季”：判断线索是后面的 Tuesday、board、court 这一组词，全是体育场景；② <b>by the second week</b> 里的 by 表“到……为止”，与完成时 has been crossed out 是一对固定搭配（by + 时间点 → 完成时），这一条几乎每次考时态都会出现；③ <b>a name on the board beside the court</b> 是三层后置修饰叠加：on the board（在板上）→ beside the court（球场边）→ 整体作 a name 的定语，中文必须倒过来译成“球场边那块板上的一个名字”；④ <b>has been crossed out</b> 是现在完成时的被动，动作的执行者没有出现——这正是全段的语气：<b>没有人划，但名字已经没了</b>；⑤ <b>in red</b> 是方式状语（用红笔），不是“变红”，介词用 in 表示“用某种材料或颜色”（write in ink／dressed in black）。</div>
+        <div class="row tr"><b>译文：</b>冬季赛季在一个周二开始，到第二周，球场边那块名单板上的一个名字已经被红笔划掉了。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Tianzhi Zhan and Lu Liu, of Jiangsu Normal University, followed 864 competitive adolescent athletes — mean age 14.6, 46.5 per cent girls, drawn from 21 schools and clubs — and measured seven psychological indicators while everyone was still training.</div>
+        <div class="row"><b>主干：</b>Tianzhi Zhan and Lu Liu ... followed 864 ... athletes ... and measured seven ... indicators（两位作者跟踪了 864 名运动员，并测量了七项指标）——主语后面插了一个同位语，谓语是两个并列动词。</div>
+        <div class="row"><b>难点：</b>① <b>of Jiangsu Normal University</b> 用逗号隔开，是同位性质的补充说明（＝who are from ...），不是“江苏师大的一部分”；英文里“人名 + of + 机构”是标明单位的固定写法；② 两个破折号之间是插入语，三个成分并列：mean age 14.6（平均年龄）、46.5 per cent girls（女生比例）、drawn from 21 schools and clubs（来源）；<b>读长句时先把插入语整块括起来</b>，主干立刻清楚；③ <b>drawn from</b> 是过去分词短语作后置定语（＝who were drawn from），draw 在这里是“抽取样本”，不是“画”；④ <b>competitive</b> 是全文最重要的限定词：它把“兴趣班学员”排除在外，说明样本是走竞技路线、要参加选拔的孩子——所有结论只对这一群成立；⑤ <b>while everyone was still training</b> 是时间状语从句，while 表“在……期间”，同时暗含对比：<b>测量发生在他们还在的时候，而不是走了以后</b>——这一句就是全篇方法的全部秘密。</div>
+        <div class="row tr"><b>译文：</b>江苏师范大学的詹天智与刘璐跟踪了 864 名竞技青少年运动员——平均年龄 14.6 岁，女生占 46.5%，取自 21 所学校与俱乐部——并在所有人还在训练的时候就测了七项心理指标。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Dropout rose in the same order — 8.6, 19.4 and 35.3 per cent — and with age, sex and weekly training hours held constant, those who left were 3.86 times as likely to have begun in the high-risk group.</div>
+        <div class="row"><b>主干：</b>Dropout rose ..., and ... those who left were 3.86 times as likely to have begun ...（退出率上升，而那些离开的人……的可能性是 3.86 倍）——两个并列分句，前一句给现象，后一句给校正后的强度。</div>
+        <div class="row"><b>难点：</b>① <b>in the same order</b> 不是“按同样的命令”，而是“按同样的顺序”——order 在这里是“次序”，与上一段三个画像的排列对应；② 两个破折号之间是三个数字，与 8.6／19.4／35.3 一一对应三个组，<b>读到这种“数字串”要先找到它的对应表</b>；③ <b>with ... held constant</b> 是 with 复合结构（with + 宾语 + 过去分词），表示“在……被固定的情况下”，等于中文的“控制变量之后”；它是本文唯一一处明说“我控制了谁”的地方，也是判断结论强度的关键；④ <b>times as likely to</b> 是倍数的标准句式：A is 3.86 times as likely to do X as B，本文省略了后半的 as B（因为 B 已在前文出现），读时要在心里补回“比低风险组”；⑤ <b>to have begun</b> 是不定式的完成式，表示“在离开之前就已经发生”，与 were（离开时）形成先后——这正是前瞻性设计（先测后看）在语法上的痕迹。</div>
+        <div class="row tr"><b>译文：</b>退出率沿着同一个顺序上升——8.6%、19.4%、35.3%——而在年龄、性别与每周训练时长被控制之后，那些离开的人起初落在高风险组的可能性是 3.86 倍。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The authors are careful about what this cannot show: the design is observational, the measures were taken once, and the records establish that someone left but never why.</div>
+        <div class="row"><b>主干：</b>The authors are careful about what this cannot show（作者对“这不能证明什么”很谨慎）——主句只有八个词，冒号后是三条并列的“不能”。</div>
+        <div class="row"><b>难点：</b>① <b>be careful about</b> 后面接的是“风险、界限”，不是“优点”；作者用“谨慎”而不是“承认局限”，语气上有微妙差别：<b>谨慎是专业，承认局限是示弱</b>；② <b>what this cannot show</b> 是介词 about 后面的宾语从句，语序不倒装；中文习惯说“不能说明什么”，英文把否定放在从句里，读时不要误读成“不谨慎”；③ 三条并列各打一处：<b>observational</b> 打“因果”、<b>taken once</b> 打“变化”、<b>but never why</b> 打“动机”；这是论文 limitations 段的标准三步，也是高考阅读里识别“过度推断”选项的坐标；④ <b>establish that ... but never why</b> 是同一动词带两个宾语：确立“有人走了”（事实），却永远说不清“为什么”（原因）——but never 的省略结构（＝but they never establish why）在英文里很常见，中文必须补全；⑤ 全句最狠的地方在于它<b>没有辩解</b>：三条全部摆出，不加一句“尽管如此”，于是下一段那句“能支持的结论更窄”才显得可信。</div>
+        <div class="row tr"><b>译文：</b>作者对这项研究“不能证明什么”交代得很谨慎：设计是观察性的，测量只做了一次，而记录只能确立“有人走了”，永远说不清“为什么”。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">What the study changes is the question a coach asks in October: not which warning sign to look for, but which combination is accumulating, and whether load, competence and choice can be adjusted in time.</div>
+        <div class="row"><b>主干：</b>What the study changes is the question ...（这项研究改变的是那个问题）——主语是一个主语从句，表语是 the question，冒号后面解释“那个问题”具体是什么。</div>
+        <div class="row"><b>难点：</b>① <b>What the study changes</b> 是主语从句，what 在从句里作 changes 的宾语；这种“疑问词开头 + is”的句式，重点永远在 is 后面；② <b>the question a coach asks in October</b> 中，a coach asks 是省略了关系词的定语从句（＝which a coach asks），October 是刻意选的时间点：<b>赛季刚开始，一切都还来得及</b>，与第 1 段的“第二周就被划掉”正好相反；③ <b>not ... but ...</b> 是全文的转折骨架：否定“找单一信号”，肯定“看组合”；④ <b>which combination is accumulating</b> 与前面的 which warning sign 结构对称，一个单数、一个集合，把“人—群”的方法差别压进了两个 which 里；⑤ <b>whether load, competence and choice can be adjusted</b> 是并列宾语从句，三个名词对应三个可调旋钮：训练负荷（可减）、能力感（可护）、选择权（可给）——这句是全文唯一给出方案的地方，也是把“心理学”落回“教练能做什么”的地方。</div>
+        <div class="row tr"><b>译文：</b>这项研究改变的，是教练在十月要问的那个问题：不是“该盯哪一个警告信号”，而是“哪几种信号正在一起累积”，以及负荷、胜任感与选择权能不能及时被调整。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个几乎每支队伍都发生过的画面开始。</b>冬季赛季在一个周二开始，到第二周，球场边那块名单板上的一个名字已经被红笔划掉了。没有人宣布，女孩只是不再来了；两周之后，她的储物柜归了一位更小的队员。<b>请留意作者选择的三个细节：红笔、没有宣布、两周。</b>红笔说明这是行政动作，不是情绪决定；没有宣布说明这件事在制度里不值得开一次会；两周说明系统的自我修复极快——一个位置空了，马上有人填上。这三笔合起来，就把“一个孩子退出”写成了“一台机器正常运转”。紧接着那句是全篇的第一个判断：“没有人宣布这件事。”它没有任何数据，却已经点明：<b>真正的问题不是有人走，而是走了没人记录。</b></p>
+      <p class="zh-sum"><b>第二段交代研究空白，而且它先替读者把“常识”说了一遍。</b>教练和家长通常事后才知道理由，那是一场以“天赋”开头、以“作业”结尾的谈话。<b>这句话的分量在于它复述了一个我们都听过的句式</b>：先说孩子有条件，再说外部有阻碍，两头都体面，中间那个真实的理由被省掉了。研究者收集这类谈话已经几十年，一次只测一个变量——训练过量、上场太少、一次伤病、一个爱吼人的教练——清单越来越长，却没有变得更有用。<b>“变长”与“有用”在这里被刻意对立起来</b>，这是全文的方法论宣言：把一个复杂现象拆成单变量逐个检验，得到的是一串各自显著、合起来无力的结论。随后给出的背景数字是：每年约有三分之一退出，且比例在青春期一路上升，因为身体、课表与选拔制度正好同时收紧。</p>
+      <p class="zh-sum"><b>第三段是设计与样本，要留意四件事。</b>2026 年 10 月 2 日，《心理学前沿》刊出江苏师范大学詹天智与刘璐的论文；样本是 864 名竞技青少年运动员，平均年龄 14.6 岁，女生 46.5%，取自 21 所学校与俱乐部。<b>第一，competitive 这个限定词决定了结论的边界</b>：他们不是周末来玩的孩子，而是要参加选拔、要代表学校或俱乐部出赛的人，所以“退出”对他们意味着放弃一条可能的路径，而不是放弃一个爱好。<b>第二，测量发生在所有人还在训练的时候</b>，这是前瞻性设计与回顾性访谈的分水岭——访谈里人已经走了，答案只能是事后解释；测量在人在的时候，答案才是“先兆”。<b>第三，七项指标没有被拆开</b>：倦怠的三个成分（耗竭、成就感萎缩、对运动的贬低）、无动机、竞赛焦虑的三个维度，被允许“自己聚成组”，这就是所谓“以人为中心”的方法——先看一个人身上哪几项同时高，再看这种组合与结局的关系。<b>第四，结局变量取的是注册记录</b>，不是自述：名单上有没有这个名字，是一个不会撒谎的硬指标。</p>
+      <p class="zh-sum"><b>第四段是三个画像与三条退出率，数字要成对记。</b>52.8% 落在低风险组，33.4% 在中风险组，13.8% 同时背着七项偏高的分数；一年后的退出率依次是 8.6%、19.4%、35.3%。<b>这组数字的排列同样是“强度递增”</b>：分数越全高，走得越多，而且中间那一档（19.4%）已经是低风险组的两倍多——这一点很关键，它说明风险不是“要么没事、要么完蛋”，而是一条连续的坡。控制年龄、性别与每周训练时长之后，离开者的优势比为 3.86：<b>这个数字的正确读法是“起初落在高风险组的人，后来离开的相对可能性是低风险组的 3.86 倍”，而不是“高风险让人退出”</b>——观察性设计只能给关联，这一点第 7 段会亲口承认。</p>
+      <p class="zh-sum"><b>第五段是全篇最反常识的一段，也是最能出题的一段。</b>“真正要紧的数字不是 3.86，而是中间那一行。”高风险组 119 人走了 42 个，中风险组 289 人走了 56 个。<b>两个百分数一比，高风险组更凶；两个绝对数一比，中风险组更多。</b>原因纯粹是人数：最严重的那一群本来就少（13.8%），而“有点问题”的那一群占了三分之一。<b>这条算术对任何筛查方案都是致命的</b>：如果学校的做法是“盯住那些明显撑不住的孩子”，那么它盯住的只是 42 个人，却放走了 56 个人。作者没有喊口号，只写了一句“A rule that watches only the visibly exhausted will miss most of the people who go”——<b>把政策批评写成了一个算术事实，这是本篇最值得学的写法。</b></p>
+      <p class="zh-sum"><b>第六段把镜头从心理拉到结构，两个背景变量都朝着同一个方向动。</b>年龄每大一岁，进入高风险画像的几率高出约 21%；每周训练多一小时，高出 14%；而性别没有任何差别。<b>前两条合起来其实是一件事</b>：竞技体育的结构天生收窄——运动员越大，可用的名额越少；而保住一个名额所需的训练负荷，偏偏在课业变长的时候往上走。也就是说，孩子不是在某一天突然不想练了，而是<b>被两条同时上升的曲线夹住了</b>：一边是必须投入的时间，一边是必须完成的学业，中间那个位置越来越窄。作者特意点出“性别没有差别”，这一点在青少年体育研究里并不常见——多数研究会发现女生退出更多，而在这个竞技样本里，心理风险画像的分布在性别上是平的。</p>
+      <p class="zh-sum"><b>第七段是刹车，也是全篇最该学的一段写法。</b>作者对“这不能证明什么”交代得非常谨慎：设计是观察性的，测量只做了一次，记录只能确立“有人走了”、永远说不清“为什么”；教练行为与家庭支持都没有测；一个省对于一套关于青春期的理论来说，基础太窄。<b>三条分别打在因果、变化与动机上，正是论文 limitations 段的标准三步。</b>请注意它的语气：不是“尽管如此，我们仍然相信”，而是直接把限制摆出来，然后下一段才说“能支持的结论更窄，也更有用”。<b>“更窄”是诚实，“更有用”是价值，一退一进，把局限变成了焦点。</b>对做阅读题的人来说，这一段还有一个实用功能：凡是选项里出现“证明”“导致”“彻底解决”，都可以拿这一段来否决。</p>
+      <p class="zh-sum"><b>第八段给出方案，而且方案小得可爱。</b>这项研究改变的，是教练在十月要问的那个问题：不是“该盯哪一个警告信号”，而是“哪几种信号正在一起累积”，以及负荷、胜任感与选择权能不能及时被调整。<b>注意这三样东西的性质</b>：训练负荷是可以减的，能力感是可以护的（少当众批评、多给可见的进步），选择权是可以给的（让孩子决定练哪一项、打到什么程度）。<b>它们都不是“劝孩子坚持”，而是“改环境”。</b>这也解释了为什么作者要用“十月”这个时间点：赛季刚开始，名单还没定，一切都还来得及——与第 1 段“第二周就被划掉”形成一个精确的反面。<b>把一句心理学结论翻译成“教练下周可以做的三件事”，是这篇论文最扎实的地方。</b></p>
+      <p class="zh-sum"><b>第九段只有一句，却把整篇收住了。</b>“一个赛季在退队表被签下之前很久就已经输了——输在那几个星期里，没有人算过它正在花掉什么。”<b>这句话的力量来自它没有指责任何人</b>：不是教练狠心，不是孩子脆弱，也不是家长功利，而是一套系统在运转时，从来没有人负责记这一笔账。名单上少一个名字，队伍照样训练；可对这个孩子来说，被划掉的不只是一个位置，还有一整年可以长成别的样子的时间。<b>对读这篇文章的高中生来说，落点也很直接</b>：如果你正在犹豫要不要退出某一件事，值得先问的不是“我还爱不爱它”，而是“这几个月它到底在花掉我什么”——<b>算得出来，才谈得上选择；算不出来，多半只是在硬撑。</b>把“坚持”换成“算账”，听着不热血，但它能让人在被划掉之前，自己先做一次决定。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. A prospective study of 864 competitive adolescent athletes found that those who later left organized sport were far more likely to have started out in a cluster of burnout, amotivation and anxiety &mdash; yet because the high-risk group was small, the moderate group accounted for more departures in absolute terms, so watching only the visibly exhausted would miss most of those who go.<br>B. The study proves that heavy training causes adolescents to quit sport, that a weekly training load above a certain threshold is the single decisive factor, and that federations should therefore impose a legal cap on the number of hours young athletes are allowed to train.<br>C. The passage argues that adolescent athletes in Jiangsu Province are more vulnerable than those elsewhere, that girls drop out at a higher rate than boys, and that the most effective remedy is for schools to reduce homework so that students can keep training.<br>D. The passage reports that researchers have now solved the problem of youth sport dropout by developing a screening test which predicts, with high accuracy, exactly which individual athletes will leave their teams within the following twelve months.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：第二周名单上的红叉（第 1 段）→ 盲区：事后追问、单变量清单越长越无用，每年约三分之一退出（第 2 段）→ 设计：864 人、21 所机构、训练中测七项指标、一年后查注册记录（第 3 段）→ 画像与退出率：52.8/33.4/13.8，8.6/19.4/35.3，优势比 3.86（第 4 段）→ 反常识：高风险 42 人 vs 中风险 56 人，只盯明显疲惫者会漏掉多数（第 5 段）→ 背景变量：年龄 +21%、训练 +14%、性别无差（第 6 段）→ 刹车：观察性、单次测量、记录不记原因（第 7 段）→ 方案：看组合，调负荷、胜任感、选择权（第 8 段）→ 落点：赛季在签名之前就输了（第 9 段）」。A 保住了「关联而非因果」「风险是连续坡」「绝对数才是筛查的关键」三层。B 把关联说成因果（第 7 段明确否认），并虚构了“法定上限”这类政策建议，原文从未提出。C 与原文两处直接冲突：样本只来自一个省，作者明说基础狭窄、不能外推；且性别在画像分布上“没有任何差别”。D 与第 7 段冲突：作者明说这是观察性研究、只测了一次、记录说不清原因，并明确提出该画像“尚需独立样本验证才能当筛查工具”。</div>
+
+      <div class="q"><b>2. Why does the author say the number that matters is "not the 3.86 but the middle row"?<br>A. Because the moderate group was much larger than the high-risk group: 289 athletes produced 56 departures while 119 high-risk athletes produced 42, so a screening rule aimed only at the most visibly exhausted would reach a small fraction of those who actually leave &mdash; the arithmetic, not the odds ratio, is what decides how many young people a programme can save.<br>B. Because the 3.86 figure was calculated incorrectly: once age, sex and weekly training hours are properly controlled, the association between the high-risk profile and dropout disappears, and only the moderate group shows any reliable link with leaving.<br>C. Because the middle row of the table contains the athletes who were still training at the twelve-month follow-up, and the author wants to show that most adolescents in the sample did in fact continue with their sport rather than quitting.<br>D. Because moderate risk is by definition harmless, and the author is arguing that only athletes in the high-risk group need any attention at all, since their dropout rate of 35.3 per cent is more than four times that of the low-risk group.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 5 段的结构是「一句否定 + 一组绝对数 + 一句推论」：否定把注意力从优势比移到中间那一行；绝对数给出 119 人走 42、289 人走 56；推论是“只盯明显疲惫者的规则会漏掉多数离开的人”。<b>这一步的实质是百分数与绝对数的分工</b>：35.3% 说明“谁更危险”，56 大于 42 说明“危险落在谁身上更多”。A 完整复述了这条算术，并接上第 8 段的方案逻辑（改环境比筛人更能留住人）。B 虚构了“控制变量后关联消失”，与原文 3.86 是在控制之后得出的直接矛盾。C 把“middle row”误读成表格里“仍在训练”的那一行，原文的中间行指的是中风险画像。D 反向读错了论证方向：作者恰恰是在说不能只关注高风险组，而 35.3% 是低风险组 8.6% 的四倍多，这个倍数关系并不是 D 想说的意思。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 760" width="100%" role="img" aria-label="文章结构图：从名单上的红叉，到三个风险画像与三条退出率，再到中风险组的绝对数、背景变量、研究限度，最后落在赛季在被签下之前就已输掉">
+          <rect x="0" y="0" width="660" height="760" fill="#fffdf9"/>
+
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">青少年退出竞技体育：不是那一天，是那几周</text>
+
+          <rect x="60" y="52" width="540" height="60" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="74" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景</text>
+          <text x="76" y="96" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">赛季第二周，名单板上的名字被红笔划掉；没有人宣布，两周后储物柜换了主人</text>
+
+          <line x1="330" y1="112" x2="330" y2="128" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="128" width="540" height="60" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="150" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">② 盲区</text>
+          <text x="76" y="172" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">理由总是在事后才知道；单变量清单越拉越长，每年仍有约三分之一退出</text>
+
+          <line x1="330" y1="188" x2="330" y2="204" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="204" width="540" height="68" rx="8" fill="#fffcf5" stroke="#9c2f16" stroke-width="1.5"/>
+          <text x="76" y="226" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">③ 设计（2026-10-02, Frontiers in Psychology）</text>
+          <text x="76" y="248" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">864 名竞技青少年运动员 · 21 所机构 · 均龄 14.6 · 女生 46.5%</text>
+          <text x="76" y="266" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">训练仍在进行时测七项指标 → 12 个月后查注册记录（名单上还有没有这个人）</text>
+
+          <line x1="330" y1="272" x2="330" y2="288" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="288" width="172" height="64" rx="8" fill="#eef3ee" stroke="#c4dcc8"/>
+          <text x="146" y="312" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#2f5d3a">低风险</text>
+          <text x="146" y="334" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">52.8%</text>
+
+          <rect x="243" y="288" width="172" height="64" rx="8" fill="#fdf3e3" stroke="#c9a45c"/>
+          <text x="329" y="312" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#8a6420">中风险</text>
+          <text x="329" y="334" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">33.4%</text>
+
+          <rect x="426" y="288" width="172" height="64" rx="8" fill="#f6e6e0" stroke="#c8836a"/>
+          <text x="512" y="312" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#9c2f16">高风险</text>
+          <text x="512" y="334" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">13.8%</text>
+
+          <line x1="330" y1="352" x2="330" y2="368" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="368" width="540" height="62" rx="8" fill="#fffcf5" stroke="#9c2f16"/>
+          <text x="76" y="390" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">④ 一年后的退出率（随分数升高，且中间档已是低档的两倍多）</text>
+          <text x="76" y="412" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">8.6% → 19.4% → 35.3%　｜　控制年龄·性别·周训练时长后，优势比 3.86</text>
+
+          <line x1="330" y1="430" x2="330" y2="446" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="446" width="540" height="64" rx="8" fill="#fffcf5" stroke="#9c2f16" stroke-width="1.8"/>
+          <text x="76" y="468" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">⑤ 反常识：要紧的不是 3.86，而是中间那一行</text>
+          <text x="76" y="490" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">高风险 119 人走 42　｜　中风险 289 人走 56　→　只盯明显疲惫者会漏掉多数</text>
+
+          <line x1="330" y1="510" x2="330" y2="526" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="526" width="540" height="62" rx="8" fill="#eef3ee" stroke="#c4dcc8"/>
+          <text x="76" y="548" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#2f5d3a">⑥ 背景变量：结构比人更早决定</text>
+          <text x="76" y="570" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">年龄每大一岁 +21%　·　每周多练一小时 +14%　·　性别无差别　→　名额越少、负荷越高</text>
+
+          <line x1="330" y1="588" x2="330" y2="604" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="604" width="540" height="58" rx="8" fill="#f7f3ea" stroke="#9c2f16" stroke-dasharray="4 3"/>
+          <text x="76" y="626" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">⑦ 刹车：观察性 · 只测一次 · 记录不记原因</text>
+          <text x="76" y="647" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">教练行为与家庭支持未测　·　一个省是狭窄的基础　→　只能谈关联</text>
+
+          <line x1="330" y1="662" x2="330" y2="678" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="678" width="540" height="64" rx="8" fill="#fffcf5" stroke="#9c2f16"/>
+          <text x="330" y="700" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">⑧ 方案：不看单一信号，看组合；可调的三处 —— 负荷 · 胜任感 · 选择权</text>
+          <text x="330" y="726" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#9c2f16">全文一句话：赛季在退队表被签下之前很久，就已经输了。</text>
+        </svg>
+        <figcaption>结构说明：第 1 段用“名单板上的红叉”破题，三个细节（红笔、没有宣布、两周）把集体层面的“正常运转”与个体层面的“消失”并置；第 2 段把“事后追问”写成一种方法上的死角，三十年单变量研究越长越无用；第 3 段是设计与样本，<b>测量发生在人还在的时候</b>，结局取注册记录，这两点是全文可信度的地基；第 4 段三条退出率按风险强度递增，中间档 19.4% 已是低档的两倍多；第 5 段用一个纯算术事实翻转注意力——高风险组 42 人，中风险组 56 人；第 6 段把镜头拉到结构：名额越少、负荷越高、课业越长，三者同时收紧；第 7 段三条限度分别打在因果、变化、动机上；第 8 段把方案压缩成三个可调的旋钮；第 9 段收在“赛季在被签下之前就已输掉”——<b>落点是“这是记账问题，不是意志问题”，而不是“现在的孩子吃不了苦”</b>。</figcaption>
+      </figure>
+
+      <p class="muted" style="margin-top:26px;font-size:13px">本文据 <i>Frontiers in Psychology</i>（2026 年 10 月 2 日）《Psychological predictors of sport dropout in adolescents: a latent profile analysis of risk profiles and R3STEP auxiliary regression》编写，作者 Tianzhi Zhan 与 Lu Liu（江苏师范大学体育健康学院）；为教学需要对原文作了改写与压缩，样本量（864 名竞技青少年运动员，平均年龄 14.6 岁、标准差 1.8，女生 46.5%，来自 21 所学校与俱乐部）、《系统综述估计》每年约三分之一退出、三个风险画像的占比（52.8%／33.4%／13.8%）、十二个月退出率（8.6%／19.4%／35.3%）、优势比（高风险对低风险 3.86，中风险对低风险 1.94）、年龄（每岁 1.21）与每周训练时长（每增一小时 1.14／1.09）的优势比、以及性别与画像无显著关联，均据该文摘要与结果；原文自陈的限度（观察性设计不能确立因果、心理指标仅测一次无法观察变化、注册记录只能确认退出而无法说明原因、教练行为与家庭支持未纳入、仅一个省且未对 21 所机构的聚集效应建模）已如实保留。</p>
+
+    </section>
+
+
+    </div>
+
+  <footer>
+    素材来源：Zhan, T. &amp; Liu, L., "Psychological predictors of sport dropout in adolescents: a latent profile analysis of risk profiles and R3STEP auxiliary regression", <i>Frontiers in Psychology</i>, 2026（DOI 10.3389/fpsyg.2026.1972994），江苏师范大学｜仅供个人学习使用<br>
+    <a href="../index.html">返回外刊精读首页</a>
+  </footer>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
