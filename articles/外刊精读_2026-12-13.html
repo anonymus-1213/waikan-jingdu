@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 禁令拿掉了飞机，跑道留给了更远的航班</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+
+<article class="wrap">
+  <div class="eyebrow">Wing &amp; Slot · 人与社会 / 科技与创新 / 交通政策 / 短途航空</div>
+  <h1>禁令拿掉了飞机，跑道留给了更远的航班</h1>
+  <div class="deck">France closed three domestic routes where a train takes under two and a half hours, and put the saving at 55,000 tonnes of carbon dioxide a year; a 2026 study of Europe's airports finds the loss falls hardest on the smallest fields, while the slot left behind usually goes to a longer flight that burns more fuel.</div>
+  <div class="byline"><span><b>来源</b> Transport Policy（2026，第 175 卷）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-13</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 535 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-13.jpg" alt="写实场景：清晨的支线机场候机厅，落地窗外一架小型客机停在登机口，玻璃上映出成排空座椅与远处的跑道灯">
+    <figcaption>配图：早晨的支线机场，一条航线从这里消失，另一条更长的航线正等着接手（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>法国有一道很有名的禁令：两座城市之间，如果火车两个半小时能到，飞机就不许飞。听起来像对短途航空宣战，其实它只关掉了三条航线——从奥利机场出发的波尔多、里昂、南特。</p>
+    <p>2026 年，《交通政策》（<i>Transport Policy</i>）第 175 卷刊出 Gabriel Bordeaux 与 António Couto 的研究，把这道禁令放进五种情形里逐机场核算：<b>支线机场可能失去最大比例的客流，非枢纽机场次之，而大型枢纽几乎感觉不到</b>。原因不难懂——一条国内航线，相对于一张为洲际航线搭建的网络，只是一片薄片。</p>
+    <p>更值得读的是第二本账：<b>被取消的航班腾出的起降时刻不会消失</b>，它会被重新分配，而实际上通常给了一趟更长的航班，那趟航班每架次的油耗高得多。国内排放降了，机场的总量几乎没动——省下来的那一块，从“被计入”的类别挪进了“另算”的类别。</p>
+    <p>这篇的读法：先看它怎样把“禁令有没有用”换成一个可以逐机场核算的问题，再看“一刀切”为什么必然带来不均。<b>熟词僻义</b>三个：<b>traffic</b>（客流，不是交通拥堵）、<b>slot</b>（起降时刻，不是投币口）、<b>uniform</b>（统一的，不是制服）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-13.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="8.089">The departures <b class="kw" data-tip="n. 航班信息屏、告示板：机场与车站里显示班次的一块屏或一块板，the departures board 即“出港信息屏”，on the board 是“显示在屏上”。常见义 n. 木板（a wooden board）、董事会（the board of directors）、伙食住宿（room and board）；v. 登机（board a plane）、寄宿（board at school）。搭配：on board（在机上／在船上）、across the board（全面地）、board a flight。提示：新闻里 board 指“董事会”的频率远高于“木板”，而“登机”与“上船”同形，只能靠宾语分辨。">board</b> at Orly no longer lists Bordeaux, and the queue at gate 24 now forms on a platform across Paris.</span> <span class="s" data-t="8.089" data-e="15.263">The flight it replaced carried a hundred and fifty people south in seventy minutes; the train takes two hours and ten.</span></span></div>
+      <p class="para-tr">奥利机场的出港信息屏上已经没有波尔多了；过去在 24 号登机口排队的那条队伍，如今排在巴黎另一头的一个火车站台上。被它替换掉的那趟航班，七十分钟就把一百五十人送到南方；火车要走两小时十分钟。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="15.263" data-e="19.868">The rule behind that disappearance is far narrower than its reputation.</span> <span class="s" data-t="19.868" data-e="30.171">France's climate law closes a domestic <b class="kw" data-tip="n. 航线、路线：航空与运输语境里 route 指“起终点之间的一条固定线路”，a domestic route 是国内航线，close a route 是停飞一条航线。常见义 n. 路线（the shortest route）、途径（a route to success）；v. 按线路发送（route the call to the right desk）。搭配：en route to（在前往……途中，注意写作 en route，不是 on route）、route map、trade route。提示：route 与 line 都可译“线路”，但 route 强调“走向”，line 强调“一条正在运营的线”，所以停飞说 close a route，不说 close a line。">route</b> only where a rail alternative takes under two and a half hours, runs several times a day and leaves eight hours at the far end.</span> <span class="s" data-t="30.171" data-e="42.487">Three city pairs <b class="kw" data-tip="v. 达标、取得资格：在政策与选拔语境里指“符合一整套条件”，本文 Three city pairs qualified 即“三对城市通过了全部条件”。常见义 v. 使有资格（qualify sb for the final）、限定（qualify a statement）、取得执业资格（qualify as a doctor）。搭配：qualify for／qualify as／be qualified to do。提示：qualify 还有一个高频僻义——“给说法加限定”，I must qualify that claim 是“我得给这个说法留点余地”，阅读题里常被误读成“取得资格”。">qualified</b> in 2023, and because the decree named airports rather than cities, Charles de Gaulle and the airports of Lyon, Marseille, Nice and Toulouse were quietly <b class="kw" data-tip="v./adj. 豁免、免除：exempt A from B 是“把 A 从 B 中免除”，本文 were quietly exempted 是被动——这几个机场被悄悄排除在禁令之外。常见义 adj. 被免除的（tax-exempt 免税的）、n. 被免除者。搭配：exempt from／be exempt from duty／exempt sb from a rule。提示：exempt 与 except 只差一个字母但词性不同——except 多是介词“除……之外”，exempt 是“免除义务”；句中若出现 from 且主语是“机构／人”，基本就是 exempt。">exempted</b>.</span></span></div>
+      <p class="para-tr">这道消失背后的规则，比它的名声窄得多。法国的气候法只允许在一种情况下关闭一条国内航线：铁路替代方案在两个半小时以内，一天有好几班，并且能让旅客在另一端待满八个小时。2023 年，只有三对城市通过了全部条件；而法令点名的是机场而不是城市，于是戴高乐以及里昂、马赛、尼斯、图卢兹的机场都被悄悄豁免了。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="42.487" data-e="52.553">The arithmetic is modest: the authorities <b class="kw" data-tip="v./n. 估算：指“依据不完全的信息给出一个数”，本文 the authorities estimated the saving at 55,000 tonnes 即“当局估算节省为 5.5 万吨”。常见义 n. 估价单（ask a builder for an estimate）、评价（a fair estimate of his work）。搭配：estimate that／be estimated at／a rough estimate／at a conservative estimate。提示：estimate 与 calculate 不同——calculate 有确定算法，estimate 含“不确定、可能偏”；论文里凡是估算出来的数字，都要按“可能偏”来读，这正是本文 55,000 吨需要打折的原因。">estimated</b> the saving at 55,000 tonnes of carbon dioxide a year, the footprint of a town of six thousand.</span> <span class="s" data-t="52.553" data-e="67.474">Eurocontrol's figures explain why: flights under 500 kilometres are 31 per cent of departures but 4 per cent of aviation <b class="kw" data-tip="n. 客流、运输量：在交通与航空统计里，traffic 指“被运送的人或货的量”，不是“路上的车流拥堵”。本文 traffic data 是“客流数据”，lose the largest proportion of their traffic 是“失去最大比例的客流”。常见义 n. 交通（traffic jam）、非法交易（drug trafficking）、网站流量（web traffic）。搭配：air traffic／passenger traffic／traffic volume。提示：air traffic 不是“空中拥堵”，而是“航空运输量”；air traffic control 才是“空管”。科技类外刊几乎每篇都出现，务必按“量”读。">traffic</b>, while those beyond 4,000 kilometres are 6 per cent of departures and 52 per cent of emissions.</span> <span class="s" data-t="67.474" data-e="74.868">Short flights are the easiest to replace and the least consequential to cancel, an awkward pair for climate policy.</span></span></div>
+      <p class="para-tr">这笔账并不大：当局估算每年省下 5.5 万吨二氧化碳，相当于一座六千人口城镇的排放量。欧控（Eurocontrol）的数字解释了原因——500 公里以下的航班占起降架次的 31%，却只占航空客流的 4%；而 4000 公里以上的航班占 6% 的架次，却贡献了 52% 的排放。短途航班是最容易替换、也最不值得取消的一类，这对气候政策来说是个尴尬的组合。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="74.868" data-e="81.355">A study in Transport Policy this year asked a harder question than whether the <b class="kw" data-tip="n./v. 禁令、禁止：作名词时可数，a ban on X 是“对 X 的禁令”；作动词时直接跟宾语（ban flights）。本文交替使用 the ban 与 the policy——前者指“那条规定”，后者指“整套做法”，换词是有意的。常见义 n. 禁止（lift a ban 解除禁令）。搭配：impose a ban／lift a ban／a ban on／a total ban。提示：ban 与 forbid 不同，ban 通常是官方、成文的，forbid 可以是个人层面的；新闻标题里出现 ban，几乎总指政府动作。">ban</b> works: who pays.</span> <span class="s" data-t="81.355" data-e="97.564">Bordeaux and Couto built five scenarios from real regulations, applied them to 2023 traffic data and calculated, airport by airport, what share of passengers and seats each would touch, then grouped the airports into three <b class="kw" data-tip="n. 层级、档次：指按某一标准切出来的“一整层”，本文 three tiers by size and business model 即“按规模与商业模式分成三档”。常见义 n. 层（a wedding cake with three tiers）、座位区（the upper tier of the stadium）。搭配：top-tier（顶级的）／a two-tier system（双轨制）／first-tier city（一线城市）。提示：tier 与 level 不同——level 可以是连续的高低，tier 是被制度切出来的整层，所以谈机场、学校、城市分级时用它。">tiers</b> by size and business model.</span></span></div>
+      <p class="para-tr">今年《交通政策》上的一项研究，问了一个比“禁令有没有用”更难的问题：谁来承担代价。Bordeaux 与 Couto 依据真实法规设了五种情形，套用到 2023 年的客流数据上，逐座机场算出每一种情形会触及多少旅客与座位，再把结果按规模与商业模式分成三档。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="97.564" data-e="110.605">The tiers diverged: regional airports stood to lose the largest <b class="kw" data-tip="n. 比例、占比：the proportion of X 是“X 在整体中所占的那一份”，本文 the largest proportion of their traffic 即“客流中最大的一块”。常见义 n. 部分（a large proportion of students）、均衡（in proportion to）。搭配：in proportion to（与……成比例）／out of proportion（不成比例、过分）／a sense of proportion（分寸感）。提示：proportion 与 rate 不同——proportion 是“占整体的多少”，rate 是“单位时间内的频次”；本文讲的是前者，不能替换成 rate。">proportion</b> of their traffic, non-hubs came next, and hubs barely noticed, because a domestic route is a thin slice of a network built for continents.</span> <span class="s" data-t="110.605" data-e="120.724">Fields in countries with dense high-speed rail were hit hardest, while low-cost holiday bases were untouched, so a rule written in Paris lands on Nantes and Mérignac.</span></span></div>
+      <p class="para-tr">三档的差别很明显：支线机场可能失去最大比例的客流，非枢纽机场次之，而枢纽几乎感觉不到——因为一条国内航线，相对于一张为洲际航线搭建的网络，只是一片薄片。高铁密集的国家受冲击最重，专做低成本度假航线的基地则毫发无伤；于是一道写在巴黎的规则，最重地落在南特与梅里尼亚克头上。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="120.724" data-e="123.803">One ledger is missing from that accounting.</span> <span class="s" data-t="123.803" data-e="135.026">At a congested airport a <b class="kw" data-tip="n. （机场的）起降时刻：航空业里 slot 指“分配给某家公司某机场某一时点起降的权利”，是稀缺资源，可交易、可重新分配。本文 a slot released by a cancelled domestic flight 即“一条国内航班取消后腾出的起降时刻”。常见义 n. 狭缝（a slot in the door）、投币口（coin slot）、位置（a slot on the team）；v. 插入（slot the card in）。搭配：take-off slot／slot allocation。提示：读 slot 先看主语——是机场、航空公司、时刻表，就是“起降时刻”；是门、卡、机器，才是“缝／口”。">slot</b> released by a cancelled domestic flight does not vanish; it is reallocated, and in practice it usually goes to a longer flight that burns far more fuel.</span> <span class="s" data-t="135.026" data-e="142.656">Domestic emissions fall, the airport's total barely moves, and the saving moves into a category that is not counted.</span></span></div>
+      <p class="para-tr">这本账里漏记了一项。在拥挤的机场，一条国内航班取消后腾出的起降时刻不会消失；它会被重新分配，而实际上通常给了一趟更长的航班，那趟航班油耗高得多。国内排放降了，机场的总量却几乎没动，省下来的那一块挪进了一个不被计入的类别。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="142.656" data-e="145.829">Rail does not settle the carbon question either.</span> <span class="s" data-t="145.829" data-e="160.222">Replacing a short flight with a train can cut a journey's emissions by as much as 97 per cent, yet a new high-speed line carries a debt of steel and concrete that takes decades to repay and falls to ten years only where trains take the traffic away.</span></span></div>
+      <p class="para-tr">铁路也无法独自了结这笔碳账。用火车替换一趟短途航班，单次出行的排放最多可减 97%；但一条新高铁路线自带一笔钢铁与水泥的债，要几十年才还得清，只有在列车真的把客流接走的地方，才降到十年左右。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="160.222" data-e="176.038">What the evidence supports is a rule that varies by tier, not a <b class="kw" data-tip="adj. 统一的、一致的：作形容词时 uniform 指“处处相同、不加区分”，本文 a uniform threshold 即“一刀切的门槛”。常见义 n. 制服（school uniform）、adj. 均匀的（uniform temperature）。搭配：uniform standards／a uniform rate／uniformly applied。提示：学生只记名词“制服”，于是把 a uniform rule 读成“一条制服规则”；判断线索是后面紧跟名词、前面有 a／the，且句中没有任何“衣服”语境——此时它一定是形容词。">uniform</b> threshold: rail investment where substitution is real, integrated tickets so that a missed connection is not the passenger's risk, and support for small airports whose connectivity the ban <b class="kw" data-tip="v. 侵蚀、削弱：本义是水土被水流一点点冲走，抽象用法指“缓慢地削弱”，本文 whose connectivity the ban erodes 即“禁令一点点削掉它们的连通性”。常见义 v. 侵蚀（waves erode the cliff）、腐蚀（erode confidence）。搭配：erode trust／erode support／the erosion of（……的侵蚀）。提示：erode 与 destroy 不同，erode 是慢的、渐进的，所以常与 confidence、support、advantage 这类“可积累之物”搭配；议论文里用它比 reduce 更准确。">erodes</b>.</span> <span class="s" data-t="176.038" data-e="183.737">That is not a reason to abandon the policy, but a reason to stop calling three lines on a timetable a national strategy.</span></span></div>
+      <p class="para-tr">证据支持的，是一条按档位变化的规则，而不是一刀切的门槛：在替换真实可行的地方投铁路，用联程票让误机不再成为旅客自担的风险，并支持那些因禁令而连通性被削弱的支线机场。这不是放弃这项政策的理由，而是一个别再号称的理由——别再把时刻表上的三行字叫作国家战略。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="183.737" data-e="193.789">A ban removes a flight, not a system, and its honest measure is not how many departures vanished from the board but where the freed slot went and who paid for the empty seat.</span></span></div>
+      <p class="para-tr">禁令拿掉的是一趟航班，不是一套系统；衡量它的诚实办法，不是看屏幕上少了多少架次，而是看腾出的时刻去了哪里，以及那张空座位的账最后由谁付。</p>
+
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">traffic</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈtræfɪk/ · 美 /ˈtræfɪk/</div>
+          <div class="wc-pos"><b>n.</b> <b>客流、运输量（被运送的人或货的总量）</b>：在航空与交通统计里，traffic 是一个可以计量的“量”，而不是“堵不堵”。本文 aviation traffic 是“航空客流”，lose the largest proportion of their traffic 是“失去最大比例的客流”，traffic data 是“客流数据”。它与 congestion（拥堵）完全不同：前者是分母，后者是症状。<br>常见义：<b>n.</b> 交通（heavy traffic）、非法交易（drug trafficking）；<b>v.</b> 从事非法交易（traffic in ivory）。<br>搭配：air traffic／passenger traffic／traffic volume／traffic data／traffic jam。<br>为什么这里是僻义：学生默认 traffic＝“路上的车”，于是 air traffic 被读成“空中拥堵”；其实 air traffic 是“航空运输量”，air traffic control 才是“空管”。科技类外刊里凡出现百分比、增长、份额，traffic 一律是“量”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>4 per cent of aviation <b>traffic</b></div>
+          <div class="wc-tr">占航空客流的百分之四。</div>
+        </div>
+
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">slot</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /slɒt/ · 美 /slɑːt/</div>
+          <div class="wc-pos"><b>n.</b> <b>（机场的）起降时刻、时刻配额</b>：航空业里 slot 指“分配给某家公司在某机场某一时点起降的权利”。它稀缺、可交易、可被监管机构重新分配，因此是一条被取消的航线留给机场的“遗产”。本文 a slot released by a cancelled domestic flight 与 the freed slot 都是这个意思。<br>常见义：<b>n.</b> 狭缝（a slot in the door）、投币口（a coin slot）、位置、档期（a slot on the schedule）；<b>v.</b> 插入、安置（slot the card in／slot the show into the evening）。<br>搭配：take-off slot／slot allocation／a 6 a.m. slot。<br>为什么这里是僻义：学生最熟的是“投币口、缝隙”，读到 slot 会以为在说机器零件。判断线索是主语——机场、航空公司、时刻表 → “起降时刻”；门、卡、投币机 → “缝／口”。这一个词读懂，第 6 段整段才读得通。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>slot</b> released by a cancelled domestic flight</div>
+          <div class="wc-tr">一条国内航班取消后腾出的起降时刻。</div>
+        </div>
+
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">uniform</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈjuːnɪfɔːm/ · 美 /ˈjuːnɪfɔːrm/</div>
+          <div class="wc-pos"><b>adj.</b> <b>统一的、一律的（处处相同、不加区分）</b>：uniform 作形容词时强调“整齐划一”，本文 a uniform threshold 即“一个适用于所有机场、不做区分的门槛”，与前半句 varies by tier（按档位变化）正相对立。政策文本里的 uniform standard／uniform rate 都是这个用法。<br>常见义：<b>n.</b> 制服（school uniform）、<b>adj.</b> 均匀的（uniform temperature）、一致的（uniform quality）。<br>搭配：uniform standards／a uniform rate／uniformly applied／a uniform approach。<br>为什么这里是僻义：学生只记名词“制服”，于是把 a uniform threshold 读成“一条制服门槛”。判断方法看词位——后面紧跟名词、前面有 a／the，且全句没有任何衣物语境，它就是形容词“统一的”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>not a <b>uniform</b> threshold</div>
+          <div class="wc-tr">而不是一刀切的门槛。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">board</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /bɔːd/ · 美 /bɔːrd/</div>
+          <div class="wc-pos"><b>n.</b> <b>信息屏、告示板</b>：机场与车站里显示班次的那块屏或那块板，the departures board 是“出港信息屏”，on the board 是“显示在屏上”。本文结尾 the board 再次出现，与开头呼应：一块屏既能显示一班飞机，也能让一班飞机消失。<br>常见义：<b>n.</b> 木板（a wooden board）、董事会（the board of directors）、伙食（room and board）；<b>v.</b> 登机、上船（board a plane／a train）、寄宿（board at school）。<br>搭配：on board（在机上／在船上）、across the board（全面地）、board a flight、a boarding pass。<br>提示：board 的“董事会”义在新闻里出现频率远高于“木板”，而“登机”与“上船”同形，只能靠宾语分辨。on board 与 on the board 只差一个冠词，意思完全不同。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The departures <b>board</b> at Orly no longer lists Bordeaux</div>
+          <div class="wc-tr">奥利机场的出港信息屏上已经没有波尔多了。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">route</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ruːt/ · 美 /ruːt/</div>
+          <div class="wc-pos"><b>n.</b> <b>航线、线路</b>：航空与运输语境里，route 指“起终点之间的一条固定线路”，a domestic route 是国内航线，close a route 是停飞一条航线。本文 domestic route 与 low-cost holiday routes 都是这个义项。<br>常见义：<b>n.</b> 路线（the shortest route）、途径（a route out of poverty）；<b>v.</b> 按线路发送（route the call to the right desk）、为……定路线。<br>搭配：en route to（在前往……途中，固定写作 en route，不是 on route）、route map、trade route。<br>提示：route 与 line 都可译“线路”，但 route 强调“走向与起终点”，line 强调“一条正在运营的线”；所以停飞说 close a route，航运公司说 operate a route，而不说 close a line。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>closes a domestic <b>route</b> only where ...</div>
+          <div class="wc-tr">只在一定条件下关闭一条国内航线。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">ban</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /bæn/ · 美 /bæn/</div>
+          <div class="wc-pos"><b>n./v.</b> <b>禁令、禁止</b>：作名词可数，a ban on X 是“对 X 的禁令”；作动词直接跟宾语（ban flights）。本文在全篇交替使用 the ban 与 the policy：前者指“那条规定”，后者指“整套做法”——这个换词是作者的态度：条文可以保留，话术该改。<br>常见义：<b>n.</b> 禁止（lift a ban 解除禁令）；<b>v.</b> 取缔（ban smoking）。<br>搭配：impose a ban／lift a ban／a ban on／a total ban／be banned from。<br>提示：ban 与 forbid 不同——ban 几乎总是官方、成文、可撤销的，forbid 可以是家长或规则层面的；新闻标题里的 ban 一出现，基本指政府动作。写作时“禁止使用塑料袋”用 ban plastic bags 最简洁。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>whether the <b>ban</b> works</div>
+          <div class="wc-tr">这道禁令是否奏效。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">estimate</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈestɪmeɪt/ · 美 /ˈestɪmeɪt/</div>
+          <div class="wc-pos"><b>v./n.</b> <b>估算、估计</b>：指“依据不完全的信息给出一个数”，因此这个数含不确定性。本文 the authorities estimated the saving at 55,000 tonnes 是“当局估算节省为 5.5 万吨”，注意句式 estimate X at Y。<br>常见义：<b>n.</b> 估价单（ask a builder for an estimate）、评价（a fair estimate of his work）。<br>搭配：estimate that／be estimated at／a rough estimate／at a conservative estimate。<br>提示：estimate 与 calculate 分工不同——calculate 有确定算法，estimate 是“算不准但仍要说一个数”。论文里凡是估算的数字都要打折读；本文后面紧接着的解释，正是在给这个 5.5 万吨标定上限。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the authorities <b>estimated</b> the saving at 55,000 tonnes</div>
+          <div class="wc-tr">当局估算节省为 5.5 万吨。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">qualify</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈkwɒlɪfaɪ/ · 美 /ˈkwɑːləfaɪ/</div>
+          <div class="wc-pos"><b>v.</b> <b>达标、取得资格</b>：在政策语境里指“符合一整套条件”，本文 Three city pairs qualified 即“三对城市通过了全部条件”，后面那条 only where 从句就是条件清单。<br>常见义：<b>v.</b> 使有资格（qualify sb for the final）、取得执业资格（qualify as a doctor）、限定（qualify a statement）。<br>搭配：qualify for／qualify as／be qualified to do／a qualifying round。<br>提示：qualify 有一个高频僻义——“给说法加限定”，I must qualify that claim 是“我得给这个说法留点余地”。阅读题里见到 qualify 后接 statement、claim、support，八成不是“取得资格”，而是“打个折扣”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Three city pairs <b>qualified</b> in 2023</div>
+          <div class="wc-tr">2023 年有三对城市达标。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">proportion</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /prəˈpɔːʃn/ · 美 /prəˈpɔːrʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>比例、占比</b>：the proportion of X 是“X 在整体中所占的那一份”，本文 the largest proportion of their traffic 即“客流中最大的一块”。它回答的是“占多少”，不是“多快”。<br>常见义：<b>n.</b> 部分（a large proportion of students）、均衡、相称（in proportion to）。<br>搭配：in proportion to（与……成比例）／out of proportion（不成比例、夸大）／a sense of proportion（分寸感）／directly proportional。<br>提示：proportion 与 rate 不同——proportion 是“占比”，rate 是“单位时间内的频次或比率”。本文比较的是各机场客流被削掉多少“份额”，只能用 proportion；换成 rate 会把“谁损失得多”偷换成“谁损失得快”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the largest <b>proportion</b> of their traffic</div>
+          <div class="wc-tr">它们客流中最大的一块。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">erode</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪˈrəʊd/ · 美 /ɪˈroʊd/</div>
+          <div class="wc-pos"><b>v.</b> <b>侵蚀、一点点削弱</b>：本义是水土被水流慢慢冲走，抽象用法指“渐进地削弱”，本文 whose connectivity the ban erodes 即“禁令一点点削掉它们的连通性”。它的关键词是“慢”和“累积”。<br>常见义：<b>v.</b> 侵蚀（waves erode the cliff）、腐蚀（ Inflation erodes savings）。<br>搭配：erode trust／erode support／erode confidence／the erosion of（……的侵蚀）。<br>提示：erode 与 destroy 不同——destroy 是一次性的，erode 是可持续观察的过程，所以它常与 confidence、support、advantage、margin 这类“可积累之物”搭配。议论文里用它替换 reduce，精确度立刻上一个档。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>whose connectivity the ban <b>erodes</b></div>
+          <div class="wc-tr">禁令正一点点削掉它们的连通性。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">exempt</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ɪɡˈzempt/ · 美 /ɪɡˈzempt/</div>
+          <div class="wc-pos"><b>v./adj.</b> <b>豁免、免除</b>：exempt A from B 是“把 A 从 B 的义务中免除”，本文 were quietly exempted 是被动语态：这几个机场被悄悄排除在禁令之外——注意“悄悄”二字，作者在暗示法律文本的缝隙比立法者的意图更管用。<br>常见义：<b>adj.</b> 被免除的（tax-exempt 免税的）、<b>n.</b> 被免除者。<br>搭配：exempt from／be exempt from duty／exempt sb from a requirement。<br>提示：exempt 与 except 只差一个字母，词性却不同——except 多是介词“除……之外”，exempt 是动词／形容词“免除（义务）”。句中若出现 from，且主语是“人／机构／商品”，基本就是 exempt。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>were quietly <b>exempted</b></div>
+          <div class="wc-tr">被悄悄豁免了。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">tier</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /tɪə/ · 美 /tɪr/</div>
+          <div class="wc-pos"><b>n.</b> <b>层级、档次</b>：指按某一标准切出来的“一整层”，本文 three tiers by size and business model 即“按规模与商业模式分成三档”，后面第 5 段 the tiers diverged 是“三档各走各的路”。<br>常见义：<b>n.</b> 层（a wedding cake with three tiers）、阶梯座位区（the upper tier of the stadium）。<br>搭配：top-tier（顶级的）／a two-tier system（双轨制）／first-tier city（一线城市）／tiered pricing（阶梯定价）。<br>提示：tier 与 level 不同——level 可以是连续的高低，tier 是被制度或标准切出来的整层，所以谈机场、学校、城市、会员等级时用它；而谈成绩高低、水位高低时用 level。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>three <b>tiers</b> by size and business model</div>
+          <div class="wc-tr">按规模与商业模式分的三档。</div>
+        </div>
+      </div>
+
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">no longer + v.</span><span class="zh">不再……（本文 no longer lists Bordeaux：屏幕上不再有波尔多）</span></li>
+          <li><span class="en">under two and a half hours</span><span class="zh">不到两个半小时（under + 时间段，表示“以内”）</span></li>
+          <li><span class="en">at the far end</span><span class="zh">在（旅程、线路的）另一端</span></li>
+          <li><span class="en">stand to lose</span><span class="zh">有可能失去、面临损失（stand to + 动词，表“处于会……的位置”）</span></li>
+          <li><span class="en">be left untouched</span><span class="zh">未被触及、毫发无伤</span></li>
+          <li><span class="en">in practice</span><span class="zh">实际上、在实践中（与 in theory 相对）</span></li>
+          <li><span class="en">by as much as 97 per cent</span><span class="zh">高达 97%（as much as 强调幅度之大）</span></li>
+          <li><span class="en">take the traffic away</span><span class="zh">把客流接走、抢走客流</span></li>
+          <li><span class="en">land on sb</span><span class="zh">（负担、后果）落到某人头上</span></li>
+          <li><span class="en">absorb the cost</span><span class="zh">承担、消化成本</span></li>
+          <li><span class="en">rather than</span><span class="zh">而不是（连接两个并列成分，前后形式要一致）</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">France's climate law closes a domestic route only where a rail alternative takes under two and a half hours, runs several times a day and leaves eight hours at the far end.</div>
+        <div class="row"><b>主干：</b>France's climate law closes a domestic route（法国的气候法关闭一条国内航线）——主干只有六个词，其余全在 only where 引出的条件从句里。</div>
+        <div class="row"><b>难点：</b>① <b>only where</b> 是“只有在……的情况下”，only 修饰的是整个条件从句，不是动词；中文要译成“只允许在……时”，不能译成“只关闭”；② where 在这里不是“在哪里”，而是关系副词引导的条件／地点从句，等于 in the case where；③ 从句里有<b>三个并列谓语</b>，主语都是 a rail alternative（铁路替代方案）：takes（耗时）、runs（开行）、leaves（留下）——第三个最容易读错，因为 leaves 的宾语是“八个小时”，不是“离开”；④ <b>leaves eight hours at the far end</b> 是政策条款里的硬指标：到站后还能待满八小时再回来，才算“可替代”，这条设计是为了不把当天往返的商务客逼走；⑤ 全句的语气是“窄”：三个条件叠起来，一条航线就很难同时满足——这正是下一句“只有三对城市达标”的伏笔。</div>
+        <div class="row tr"><b>译文：</b>法国的气候法只允许在一种情况下关闭一条国内航线：铁路替代方案在两个半小时以内，一天有好几班，并且能让旅客在另一端待满八个小时。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Eurocontrol's figures explain why: flights under 500 kilometres are 31 per cent of departures but 4 per cent of aviation traffic, while those beyond 4,000 kilometres are 6 per cent of departures and 52 per cent of emissions.</div>
+        <div class="row"><b>主干：</b>Eurocontrol's figures explain why（欧控的数字解释了原因）——冒号后面是两个并列分句，用 while 对照。</div>
+        <div class="row"><b>难点：</b>① <b>explain why</b> 后面省略了宾语，等于 explain why the saving is so small；这种“及物动词后不带宾语、由冒号补足”的写法在科普文里极常见，读时要在心里补一个“为什么”；② <b>flights under 500 kilometres</b> 中介词短语 under 500 kilometres 后置修饰 flights，不是“航班在 500 公里之下飞”；同类结构还有 those beyond 4,000 kilometres；③ <b>31 per cent of departures</b> 与 <b>4 per cent of aviation traffic</b> 是同一批航班在两个分母里的占比——<b>架次多、客流少</b>，这一对照是全篇算术的支点；④ <b>while</b> 在这里表对比（“ whereas ”），不是“当……时候”，所以前后两个分句的主语不同、时间相同；⑤ 注意两组数字的方向是反的：31→4 掉下去，6→52 升上来，作者用同一句式把“短途占比大而排放小”写成了不需要形容词的事实。</div>
+        <div class="row tr"><b>译文：</b>欧控的数字解释了原因：500 公里以下的航班占起降架次的 31%，却只占航空客流的 4%；而 4000 公里以上的航班占 6% 的架次，却贡献了 52% 的排放。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Bordeaux and Couto built five scenarios from real regulations, applied them to 2023 traffic data and calculated, airport by airport, what share of passengers and seats each would touch, then grouped the airports into three tiers.</div>
+        <div class="row"><b>主干：</b>Bordeaux and Couto built ..., applied ... and calculated ..., then grouped ...（两人设了情形、套了数据、算了份额，然后分了档）——四个动词串成一条流水线。</div>
+        <div class="row"><b>难点：</b>① 四个谓语共用同一个主语，中间没有连接词的地方靠逗号和 and 衔接，<b>读长句先找主语，再数动词</b>；② <b>applied them to</b> 里的 them 指 five scenarios，to 后面是“被套用的对象”，不是“目的”；③ <b>calculated, airport by airport, what share ...</b> 中 airport by airport 是插入的方式状语（＝逐座机场），把它括起来，calculated 的宾语就是 what 从句；④ <b>what share of passengers and seats each would touch</b> 是宾语从句，each 指每个情形，touch 在这里是“波及、影响到”，不是“触摸”；⑤ <b>grouped ... into three tiers</b> 是研究方法的最后一步：先算份额，再分类——这个顺序决定了结论的形状（先有数，后有档），也是各类“分级研究”的标准流程。</div>
+        <div class="row tr"><b>译文：</b>Bordeaux 与 Couto 依据真实法规设了五种情形，套用到 2023 年的客流数据上，逐座机场算出每一种情形会触及多少旅客与座位，再把机场分成三档。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The tiers diverged: regional airports stood to lose the largest proportion of their traffic, non-hubs came next, and hubs barely noticed, because a domestic route is a thin slice of a network built for continents.</div>
+        <div class="row"><b>主干：</b>The tiers diverged（三档各走各的路）——冒号后三个分句按损失从大到小排列，最后用 because 给出统一解释。</div>
+        <div class="row"><b>难点：</b>① <b>diverge</b> 是“分叉、拉开差距”，一句话就把“平均值没有意义”说完了；② <b>stood to lose</b> 是“面临损失”的固定说法（stand to + 动词），不能译成“站着失去”；③ 三个分句的动词层层减弱：<b>lose</b>（失去）→ <b>came next</b>（其次）→ <b>barely noticed</b>（几乎没感觉）——这是英文里极常见的“梯度写法”，一个句子写出三档差别；④ <b>a thin slice of a network built for continents</b> 中 built for continents 是过去分词短语后置修饰 network，意思是“为洲际航线而建的网络”，因此国内航线只是“薄薄一片”；⑤ because 从句放在最后，解释的不是某一个分句，而是<b>整个梯度</b>——理解这一点，才能明白作者为何说“一刀切必然不均”。</div>
+        <div class="row tr"><b>译文：</b>三档的差别很明显：支线机场可能失去最大比例的客流，非枢纽机场次之，而枢纽几乎感觉不到——因为一条国内航线，相对于一张为洲际航线搭建的网络，只是一片薄片。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">What the evidence supports is a rule that varies by tier, not a uniform threshold: rail investment where substitution is real, integrated tickets so that a missed connection is not the passenger's risk, and support for small airports whose connectivity the ban erodes.</div>
+        <div class="row"><b>主干：</b>What the evidence supports is a rule ...（证据所支持的是一条规则……）——主语从句 + 系动词 + 表语，冒号后是这条规则的三项内容。</div>
+        <div class="row"><b>难点：</b>① <b>What the evidence supports</b> 是主语从句，what 在从句里作 supports 的宾语；这类“What X does is Y”的句式，重点永远在 is 后面，前面只是铺垫；② <b>a rule that varies by tier, not a uniform threshold</b> 中 not 后面省略了 that is，是“而不是”的紧凑写法；vary by 是“随……而变化”；③ 冒号后三个并列名词短语，各带一个修饰：rail investment（where 从句）、integrated tickets（so that 目的从句）、support（whose 定语从句）——<b>三项分别对应“投什么、怎么卖票、护住谁”</b>；④ <b>so that a missed connection is not the passenger's risk</b> 是全篇唯一提到“旅客”的地方：政策谈机场、谈排放、谈时刻，最后才想起误机的是人；⑤ <b>whose connectivity the ban erodes</b> 中 whose 指 small airports，erode 用一般现在时，暗示这是一个仍在进行的过程，而不是一次性结果。</div>
+        <div class="row tr"><b>译文：</b>证据支持的，是一条按档位变化的规则，而不是一刀切的门槛：在替换真实可行的地方投铁路，用联程票让误机不再成为旅客自担的风险，并支持那些因禁令而连通性被削弱的支线机场。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个“屏幕”开始。</b>奥利机场的出港信息屏上不再有波尔多，过去在 24 号登机口排队的人，如今排在巴黎另一头的一个火车站台上。作者刻意只写了三个细节：<b>屏幕、登机口号、另一头的站台</b>。屏幕是“制度的脸”，它说不显示就不显示；登机口号是“习惯的位置”，人对它的记忆比对航班号更牢；站台在城市的另一端，则是政策落到个人身上的真实成本。<b>紧接着那个对比是全篇的第一个算术</b>：飞机七十分钟，火车两小时十分钟。政策换掉的不只是一架飞机，而是一整段被重新安排的时间。</p>
+      <p class="zh-sum"><b>第二段的任务是拆掉“这道禁令很激进”的印象。</b>法国气候法只在三个条件同时满足时才允许关闭国内航线：铁路替代在两个半小时以内、一天好几班、并且能在另一端待满八小时。<b>三个条件叠起来，等于把绝大多数航线排除在外</b>——2023 年只有三对城市达标。更值得学的是后半句：法令点名的是<b>机场</b>而不是城市，于是戴高乐以及里昂、马赛、尼斯、图卢兹的机场被悄悄豁免。<b>这不是立法者的疏漏，而是法律文本的常态</b>：一条规则的范围，往往由它“怎么称呼对象”决定。读政策类外刊，遇到“名字”就要停一下——名字就是边界。</p>
+      <p class="zh-sum"><b>第三段给两个数字，一个绝对、一个相对。</b>绝对数字是每年 5.5 万吨二氧化碳，作者用“一座六千人口城镇的年排放”把它翻译成可感知的量；相对数字是欧控的统计：500 公里以下的航班占起降架次的 31%，却只占航空客流的 4%；4000 公里以上的航班占 6% 的架次，却贡献 52% 的排放。<b>这两组数字的方向正好相反，构成全文的算术支点</b>：短途航班数量多、单位排放高，但总量小；远程航班数量少、总量大。<b>于是“最容易替换”与“最不值得替换”落在同一批航班身上</b>——这就是作者所说的“尴尬的组合”，也是所有短途禁令必须面对的天花板。</p>
+      <p class="zh-sum"><b>第四段把政策问题换成一个会计问题。</b>2026 年《交通政策》第 175 卷，Bordeaux 与 Couto 不问“禁令有没有用”，而问“谁来承担代价”。方法很朴素：从真实法规里抽出五种情形，套到 2023 年的客流数据上，逐座机场算出旅客与座位会被削掉多少，再按规模与商业模式分成三档。<b>请注意这个顺序——先量，再分类</b>：先有份额，才有档次，而不是先贴标签再找证据。这也是所有“分级研究”能被复现的前提。</p>
+      <p class="zh-sum"><b>第五段是全文第一个结论，也是最容易被误读的一个。</b>支线机场可能失去最大比例的客流，非枢纽机场次之，枢纽几乎感觉不到。原因一句话：一条国内航线，相对于一张为洲际航线搭建的网络，只是一片薄片。<b>这句话同时解释了两件事</b>：为什么枢纽有免疫力（它的生意不靠国内短途），以及为什么支线脆弱（它的生意主要就是国内短途）。后半段的地理差异更尖锐：高铁密集的国家受冲击最重，专做低成本度假航线的基地毫发无伤。<b>于是“全国统一”的规则，实际效果是“按国家与机场类型分别征收”</b>——负担落到了南特、梅里尼亚克这类地方，而不是巴黎。</p>
+      <p class="zh-sum"><b>第六段是全篇最见功力的一段，因为它补了一本没人记的账。</b>“One ledger is missing from that accounting.” 在拥挤的机场，一条国内航班取消后腾出的起降时刻不会消失；它会被重新分配，而实际上通常给了一趟更长的航班。<b>这一步就是经济学的“反弹效应”</b>：删掉的是短途，补上的是长航，而长航每架次的油耗高得多。结果是国内排放降了、机场总量几乎没动，省下来的那一块“挪进了一个不被计入的类别”。<b>请注意作者的用词：不是“作弊”，是“记账方式”</b>——没有人违法，只是两本账分开记。这也是读气候政策时最该带走的一双眼睛：<b>看它删掉了什么，更要看它腾出来的资源去了哪里。</b></p>
+      <p class="zh-sum"><b>第七段把镜头转向替代方案本身，防止读者把铁路当成免费午餐。</b>用火车替换一趟短途航班，单次出行的排放最多可减 97%——这是铁路方最爱引用的数字。但作者马上补另一半：一条新高铁路线自带一笔钢铁与水泥的债，要几十年才还得清，只有在列车真的把客流接走的地方，才降到十年左右。<b>“只有在……才”是全段的枢纽</b>：它把“铁路更好”从一句结论改成一个条件句。读到这里应该形成一个习惯——<b>凡是只给一方的数字，都要问另一方的成本在哪里。</b></p>
+      <p class="zh-sum"><b>第八段给出方案，而且方案不是“加码”，是“分级”。</b>证据支持的是一条按档位变化的规则，而不是一刀切的门槛：在替换真实可行的地方投铁路，用联程票让误机不再成为旅客自担的风险，支持那些连通性被削弱的支线机场。<b>三项各管一头</b>：第一项管“替代是否成立”，第二项管“换乘的摩擦由谁承担”，第三项管“被规则伤到的地方怎么补”。最后两句是全篇的语气转折：这不是放弃政策的理由，而是别再号称的理由——<b>别再把时刻表上的三行字叫作国家战略。</b>一个政策可以很小，但不能一边很小、一边自称很大。</p>
+      <p class="zh-sum"><b>第九段只有一句，却把“衡量”这个词重新定义了一遍。</b>禁令拿掉的是一趟航班，不是一套系统；衡量它的诚实办法，不是看屏幕上少了多少架次，而是看腾出的时刻去了哪里、那张空座位的账最后由谁付。<b>这句话的力量在于它把评价标准从“删除了多少”换成“转移到了哪里”</b>——前者是宣传口径，后者是会计口径。对读这篇文章的高中生来说，这个落点可以迁移到很多地方：一次减负删掉了作业，时间去了哪里；一次整顿关掉了摊子，人流去了哪里；<b>任何“减法政策”都值得追问它的“加法后果”</b>。会算这一笔的人，不容易被漂亮的第一行数字说服。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. France's ban on three short domestic routes where rail is competitive was estimated to save only about 55,000 tonnes of carbon dioxide a year, and a 2026 study of western European airports finds that the burden of such bans falls most heavily on regional airports while hubs barely notice, that freed slots tend to be reallocated to longer flights, and that the case for rail itself depends on whether trains actually take the traffic away &mdash; so the policy needs tier-sensitive design rather than a uniform threshold.<br>B. The passage argues that the French ban has failed completely and should be repealed, because short flights account for only 4 per cent of aviation emissions and because passengers strongly prefer trains when high-speed rail is available, which makes any legal restriction unnecessary.<br>C. The passage reports that the 2026 study proved short-haul flight bans cause regional airports to close, that the ban therefore harmed regional economies more than it helped the climate, and that governments should instead subsidise low-cost airlines to keep small airports connected.<br>D. The passage explains that short flights are the largest single source of aviation emissions, that the French government deliberately exempted major airports in order to protect Air France, and that the only effective remedy is a worldwide ban on all flights under 500 kilometres.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「场景：屏幕上没了波尔多，飞机 70 分钟换成火车 130 分钟（第 1 段）→ 规则：三条件叠加 + 点名机场而非城市，只有三对城市达标（第 2 段）→ 算术：5.5 万吨；31% 架次对 4% 客流、6% 架次对 52% 排放（第 3 段）→ 研究：《交通政策》2026，五种情形、逐机场核算、三档（第 4 段）→ 结果：支线最重、枢纽无感，地理上极不均（第 5 段）→ 机制：腾出的时刻被长航接手，两本账（第 6 段）→ 条件：铁路自身有基建债，97% 只在真替代时成立（第 7 段）→ 方案：分级规则 + 联程票 + 支线支持，承认政策之小（第 8 段）→ 落点：衡量看资源去了哪里（第 9 段）」。A 保住了「数字小」「负担不均」「反弹」「铁路有条件」四层。B 把“范围小、效果有限”夸成“完全失败、应当废除”，而作者明确说“这不是放弃政策的理由”。C 把“可能失去客流”改写成“导致机场关闭”，并虚构了“补贴低成本航空”的政策建议。D 与第 3 段数字直接冲突（短途只占 4% 排放），且“故意豁免以保护法航”与“全球禁飞 500 公里以下航班”都是原文没有的推断。</div>
+
+      <div class="q"><b>2. Why does the author call the reallocation of a freed slot "a ledger that is missing"?<br>A. Because route-by-route accounting records the emissions of the cancelled domestic service but not what replaces it: at a congested airport the slot is usually taken by a longer flight that burns far more fuel, so domestic emissions fall while the airport's total barely moves and the saving is shifted into a category that is counted separately.<br>B. Because airlines are not required to report how much fuel their aircraft burn on domestic routes, so the 55,000-tonne figure was calculated from ticket sales rather than from measured emissions.<br>C. Because the freed slots are permanently retired rather than reused, which means the ban produces an additional climate benefit that the 2026 study failed to include in its five scenarios.<br>D. Because regional airports keep the slots but lose the passengers, so the emissions saved at those airports are transferred to hubs, where they are counted twice by Eurocontrol and therefore overstated.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 6 段的三句话是一条完整推理：「账本缺一项」→「时刻不会消失，会被重新分配，实际通常给更长的航班，油耗高得多」→「国内排放降、机场总量几乎不动、节省挪进不被计入的类别」。<b>“missing”指的不是数据缺失，而是记账口径的边界</b>：逐航线算法只看被取消的那一条，不看接替它的那一条。A 精确复述了这条链条，并保留了“通常（usually）”这一保留语气。B 虚构了“按售票计算”的方法，原文从未涉及数据来源。C 与原文相反——时刻<b>不会</b>退休，而是被重新分配。D 把“转移”误写成“双重计算”，原文说的是“挪进另算的类别”，不是被算两遍。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 780" width="100%" role="img" aria-label="文章结构图：从奥利机场屏幕上消失的波尔多，到禁令的三道条件、排放算术、2026 年机场分档研究、时刻再分配的反弹、铁路自身的基建账，最后落在分级规则与“资源去了哪里”">
+          <rect x="0" y="0" width="660" height="780" fill="#fffdf9"/>
+
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">短途航空禁令：删掉的是一班飞机，挪走的是一笔账</text>
+
+          <rect x="60" y="48" width="540" height="62" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">奥利机场屏幕上不再有波尔多：飞机 70 分钟，接替它的火车 130 分钟</text>
+
+          <line x1="330" y1="110" x2="330" y2="124" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="124" width="540" height="76" rx="8" fill="#fffcf5" stroke="#9c2f16" stroke-width="1.5"/>
+          <text x="76" y="146" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">② 规则的真正范围（法国气候法）</text>
+          <text x="76" y="168" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">铁路 ≤ 2.5 小时 · 每日多班 · 可在另一端停留 8 小时 → 仅 3 对城市达标</text>
+          <text x="76" y="188" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">法令点名“机场”而非“城市”：戴高乐、里昂、马赛、尼斯、图卢兹被豁免</text>
+
+          <line x1="330" y1="200" x2="330" y2="214" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="214" width="540" height="76" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="236" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 排放算术：为什么数字这么小</text>
+          <text x="76" y="258" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">年省 5.5 万吨 CO₂ ≈ 一座 6000 人城镇的年排放</text>
+          <text x="76" y="278" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">&lt;500 km：31% 架次 / 4% 客流　　&gt;4000 km：6% 架次 / 52% 排放</text>
+
+          <line x1="330" y1="290" x2="330" y2="304" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="304" width="540" height="68" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="326" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 研究设计（Transport Policy 2026, vol.175）</text>
+          <text x="76" y="348" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">Bordeaux &amp; Couto：5 种情形 × 2023 年西欧客流 × 逐机场核算</text>
+          <text x="76" y="366" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">问题不是“有没有用”，而是“谁来付”：先量份额，再分三档</text>
+
+          <line x1="330" y1="372" x2="330" y2="386" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="386" width="172" height="66" rx="8" fill="#f6e6e0" stroke="#c8836a"/>
+          <text x="146" y="410" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#9c2f16">支线机场</text>
+          <text x="146" y="432" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1c1a17">损失最大份额</text>
+
+          <rect x="243" y="386" width="172" height="66" rx="8" fill="#fdf3e3" stroke="#c9a45c"/>
+          <text x="329" y="410" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#8a6420">非枢纽机场</text>
+          <text x="329" y="432" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1c1a17">其次</text>
+
+          <rect x="426" y="386" width="172" height="66" rx="8" fill="#eef3ee" stroke="#c4dcc8"/>
+          <text x="512" y="410" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#2f5d3a">枢纽</text>
+          <text x="512" y="432" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600" fill="#1c1a17">几乎无感</text>
+
+          <text x="330" y="470" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">高铁密集国受冲击最重 · 低成本度假基地毫发无伤 · 负担落在南特、梅里尼亚克</text>
+
+          <line x1="330" y1="482" x2="330" y2="496" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="496" width="540" height="76" rx="8" fill="#f6e6e0" stroke="#9c2f16" stroke-width="1.5"/>
+          <text x="76" y="518" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">⑤ 第二本账：腾出的起降时刻不会消失</text>
+          <text x="76" y="540" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">时刻被重新分配 → 通常给一趟更长的航班 → 每架次油耗高得多</text>
+          <text x="76" y="560" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">结果：国内排放↓　机场总量≈不变　节省挪进“另算”的类别</text>
+
+          <line x1="330" y1="572" x2="330" y2="586" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="586" width="540" height="62" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="608" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑥ 铁路自己的账</text>
+          <text x="76" y="630" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">单次出行最多减排 97%，但新线要背钢铁与水泥的债：数十年，或十年</text>
+
+          <line x1="330" y1="648" x2="330" y2="662" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="662" width="540" height="62" rx="8" fill="#fffcf5" stroke="#1f3a5f"/>
+          <text x="76" y="684" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑦ 方案：分级，而非一刀切</text>
+          <text x="76" y="706" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">真能替代处投铁路 · 联程票兜住误机 · 补住被削弱的支线连通性</text>
+
+          <rect x="60" y="734" width="540" height="30" rx="6" fill="#1f3a5f"/>
+          <text x="330" y="754" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#fffcf5">落点：不看删掉了多少架次，看腾出的时刻去了哪里、空座位谁付账</text>
+        </svg>
+        <figcaption>结构速览：一条禁令 → 一道窄门 → 一笔小账 → 一次分档核算 → 一本漏记的账 → 一份分级方案。</figcaption>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
