@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 能让牛少打嗝的海藻，先输在喂不匀</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Kelp &amp; Rumen · 人与自然 / 生态与可持续 / 农业 / 气候与甲烷</div>
+  <h1>能让牛少打嗝的海藻，先输在喂不匀</h1>
+  <div class="deck">A December 2025 trial in Animals cut methane from grazing heifers by 73.6 per cent with a seaweed blend; a meta-analysis of 14 studies puts the average gain near half. Yet on 157 days of open rangeland the effect vanished, because the hard part is not the molecule but getting the same dose into the same cow every day.</div>
+  <div class="byline"><span><b>来源</b> Animals（2025-12-17）· J Dairy Sci（2025-10）· Methane（2026）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-15</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 530 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-15.jpg" alt="写实场景：清晨的牧场围栏边，一头黑白花牛把鼻子伸进木槽，槽里是混了海藻粉的饲料，远处是薄雾中的草场">
+    <figcaption>配图：清晨的牧场，营养师把一撮棕色海藻粉拌进料槽——牛肯不肯吃、每天吃进多少，决定了实验室里的数字能不能走到草地上（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>一头牛一天要打很多嗝，嗝里的甲烷是温室气体。反刍动物靠瘤胃里的微生物分解牧草，这个过程一路产甲烷；全球畜牧业排放的温室气体里，来自肠道的甲烷占了将近四成。甲烷在大气里只待几十年，所以减它，等于给气候“买时间”。</p>
+    <p>被寄予厚望的解法是海藻。红藻制造的一种分子<b>溴仿</b>，能堵住产甲烷微生物的最后一道酶促步骤。2025 年 12 月 17 日，期刊 <i>Animals</i> 刊出 Chen、Loiselle 与 Theurer 在加拿大艾伯塔 Olds College 牧场做的试验：22 头放牧母牛分两组，处理组每天吃含海藻混合物的燕麦，七周足量期里日均甲烷从对照组的 <b>203.2 克</b>降到 <b>53.7 克</b>，降幅 <b>73.6%</b>。</p>
+    <p>但把视野放宽，数字会冷静下来。2025 年 10 月《乳业科学杂志》的元分析汇总 14 项研究、39 组比较：在每千克干饲料 28.3 毫克溴仿的平均剂量下，甲烷产量降 47.3%，可采食量也降了，奶牛的产奶量还少了 4.60%。更棘手的是 2026 年《Methane》的野外试验：112 头阉牛在加州牧场自由采食 157 天，实际吃进的溴仿只有目标的一半多，到第 115 天差异已经消失。</p>
+    <p>全文的张力正在这里：<b>分子没问题，坏在“送到”</b>。剂量稳不稳、载体是油还是干粉、牛肯不肯每天走过去吃，才是草地与论文之间的距离。三个<b>熟词僻义</b>：<b>carrier</b>（载体，不是“承运人”）、<b>pen</b>（畜栏，不是“钢笔”）、<b>pool</b>（汇总数据，不是“水池”）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-15.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="11.221">On an Alberta pasture, a nutritionist tips brown powder into a <b class="kw" data-tip="n. 饲料槽、饮水槽：牧场里盛饲料或水的长条形容器，常为木制或水泥制。本文 tips brown powder into a trough 即“把棕色粉末倒进槽里”。常见义：低谷（经济 trough）、波谷、低压槽（气象）。搭配：feeding trough／water trough／a trough in demand。提示：trough 与 trough 的发音是 /trɒf/，不要与 tough（艰难的）混；看到 into a trough 就知道是在讲喂食或饮水的场景。">trough</b> and waits: forty-one <b class="kw" data-tip="n. 小母牛（尚未产过犊的年轻母牛）：畜牧试验里常见的受试对象，体格接近成年但未生育，体重一般在四五百公斤。本文 forty-one heifers 指旧斯学院牧场的安格斯杂交母牛群。同族：cow（成年母牛）、steer（阉牛）、bull（公牛）、calf（牛犊）。提示：读到 heifer 就知道这是奶牛或肉牛研究，不是随便的“牛”；下文 22 头进入分析的母牛与它对应。">heifers</b> must decide whether to eat it, and most <b class="kw" data-tip="v. 拒绝、不肯吃：refuse to do 是“拒绝做某事”，refuse sth 是“拒绝接受某物”。本文 most refuse at first 省略了 to eat it，指多数母牛起初不肯吃这种粉末。常见义：v. 拒绝（refuse an offer）；n. 垃圾、废弃物（trash，读作 /ˈrefjuːs/，重音不同）。搭配：refuse to comment／flatly refuse／refuse sb sth。提示：名词读音重音在前，动词在后；本文是动词，重音在第二音节。">refuse</b> at first.</span> <span class="s" data-t="11.221" data-e="17.276">What they are eating is not medicine but seaweed: can kelp change what a cow belches?</span></span></div>
+      <p class="para-tr">在艾伯塔的一片牧场上，一位营养师把棕色粉末倒进木槽，然后等着：四十一头小母牛得自己决定吃不吃，而它们起初大多拒绝。它们吃的不是药，而是海藻：海带真能改变一头牛打嗝打出来的东西吗？</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="17.276" data-e="28.605">Cattle are walking fermenters: <b class="kw" data-tip="n. （反刍动物的）瘤胃：反刍动物四个胃室中的第一室，也是最大的一室，里面住着大量分解纤维素的微生物。本文 rumen microbes 即“瘤胃微生物”，它们分解牧草时产生甲烷。同族：ruminant（反刍动物）、rumination（反刍；反复思考）。提示：外刊里的 rumen 几乎总和 methane、microbe、fermentation 一起出现，读懂这一个词，整段的因果链就通了。">rumen</b> microbes break down grass and release methane, which <b class="kw" data-tip="v. 截留、（像陷阱一样）困住：指温室气体把热量留在核算系统里不让它散出，比 keep 更形象。常用搭配 greenhouse gases trap heat。本文 traps about 28 times as much heat as carbon dioxide 即“截留的热量约为二氧化碳的 28 倍”。常见义：n. 陷阱、捕兽夹；v. 使陷入困境、诱捕。搭配：be trapped in／trap heat／fall into a trap。提示：讨论气候时，trap heat 是固定说法，可以仿写“The gas traps heat”来解释温室效应。">traps</b> about 28 times as much heat as carbon dioxide over a century.</span> <span class="s" data-t="28.605" data-e="37.684">Enteric methane is about 39 per cent of livestock emissions, and because it leaves the air within decades, cutting it buys time.</span> <span class="s" data-t="37.684" data-e="46.553">The active <b class="kw" data-tip="n. 化合物：由两种以上元素化合而成的物质，本文指红藻制造的小分子溴仿（CHBr₃）。常见义：adj. 复合的、合成的（compound interest 复利；a compound fracture 复合骨折）；n. 围栏院落（a factory compound）。搭配：chemical compound／active compound／a compound of。提示：本文 the active compound 是论文里指代有效成分的标准说法，写作时用来替换 the active ingredient 很地道。">compound</b> is <b class="kw" data-tip="n. 溴仿、三溴甲烷（CHBr₃）：红藻（如 Asparagopsis）产生的一种卤代烃，是海藻饲料添加剂真正起作用的分子。它能同时干扰产甲烷微生物的酶与细胞膜，使细菌从造甲烷转向消耗副产物的路径，因此几十毫克就能显著减排。但从名字就能看出它含溴（bromo-），对臭氧层和环境有潜在风险。提示：读到复杂名词先别慌，记住它是“海藻里那个起作用的小分子”即可；后文 carrier、dose 都围绕它展开。">bromoform</b>, made by red seaweeds, which blocks the final enzyme step in methane-forming microbes.</span></span></div>
+      <p class="para-tr">牛是行走的发酵罐：瘤胃里的微生物分解青草、释放甲烷，而甲烷在一个世纪尺度上截留的热量约为二氧化碳的 28 倍。来自肠道的甲烷约占畜牧业排放的 39%；又因为它在几十年内就会离开大气，减掉它等于给气候争取时间。起作用的化合物是红藻制造的溴仿，它堵住了产甲烷微生物的最后一道酶促步骤。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="46.553" data-e="61.421">A December 2025 paper in the journal Animals, by Chen, Loiselle and Theurer, kept 22 pasture heifers in two groups of eleven and fed one group a commercial blend without Asparagopsis each morning.</span> <span class="s" data-t="61.421" data-e="73.618">After two weeks of baseline and two of <b class="kw" data-tip="n. 适应（期）：指动物或机体对新饲料、新环境逐步调整的过程。试验里 adaptation period 是给药剂量逐步加大的过渡阶段，和 after two weeks of baseline（两周基线期）对举。常见义：改编（a film adaptation of a novel）。动词 adapt：adapt to climate change／adapt the protocol。提示：读试验设计时看到 baseline 与 adaptation 并列，就知道这是“先量本底，再慢慢换口味，最后上足量”的标准三步。">adaptation</b>, they spent seven weeks on a target of 280 milligrams of bromoform a day, with methane read by a GreenFeed monitor.</span></span></div>
+      <p class="para-tr">2025 年 12 月发表于期刊《Animals》的一篇论文，由 Chen、Loiselle 与 Theurer 完成：22 头放牧母牛被分成两组、每组 11 头，每天早上给其中一组喂一种不含 Asparagopsis 的商用海藻混合物。经过两周基线和两周适应期，它们在七周内按每天 280 毫克溴仿的目标剂量给药，甲烷由 GreenFeed 监测仪读取。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="73.618" data-e="84.553">Treated heifers <b class="kw" data-tip="v. 平均为、平均达到：作动词时后面直接跟数字，不需要介词。本文 treated heifers averaged 53.7 grams of methane a day against 203.2 for controls 是“处理组日均 53.7 克，对照组 203.2 克”，against 用来把参照组摆到对面。常见义：adj. 平均的、普通的（the average age）；n. 平均数、普通水平（on average；above average）。搭配：average out／average around／above average。提示：averaged 后面接数字、句中没有 on 或 of，就是动词用法；比较两组数据用 against 或 versus 很常见。">averaged</b> 53.7 grams of methane a day against 203.2 for controls, a fall of 73.6 per cent.</span> <span class="s" data-t="84.553" data-e="97.171">One detail matters later: <b class="kw" data-tip="n. （食物、营养的）摄入量、消耗：指动物实际吃进去或喝进去的量，比 intake 更常见于“吃了多少”的统计。本文 consumption averaged only 237 milligrams a day 即“实际摄入日均只有 237 毫克”，是后面解释牧场失手的关键伏笔。常见义：消费、消耗（energy consumption）。动词 consume：consume energy／consumption of meat。搭配：daily consumption／fuel consumption／at low consumption。提示：consumption 在环境与营养文章里常译“摄入/耗用”，不要一律译“消费”。">consumption</b> averaged only 237 milligrams a day, 77.6 per cent of the target, because animals sometimes skipped doses.</span></span></div>
+      <p class="para-tr">处理组的母牛随后日均排放 53.7 克甲烷，对照组为 203.2 克，降幅 73.6%。有一个细节对后文很重要：实际摄入量日均只有 237 毫克，相当于目标剂量的 77.6%，因为牛有时会漏吃。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="97.171" data-e="108.053">A Journal of Dairy Science meta-analysis in October 2025 <b class="kw" data-tip="v. 汇总、集中（数据、研究、资源）：把多项独立研究的数据合在一起分析，是 meta-analysis 的关键动作。本文 pooled 14 studies and 39 treatment comparisons 即“汇总了 14 项研究、39 组处理比较”。常见义：n. 水池、游泳池、池塘（a swimming pool）、储备（a pool of talent）；v. 把资金/人力集中起来（pool resources）。搭配：pool data／pool the results／a pooled analysis。提示：学生只记名词“水池”，看到主语是研究或作者、宾语是 studies/data，就要立刻切到“汇总”义；pooled 作定语时同样译“汇总的、合并的”。">pooled</b> 14 studies and 39 comparisons, and its <b class="kw" data-tip="n. 估算、估计值：统计学或元分析里对真实效应大小的数值估计，常用 its estimate is more sober（它的估算更冷静）来评价一项汇总结果。常见义：v. 估计、估价（estimate the cost）；n. 估价单。搭配：a conservative estimate／at a rough estimate／estimate sth at。提示：estimate 作名词时用其数字，不接 to do；本文 its estimate is more sober 后面并非省略句，sober 作表语，意思是“更保守、没那么乐观”。">estimate</b> is more sober.</span> <span class="s" data-t="108.053" data-e="121.961">At an average dose of 28.3 milligrams per kilogram of dry feed, methane production fell 47.3 per cent, <b class="kw" data-tip="n. 产率、单产：在农业与动物科学里，yield 指“每单位投入或每单位土地/每头动物产出的量”。本文 methane yield 43.3 per cent 指每千克干物质采食量对应的甲烷产量下降 43.3%，区别于 methane production（每天总产量）。常见义：v. 屈服、让步（yield to pressure）；v. 产出（The land yields crops）；n. 产量（crop yield）。搭配：milk yield／crop yield／high-yield。提示：在论文里 yield 几乎总取“产率/单产”义，不是“屈服”；milk yield 即产奶量，本文下一句就出现。">yield</b> 43.3 per cent and <b class="kw" data-tip="n. 强度：指相对某个基准的排放或用力程度。本文 methane intensity 指每千克产品（奶或增重）对应的甲烷量，是气候政策里最常被引用的指标。常见义：强烈、激烈（the intensity of the debate）；形容词 intense（剧烈的）、intensive（密集的）。搭配：high-intensity／labor intensity／emission intensity。提示：production（总量）、yield（每单位采食的产率）、intensity（每千克产品的强度）是三个不同分母的指标，元分析会把三者分开报告，读题时不要混。">intensity</b> 39 per cent.</span> <span class="s" data-t="121.961" data-e="134.803">Yet <b class="kw" data-tip="n. 采食量、摄入量：指动物实际吃进体内的饲料或营养量，是动物营养学最常用的指标之一。本文 intake fell 6.45 per cent in dairy cattle 即“奶牛的采食量下降了 6.45%”，说明减排并非没有代价。常见义：吸收（the intake of oxygen）、招募（intake of new members）。搭配：daily intake／feed intake／dry matter intake（干物质采食量）。提示：intake 本身中性，判断是“吃进去”还是“招收”要看后面接什么：feed／calorie／salt 多半是吃进去的。">intake</b> fell 6.45 per cent in dairy cattle and 3.26 per cent in beef cattle, milk yield fell 4.60 per cent, and oil-based <b class="kw" data-tip="n. 载体：在饲料添加剂或药物里，carrier 指把有效成分送进动物体内的介质（油、干粉、矿物质等）。本文 oil-based carriers beat dried biomass 即“油基载体胜过干燥海藻粉”。常见义：承运人、运输公司（airline carrier）、携带者（carrier of a disease）、航空母舰（aircraft carrier）。搭配：carrier protein／oil carrier／carrier of a gene。提示：这是本文第一个熟词僻义——看到 oil-based carriers 不要译成“油基搬运工”，它回答的是“有效成分装在哪里被送进去”。">carriers</b> beat dried biomass.</span></span></div>
+      <p class="para-tr">2025 年 10 月《乳业科学杂志》的一项元分析汇总了 14 项研究、39 组处理比较，它的估算要冷静得多。在每千克干饲料 28.3 毫克溴仿的平均剂量下，甲烷总产量下降 47.3%，产率下降 43.3%，排放强度下降 39%。但采食量在奶牛下降 6.45%、在肉牛下降 3.26%，产奶量下降 4.60%，而且油基载体胜过了干燥海藻粉。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="134.803" data-e="148.632">The harder test came in Methane in 2026, when Barry and colleagues gave 112 steers on Californian rangeland freeze-dried Asparagopsis in minerals for 157 days.</span> <span class="s" data-t="148.632" data-e="159.592">Intake delivered only 89.2 milligrams of bromoform per head a day against a target of 150, and the compound <b class="kw" data-tip="v. 降解、衰减、腐烂：指物质因微生物、氧化或光照而逐渐分解，活性成分随之减少。本文 the compound decays in air-exposed feed 即“该化合物在暴露于空气的饲料中会降解”。常见义：衰退、衰落（the empire decayed）、蛀坏（decaying teeth）；n. 腐烂（tooth decay）。搭配：decay over time／decay rapidly／radioactive decay（放射性衰变）。提示：在饲料添加剂语境里，decay 的后果是“有效剂量悄悄变少”，所以后半句的靶剂量 150 毫克才显得遥不可及。">decays</b> in air-exposed feed.</span> <span class="s" data-t="159.592" data-e="170.592">Peak emissions were lower on day 25, but by day 115 and 157 the difference had vanished, and weight gain never changed.</span></span></div>
+      <p class="para-tr">更难的检验出现在 2026 年的期刊《Methane》：Barry 及其同事连续 157 天给加州牧场上的 112 头断奶阉牛提供混有冻干 Asparagopsis 的矿物质补充料。实际摄入日均只有 89.2 毫克溴仿，而目标是 150 毫克；而且该化合物在暴露于空气的饲料中会降解。第 25 天时峰值排放较低，但到第 115 天和第 157 天，差异已经消失，增重则始终没有变化。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="170.592" data-e="184.066">The gap is delivery, not chemistry: in a finishing <b class="kw" data-tip="n. 畜栏、圈、围栏：农场或试验站里圈养牲畜的有围栏的小隔间，常与 finishing（育肥）连用，finishing pen 即“育肥栏”。本文 in a finishing pen every animal gets the same powder at the same hour 描绘的是可控的栏内饲喂。常见义：钢笔、笔（a ballpoint pen）；v. 写、圈住（pen a letter／pen the sheep in）。搭配：cattle pen／sheep pen／finishing pen／pen sb in。提示：本文第二个熟词僻义——定冠词后接 in a ... pen，又有 animal、powder 作线索，绝不可能是“钢笔”；记住 livestock pen 这类搭配即可。">pen</b> every animal gets the same powder at the same hour; on a hillside of dry grass, a steer must first decide to walk to the mineral tub.</span> <span class="s" data-t="184.066" data-e="193.132">An oil carrier slows the loss of bromoform and <b class="kw" data-tip="v. 使稳定、稳住：steady 作动词是“使某物保持稳定、不再波动”。本文 steadies the dose 即“让剂量更稳定”，主语是油基载体。常见义：adj. 稳定的、平稳的（a steady rise；steady income）；adv. steadily（稳步地）。搭配：steady the price／steady the ship／hold steady。提示：学生熟悉形容词 steady，这里后面直接带宾语 the dose，是典型的动词用法；同段最后一句 a steady dose 又回到形容词，形成词性呼应。">steadies</b> the dose, which helps explain why oil products did better in the pooled analysis.</span></span></div>
+      <p class="para-tr">卡点在于递送，而不在于化学：在育肥栏里，每头牛在同一时刻吃到同样的粉末；可在长满干草的山坡上，一头牛得先决定要不要走到矿物质槽边。油基载体能减缓溴仿的损失，并让剂量更稳定，这或许解释了为什么油基产品在汇总分析中表现更好。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="193.132" data-e="206.75">Twenty-two pasture heifers followed for seven weeks cannot show what a full lactation, or a lifetime of grazing, would do, and the monitoring station reads only the moments an animal chooses to visit it.</span> <span class="s" data-t="206.75" data-e="213.776">Bromoform is itself a suspected <b class="kw" data-tip="n. 致癌物：指可能诱发癌症的物质。suspected carcinogen 即“可疑致癌物”，语气比已知致癌物留有余地。构词：carcino-（癌）+ -gen（产生……的东西）；同族：cancer（癌症）、carcinogenic（致癌的）。搭配：a suspected／known carcinogen／exposure to carcinogens。提示：外刊里凡出现 suspected carcinogen，通常紧接监管或安全争议；本文用它提醒读者：能减排的分子本身也要过安全关。">carcinogen</b>, so meat and milk must be checked for <b class="kw" data-tip="n. 残留物、残留量：指农药、兽药或化合物在食品、土壤、水体中留下的微量残余，常用复数 residues。本文 checked for residues 即“检测残留”。常见义：剩余物（the residue of the meal）。同根：residual（剩余的、残留的）。搭配：pesticide residues／chemical residues／leave no residue。提示：食品安全新闻里的 residue 几乎都是“残留”，而“残余物”一般译 residual。">residues</b>.</span> <span class="s" data-t="213.776" data-e="222.842">The authors are bound to the product: one works for the company, two consulted for it, and the firm funded and helped write the study.</span></span></div>
+      <p class="para-tr">只随访七周的 22 头放牧母牛，说明不了整个泌乳期或一辈子放牧会怎样；监测站也只读得到动物愿意走过去的那几个时刻。溴仿本身还是可疑致癌物，所以肉和奶必须检测残留。作者也与产品绑在一起：其中一人为公司工作，两人为其提供咨询，而公司资助并参与撰写这项研究。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="222.842" data-e="235.855">Until the dose can be made steady, a low-methane herd rests on a humbler arithmetic: what is poured into the trough is not always what reaches the rumen, and a steady dose beats a spectacular average.</span></span></div>
+      <p class="para-tr">在剂量能做到稳定之前，低碳牛群仍要依赖一套更朴素的算术：倒进槽里的，不一定会到达瘤胃；而一个稳定的剂量，胜过漂亮的平均值。</p>
+
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">carrier</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈkæriə(r)/ · 美 /ˈkæriər/</div>
+          <div class="wc-pos"><b>n.</b> <b>载体</b>：在饲料添加剂、药物或疫苗里，carrier 指把有效成分稳定地送进体内的介质——油、干粉、矿物质都可以是载体。本文 oil-based carriers beat dried biomass 即“油基载体胜过干燥海藻粉”，元分析发现油能减缓溴仿挥发、稳住剂量，所以减排效果更强。<br>常见义：承运人、运输公司（airline carrier）、携带者（a carrier of the virus）、载体蛋白（carrier protein）、航空母舰（aircraft carrier）。<br>搭配：oil carrier／carrier protein／carrier of a gene／carrier bag。<br>为什么这里是僻义：学生看到 carrier 只想到“快递公司/搬运的人”，而本段说的是“有效成分装在哪里送进去”。判断线索：前面是 oil-based、后面是 beat dried biomass，谈的是配方形态而不是运输。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>oil-based <b>carriers</b> beat dried biomass</div>
+          <div class="wc-tr">油基载体胜过了干燥海藻粉。</div>
+        </div>
+
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">pen</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /pen/ · 美 /pen/</div>
+          <div class="wc-pos"><b>n.</b> <b>畜栏、圈、围栏</b>：农场、试验站或屠宰场里圈养牲畜的有围栏隔间，常与 finishing（育肥）、feeding 连用。本文 in a finishing pen every animal gets the same powder at the same hour 描绘的是可控的栏内饲喂，与后文山坡上的放牧形成对照。<br>常见义：<b>n.</b> 钢笔、笔（a ballpoint pen）、写作（the pen is mightier than the sword）；<b>v.</b> 写（pen a letter）、把……关进围栏（pen the sheep in）。<br>搭配：cattle pen／sheep pen／finishing pen／pen sb up。<br>为什么这里是僻义：学生只记“钢笔”，于是 in a finishing pen 被读成“在一支漂亮的钢笔里”。判断线索：前面是 finishing（育肥）、句子里有 animal、powder、mineral tub，全是畜牧词；且 in a ... pen 与 on a hillside 对举，说的是空间。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>in a finishing <b>pen</b></div>
+          <div class="wc-tr">在育肥栏里。</div>
+        </div>
+
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">pool</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /puːl/ · 美 /puːl/</div>
+          <div class="wc-pos"><b>v.</b> <b>汇总、合并（数据、研究、资源）</b>：把多项独立研究或数据合在一起看，是元分析的标准动作。本文 pooled 14 studies and 39 treatment comparisons 即“汇总了 14 项研究、39 组处理比较”。<br>常见义：<b>n.</b> 水池、游泳池（a swimming pool）、池塘、储备（a pool of talent）；<b>v.</b> 集中资金或人力（pool resources）。<br>搭配：pool data／pool the results／a pooled analysis／pooled estimate。<br>为什么这里是僻义：学生只记“水池”，看到 pooled 14 studies 会以为“泡在水里的 14 项研究”。判断线索：主语是研究/作者，宾语是 studies、data、results；后面紧跟 treatment comparisons，更是证据综合的行话。同段最后 pooled analysis 即“汇总分析”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>pooled</b> 14 studies and 39 comparisons</div>
+          <div class="wc-tr">汇总了 14 项研究与 39 组处理比较。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">refuse</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /rɪˈfjuːz/ · 美 /rɪˈfjuːz/</div>
+          <div class="wc-pos"><b>v.</b> <b>拒绝、不肯吃</b>：refuse to do 表示“拒绝做某事”，refuse sth 表示“拒绝接受某物”。本文 most refuse at first 省略了 to eat it，写的是母牛起初不肯吃海藻粉，后来混进燕麦才舔干净。<br>常见义：<b>n.</b> 垃圾、废弃物（读 /ˈrefjuːs/，如 household refuse）。<br>搭配：refuse to comment／flatly refuse／refuse an offer；注意名词重音在前，动词在后。<br>提示：本文写动物“拒食”用 refuse 而不用 not eat，语气更拟人，也把“适口性”这个技术难题用一个中学词讲清了。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>most <b>refuse</b> at first</div>
+          <div class="wc-tr">大多数起初拒绝吃。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">trap</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /træp/ · 美 /træp/</div>
+          <div class="wc-pos"><b>v.</b> <b>截留、把（热量）困住</b>：温室气体把热量留在大气中不让它散出去，常用 trap heat。本文 traps about 28 times as much heat as carbon dioxide over a century 即“在一个世纪尺度上截留的热量约为二氧化碳的 28 倍”。<br>常见义：<b>n.</b> 陷阱、捕兽夹（fall into a trap）；<b>v.</b> 使陷入困境（be trapped in）、诱捕。<br>搭配：trap heat／be trapped in／set a trap。<br>提示：气候写作里的高频动词，可用 The gas traps heat 做仿写；注意 trap 的过去式仍是 trapped，双写 p。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>traps</b> about 28 times as much heat</div>
+          <div class="wc-tr">截留的热量约为二氧化碳的 28 倍。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">average</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈævərɪdʒ/ · 美 /ˈævərɪdʒ/</div>
+          <div class="wc-pos"><b>v.</b> <b>平均为、平均达到</b>：后面直接跟数字，不加介词；比较两组时常用 against。本文 Treated heifers averaged 53.7 grams of methane a day against 203.2 for controls 即“处理组日均 53.7 克，对照组 203.2 克”。<br>常见义：<b>adj.</b> 平均的、普通的（the average age）；<b>n.</b> 平均数、普通水平（on average；above average）。<br>搭配：average out／average around／above average。<br>提示：见到 averaged 后紧跟数字，就判为动词；写实验数据时 This group averaged X against Y in the controls 是很地道的句式。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Treated heifers <b>averaged</b> 53.7 grams of methane a day</div>
+          <div class="wc-tr">处理组母牛随后日均排放 53.7 克甲烷。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">estimate</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈestɪmət/ · 美 /ˈestɪmət/</div>
+          <div class="wc-pos"><b>n.</b> <b>估算、估计值</b>：元分析或统计里对真实效应大小的数值估计。本文 its estimate is more sober 即“它的估算要冷静得多”，sober 作表语，不是“清醒的”而是“保守的、不夸张的”。<br>常见义：<b>v.</b> 估计、估价（读 /ˈestɪmeɪt/，estimate the cost）；<b>n.</b> 估价单。<br>搭配：a conservative estimate／at a rough estimate／estimate sth at。<br>提示：作名词重音与动词不同；本句的 more sober 是评论性表语，阅读题常考“作者对元分析结论的态度”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>its <b>estimate</b> is more sober</div>
+          <div class="wc-tr">它的估算要冷静得多。</div>
+        </div>
+
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">steady</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈstedi/ · 美 /ˈstedi/</div>
+          <div class="wc-pos"><b>v.</b> <b>使稳定、稳住</b>：后面直接带宾语，表示让某物不再波动。本文 steadies the dose 即“让剂量更稳定”，主语是油基载体。<br>常见义：<b>adj.</b> 稳定的、平稳的（a steady rise；steady income）；<b>adv.</b> steadily（稳步地）；<b>v.</b> 稳住（steady the ship）。<br>搭配：steady the price／hold steady／a steady dose。<br>提示：本文末段 a steady dose 又回到形容词，与这里的动词 steadies 形成词性呼应；熟词按“词性—位置”判断，比记中文释义可靠。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>slows the loss of bromoform and <b>steadies</b> the dose</div>
+          <div class="wc-tr">减缓溴仿的损失，并让剂量更稳定。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">adaptation</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌædæpˈteɪʃn/ · 美 /ˌædæpˈteɪʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>适应（期）</b>：动物逐步习惯新饲料、新环境的阶段；在饲喂试验里通常从低剂量开始，逐日加大到目标剂量。本文 After two weeks of baseline and two of adaptation 即“经过两周基线和两周适应期”。<br>常见义：改编、改编本（a film adaptation of the novel）；adaptation to climate change（适应气候变化）。<br>搭配：adaptation period／adapt to／make an adaptation。<br>提示：基线与适应期是动物试验的两道前菜：前者测量每头牛原本的甲烷水平，后者让瘤胃微生物和口味习惯新添加剂，之后才进入“足量期”。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>two weeks of baseline and two of <b>adaptation</b></div>
+          <div class="wc-tr">两周基线期和两周适应期。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">consumption</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /kənˈsʌmpʃn/ · 美 /kənˈsʌmpʃn/</div>
+          <div class="wc-pos"><b>n.</b> <b>（食物、营养的）摄入量、消耗</b>：指动物实际吃进或喝进去的量。本文 consumption averaged only 237 milligrams a day 即“实际日均摄入只有 237 毫克”，是全文伏笔——为什么比目标少了两成多？因为牛有时会漏吃。<br>常见义：消费、消耗（energy consumption；household consumption）。<br>搭配：daily consumption／fuel consumption／consume energy。<br>提示：环境与营养文章里 consumption 常译“摄入/耗用”，不要条件反射写成“消费”；同义替换可用 intake。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>consumption</b> averaged only 237 milligrams a day</div>
+          <div class="wc-tr">实际摄入量日均只有 237 毫克。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">intensity</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪnˈtensəti/ · 美 /ɪnˈtensəti/</div>
+          <div class="wc-pos"><b>n.</b> <b>强度</b>：这里特指排放强度——每千克产品（牛奶或增重）对应的甲烷量，是气候政策最喜欢的指标，因为它把“多产多排”折算成了效率问题。本文 methane intensity 39 per cent 即排放强度下降 39%。<br>常见义：强烈、激烈（the intensity of the debate）、高强度（high-intensity exercise）。<br>搭配：emission intensity／high-intensity／labor intensity。<br>提示：production（每天总产量）、yield（每千克采食的产率）、intensity（每千克产品的强度）是三个不同分母的指标，元分析会分开报告，做题时别混。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>methane production fell 47.3 per cent, yield 43.3 per cent and <b>intensity</b> 39 per cent</div>
+          <div class="wc-tr">甲烷总产量降 47.3%、产率降 43.3%、排放强度降 39%。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">decay</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /dɪˈkeɪ/ · 美 /dɪˈkeɪ/</div>
+          <div class="wc-pos"><b>v.</b> <b>降解、衰减、分解</b>：指物质因氧化、光照或微生物而逐渐分解，有效成分因此减少。本文 the compound decays in air-exposed feed 即“该化合物在暴露于空气的饲料中会降解”，这正是野外试验投料不足的原因之一。<br>常见义：衰退、衰落（the empire decayed）、蛀坏（decaying teeth）；<b>n.</b> 腐烂（tooth decay）、衰变（radioactive decay）。<br>搭配：decay over time／decay rapidly／decay in air。<br>提示：饲料添加剂从实验室走向牧场，最大的敌人往往不是效果而是“稳定性”；decay 一词点出了这层意思。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the compound <b>decays</b> in air-exposed feed</div>
+          <div class="wc-tr">该化合物在暴露于空气的饲料中会降解。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">compound</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈkɒmpaʊnd/ · 美 /ˈkɑːmpaʊnd/</div>
+          <div class="wc-pos"><b>n.</b> <b>化合物</b>：由两种或两种以上元素化合而成的物质。本文 the active compound is bromoform 即“起作用的化合物是溴仿”。<br>常见义：<b>adj.</b> 复合的、合成的（compound interest 复利；a compound fracture 复合骨折）；<b>n.</b> 有围栏的院落、建筑群（a factory compound）；<b>v.</b> 使恶化（读 /kəmˈpaʊnd/）。<br>搭配：chemical compound／active compound／a compound of。<br>提示：论文里 the active compound 是“有效成分”的标准说法，可替换 the active ingredient；读科普文看到这个词，先找后面破折号或同位语给的名字。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The active <b>compound</b> is bromoform</div>
+          <div class="wc-tr">起作用的化合物是溴仿。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">intake</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈɪnteɪk/ · 美 /ˈɪnteɪk/</div>
+          <div class="wc-pos"><b>n.</b> <b>采食量、摄入量</b>：指动物实际吃进体内的饲料或营养量，是动物营养学最常用的指标。本文 intake fell 6.45 per cent in dairy cattle and 3.26 per cent in beef cattle 即“采食量在奶牛降 6.45%、在肉牛降 3.26%”。<br>常见义：吸收（the intake of oxygen）、招收（intake of new members）。<br>搭配：daily intake／feed intake／dry matter intake（干物质采食量）。<br>提示：intake 本身中性，表“吃进去”还是“招收”要看宾语；与 consumption 在本篇几乎同义，作者换词是为了避免重复。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>intake</b> fell 6.45 per cent in dairy cattle</div>
+          <div class="wc-tr">采食量在奶牛中下降了 6.45%。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">yield</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /jiːld/ · 美 /jiːld/</div>
+          <div class="wc-pos"><b>n.</b> <b>产率、单产</b>：农业与动物科学里指每单位投入或每头动物/每单位面积产出的量。本文 methane yield 43.3 per cent 指每千克干物质采食量对应的甲烷产量下降 43.3%，区别于 methane production（每天总产量）。<br>常见义：<b>v.</b> 屈服、让步（yield to pressure）；<b>v.</b> 产出（The land yields crops）；<b>n.</b> 产量（crop yield）。<br>搭配：milk yield／crop yield／high-yield／yield to。<br>提示：论文里的 yield 几乎都取“产率/单产”义；本文下一句 milk yield 即“产奶量”，可与减排代价对照阅读。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>yield</b> 43.3 per cent</div>
+          <div class="wc-tr">产率下降 43.3%。</div>
+        </div>
+
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">residue</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈrezɪdjuː/ · 美 /ˈrezɪduː/</div>
+          <div class="wc-pos"><b>n.</b> <b>残留物、残留量</b>：常作复数 residues，指农药、兽药或化合物在肉、奶、土壤、水体中留下的微量痕迹。本文 meat and milk must be checked for residues 即“肉和奶必须检测残留”。<br>常见义：剩余物（the residue of the meal）。<br>搭配：pesticide residues／chemical residues／leave no residue；形容词 residual（残余的）。<br>提示：食品安全与农业新闻里 residues 几乎一律译“残留”；本段把它放在致癌物之后，说明“有效”之外还要过安全评估这一关。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>meat and milk must be checked for <b>residues</b></div>
+          <div class="wc-tr">肉和奶必须检测残留。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">trough</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /trɒf/ · 美 /trɔːf/</div>
+          <div class="wc-pos"><b>n.</b> <b>饲料槽、饮水槽</b>：牧场里盛饲料或水的长条形容器，多为木制或水泥制。本文 tips brown powder into a trough 即“把棕色粉末倒进槽里”。<br>常见义：低谷（economic trough）、波谷、低压槽（气象）。<br>搭配：feeding trough／water trough／a trough in demand。<br>提示：文中三次出现 trough（第 1、7、9 段），从“倒进槽里”到“倒进槽里的不一定到达瘤胃”，这个词串起了开头场景与结尾的落点，阅读时可把它当作追踪线索。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>tips brown powder into a <b>trough</b></div>
+          <div class="wc-tr">把棕色粉末倒进料槽。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">heifer</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈhefə(r)/ · 美 /ˈhefər/</div>
+          <div class="wc-pos"><b>n.</b> <b>小母牛（尚未产犊的年轻母牛）</b>：畜牧试验里常见的受试对象，体重多在四五百公斤。本文 forty-one heifers 指艾伯塔 Olds College 牧场的安格斯杂交母牛群，最终 22 头进入分析。<br>常见义：只此一义，属畜牧业基础词汇。<br>搭配：dairy heifer／beef heifer／pregnant heifer；同族：cow（成年母牛）、steer（阉牛）、bull（公牛）、calf（牛犊）。<br>提示：区分 heifer 与 cow 很有用——它们是“还没生过小牛的母牛”；科普文里用 heifer 往往是为了说明试验对象年轻、不是泌乳牛，因此结果不能直接套到产奶期的奶牛身上。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>forty-one <b>heifers</b> must decide whether to eat it</div>
+          <div class="wc-tr">四十一头小母牛得决定吃不吃。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">rumen</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈruːmən/ · 美 /ˈruːmən/</div>
+          <div class="wc-pos"><b>n.</b> <b>（反刍动物的）瘤胃</b>：反刍动物四个胃室中的第一室，也是最大的一室，里面住着大量分解纤维素的微生物。本文 rumen microbes break down grass and release methane 即“瘤胃微生物分解青草、释放甲烷”。<br>常见义：只此一义，属动物科学核心词。<br>搭配：rumen fermentation／rumen microbes／ruminal（瘤胃的）。<br>提示：外刊里的 rumen 几乎总和 methane、microbe、fermentation 一起出现；记住“瘤胃＝发酵罐”，整篇的因果链就通了。结尾 what reaches the rumen 回扣此处。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>rumen</b> microbes break down grass</div>
+          <div class="wc-tr">瘤胃微生物分解青草。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">bromoform</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌbrəʊməˈfɔːm/ · 美 /ˌbroʊməˈfɔːrm/</div>
+          <div class="wc-pos"><b>n.</b> <b>溴仿、三溴甲烷（CHBr₃）</b>：红藻（如 Asparagopsis）产生的一种卤代烃，是海藻饲料添加剂真正起作用的分子。它能干扰产甲烷微生物的酶与膜，使微生物的代谢转向消耗氢的路径，因此每天几十毫克就能显著减排。<br>常见义：只此一义；构词：bromo-（溴）+ form（与 chloroform 氯仿同构词）。<br>搭配：bromoform dose／bromoform concentration／bromoform residue；同类词 chloroform（氯仿）、bromide（溴化物）。<br>提示：不必会拼，只要知道它是“海藻里那个起作用的小分子”，并注意名字里的 bromo- 暗示了溴与潜在环境风险，正好呼应第 8 段的致癌物与残留检测。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>bromoform</b>, made by red seaweeds</div>
+          <div class="wc-tr">由红藻制造的溴仿。</div>
+        </div>
+
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">carcinogen</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /kɑːˈsɪnədʒən/ · 美 /kɑːrˈsɪnədʒən/</div>
+          <div class="wc-pos"><b>n.</b> <b>致癌物</b>：指可能诱发癌症的物质。suspected carcinogen 即“可疑致癌物”，语气比 known carcinogen 留有余地。本文 bromoform is itself a suspected carcinogen 提醒读者：能减排的分子本身也要过安全关。<br>常见义：只此一义；构词：carcino-（癌）+ -gen（产生……的东西）；同族：cancer、carcinogenic（致癌的）。<br>搭配：a suspected／known carcinogen／exposure to carcinogens／classify as a carcinogen。<br>提示：外刊里凡出现 suspected carcinogen，后面通常紧接监管、标签或残留检测的争议；本段的“肉和奶必须检测残留”就是它的直接后果。</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a suspected <b>carcinogen</b></div>
+          <div class="wc-tr">一种可疑致癌物。</div>
+        </div>
+      </div>
+
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">tip sth into</span><span class="zh">把……倒进（容器）</span></li>
+          <li><span class="en">decide whether to eat it</span><span class="zh">决定是否吃它（后接不定式）</span></li>
+          <li><span class="en">at first</span><span class="zh">起初（暗示后来有变化）</span></li>
+          <li><span class="en">break down</span><span class="zh">分解（食物、物质）；坏掉</span></li>
+          <li><span class="en">trap heat</span><span class="zh">截留热量（温室效应的常见写法）</span></li>
+          <li><span class="en">over a century</span><span class="zh">在一个世纪的尺度上</span></li>
+          <li><span class="en">make up + 比例</span><span class="zh">占（多少比例）</span></li>
+          <li><span class="en">leave the air within decades</span><span class="zh">在几十年内离开大气（寿命短）</span></li>
+          <li><span class="en">buy time</span><span class="zh">争取时间（buy 此处不是“买”）</span></li>
+          <li><span class="en">block the final enzyme step</span><span class="zh">堵住最后一道酶促步骤</span></li>
+          <li><span class="en">in two groups of eleven</span><span class="zh">分成两组，每组 11 头</span></li>
+          <li><span class="en">a target of + 数字</span><span class="zh">目标为……（剂量、产量）</span></li>
+          <li><span class="en">per head per day</span><span class="zh">每头每天（畜牧剂量单位）</span></li>
+          <li><span class="en">a fall of 73.6 per cent</span><span class="zh">下降了 73.6%</span></li>
+          <li><span class="en">per kilogram of dry feed</span><span class="zh">每千克干饲料（营养学标准口径）</span></li>
+          <li><span class="en">well below the target</span><span class="zh">远低于目标（well 修饰 below）</span></li>
+          <li><span class="en">air-exposed feed</span><span class="zh">暴露在空气中的饲料</span></li>
+          <li><span class="en">the difference had vanished</span><span class="zh">差异已经消失</span></li>
+          <li><span class="en">at the same hour</span><span class="zh">在同一时刻（强调可控、准时）</span></li>
+          <li><span class="en">walk to the mineral tub</span><span class="zh">走到矿物质补充槽</span></li>
+          <li><span class="en">slow the loss of</span><span class="zh">减缓……的损失/降解</span></li>
+          <li><span class="en">be bound to the product</span><span class="zh">与产品绑在一起（有利益关联）</span></li>
+          <li><span class="en">consult for</span><span class="zh">为……提供咨询</span></li>
+          <li><span class="en">be checked for residues</span><span class="zh">检测残留</span></li>
+          <li><span class="en">rest on</span><span class="zh">取决于、建立在……之上</span></li>
+          <li><span class="en">beat a spectacular average</span><span class="zh">胜过漂亮的平均值</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">A December 2025 paper in the journal Animals, by Chen, Loiselle and Theurer, kept 22 pasture heifers in two groups of eleven and fed one group a commercial blend without Asparagopsis each morning.</div>
+        <div class="row"><b>主干：</b>A paper kept 22 heifers ... and fed one group ...（一篇论文把 22 头母牛分组，并每天给其中一组喂……）——主语是 paper，两个并列谓语 kept 与 fed。</div>
+        <div class="row"><b>难点：</b>① 读论文句先找“谁做的研究”：A December 2025 paper in the journal Animals 是主语，by Chen, Loiselle and Theurer 是插入的介词短语，说明作者，读时可用逗号括起；② <b>kept 22 pasture heifers in two groups of eleven</b> 中 keep 不是“保持”而是“饲养、安置”，in two groups of eleven＝“分成两组、每组十一头”；③ <b>fed one group a commercial seaweed blend</b> 是 feed sb sth 的双宾语结构，one group 是间接宾语，blend 是直接宾语；④ <b>without Asparagopsis</b> 是介词短语后置修饰 blend，意思是“不含 Asparagopsis”，这个否定信息很重要——说明起作用的并非那种常见红藻本身；⑤ <b>each morning</b> 是时间状语，对应后文的“每天一次”和“同一时刻”。</div>
+        <div class="row tr"><b>译文：</b>2025 年 12 月，期刊《Animals》上由 Chen、Loiselle 与 Theurer 发表的一篇论文，把 22 头放牧母牛分成两组、每组 11 头，并每天早上给其中一组喂一种不含 Asparagopsis 的商用海藻混合物。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">After two weeks of baseline and two of adaptation, they spent seven weeks on a target of 280 milligrams of bromoform a day, with methane read by a GreenFeed monitor.</div>
+        <div class="row"><b>主干：</b>they spent seven weeks on a target of 280 milligrams ...（它们在每天 280 毫克的目标剂量下过了七周）——主语 they 指 22 头母牛。</div>
+        <div class="row"><b>难点：</b>① 开头 <b>After two weeks of baseline and two of adaptation</b> 里，two of adaptation 省略了 weeks，是“两周基线 + 两周适应”的并列；② <b>spent seven weeks on a target</b> 中的 spend ... on sth 不是“花钱”，而是“把（时间）花在……上”，on a target of 即“按……的目标剂量”；③ <b>with methane read by a GreenFeed monitor</b> 是 with + 名词 + 过去分词构成的独立主格，表示伴随情况，“甲烷由……读取”；read 在这里是过去分词 /red/（被读取），不是原形“读”；④ 全句是一张标准试验时间表：基线期 → 适应期 → 足量期，读到 spend seven weeks on a target 就知道“正式结果”只来自最后这段；⑤ <b>milligrams of bromoform a day</b> 的 a day 是“每天”，等于 per day。</div>
+        <div class="row tr"><b>译文：</b>经过两周基线期和两周适应期后，它们按每天 280 毫克溴仿的目标剂量度过了七周，甲烷排放由 GreenFeed 监测仪读取。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Yet intake fell 6.45 per cent in dairy cattle and 3.26 per cent in beef cattle, milk yield fell 4.60 per cent, and oil-based carriers beat dried biomass.</div>
+        <div class="row"><b>主干：</b>intake fell ..., milk yield fell ..., and carriers beat biomass（采食量下降、产奶量下降、油基载体胜过干粉）——三个并列分句，用 and 收束。</div>
+        <div class="row"><b>难点：</b>① <b>Yet</b> 开头表示转折：上一段还在说减排的漂亮数字，这一句马上提醒代价，是外刊常见的“先给糖再给药”；② 三个分句的动词分别是 fell、fell、beat，前两个是“下降”，第三个是“胜过”，翻译时不能都处理成“下降”；③ <b>in dairy cattle and ... in beef cattle</b> 是两个并列的“在……中”状语，分别对应 6.45% 与 3.26%，不要串行；④ <b>milk yield</b> 是“产奶量”，yield 在此是名词作定语；⑤ <b>oil-based carriers</b> 的 carrier 是“载体”，不是“承运人”——这个熟词僻义直接决定了你能否读懂“油基配方为什么更有效”。</div>
+        <div class="row tr"><b>译文：</b>然而，采食量在奶牛中下降了 6.45%、在肉牛中下降了 3.26%，产奶量下降了 4.60%，而油基载体胜过了干燥海藻粉。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">The gap is delivery, not chemistry: in a finishing pen every animal gets the same powder at the same hour; on a hillside of dry grass, a steer must first decide to walk to the mineral tub.</div>
+        <div class="row"><b>主干：</b>The gap is delivery, not chemistry（差距在递送，不在化学）——主系表结构，冒号后展开对比。</div>
+        <div class="row"><b>难点：</b>① <b>delivery</b> 是双关：既可指“把饲料送到牛嘴边”，也可指“给药、递送有效成分”，作者用 not chemistry 把矛头从分子指向落地环节；② 冒号后是两组对照，用分号隔开：<b>in a finishing pen</b>（育肥栏内）对应 <b>on a hillside of dry grass</b>（干草山坡上），一个用 in、一个用 on，空间对照一目了然；③ <b>at the same hour</b> 不是“同一个小时里”，而是“同一时刻”，强调栏内饲喂可以做到准时、每头同量；④ <b>must first decide to walk to the mineral tub</b> 把“自由采食”的不可控写活了：牛要先愿意走过去，才谈得上吃进剂量；⑤ <b>pen</b> 在这里是畜栏，不是钢笔——又一个熟词僻义，正是它让“对照”成立。</div>
+        <div class="row tr"><b>译文：</b>差距在递送，而不在化学：在育肥栏里，每头牛在同一时刻吃到同样的粉末；而在长满干草的山坡上，一头阉牛得先决定要不要走到矿物质槽边。</div>
+      </div>
+
+      <div class="sent">
+        <div class="orig">Until the dose can be made steady, a low-methane herd rests on a humbler arithmetic: what is poured into the trough is not always what reaches the rumen, and a steady dose beats a spectacular average.</div>
+        <div class="row"><b>主干：</b>a low-methane herd rests on a humbler arithmetic（低碳牛群依赖一套更朴素的算术）——主谓宾结构，Until 引导时间状语从句，冒号后解释这套算术。</div>
+        <div class="row"><b>难点：</b>① <b>Until the dose can be made steady</b> 是“在剂量做到稳定之前”，can be made 是被动语态，意为“被弄稳”；② <b>rests on</b> 是“取决于、建立在……之上”，不是“休息在”；③ <b>humbler arithmetic</b> 是全文的落点比喻：humble 这里不是“谦虚的”，而是“朴素的、不起眼的”，与实验室里的“漂亮平均”形成反差；④ 冒号后用两句话说明：<b>what is poured into the trough</b> 与 <b>what reaches the rumen</b> 用两个 what 从句作主语，is not always 表部分否定（“不总是”而非“都不是”）；⑤ 末句 <b>a steady dose beats a spectacular average</b> 中 beat 是“胜过”，spectacular average 指“看起来惊人的平均减排率”，作者提醒：平均值再漂亮，也不如每天稳定的有效剂量。</div>
+        <div class="row tr"><b>译文：</b>在剂量能做到稳定之前，低碳牛群仍要依赖一套更朴素的算术：倒进槽里的，不一定会到达瘤胃；而一个稳定的剂量，胜过漂亮的平均值。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个很具体的牧场清晨开始。</b>艾伯塔的草地上，营养师把一撮棕色粉末倒进料槽，四十一头小母牛围过来，大多先把鼻子转开。作者没有急着讲大道理，而是先写“牛不肯吃”这个细节——它看似只是开头的画面，其实正是全文的伏笔：<b>再好的分子，也要先过牛嘴这一关</b>。等读者记住这个场景，文章才抛出真正的问句：海带能不能改变一头牛打出的嗝？</p>
+      <p class="zh-sum"><b>第二段把“为什么盯牛打嗝”讲成了一条因果链。</b>牛是行走的发酵罐，瘤胃微生物分解青草时释放甲烷；甲烷在一个世纪尺度上截留的热量约为二氧化碳的 28 倍，来自肠道的甲烷又占畜牧业排放的将近四成。更关键的是时间维度：二氧化碳会在大气里停留几个世纪，而甲烷几十年就离开，所以<b>减排甲烷是“买时间”</b>。接着作者给出那个被寄予厚望的分子——溴仿，由红藻制造，能堵住产甲烷微生物的最后一道酶促步骤。注意这里只讲机制，还没给数字，作者在故意把悬念往后放。</p>
+      <p class="zh-sum"><b>第三、四段是主试验，也是全篇最“漂亮”的数字。</b>2025 年 12 月《Animals》的论文由 Chen、Loiselle 与 Theurer 完成：22 头放牧母牛分成两组，每组 11 头，一组每天早上吃含海藻混合物的燕麦，而且这种商用混合物刻意不含常见的 Asparagopsis。试验按“两周基线—两周适应—七周足量”推进，目标剂量是每天 280 毫克溴仿。结果是处理组日均 53.7 克甲烷，对照组 203.2 克，降幅 73.6%。但作者紧接着埋了一个不起眼的细节：<b>牛实际只吃进了目标剂量的 77.6%</b>，因为它们有时会漏吃。这个数字在第四段看似只是补充，到了第六、七段就会变成解释“野外为什么失灵”的钥匙。</p>
+      <p class="zh-sum"><b>第五段换了尺度：从一项试验换到十四项研究的汇总。</b>2025 年 10 月《乳业科学杂志》的元分析给出更冷静的估算：在每千克干饲料 28.3 毫克溴仿的平均剂量下，甲烷总产量降 47.3%、产率降 43.3%、排放强度降 39%。<b>但代价也被摆上桌面</b>：奶牛采食量下降 6.45%，肉牛下降 3.26%，奶牛产奶量下降 4.60%。同一段还给出一个重要线索：油基载体胜过干燥海藻粉。读到这里，读者已经得到两个暗示——第一，减排不是免费的；第二，<b>“装在什么里送进去”会改变效果</b>。</p>
+      <p class="zh-sum"><b>第六段是全文的转折，也是标题里“输在喂不匀”的来处。</b>2026 年《Methane》的野外试验把 112 头断奶阉牛放回加州牧场，让它们自由采食混了冻干 Asparagopsis 的矿物质，持续 157 天。结果实际摄入日均只有 89.2 毫克溴仿，而目标是 150 毫克；化合物在暴露于空气的饲料中还会降解；第 25 天峰值排放虽较低，但到第 115 天和第 157 天差异已经消失，增重也始终没变。<b>这不是“海藻没用”</b>，而是同一种有效成分在草地上遇到了三个敌人：牛不肯吃够、成分在饲料里衰减、以及测量手段本身的局限。</p>
+      <p class="zh-sum"><b>第七段给出解释框架：差距在递送，不在化学。</b>作者用一组对照把问题说透：在育肥栏里，每头牛在同一时刻吃到同样剂量的粉末；在山坡上，牛得先决定要不要走到矿物质槽边。这不是化学问题，而是行为学、饲料工程与牧场管理的问题。油基载体能减缓溴仿的损失、稳住剂量，这也反过来解释了为什么元分析里油基产品的效果更好。<b>换句话说，实验室里被减掉的是甲烷，牧场上先要减掉的却是不确定性。</b></p>
+      <p class="zh-sum"><b>第八段把限度与利益冲突一并摊开。</b>22 头母牛、只随访七周，说明不了整个泌乳期，更说明不了一辈子放牧；监测站也只能读到牛愿意走过去的那几个时刻。溴仿本身还是可疑致癌物，所以肉和奶必须检测残留。更需警惕的是作者与产品的关系：一人为公司工作，两人提供咨询，而公司资助并参与撰写研究。<b>这么密集的限度并非为了否定研究，而是提醒读者：一个数字从论文走到牧场，中间还隔着样本、时长、安全与利益四道门。</b></p>
+      <p class="zh-sum"><b>最后一段是全文的落点，也是可以带走的一句话。</b>“倒进槽里的，不一定会到达瘤胃；而一个稳定的剂量，胜过漂亮的平均值。”这句话把整篇文章的两套语言接上了：前面是分子、受体、剂量—反应；结尾是槽、瘤胃、算术。<b>对高中生来说，这个落点能迁移到很多场景</b>：政策效果、广告数据、甚至个人计划，平均值再好看，也要问一句“它真的到达了该到达的地方吗？”读外刊的乐趣，正在于把一个具体研究读成一个可以带走的方法。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. Which of the following best states the main idea of the passage?<br>A. A December 2025 grazing trial found that a seaweed feed additive cut methane from 22 heifers by 73.6 per cent, but a meta-analysis reveals a smaller average effect with costs to intake and milk yield, and a 157-day rangeland trial found no lasting effect because the dose could not be delivered reliably.<br>B. Seaweed feed additives have been proved to eliminate enteric methane from cattle, so the authors urge governments to replace all pasture grazing with intensive feedlots where every animal can be given a daily dose.<br>C. The passage argues that bromoform is too dangerous to be used in livestock and that the 73.6 per cent reduction was a result of measurement error, because the compound decays within hours in air-exposed feed.<br>D. The passage explains that cattle methane is harmless because it leaves the atmosphere within decades, and that the main obstacle to the seaweed additive is its high price rather than the willingness of cattle to eat it.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「牧场场景：牛不肯吃（第 1 段）→ 动机与机制：甲烷占畜牧业排放约 39%，溴仿堵住最后一步酶（第 2 段）→ 主试验：Animals 2025-12，22 头母牛，-73.6%（第 3–4 段）→ 元分析：14 项研究，-47.3%，但采食量与产奶量下降，油基载体更优（第 5 段）→ 野外试验：112 头阉牛 157 天，剂量不足、成分降解，后期差异消失（第 6 段）→ 解释：卡点在递送不在化学（第 7 段）→ 限度与利益冲突（第 8 段）→ 落点：稳定剂量胜过漂亮平均（第 9 段）」。A 完整覆盖四层：主试验的漂亮数字、元分析的收敛与代价、野外试验的失效及其原因是“送不到”，与原文一一对应。B 把“有效成分”说成“已证明可完全消除”，还虚构了“以栏养取代放牧”的政策主张；原文明确说这是牧场上的局限，而非推广栏养。C 把文章对致癌物与残留的谨慎提醒夸大为“太危险不能用”，并把 73.6% 说成测量误差；原文中衰减指的是饲料中的溴仿损失（第 6 段），并不是该试验结果作废。D 偷换概念：甲烷“几十年离开大气”是作者借此说明减排能争取时间，不是“无害”；文章反复强调的主要障碍是牛吃不够、剂量不稳、成分降解，价格在原文中根本没有作为主因出现。</div>
+
+      <div class="q"><b>2. Why does the author mention the "finishing pen" and the "hillside of dry grass" in paragraph 7?<br>A. To contrast a controlled setting where every animal receives the same dose at the same time with an open pasture where the animal itself must choose whether to walk to the supplement, thereby locating the problem in delivery rather than in the chemistry of bromoform.<br>B. To argue that feedlots are more humane than open rangeland and that cattle raised on grass produce far more methane than those raised in pens.<br>C. To show that oil-based carriers work only when animals are kept indoors, which is why the meta-analysis excluded grazing studies before pooling its results.<br>D. To explain why bromoform decays faster in a pen than on a hillside, so that the additive must be mixed into minerals fresh every morning.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 7 段首句就是“The gap is delivery, not chemistry”，冒号后用分号并列两个画面：育肥栏里每头动物在同一时刻得到同样的粉末；干草山坡上，一头阉牛得先决定是否走到矿物质槽。A 准确点出这组对照的功能——把原因从“分子有没有用”移向“能不能稳定送到”，并对应 finishing（育肥期的）与 pen（畜栏）两个词。B 无中生有：作者没有比较“人道”或“放牧甲烷更多”，只是借两种饲养方式说明可控性；且原文说油基载体在汇总分析中表现好，并未与栏养与否挂钩。C 编造了“元分析排除了放牧研究”，元分析纳入的是 14 项研究、39 组处理比较，原文并未这样说。D 与原文不符：第 6 段说化合物在暴露于空气的饲料中降解，油基载体恰恰能减缓损失，并非“栏内降解更快”。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 800" width="100%" role="img" aria-label="文章结构图：从牧场料槽里不肯吃的母牛，到瘤胃产甲烷与溴仿的酶抑制，再到 22 头母牛的七成减排、元分析的代价与 112 头阉牛野外试验的失效，最后落到剂量稳定与递送问题">
+          <rect x="0" y="0" width="660" height="800" fill="#fffdf9"/>
+
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">能让牛少打嗝的海藻：数字很漂亮，卡在喂不匀</text>
+
+          <rect x="60" y="48" width="540" height="58" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">艾伯塔牧场，营养师倒下一撮棕色粉末，41 头母牛起初大多拒食</text>
+
+          <line x1="330" y1="106" x2="330" y2="120" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="120" width="540" height="76" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="142" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 为什么要盯牛嗝（第 2 段）</text>
+          <text x="76" y="164" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">瘤胃微生物产甲烷：GWP ≈ CO₂ 的 28 倍，占畜牧业排放约 39%</text>
+          <text x="76" y="184" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">红藻制造的溴仿堵住产甲烷微生物的最后一步酶 → 能“买时间”</text>
+
+          <line x1="330" y1="196" x2="330" y2="210" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="210" width="540" height="76" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="232" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 小规模放牧试验（第 3–4 段）</text>
+          <text x="76" y="254" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">Animals 2025-12 · 22 头母牛分两组 · 2 周基线 + 2 周适应 + 7 周足量</text>
+          <text x="76" y="274" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">目标 280 mg 溴仿/天 · 实际只吃到 237 mg（77.6%）</text>
+
+          <line x1="330" y1="286" x2="330" y2="300" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="300" width="540" height="84" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="322" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 漂亮数字 vs 汇总后的代价（第 4–5 段）</text>
+          <text x="76" y="344" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">53.7 g/天 vs 203.2 g/天 → 甲烷 −73.6%</text>
+          <text x="76" y="364" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">JDS 元分析 14 项 / 39 组：−47.3%；采食量 −6.45%（奶牛）、产奶 −4.60%</text>
+          <text x="76" y="381" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">油基载体胜过干燥海藻粉 → 配方形态影响效果</text>
+
+          <line x1="330" y1="384" x2="330" y2="398" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="398" width="540" height="76" rx="8" fill="#f6e6e0" stroke="#9c2f16" stroke-width="1.5"/>
+          <text x="76" y="420" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#9c2f16">⑤ 野外失手（第 6 段）</text>
+          <text x="76" y="442" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">Methane 2026 · 112 头阉牛 · 157 天 · 实际仅吃到 89.2/150 mg</text>
+          <text x="76" y="462" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">第 25 天峰值较低 → 第 115 / 157 天差异消失，增重始终未变</text>
+
+          <line x1="330" y1="474" x2="330" y2="488" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="488" width="540" height="76" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="510" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 为什么：卡点在“送到”（第 7 段）</text>
+          <text x="76" y="532" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">育肥栏：同一时刻、同一口粉末；山坡：牛得先肯走过去</text>
+          <text x="76" y="552" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">溴仿在空气中降解；油基载体减缓损失、稳住剂量</text>
+
+          <line x1="330" y1="564" x2="330" y2="578" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="578" width="540" height="72" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="600" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 四条限度（第 8 段）</text>
+          <text x="76" y="622" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">22 头 / 仅 7 周 / 监测站只读到访时刻 / 公司资助并参与写作</text>
+          <text x="76" y="641" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="11.5" fill="#6d685e">溴仿为可疑致癌物，肉奶须测残留</text>
+
+          <line x1="330" y1="650" x2="330" y2="664" stroke="#c9c2b4" stroke-width="1.5"/>
+
+          <rect x="60" y="664" width="540" height="60" rx="8" fill="#fffcf5" stroke="#1f3a5f"/>
+          <text x="76" y="686" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 一句话记住（第 9 段）</text>
+          <text x="76" y="708" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">倒进槽里的不一定到达瘤胃；稳定剂量胜过漂亮平均</text>
+
+          <rect x="60" y="742" width="540" height="44" rx="6" fill="#1f3a5f"/>
+          <text x="330" y="760" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#fffcf5">读法迁移：评价任何“有效”，都先问“它送达了吗、送得稳吗”</text>
+          <text x="330" y="777" text-anchor="middle" font-family="PingFang SC;Microsoft YaHei,sans-serif" font-size="11.5" fill="#fffcf5">从论文到草地，中间隔着牛嘴、空气与每天的那一口</text>
+        </svg>
+        <figcaption>结构速览：一个不肯吃的场景 → 一个诱人的分子 → 一项七成减排的小试验 → 汇总与野外试验的反差 → 递送难题 → 限度 → 稳定胜于漂亮。</figcaption>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
