@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 最管用的那只手，没碰他的作业本</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Pencil &amp; Autonomy · 人与社会 / 教育与学习方式 / 家庭教育 / 作业辅导</div>
+  <h1>最管用的那只手，没碰他的作业本</h1>
+  <div class="deck">A year-long study of 446 parent-child pairs finds that the more homework help parents report, the lower the child's grade 4 maths score, yet the design is correlational and the arrow may run backwards. Children also say they get more help and less freedom than parents think, and a Beijing Normal University study suggests that autonomy support works only when the adolescent feels it.</div>
+  <div class="byline"><span><b>来源</b> Psychology, Society and Education（2026-01-31）· European Journal of Psychology of Education（2026）· Review of Educational Research（2026）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-16</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 535 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-16.jpg" alt="写实场景：暖黄灯光的厨房桌边，母亲俯身看着数学练习本，手拿橡皮；九岁的孩子握着铅笔在读题，桌上放着一杯水和一只苹果">
+    <figcaption>配图：傍晚的厨房桌边，母亲的手悬在孩子的作业本上——擦掉重写很容易，把笔留在孩子手里却要多忍住一会儿（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>立陶宛的一张厨房桌边，一位母亲俯身擦掉孩子的错题、亲笔写上正确答案——这个动作，在中国、在芬兰、在任何有作业的家里，每晚都在发生。作业辅导几乎被所有学校写进“家校合作”的清单：家长坐下来、讲清楚、检查对错，仿佛做得越多越好。</p>
+    <p>2026 年 1 月，期刊 <i>Psychology, Society and Education</i> 刊出 Maurer 与 Šilinskas 一项为期一年的追踪：446 对亲子、立陶宛 12 所城乡学校，三年级末测阅读流畅度与数学，四年级末调全国统考成绩。控制先前能力、性别和家庭教育后，<b>家长报告的辅导越多，孩子四年级数学越低</b>（标准化系数 −0.17），读写同样（−0.138）；而“自主支持”——让孩子自己决定何时做、怎么做——预测两科都更高。</p>
+    <p>更麻烦的是两本账：孩子给父母的帮助打分 3.43，父母自打 3.04；孩子给“自由”打分 3.44，父母却自认给了 3.93。但这不是“别帮孩子”的证据——作者自己先说，箭头可能反了。北京师范大学 Lin 等（<i>European Journal of Psychology of Education</i>，2026）追踪 358 名 11 岁孩子三轮，发现家长自述的两类支持都不直接关联一年数学成绩的变化，只有自主支持经由“孩子自己感到被允许选择”间接起效；Tan 等（<i>Review of Educational Research</i>，2026）的二阶元分析更把尺度拉回地面：22 项元分析，总体相关仅 r = 0.16，而且更“安静”的参与（高期望、谈学习的意义）胜过在家辅导。</p>
+    <p>全文的落点因此不是“帮不帮”，而是<b>笔在谁手里</b>。三个<b>熟词僻义</b>先记下：<b>column</b>（竖式、竖列，不是“专栏”）、<b>content</b>（学科内容，不是“满足”）、<b>hold</b>（成立、持续有效，不是“拿着”）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-16.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="11.392">At a kitchen table in Lithuania, a mother <b class="kw" data-tip="v. 俯身、探身；倚靠：lean over sth 是“俯身在……上方”，本文 a mother leans over her nine-year-old's maths book 即“母亲俯身看孩子的数学书”。常见义：adj. 瘦而健康的、贫乏的（lean meat 瘦肉；lean years 荒年）；v. 倾斜、偏向（lean towards reform）。搭配：lean forward／lean against the wall／lean on。提示：过去式与过去分词为 leaned 或 leant；别把 lean over 读成“靠在书上”，这里强调的是整个上身探过去。">leans</b> over her nine-year-old's maths book, <b class="kw" data-tip="v. 擦掉、抹去（铅笔字迹、磁带、记录）：本文 erases an untidy column of subtraction 即“擦掉一列歪歪扭扭的减法竖式”。常见义：消除、抹去（erase a bad memory）；名词 eraser（橡皮擦）。搭配：erase sth from sth／be erased from memory。提示：美式里 eraser 是橡皮，英式常说 rubber；本文母亲手里正拿着橡皮。">erases</b> an untidy <b class="kw" data-tip="n. （算术的）竖式、竖列：本文 an untidy column of subtraction 指孩子在练习本上列的减法竖式，column 就是竖着排的那一列数字。常见义：柱子（a stone column）、专栏（a newspaper column）、纵队（a column of soldiers）。搭配：add up a column of figures／in the first column。提示：典型熟词僻义——只想到“专栏”就会读不通；数学、表格语境里它几乎总指“竖列、竖式”。">column</b> of subtraction and writes the answer in her own hand.</span> <span class="s" data-t="11.392" data-e="20.776">A year-long study of 446 parent-child pairs suggests that this small act of love may work against the child it means to help.</span></span></div>
+      <p class="para-tr">在立陶宛的一张厨房桌边，一位母亲俯身看九岁孩子的数学书，擦掉一列歪歪扭扭的减法竖式，亲手写上答案，好让这份作业干干净净地交回学校。一项为期一年、涵盖 446 对亲子组合的研究提示，这个出于爱的小举动，可能正与它想帮的孩子作对。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="20.776" data-e="38.934">Homework help has long passed as an <b class="kw" data-tip="adj. 完全的、无条件的、毫无保留的：an unqualified good 是“有百利而无一害的好事”，这里的 un- 不是“不合格”，而是“没有保留、不打折扣”。对比：qualified 可表示“合格的、有保留的”（a qualified doctor／qualified support 有保留的支持）。搭配：unqualified success／unqualified support。提示：文章开头先说作业辅导被当作 unqualified good，随后就用两项研究给这份“无条件的好”加上了条件。">unqualified</b> good, yet a Lithuanian study in Psychology, Society and Education this January tested reading <b class="kw" data-tip="n. 流畅、流利：reading fluency 指“阅读流畅度”，即读得又快又准，是小学阶段最常被单独测量的基础能力之一。常见义：流畅的言辞；形容词 fluent（流利的），副词 fluently。搭配：reading fluency／fluency in English／with fluency。提示：研究在三年级末测的正是 reading fluency 与 maths，用这两个基线来控制“孩子原来就会多少”。">fluency</b> and maths in grade 3 and set what parents and children <b class="kw" data-tip="adv. 分别地、各自地：本文 what parents and children separately said about homework 指“家长和孩子分别报告”的作业情况——两份问卷各问各的，这正是第 4 段“两本账”的伏笔。常见义：分开地（live separately）；形容词 separate、动词 separate。搭配：be considered separately／separately from。提示：读研究类文章，看到 separately 就要留意后文会不会出现“两方说法不一致”，这是高频出题点。">separately</b> said about homework against national exams a year later.</span></span></div>
+      <p class="para-tr">作业辅导长期以来被当作一件有百利而无一害的好事：肯坐下来讲解、检查的家长，老师夸奖，没人怀疑。但今年 1 月发表在《心理学、社会与教育》上的一项立陶宛研究，在三年级末测了孩子的阅读流畅度与数学，再把家长和孩子分别汇报的作业情况，与一年后的全国考试对在一起看。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="38.934" data-e="53.724">After controlling for earlier skills, gender and family education, the more homework help a parent reported, the lower the child's grade 4 maths score, with a standardised <b class="kw" data-tip="n. 系数：统计学里衡量变量之间关系强度与方向的数字，本文 a standardised coefficient of minus 0.17 指控制其他变量后，家长报告的辅导每增加一个标准差，孩子的数学成绩约下降 0.17 个标准差。常见义：系数、率（coefficient of friction 摩擦系数）。搭配：correlation coefficient／regression coefficient／negative coefficient。提示：负号很重要——minus 0.17 表示方向为负，说的是“越帮越低”，不只是“数值很小”。">coefficient</b> of minus 0.17.</span> <span class="s" data-t="53.724" data-e="65.579">Literacy showed the same <b class="kw" data-tip="n. 梯度、坡度；变化梯度：本文 Literacy showed the same gradient at minus 0.138 指“读写呈现同样的梯度，系数为 −0.138”，即辅导越多、读写也越低。常见义：斜坡、坡道（a steep gradient）；温度、压力梯度。搭配：a steep gradient／a gradient of。提示：gradient 原意是“斜坡”，在统计语境里变成“顺着某个方向变化的陡缓程度”；读懂“同一条斜坡”的比喻，第 3 段就顺了。">gradient</b> at minus 0.138, and homework measures added 5.9 per cent of the <b class="kw" data-tip="n. 方差；差异、变化幅度：统计学里衡量一组数据分散程度的量，本文 added 5.9 per cent of the variance in maths 即“多解释了数学成绩 5.9% 的方差”，换句话说，作业方式只能解释孩子数学表现差异里很小的一部分。常见义：不一致、分歧（variance between accounts）；形容词 variable。搭配：analysis of variance／account for the variance。提示：看到“只多解释 5.9% 与 3.2%”就该降温——统计上显著，生活里很小。">variance</b> in maths and 3.2 in literacy.</span> <span class="s" data-t="65.579" data-e="75.658"><b class="kw" data-tip="n. 自主、自主权：本文 autonomy support 是发展心理学里的固定概念，指父母支持孩子自己拿主意、自己尝试（与“替孩子做”相对）。常见义：自治（regional autonomy 区域自治）；形容词 autonomous（自主的）。搭配：autonomy support／learner autonomy／grant sb autonomy。提示：第 3 段说自主支持“指向另一头、预测更高分数”，第 6 段说它“只有被孩子感受到才起作用”，是全篇正面一极的关键词。">Autonomy</b> support, letting the child decide when and how to <b class="kw" data-tip="v. 尝试、试图；n. 尝试：本文 letting the child decide when and how to attempt the work 即“让孩子决定何时、以何种方式尝试这份作业”。常见义：n. 企图（an attempt to do）；搭配：attempt to do sth／make an attempt／at the first attempt。提示：比 try 更正式，常暗示“有难度、不一定成功”；第 8 段 the attempt from which the child would have learned 是名词用法，指“本来会从中学习的那次尝试”。">attempt</b> the work, pointed the other way, <b class="kw" data-tip="v. 预测、预示：本文 predicting higher scores in both subjects 即“预测两门科目都得到更高的分数”。常见义：预言、预告；名词 prediction（预测），形容词 predictable（可预料的）。搭配：predict that／predict sth from sth／be predicted to do。提示：相关研究里的 predict 只表示“统计上能预测”，不等于“导致”，作者在第 5 段专门提醒了这一点。">predict</b> higher scores in both subjects.</span></span></div>
+      <p class="para-tr">在控制了先前的能力、性别与家庭教育之后，家长报告的作业辅导越多，孩子四年级的数学成绩就越低，标准化系数为 −0.17。读写呈现同样的梯度，为 −0.138；作业相关的测量在控制变量之外，还分别多解释了数学 5.9%、读写 3.2% 的方差。自主支持则指向另一头——让孩子自己决定何时、以何种方式尝试作业——它预测两门科目都会取得更高的分数。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="75.658" data-e="92.289">Children <b class="kw" data-tip="v. 评价、打分、评级：本文 Children rated their parents' help higher than parents did 即“孩子给父母帮助的打分高于父母自己打的”。常见义：n. 比率、速度（birth rate／at a rate of）、费用（rates）；v. 被评价为（be rated as）。搭配：rate sb/sth as／highly rated／rate sth on a scale。提示：rate 作动词是“给……打分”，不是“比率”；本段 3.43/3.04、3.44/3.93 都是打分结果。">rated</b> their parents' help higher than parents did, 3.43 against 3.04, and their freedom lower, 3.44 against 3.93: the same behaviour looks different from the two sides of the table.</span> <span class="s" data-t="92.289" data-e="102.842">Using children's own reports, help still predicted lower maths scores, at minus 0.123, but no longer predicted literacy at all.</span></span></div>
+      <p class="para-tr">孩子给父母的“帮助”打分比父母自己打的高，3.43 对 3.04；给“自由”打分则更低，3.44 对 3.93：同一种行为，从桌子两边看并不一样。而改用孩子自己的报告时，辅导仍然预测更低的数学成绩，为 −0.123，但对读写已完全没有预测力。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="102.842" data-e="113.092">The obvious <b class="kw" data-tip="n. 反对、异议、反驳：本文 The obvious objection is that the arrow may run backwards 即“最明显的反驳是：箭头也许是反的”。常见义：异议（raise an objection）；动词 object（反对，object to sth）；形容词 objectionable。搭配：raise/voice an objection／have no objection to。提示：学术文章中 objection 常引出“作者自己先替读者反驳”，是让步转折的标记，后面往往紧跟 but 或 yet 式的转折。">objection</b> is that the arrow may run backwards, and the authors say so: parents may help more precisely because a child is already struggling.</span> <span class="s" data-t="113.092" data-e="123.592">Their design is <b class="kw" data-tip="adj. 纵向的、历时的：longitudinal study 指对同一批人隔一段时间反复测量（与横断面的 cross-sectional 相对），本文 the design is longitudinal 就是“同一批孩子从三年级末一直追到四年级末”。常见义：经度的（longitudinal lines）；名词 longitude（经度）。搭配：longitudinal study/data/design。提示：看到纵向研究要问“追了几轮、隔多久、最初测了什么”——它比横断面更能看变化，但同样不等于因果。">longitudinal</b> and <b class="kw" data-tip="adj. 相关性的：correlational study 只说明两个变量一起变化，不能证明谁导致谁；本文 longitudinal and correlational rather than experimental 是作者主动交代的限度。常见义：名词 correlation（相关性），动词 correlate（相关），形容词 related。搭配：correlational design／correlation does not imply causation。提示：这是全文的“刹车词”——前面数字再漂亮，看到 correlational 就要想到第 5 段那句“可能是孩子吃力才招来帮忙”。">correlational</b> rather than experimental, so heavy help may be a marker of homework already going wrong rather than its cause.</span></span></div>
+      <p class="para-tr">最明显的反驳是：箭头也许是反的，作者也直言不讳——恰恰因为孩子已经学得吃力，父母才帮得更多。他们的设计是纵向的相关研究，而不是实验，因此无法排除“重度的辅导只是作业已经亮红灯的标志，而不是原因”。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="123.592" data-e="132.289">For the question parents actually ask, whether changing the help would change the result, the sharpest test supplies a different design.</span> <span class="s" data-t="132.289" data-e="144.118">At Beijing Normal University, Lin and her colleagues followed 358 eleven-year-olds across three waves and measured the change between two maths exams a year apart.</span> <span class="s" data-t="144.118" data-e="158.092">Neither <b class="kw" data-tip="n. （学科的）内容、知识点；adj. 满足的：本文 content support 指“内容上的支持”，即家长直接辅导题目怎么做、知识点是什么，与后面侧重放手的 autonomy support 相对。常见义：adj. 满足的、满意的（be content with）；n. 目录、含量（fat content 脂肪含量）；v. 使满足（content oneself with）。搭配：content-oriented support／table of contents。提示：典型熟词僻义——看到 content 先想到“满足”或“目录”，在这里都会读偏。">content</b> support nor autonomy support reported by parents was directly associated with that change; only autonomy support travelled indirectly, through the <b class="kw" data-tip="n. 青少年（约 10–19 岁）；adj. 青春期的：本文 through the adolescent's own sense of being allowed to choose 指“经由青少年自己感到被允许选择”。常见义：形容词 adolescent behaviour（青少年行为）；名词 adolescence（青春期）。搭配：adolescent development／a troubled adolescent。提示：北师大研究的样本是 358 名 11 岁孩子，英文用 adolescent 统称这一年龄段，不必纠结他们是否已进入青春期。">adolescent</b>'s own sense of being allowed to choose.</span></span></div>
+      <p class="para-tr">对家长真正在意的问题——改变辅导方式能不能改变结果——最锋利的新近检验用了另一种设计。在北京师范大学，Lin 与同事追踪了 358 名 11 岁青少年、跨三轮调查，测量相隔一年的两次数学考试之间的变化。家长报告的内容支持与自主支持，都与这一变化没有直接关联；只有自主支持是间接起作用的——经由青少年自己感到“被允许自己选”。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="158.092" data-e="174.513">A second-order meta-analysis in the Review of Educational Research pooled 22 meta-analyses issued between 2000 and 2020 and found an association between parental <b class="kw" data-tip="n. 参与、介入、投入：parental involvement 是教育研究里的固定说法，指“父母参与孩子的教育”。常见义：卷入、牵涉（involvement in a scandal）；动词 involve（涉及、使参与）。搭配：parental involvement／active involvement／be accused of involvement in。提示：第 7 段把 involvement 分成在家辅导、到校活动与更“安静”的 subtle involvement 三类，读清分类才能选对主旨题。">involvement</b> and academic outcomes of just r equals 0.16.</span> <span class="s" data-t="174.513" data-e="186.421">Quieter involvement, holding high expectations and talking about why school matters, beat helping at home or turning up at events, and the link <b class="kw" data-tip="v. 成立、持续有效、仍然适用：本文 the link held for achievement but not for growth 即“这一关联对成绩水平成立，对成绩增长不成立”，hold 在这里不是“拿着”。常见义：握住、举行（hold a meeting）、容纳（The hall holds 500）；n. 抓握（take hold of）。搭配：hold true／hold for sb／still holds。提示：全篇最值得记的熟词僻义之一——数据、规则、结论后面接 hold，几乎都译“成立、站得住”。">held</b> for achievement but not for growth.</span></span></div>
+      <p class="para-tr">《教育研究评论》上的一项二阶元分析，汇总了 2000 至 2020 年间的 22 项元分析，发现父母参与和学业结果之间的关联只有 r = 0.16。更安静的参与——抱有高期望、和孩子谈为什么上学重要——胜过在家辅导或出席学校活动；而且这一关联对“成绩水平”成立，对“成绩增长”并不成立。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="186.421" data-e="194.829">What the three papers share is one mechanism: help delivered as instruction removes the attempt from which the child would have learned.</span> <span class="s" data-t="194.829" data-e="206.355">A parent who explains the method before the child has tried it turns homework into a <b class="kw" data-tip="n. 演示、示范；证明：本文 turns homework into a demonstration 即“把作业变成了一场演示”——父母讲得越完整，孩子越只是观众。常见义：示威游行（a peaceful demonstration）；动词 demonstrate（展示、证明）。搭配：a demonstration of／give a demonstration／demonstrate how to do sth。提示：与动词 demonstrate 的“证明”义要区分：这里的 demonstration 是“演给别人看的过程”，正是第 8 段机制的核心比喻。">demonstration</b>; one who asks what was tried and where it got stuck keeps the pencil in the child's hand.</span> <span class="s" data-t="206.355" data-e="215.408">The evidence stays <b class="kw" data-tip="adj. 不大的、适度的、有限度的：本文 The evidence stays modest and self-reported 即“证据的效应不大，而且依赖自评”。常见义：谦虚的（a modest person）、朴素的（modest clothes）、体面的。搭配：a modest increase／modest effect／be modest about。提示：学术写作里 modest 常用来给数字“降温”，译成“不大、有限”比“谦虚”准确；本文 r = 0.16、5.9% 都是该降温的证据。">modest</b> and self-reported, drawn from one country at a time, unable to separate help from the families giving it.</span></span></div>
+      <p class="para-tr">三篇论文共享同一个机制：以“讲解”形式送达的帮助，拿走了孩子本来会从中学习的那次尝试。在孩子动手之前就把方法讲三遍的父母，把作业变成了一场演示；而先问“你试过什么、卡在哪儿”的父母，把铅笔留在了孩子手里。证据依然有限、依赖自评，每次只来自一个国家，也无法把帮助本身和提供帮助的家庭分开。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="215.408" data-e="220.368">None of this argues for absent parents, only for a different chair.</span> <span class="s" data-t="220.368" data-e="230.039">The hand that helps most may be the one that never touches the notebook, and what a child remembers may be a sentence like try it first and tell me what you get.</span></span></div>
+      <p class="para-tr">这一切并不是主张父母缺席，而是主张换一把椅子。最能帮上忙的那只手，也许恰恰是从不碰作业本的那只；而孩子记住的，可能只是一句“你先试，再告诉我你得到了什么”。</p>
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">column</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈkɒləm/ · 美 /ˈkɑːləm/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>erases an untidy <b>column</b> of subtraction</div>
+          <div class="wc-tr">擦掉一列歪歪扭扭的减法竖式。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">content</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈkɒntent/ · 美 /ˈkɑːntent/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Neither <b>content</b> support nor autonomy support</div>
+          <div class="wc-tr">无论是内容支持还是自主支持。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">hold</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /həʊld/ · 美 /hoʊld/（过去式 held）</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the link <b>held</b> for achievement but not for growth</div>
+          <div class="wc-tr">这一关联对成绩水平成立，对成绩增长不成立。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">lean</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /liːn/ · 美 /liːn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a mother <b>leans</b> over her nine-year-old's maths book</div>
+          <div class="wc-tr">一位母亲俯身看九岁孩子的数学书。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">erase</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ɪˈreɪz/ · 美 /ɪˈreɪs/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>erases</b> an untidy column of subtraction</div>
+          <div class="wc-tr">擦掉一列歪歪扭扭的减法竖式。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">predict</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /prɪˈdɪkt/ · 美 /prɪˈdɪkt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>predicting</b> higher scores in both subjects</div>
+          <div class="wc-tr">预测两门科目都会取得更高的分数。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">attempt</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /əˈtempt/ · 美 /əˈtempt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>decide when and how to <b>attempt</b> the work</div>
+          <div class="wc-tr">决定何时、以何种方式尝试这份作业。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">rate</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /reɪt/ · 美 /reɪt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Children <b>rated</b> their parents' help higher than parents did</div>
+          <div class="wc-tr">孩子给父母帮助的打分高于父母自己打的。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">fluency</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈfluːənsi/ · 美 /ˈfluːənsi/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>tested reading <b>fluency</b> and maths in grade 3</div>
+          <div class="wc-tr">在三年级测试了阅读流畅度与数学。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">separately</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈseprətli/ · 美 /ˈseprətli/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>what parents and children <b>separately</b> said about homework</div>
+          <div class="wc-tr">家长和孩子分别讲述的作业情况。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">objection</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əbˈdʒekʃn/ · 美 /əbˈdʒekʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The obvious <b>objection</b> is that the arrow may run backwards</div>
+          <div class="wc-tr">最明显的反驳是：箭头也许是反的。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">adolescent</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌædəˈlesnt/ · 美 /ˌædəˈlesnt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>adolescent's</b> own sense of being allowed to choose</div>
+          <div class="wc-tr">青少年自己感到“被允许自己选”。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">involvement</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪnˈvɒlvmənt/ · 美 /ɪnˈvɑːlvmənt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>an association between parental <b>involvement</b> and academic outcomes</div>
+          <div class="wc-tr">父母参与和学业结果之间的关联。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">demonstration</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌdemənˈstreɪʃn/ · 美 /ˌdemənˈstreɪʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>turns homework into a <b>demonstration</b></div>
+          <div class="wc-tr">把作业变成了一场演示。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">modest</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈmɒdɪst/ · 美 /ˈmɑːdɪst/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The evidence stays <b>modest</b> and self-reported</div>
+          <div class="wc-tr">证据依然有限，而且依赖自评。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">unqualified</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌʌnˈkwɒlɪfaɪd/ · 美 /ˌʌnˈkwɑːlɪfaɪd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>passed as an <b>unqualified</b> good</div>
+          <div class="wc-tr">被当成了有百利而无一害的好事。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">coefficient</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌkəʊɪˈfɪʃnt/ · 美 /ˌkoʊɪˈfɪʃnt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>with a standardised <b>coefficient</b> of minus 0.17</div>
+          <div class="wc-tr">标准化系数为 −0.17。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">gradient</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈɡreɪdiənt/ · 美 /ˈɡreɪdiənt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>showed the same <b>gradient</b> at minus 0.138</div>
+          <div class="wc-tr">呈现同样的梯度，为 −0.138。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">variance</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈveəriəns/ · 美 /ˈveriəns/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>5.9 per cent of the <b>variance</b> in maths</div>
+          <div class="wc-tr">数学成绩 5.9% 的方差。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">autonomy</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ɔːˈtɒnəmi/ · 美 /ɔːˈtɑːnəmi/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Autonomy</b> support, letting the child decide</div>
+          <div class="wc-tr">自主支持——让孩子自己决定。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">longitudinal</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌlɒŋɡɪˈtjuːdɪnl/ · 美 /ˌlɑːŋɡɪˈtuːdnl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>longitudinal</b> and correlational rather than experimental</div>
+          <div class="wc-tr">是纵向的相关研究，而不是实验。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">correlational</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌkɒrəˈleɪʃənl/ · 美 /ˌkɔːrəˈleɪʃənl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>correlational</b> rather than experimental</div>
+          <div class="wc-tr">是相关研究，而不是实验。</div>
+        </div>
+      </div>
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">lean over sth</span><span class="zh">俯身在……上方；探身看</span></li>
+          <li><span class="en">in her own hand</span><span class="zh">亲笔写的、出自她自己的手</span></li>
+          <li><span class="en">work against</span><span class="zh">对……不利；反过来妨碍</span></li>
+          <li><span class="en">a year-long study of</span><span class="zh">一项为期一年的……研究</span></li>
+          <li><span class="en">parent-child pairs</span><span class="zh">亲子配对（一名家长＋一名孩子）</span></li>
+          <li><span class="en">pass as an unqualified good</span><span class="zh">被当作有百利而无一害的好事</span></li>
+          <li><span class="en">reading fluency</span><span class="zh">阅读流畅度</span></li>
+          <li><span class="en">set A against B</span><span class="zh">把 A 与 B 放在一起比对</span></li>
+          <li><span class="en">a year later</span><span class="zh">一年之后</span></li>
+          <li><span class="en">control for</span><span class="zh">控制（混杂变量）</span></li>
+          <li><span class="en">the more ..., the lower ...</span><span class="zh">越……就越……</span></li>
+          <li><span class="en">a standardised coefficient of</span><span class="zh">标准化系数为……</span></li>
+          <li><span class="en">the same gradient</span><span class="zh">同样的梯度（同一变化趋势）</span></li>
+          <li><span class="en">point the other way</span><span class="zh">指向相反的方向</span></li>
+          <li><span class="en">let the child decide</span><span class="zh">让孩子自己决定</span></li>
+          <li><span class="en">in both subjects</span><span class="zh">在两门学科上</span></li>
+          <li><span class="en">rate ... higher than ...</span><span class="zh">给……打分高于……</span></li>
+          <li><span class="en">from the two sides of the table</span><span class="zh">从桌子两边看（家长与孩子各自的视角）</span></li>
+          <li><span class="en">no longer ... at all</span><span class="zh">完全不再……</span></li>
+          <li><span class="en">run backwards</span><span class="zh">反向（此处指因果倒置）</span></li>
+          <li><span class="en">a marker of</span><span class="zh">……的一个标志／信号</span></li>
+          <li><span class="en">rather than its cause</span><span class="zh">而不是它的原因</span></li>
+          <li><span class="en">across three waves</span><span class="zh">跨三轮调查／三次追访</span></li>
+          <li><span class="en">a year apart</span><span class="zh">相隔一年</span></li>
+          <li><span class="en">be associated with</span><span class="zh">与……相关</span></li>
+          <li><span class="en">travel indirectly</span><span class="zh">间接传导（travel 不是“旅行”）</span></li>
+          <li><span class="en">parental involvement</span><span class="zh">父母参与</span></li>
+          <li><span class="en">hold high expectations</span><span class="zh">抱有很高的期望</span></li>
+          <li><span class="en">turn up at events</span><span class="zh">出席学校活动</span></li>
+          <li><span class="en">the link held for achievement</span><span class="zh">这一关联对成绩水平成立</span></li>
+          <li><span class="en">keep the pencil in the child's hand</span><span class="zh">让笔留在孩子手里（把尝试权留给他）</span></li>
+          <li><span class="en">drawn from one country at a time</span><span class="zh">每次只取自一个国家</span></li>
+          <li><span class="en">a different chair</span><span class="zh">换一把椅子（换一个位置）</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Homework help has long passed as an unqualified good, yet a Lithuanian study in Psychology, Society and Education this January tested reading fluency and maths in grade 3 and set what parents and children separately said about homework against national exams a year later.</div>
+        <div class="row"><b>主干：</b>A study tested fluency and maths ... and set what parents and children said ... against national exams（一项研究测了流畅度与数学，并把家长和孩子所说的话与全国考试对照）——主语是 a study，两个并列谓语 tested 与 set。</div>
+        <div class="row"><b>难点：</b>① 句子先用 <b>has long passed as an unqualified good</b> 交代旧共识：pass as 是“被当作”，不是“通过”；unqualified 不是“不合格”，而是“无保留的、完全的”；② yet 一转，真正的长主干才开始，<b>a Lithuanian study in Psychology, Society and Education this January</b> 里，期刊名是介词 in 的宾语，this January 是时间状语，不是“今年一月”修饰期刊；③ <b>tested reading fluency and maths in grade 3</b> 与 <b>set what parents and children separately said about homework against national exams a year later</b> 是并列动作：先测基线，再比对一年后的国考；④ set A against B 是“把 A 与 B 放在一起比对”，A 是一个由 what 引导的宾语从句，B 是 national exams；⑤ <b>separately</b> 一词埋下伏笔——家长和孩子是各填各的问卷，才有第 4 段的“两本账”。</div>
+        <div class="row tr"><b>译文：</b>作业辅导长期以来被当作一件有百利而无一害的好事，但今年 1 月发表在《心理学、社会与教育》上的一项立陶宛研究，在三年级末测了孩子的阅读流畅度与数学，再把家长和孩子分别汇报的作业情况，与一年后的全国考试对在一起看。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">After controlling for earlier skills, gender and family education, the more homework help a parent reported, the lower the child's grade 4 maths score, with a standardised coefficient of minus 0.17.</div>
+        <div class="row"><b>主干：</b>the more homework help a parent reported, the more ... the lower the child's maths score（家长报告的辅导越多，孩子的数学分数越低）——the more ..., the lower ... 比较级套比较级结构。</div>
+        <div class="row"><b>难点：</b>① <b>After controlling for ...</b> 是介词 + 动名词作状语：control for 是“控制（混杂变量）”，即把先前能力、性别、家庭教育先按住不算，再看辅导与成绩的关系；② <b>the more homework help a parent reported</b> 是 the more 引导的从句，homework help 是 reported 的宾语，被提前到句首；③ 主句 <b>the lower the child's grade 4 maths score</b> 省略了谓语动词 is，这是 the more ... the more ... 结构的常规省略；④ <b>with a standardised coefficient of minus 0.17</b> 是 with + 名词短语作补充说明，minus 0.17 的负号才是方向信息：越帮，越低；⑤ 注意整句只是“相关”，不能读成“辅导导致下降”，作者在第 5 段马上踩了刹车。</div>
+        <div class="row tr"><b>译文：</b>在控制了先前的能力、性别与家庭教育之后，家长报告的作业辅导越多，孩子四年级的数学成绩就越低，标准化系数为 −0.17。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Children rated their parents' help higher than parents did, 3.43 against 3.04, and their freedom lower, 3.44 against 3.93: the same behaviour looks different from the two sides of the table.</div>
+        <div class="row"><b>主干：</b>Children rated their parents' help higher ..., and their freedom lower ...（孩子给父母的帮助打了更高的分，给自由打了更低的分）——主语 Children，谓语 rated 带两个宾语补足语 higher 与 lower。</div>
+        <div class="row"><b>难点：</b>① <b>rated ... higher than parents did</b> 中 rate 是“打分、评价”，did 替代前文的 rated their ... help，避免重复；② <b>3.43 against 3.04, ... 3.44 against 3.93</b> 用 against 把两组打分并排对照：前一个数是孩子的评分，后一个数是家长的评分；③ <b>and their freedom lower</b> 是并列结构，承前省略了 rated（孩子给“自由”的打分更低），两处一高一低形成交叉；④ 冒号后 <b>the same behaviour looks different from the two sides of the table</b> 是作者的解释：同一种行为，坐在桌子两边的两个人看法不同；⑤ 这句是第 4 段的“文眼”，也为下文“用孩子报告重跑结果就变了”做铺垫。</div>
+        <div class="row tr"><b>译文：</b>孩子给父母的“帮助”打分比父母自己打的高，3.43 对 3.04；给“自由”打分则更低，3.44 对 3.93：同一种行为，从桌子两边看并不一样。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Neither content support nor autonomy support reported by parents was directly associated with that change; only autonomy support travelled indirectly, through the adolescent's own sense of being allowed to choose.</div>
+        <div class="row"><b>主干：</b>Neither ... nor ... was directly associated with that change; only autonomy support travelled indirectly ...（两种支持都不直接关联变化；只有自主支持间接起作用）——分号连接两个并列分句，前否后肯。</div>
+        <div class="row"><b>难点：</b>① <b>Neither content support nor autonomy support</b> 是并列主语，each ... 谓语用单数 was；content support 指“内容上的辅导”（教怎么做题），autonomy support 指“自主支持”（让孩子自己拿主意），两个术语不能混；② <b>reported by parents</b> 是过去分词短语后置修饰两种支持，即“家长自述的”；③ <b>that change</b> 指上一句“相隔一年的两次数学考试之间的变化”，不是分数本身；④ 分号后 <b>only autonomy support travelled indirectly</b> 中 travel 不是“旅行”，而是“传递、传导”；⑤ <b>through the adolescent's own sense of being allowed to choose</b> 是方式状语：传导的介质是“孩子自己感到被允许选择”，也就是说，父母单方面认为自己给了自由还不够。</div>
+        <div class="row tr"><b>译文：</b>家长报告的内容支持与自主支持，都与这一变化没有直接关联；只有自主支持是间接起作用的——经由青少年自己感到“被允许自己选”。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">A parent who explains the method before the child has tried it turns homework into a demonstration; one who asks what was tried and where it got stuck keeps the pencil in the child's hand.</div>
+        <div class="row"><b>主干：</b>A parent ... turns homework into a demonstration; one ... keeps the pencil in the child's hand（一种父母把作业变成演示；另一种把铅笔留在孩子手里）——两个分句主语对举，用分号连接。</div>
+        <div class="row"><b>难点：</b>① 前一分句主语 <b>A parent</b> 带一个 who 定语从句：<b>who explains the method before the child has tried it</b>，before 引导时间状语从句，注意它发生在“孩子尝试”之前；② 谓语是 <b>turns homework into a demonstration</b>，turn A into B 是“把 A 变成 B”；③ 分号后 <b>one</b> 是代词，指代 one parent（另一类父母），避免重复；④ <b>who asks what was tried and where it got stuck</b> 是第二个定语从句，asks 后接两个并列的宾语从句，what was tried 与 where it got stuck 都是被动或系表结构，意思是“试过什么、卡在哪儿”；⑤ <b>keeps the pencil in the child's hand</b> 既是实写，也是比喻：笔还在孩子手里，尝试就还在孩子手里。</div>
+        <div class="row tr"><b>译文：</b>在孩子动手之前就把方法讲一遍的父母，把作业变成了一场演示；而先问“你试过什么、卡在哪儿”的父母，把铅笔留在了孩子手里。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一张很普通的厨房桌子开始。</b>立陶宛的傍晚，一位母亲俯身看九岁孩子的数学书，擦掉一列歪歪扭扭的减法竖式，亲手把正确答案写上去，好让这份作业干干净净地交回学校。作者没有一上来就谈教育理论，而是先写这个出于爱的动作，然后才把一项为期一年、涵盖 446 对亲子组合的研究摆出来：这个小小的代办，可能正与它想帮的孩子作对。全文的问题也就随之从“该不该帮”改写成了更锋利的一句：<b>笔，究竟应该在谁手里？</b></p>
+      <p class="zh-sum"><b>第二段先立起那个被大家默认的旧共识。</b>作业辅导几乎被所有学校写进“家校合作”的清单：家长坐下来、讲清楚、检查对错，仿佛做得越多越好，是一个 unqualified good（有百利而无一害的好事），老师表扬，无人质疑。随后作者交代研究设计：2026 年 1 月刊于 Psychology, Society and Education；三年级末测孩子的阅读流畅度与数学作为基线，再把家长和孩子<b>分别</b>报告的作业情况，与一年后的全国考试对在一起。注意“分别”二字——这正是后面所有反转的种子。</p>
+      <p class="zh-sum"><b>第三段给出第一组数字，也是全文最反直觉的地方。</b>在控制了先前的能力、性别和家庭教育水平之后，家长报告的作业辅导越多，孩子四年级的数学成绩越低，标准化系数为 −0.17；读写呈现同样的梯度，为 −0.138。更值得留意的是效应量：作业相关的测量在控制变量之外，只多解释了数学 5.9%、读写 3.2% 的方差——它统计上显著，但生活里并不大。与之相对，autonomy support（自主支持）指向另一头：让孩子自己决定何时、以什么方式尝试作业，预测两门科目都取得更高的分数。</p>
+      <p class="zh-sum"><b>第四段拆的是“谁在说”。</b>孩子给父母的“帮助”打分比父母自己打的高，3.43 对 3.04；给“自由”打分却更低，3.44 对 3.93。同一种行为，从桌子两边看并不一样：父母觉得自己已经够放手，孩子却感到被管得更多。随后作者做了一件关键的事——改用孩子自己的报告重跑：辅导仍然预测更低的数学成绩，为 −0.123，但对读写已经完全没有预测力。也就是说，前面那些关联有一部分取决于“问的是谁”，这既是严谨，也是提醒读者别把数字当成铁律。</p>
+      <p class="zh-sum"><b>第五段是全文的“因果刹车”。</b>作者自己先替读者提出最明显的反驳：箭头也许是反的——正是因为孩子已经学得吃力，父母才不得不帮得更多。他们的设计是 longitudinal and correlational（纵向的、相关性的）研究，而不是实验，因此无法排除“重度的辅导只是作业已经亮红灯的标志，而不是原因”。于是诚实的读法要收窄很多：与其说“帮得越多考得越差”，不如说“帮得特别多的家庭，作业很可能早就出问题了”。这种主动交代限度的写法，是学术类外刊常见的可信度来源。</p>
+      <p class="zh-sum"><b>第六段换了一种设计来回答家长真正在意的问题：</b>改变辅导方式，能不能改变结果？北京师范大学的 Lin 与同事追踪了 358 名 11 岁青少年、跨三轮调查，测量相隔一年的两次数学考试之间的变化。结果发现：家长报告的内容支持与自主支持，都与这一变化没有直接关联；只有自主支持是<b>间接</b>起作用的——通过青少年自己感到“被允许自己选”。内容支持没有这条间接路径。换句话说，父母单方面认为自己给了自由还不够，自由要送到孩子心里才算数。</p>
+      <p class="zh-sum"><b>第七段把整个领域放回比例尺上。</b>《教育研究评论》（Review of Educational Research）2026 年的一项二阶元分析，汇总了 2000 至 2020 年间的 22 项元分析，发现父母参与和学业结果之间的总体关联只有 r = 0.16——真实，但不大，绝不是“决定成败”的杠杆。细分之下更有意思：更“安静”的参与（抱有高期望、和孩子谈为什么上学重要）胜过在家辅导或出席学校活动；只有权威型教养与成绩正相关，而且在教养方式内部，温暖比自主支持或控制更有力；这一关联对“成绩水平”成立，对“成绩增长”并不成立。所有这一切仍然只是相关研究。</p>
+      <p class="zh-sum"><b>第八段把三篇论文收进同一个机制，再老老实实标出限度。</b>以“讲解”形式送达的帮助，拿走了孩子本来会从中学习的那次尝试：父母讲得越完整，孩子越只是一个观众；而先问“你试过什么、卡在哪儿”的父母，把铅笔留在了孩子手里。作者也没有回避证据的短板：效应不大、依赖自我报告、每项研究只来自一个国家、也无法把帮助本身和愿意提供帮助的家庭完全分开。机制清楚，不等于结论已经坐实。</p>
+      <p class="zh-sum"><b>第九段没有给出“别管孩子”的廉价结论，而是换了一把椅子。</b>“这一切并不是主张父母缺席，而是主张换一个位置。”最能帮上手的那只手，也许恰恰是从不碰作业本的那只；孩子十年后记住的，很可能只是一句“你先试，再告诉我你得到了什么”。这句话听起来不像一个答案，更像一次许可。回到中国家庭每晚的“陪写作业”，文章提供的不是又一条育儿口诀，而是一个可以立刻自问的问题：<b>此刻，笔在谁手里？</b></p>
+      <p class="zh-sum"><b>从写作角度看，这篇文章的骨架也值得借鉴：</b>先给场景（厨房桌边的橡皮）→ 再立旧共识（unqualified good）→ 一组反直觉数据（−0.17、−0.138）→ 一次视角反转（孩子与家长的打分差）→ 主动亮出反方（因果可能倒置）→ 换一种设计再验（北师大的间接路径）→ 用元分析放回比例（r = 0.16）→ 收拢到机制与限度 → 最后落在一句可迁移的判断句上。迁移到“关系、教育、健康”话题时，这个“场景—数据—反转—刹车—落点”的链条，比堆砌结论更能说服人。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>Which of the following best states the main idea of the passage?<br>A. Homework help is associated with lower later scores in a year-long Lithuanian study, yet the link may run backwards and appears to act only where support is felt as autonomy, so a parent's quieter expectations may matter more than taking over the page.<br>B. Homework help has been proved to cause lower maths and literacy scores, so parents should stop checking homework altogether and leave all instruction to teachers and after-school tutors.<br>C. The three studies show that parental involvement is the single strongest predictor of academic success, with an overall correlation above 0.5, which is why schools should require every family to attend more events.<br>D. The passage argues that children's self-reports are unreliable and should be ignored, because children consistently overestimate how much freedom their parents give them.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「厨房桌边母亲擦掉竖式（第 1 段）→ 作业辅导被当作 unqualified good，研究在三年级末测基线、一年后对国考，且家长孩子分别报告（第 2 段）→ 控制变量后辅导越多四年级数学越低 −0.17、读写 −0.138，额外解释方差 5.9% / 3.2%，自主支持反向更高（第 3 段）→ 孩子说被帮更多、被给自由更少，用孩子报告后数学仍 −0.123、读写不再显著（第 4 段）→ 因果可能倒置，相关设计不能说因果（第 5 段）→ 北师大 358 人三轮：两类支持都不直接关联变化，只有自主支持经孩子感到的自主间接起效（第 6 段）→ 二阶元分析 r = 0.16，更安静的参与胜过在家辅导，且只对成绩水平成立（第 7 段）→ 机制是拿走尝试，证据不大且自评（第 8 段）→ 换一把椅子，最能帮的手可能不碰作业本（第 9 段）」。A 用一句话覆盖了主发现、因果限制、自主的中介与“安静参与”的落点。B 把相关说成“已证明导致”，并虚构“完全不要检查作业”；C 的 0.5 与原文 r = 0.16 相反，“最强预测因子”也与“真实但不大”相悖，出席活动反而弱于安静参与；D 与原文相反：孩子报告仍显著预测数学 −0.123，作者引两本账是为了说明“问谁会影响结果”，并非说孩子不可靠。</div>
+      <div class="q"><b>Why does the author quote the figures 3.43 against 3.04 and 3.44 against 3.93 in paragraph 4?<br>A. To show that parents and children experience the same homework help differently, which matters because the associations change when children's own reports are used.<br>B. To prove that children are dishonest when describing their parents' behaviour, so only parents' answers can be trusted in this study.<br>C. To argue that a five-point scale is too crude to measure help and freedom and that the study should have used exam scores alone.<br>D. To show that parents give more help than they believe and that this extra help directly causes the fall in grade 4 scores.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 4 段先给两组打分：孩子给“帮助”打 3.43、家长自打 3.04；孩子给“自由”打 3.44、家长自打 3.93，随后用冒号点题——the same behaviour looks different from the two sides of the table。紧接着一句改用孩子报告重跑：数学仍为 −0.123，读写不再显著，说明“问谁”会改变关联的大小与显著性，A 完整对应这一层。B 过度推断：原文没有说孩子“不诚实”，也没有说只信家长——孩子报告仍预测数学。C 无中生有：原文没有质疑五分制量表，也没有主张只用考试分数。D 前半句接近事实（孩子确实感到被帮得更多），但“directly causes”与第 5 段主动踩下的因果刹车直接冲突，且本例出自相关设计。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 882" width="100%" role="img" aria-label="文章结构图：从立陶宛厨房桌边母亲擦掉竖式的场景，到 446 对亲子一年追踪的负系数、两本账与因果刹车，再到北师大三轮追访与 22 项元分析，最后落到机制与换一把椅子的落点">
+          <rect x="0" y="0" width="660" height="882" fill="#fffdf9"/>
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">最管用的那只手，没碰他的作业本：数字越低，越要慢点下结论</text>
+          <rect x="60" y="48" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">立陶宛厨房桌边，母亲擦掉竖式、亲手写上答案</text>
+          <text x="76" y="112" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">为期一年、446 对亲子：这份爱可能帮了倒忙</text>
+          <line x1="330" y1="122" x2="330" y2="138" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="138" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 旧共识与研究设计（第 2 段）</text>
+          <text x="76" y="182" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">作业辅导一向被当作“有百利而无一害”，无人质疑</text>
+          <text x="76" y="202" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">2026-01：三年级末测阅读流畅度与数学，一年后对国考</text>
+          <line x1="330" y1="212" x2="330" y2="228" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="228" width="540" height="90" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="250" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 结果：越帮越低（第 3 段）</text>
+          <text x="76" y="272" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">控制先前能力、性别、家庭教育：辅导越多，四年级数学越低（β = −0.17）</text>
+          <text x="76" y="290" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">读写 −0.138；额外解释方差 5.9% / 3.2%</text>
+          <text x="76" y="308" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">自主支持指向另一头：两科分数都更高</text>
+          <line x1="330" y1="318" x2="330" y2="334" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="334" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="356" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 两本账（第 4 段）</text>
+          <text x="76" y="378" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">孩子说被帮得更多：3.43 vs 3.04；被给自由更少：3.44 vs 3.93</text>
+          <text x="76" y="398" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">用孩子报告：数学仍 −0.123，读写不再显著</text>
+          <line x1="330" y1="408" x2="330" y2="424" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="424" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="446" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 因果刹车（第 5 段）</text>
+          <text x="76" y="468" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">明显反驳：箭头也许反了——孩子吃力，父母才多帮</text>
+          <text x="76" y="488" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">纵向 + 相关设计：重度辅导更像“作业已亮红灯”的标志</text>
+          <line x1="330" y1="498" x2="330" y2="514" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="514" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="536" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 换一种设计（第 6 段）</text>
+          <text x="76" y="558" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">北京师范大学 Lin 等：358 名 11 岁青少年，三轮追访，两次数学考试相隔一年</text>
+          <text x="76" y="578" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">两类支持都不直接关联变化；只有自主支持经“孩子感到的自主”间接传导</text>
+          <line x1="330" y1="588" x2="330" y2="604" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="604" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="626" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 放回整体（第 7 段）</text>
+          <text x="76" y="648" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">Review of Educational Research 二阶元分析：22 项元分析，总体相关仅 r = 0.16</text>
+          <text x="76" y="668" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">更安静的参与（高期望、谈意义）胜过在家辅导与出席活动；对“增长”不成立</text>
+          <line x1="330" y1="678" x2="330" y2="694" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="694" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="716" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 机制与限度（第 8 段）</text>
+          <text x="76" y="738" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">以“讲解”交付的帮助，拿走了孩子本来会学习的那次尝试</text>
+          <text x="76" y="758" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">先问“试过什么、卡在哪”，把铅笔留在他手里；证据不大、自评、各来自一国</text>
+          <line x1="330" y1="768" x2="330" y2="784" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="784" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="806" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑨ 落点（第 9 段）</text>
+          <text x="76" y="828" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">不是要缺席的父母，而是换一把椅子</text>
+          <text x="76" y="848" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">最能帮上忙的那只手，可能从不碰作业本：“你先试，再告诉我你得到了什么”</text>
+        </svg>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
