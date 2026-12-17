@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 地图能钉住戏台，钉不住一场巡游</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Pin &amp; Procession · 人与社会 / 文化、艺术与地方生活 / 城市民俗 / 数字可见性</div>
+  <h1>地图能钉住戏台，钉不住一场巡游</h1>
+  <div class="deck">Tsinghua researchers map 6,682 geotagged Weibo posts from Tianjin and argue that folk culture behaves less like a list of fixed sites than like a set of scenes that switch on with the calendar. Most digital traces form no cluster at all, three spatial patterns cut across the five official categories, and heat turns out to be a poor guide to affection.</div>
+  <div class="byline"><span><b>来源</b> Urban Science 10(10): 589（2026-10-14，MDPI）</span><span><b>作者</b> 外刊精读专栏</span><span><b>日期</b> 2026-12-17</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 538 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-17.jpg" alt="写实夜景：北方古镇老街上，一顶挂满发光红灯笼的木制宝辇由几位穿深色棉衣的男子抬着巡游，两侧人群举着手机拍摄，远处是灰砖店铺与冬夜薄雾">
+    <figcaption>配图：正月夜里的宝辇巡游，两侧的人举着手机——同一场活动，在现实里是数百人的街道，在网上是数百个亮点（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>农历正月十六的夜里，天津南缘葛沽镇的老街上，一顶缀满灯笼的宝辇被众人抬着向前走，人群举着手机往前挤。午夜一过，巡游散场，但另一份更淡的副本留在了网上：数百条带地理定位的帖子，像夜空里的点点亮斑。一项新研究要问的，正是<b>这些亮点究竟记录了什么</b>。</p>
+    <p>文化遗产通常被当作一张固定坐标的清单来管理：庙、戏台、工坊各自登记入册，在某个地址上受到保护。清华大学美术学院团队 2026 年 10 月发表于 <i>Urban Science</i> 的论文换了一个提法：民俗不是地图上的固定点，而是<b>随节庆与日常使用而“开启”的动态场景</b>。团队从天津 67 万余条带定位的微博出发，筛出 8,383 条候选、清洗得 6,682 条，用 500 米、72 小时、同街区至少 8 条的时空聚类去看它们怎样聚、何时亮。</p>
+    <p>结果像一片夜空：只有 1,507 条（22.58%）聚成 68 个簇，77.42% 的帖子散落成“噪声”；68 个簇归结为线路关联（古文化街）、巡游（葛沽宝辇）、分散多节点（文化中心）三种模式，而它们与“五类民俗内容”并不对应。热度也不等于好评——按点赞总量与正面帖占比排序，高可见性并不稳定地与更暖的口碑重合；情感工具在 60 条人工复核样本上准确率为 75%。作者自己也承认：愿意发帖的人才会被看见，定位不等于活动地点。</p>
+    <p>全文的落点因此不是“该不该上网”，而是<b>传统究竟活在哪里</b>。三个<b>熟词僻义</b>先记下：<b>plot</b>（标绘在地图上，不是“编情节”）、<b>noise</b>（归不进任何簇的“噪声”，不是“噪音”）、<b>draw</b>（招来、吸引，不是“画”）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-17.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="11.629">On the sixteenth night of the first lunar month, a lantern-crowned <b class="kw" data-tip="n. 轿子、宝辇：本文指天津津南区葛沽镇正月十六“宝辇会”上被众人抬着巡游的华丽神轿，英文借用 palanquin（肩舆、轿）。常见义：a bridal palanquin 花轿。搭配：carry a palanquin／a richly decorated palanquin。提示：文化专有词，读时只需知道它是被抬着走的轿子，不必纠结供奉的是哪位神。">palanquin</b> moves through Gegu, a town on Tianjin's southern edge, while <b class="kw" data-tip="n. 人群、观众：the crowd 也可指“现场观众、大众”。常见义：v. 挤满、拥挤（Tourists crowd the street）；adj. crowded（拥挤的）。搭配：a crowd of／crowds of／crowd into／be crowded with。提示：文中 crowds press forward 是“人群向前挤”，动作落在 press 上。">crowds</b> press forward holding phones high.</span> <span class="s" data-t="11.629" data-e="22.039">By midnight the parade is over, yet a fainter copy is already <b class="kw" data-tip="v. 标绘、绘制在地图上：本文 is already plotted online 的 plot 不是“编情节”，而是把位置当成点画进地图。常见义：n. 情节（the plot of a novel）、阴谋（a plot to do sth）、一小块地（a plot of land）；v. 密谋。搭配：plot sth on a map／plot a course。提示：典型熟词僻义——看到地图、坐标、数据点，先想到“标绘”。">plotted</b> online as hundreds of <b class="kw" data-tip="adj. 带地理定位标签的：geo-（地理）+ tag（标签），指发帖时附上了所在位置的经纬度。常见义：tag 作名词“标签”、动词“贴标签”；geotag 可作名词或动词。搭配：geotagged photo／geotagged post。提示：全文结论都建立在这类带坐标的帖子上，可它们只代表愿意公开发帖、愿意附定位的那部分人。">geotagged</b> posts, and a new study asks what those dots record.</span></span></div>
+      <p class="para-tr">农历正月十六的夜里，一顶缀满灯笼的宝辇穿过天津南缘的葛沽镇，人群举着手机向前挤。午夜时分巡游已经散场，但一份更淡的副本早已被标绘到网上：数百条带地理定位的帖子——而一项新研究要问，这些亮点究竟记录了什么。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="22.039" data-e="32.711">Heritage is usually <b class="kw" data-tip="v. 管理、治理、执行：本文 be administered as 是“以……的方式来管理”。常见义：施行、给予（administer medicine 给药；administer justice 执法）。辨析：administration 政府、行政；administrative 行政的。搭配：administer a programme／be administered by。提示：被动语态 administered as a list 点出旧做法的要害：把活着的东西当清单。">administered</b> as a list of fixed <b class="kw" data-tip="n. 坐标（常用复数）：fixed coordinates 指经纬度那样被钉死的位置。常见义：v. 协调、配合（coordinate with sb）；adj. 同等的（coordinate clauses 并列分句）。搭配：geographic coordinates／plot the coordinates。提示：本文的核心对立就是 coordinates（固定的点）与 dynamic scenes（会开关的场景）。">coordinates</b>: a temple, a theatre or a workshop, each entered into a <b class="kw" data-tip="n. 名录、登记簿、名册：entered into a register 即“登记入册”，如非物质文化遗产名录。常见义：v. 登记、注册（register for a course）；n. 语域；v. 显出、流露（face registered surprise）。搭配：on the register／register with。提示：这里的 register 不是“注册账号”，而是官方保护名录。">register</b> and protected there.</span> <span class="s" data-t="32.711" data-e="44.25">Tsinghua researchers argue that this picture of fixed points misses what keeps folk culture alive, and propose reading it as dynamic <b class="kw" data-tip="n. 场景、现场、场面：本文 dynamic scenes 指会随时间被激活的“场景”，与固定坐标相对。常见义：一场戏、一景、景色（a beautiful scene）、领域（the music scene）、当众吵闹（make a scene）。搭配：on the scene／behind the scenes／set the scene for。提示：scene 本义与舞台有关，正好呼应全文：民俗像演出，只在特定时刻“开演”。">scenes</b> that switch on with festivals and daily use.</span></span></div>
+      <p class="para-tr">文化遗产通常被当作一张固定坐标的清单来管理：一座庙、一个戏台或一间工坊，各自登记入册，并在那个地址上受到保护。清华大学美术学院的研究者认为，这幅由固定点构成的图漏掉了让民俗保持鲜活的东西，于是提出把它读成一组动态场景——随节庆与日常使用而“开启”。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="44.25" data-e="64.815">The team started from more than 670,000 geotagged Weibo posts from Tianjin, filtered them by keywords into 8,383 candidates across five <b class="kw" data-tip="n. 类别、范畴：本文五个类别指民俗表演艺术、节庆习俗、民间信仰、休闲民俗实践、民间艺术与工艺。常见义：categorise（把……归类）；categorical（绝对的、明确的）。搭配：fall into a category／a category of／be categorised as。提示：全文的巧思在于：五类是“内容”，三种模式是“空间—时间组织”，两套分类并不重合。">categories</b>, from folk performance and festival customs to crafts, and cleaned them to 6,682 records.</span> <span class="s" data-t="64.815" data-e="76.237">They then ran a space-time <b class="kw" data-tip="n. 簇、群、丛；v. 聚集、成群：本文 cluster 是统计与数据挖掘里的“簇”，指在空间和时间上足够接近的一堆帖子；a clustering algorithm 即“聚类算法”。常见义：a cluster of grapes 一串葡萄；a cluster of buildings 一片建筑。搭配：cluster around／in clusters。提示：别把 cluster 只译“群”——后文 68 clusters 是算法切出来的 68 个时空团块。">clustering</b> algorithm that groups posts only when they fall within 500 metres and 72 hours of each other and at least eight gather in one neighbourhood.</span></span></div>
+      <p class="para-tr">团队从天津 67 万余条带定位的微博出发，按关键词筛出横跨五个类别的 8,383 条候选记录——从民俗表演、节庆习俗到工艺——再清洗到 6,682 条。随后他们运行了一个时空聚类算法：只有当帖子彼此相距 500 米以内、相隔 72 小时以内，且同一个街坊至少凑到八条时，才被归为一簇。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="76.237" data-e="94.5">The result looks less like a web than a night sky: only 1,507 records, or 22.58 per cent, gathered into 68 clusters, while 5,167, nearly four in five, stayed scattered as <b class="kw" data-tip="n. 噪声；统计与聚类里的“噪声”：指不属于任何簇、无法归入任何聚集的零散记录，不是耳朵听到的噪音。本文 77.42% 的帖子都成了 noise。常见义：噪音、嘈杂声（street noise）；v. 传播（rumours noised about）。搭配：signal and noise／background noise／treat sth as noise。提示：把 noise 译成“噪音”会丢掉方法含义——它说的是“散得归不成堆”。">noise</b>.</span> <span class="s" data-t="94.5" data-e="108.078">The median cluster held 13 posts and the largest 160, and from these the authors distilled twelve representative areas, from Ancient Culture Street to a Mazu culture park on the coast.</span></span></div>
+      <p class="para-tr">结果看上去不太像一张网，更像一片夜空：只有 1,507 条记录（22.58%）聚成了 68 个簇，其余 5,167 条、近五分之四，都散落成“噪声”。簇规模的中位数只有 13 条，最大 160 条；作者从中归纳出十二个代表性区域，从古文化街一直排到海边的一座妈祖文化园。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="108.078" data-e="116.829">More revealing than where the dots fell was how they gathered: the clusters <b class="kw" data-tip="v. 分解为、归结为、化为（resolve into）：本文指把 68 个簇进一步归纳成三种空间组织模式。常见义：解决（resolve a dispute）、下定决心（resolve to do sth）、n. 决心（a resolve）。搭配：resolve into／resolve that。提示：此处不是“解决了三个模式”，而是“拆解、归并成”。">resolved</b> into three patterns that did not match the five categories.</span> <span class="s" data-t="116.829" data-e="129.026">Ancient Culture Street and the riverfront formed a route-linked chain of connected stops, while the Gegu parade formed a <b class="kw" data-tip="n. 巡游、队伍、行列（尤指节庆或宗教的列队行进）：a procession of… 也可指“一连串的……”。常见义：动词 proceed（继续、行进）；processional（巡游的，本文栏目名即用此词）。搭配：in procession／a funeral procession／a procession of cars。提示：本文把它当成三种空间模式之一，重点是路线固定、时间集中、有先后顺序。">procession</b> of gathering, departure, pauses and return in one day.</span> <span class="s" data-t="129.026" data-e="136.25">The Cultural Center, by contrast, formed a dispersed set of halls, each lit on its own schedule.</span></span></div>
+      <p class="para-tr">比起亮点落在哪里，更耐人寻味的是它们怎样聚拢：这些簇归结为三种模式，而它们并不对应那五个类别。古文化街与海河沿岸构成一条线路关联的链条，把相连的停靠点串起来；葛沽的宝辇巡游则是一支一天之内集结、出发、停顿又返回的巡游队伍；天津文化中心恰恰相反，是一片分散的场馆，各自按自己的时间表被点亮。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="136.25" data-e="146.487"><b class="kw" data-tip="n. 可见度、能见度；受关注程度：本文 digital visibility 指某类民俗在平台上“被看见”的程度。常见义：visible（看得见的、明显的）；invisible（看不见的）。搭配：high visibility／raise the visibility of／poor visibility。提示：本文的关键区分——被看见（visibility）不等于被喜欢（positive evaluation），更不等于有生命力。">Visibility</b> was uneven across the categories: festival customs <b class="kw" data-tip="v. 分布、蔓延、展开（过去式仍是 spread）：本文 spread over the widest area 是“铺得最广”。常见义：n. 传播、蔓延（the spread of a disease）、一桌丰盛的饭食（a spread）；v. 涂（spread butter on bread）。搭配：spread over／spread out／spread across。提示：注意 spread 的过去式与过去分词不加 -ed。">spread</b> over the widest area but spiked only around the lunar calendar's great dates.</span> <span class="s" data-t="146.487" data-e="160.263">Crafts and recreation left fewer traces among workshops, shops and community rooms, and could cover many grid cells yet <b class="kw" data-tip="v. 吸引（注意、反应、人群）：draw little response 是“几乎引不起回应”，drew enormous heat 是“招来巨大的热度”；不是“画”也不是“拖”。常见义：画（draw a picture）、拉（draw the curtain）、取钱（draw money）、得出结论（draw a conclusion）。搭配：draw attention／draw a crowd／draw criticism。提示：典型熟词僻义——主语是内容或活动、宾语是 response／heat／crowd 时，draw 几乎都译“招来、吸引”。">draw</b> little response, while a few stages on the right evening drew enormous heat.</span></span></div>
+      <p class="para-tr">数字可见性在各类别之间同样不均衡：节庆习俗铺开的范围最广，却只在农历几个大日子前后冒出尖峰。工艺与休闲民俗留下的痕迹更少，散落在工坊、店铺与社区活动室之间；它们可能覆盖很多网格单元，却几乎引不起回应——而几处舞台只要赶对了晚上，就能招来巨大的热度。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="160.263" data-e="173.066">Heat, however, is not affection: when the twelve areas were sorted by total likes and by the share of positive posts, high visibility did not reliably <b class="kw" data-tip="v. 同时发生、相符、一致（coincide with）：本文指“热度高”与“口碑好”两件事并不总是重合。常见义：coincidence（巧合）；coincidental（巧合的）。搭配：coincide with／by coincidence。提示：reliably 一词留了余地——不是从不重合，而是不能稳定地重合。">coincide</b> with warmer reception.</span> <span class="s" data-t="173.066" data-e="178.658">Several quieter places earned more <b class="kw" data-tip="adj. 赞许的、有利的：favourable comments 是“好评”，英式拼写 favourable，美式 favorable。常见义：favour（n. 好意、帮忙；v. 偏爱、赞成）；favourite（最喜爱的）。搭配：a favourable impression／be favourable to／in favour of。提示：本文里 favourable 与 positive 是同义替换，避免重复。">favourable</b> comments than the busiest ones.</span> <span class="s" data-t="178.658" data-e="188.947">Even their <b class="kw" data-tip="n. 情感、情绪；观点、意见：本文 sentiment tool 指自然语言处理里的“情感分析工具”，用来判定一条帖子偏正面还是负面。常见义：public sentiment（公众情绪）、express a sentiment（表达看法）。搭配：sentiment analysis／market sentiment。提示：注意别和 sensation（感觉、轰动）混淆。">sentiment</b> tool, checked on sixty posts where two <b class="kw" data-tip="n. 标注者、评注人：本文指人工给帖子打正面或负面标签的人；标注者之间的一致性常用 Cohen's kappa 衡量（本文为 0.812）。常见义：v. annotate（给……加注释、标注）；n. annotation（注释、标注）。搭配：human annotators／inter-annotator agreement。提示：人工标注是检验算法是否靠谱的常用标尺。">annotators</b> agreed 90 per cent of the time, matched human labels only three times in four.</span></span></div>
+      <p class="para-tr">然而热度并不等于好感：作者按点赞总量和正面帖占比给十二个区域排序后发现，高可见性并不稳定地与更暖的口碑重合。几个更安静的地方，反而比最热闹的地方收获了更多好评。就连他们的情感分析工具，在 60 条由两名标注者复核、一致率达 90% 的帖子上测试，也只有四分之三与人工标签一致。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="188.947" data-e="200.171">The authors are <b class="kw" data-tip="adj. 坦率的、直言不讳的：be candid about sth 是“对……不加掩饰”。常见义：candidly（坦率地）；n. candour（坦率）。搭配：to be candid／a candid interview。提示：学术文章里 be candid about limitations 是常见写法，后面往往跟着让步与限制。">candid</b> about what their map cannot show: Weibo users choose to post, no population figures exist to weight them, and a geotag is not where an event happened.</span> <span class="s" data-t="200.171" data-e="209.671">They even set aside one cluster dominated by a single account and a shopping street crowded with commercial, brand-driven temple-fair posts.</span></span></div>
+      <p class="para-tr">作者对自己这张地图画不出什么相当坦白：微博用户是自己选择发帖的，没有可靠的人口数据可给他们加权，而一个地理标签也不等于活动真正发生的地点。他们甚至把一簇被单一账号主导的区域，以及一条挤满商业、品牌化“庙会”帖子的商业街，排除在主要证据之外。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="209.671" data-e="219.224">The study finally suggests a modest shift in how a city reads itself: a tradition lives not where it is pinned on a map but when it is performed.</span> <span class="s" data-t="219.224" data-e="227.316">Its health depends less on how brightly it trends online than on whether the calendar still holds people willing and able to keep it.</span></span></div>
+      <p class="para-tr">这项研究最终提示的，是城市阅读自身时一次不大的转向：一种传统不活在它被钉在地图上的地方，而活在它被搬演的时刻。它的健康与否，较少取决于它在网上走得多亮，而取决于日历上是否还留着一群既愿意、也有能力把它传下去的人。</p>
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">plot</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /plɒt/ · 美 /plɑːt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a fainter copy is already <b>plotted</b> online as hundreds of geotagged posts</div>
+          <div class="wc-tr">一份更淡的副本已经被标绘到网上：数百条带地理定位的帖子。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">noise</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /nɔɪz/ · 美 /nɔɪz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>while 5,167, nearly four in five, stayed scattered as <b>noise</b></div>
+          <div class="wc-tr">而 5,167 条、近五分之四，都散落成统计上的“噪声”。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">draw</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /drɔː/ · 美 /drɔː/（过去式 drew）</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>could cover many grid cells yet <b>draw</b> little response</div>
+          <div class="wc-tr">可能覆盖很多网格单元，却几乎引不起回应。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">crowd</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /kraʊd/ · 美 /kraʊd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>while <b>crowds</b> press forward holding phones high</div>
+          <div class="wc-tr">人群举着手机向前挤。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">scene</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /siːn/ · 美 /siːn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>propose reading it as dynamic <b>scenes</b> that switch on with festivals and daily use</div>
+          <div class="wc-tr">提出来把它读成随节庆与日常使用而“开启”的动态场景。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">spread</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /spred/ · 美 /spred/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>festival customs <b>spread</b> over the widest area but spiked only around the lunar calendar's great dates</div>
+          <div class="wc-tr">节庆习俗铺开的范围最广，但只在农历重要节庆前后出现尖峰。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">favourable</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈfeɪvərəbl/ · 美 /ˈfeɪvərəbl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Several quieter places earned more <b>favourable</b> comments than the busiest ones</div>
+          <div class="wc-tr">几个更安静的地方反而比最热闹的地方收获了更多好评。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">coordinate</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /kəʊˈɔːdɪnət/ · 美 /koʊˈɔːrdɪnət/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a list of fixed <b>coordinates</b></div>
+          <div class="wc-tr">一张固定坐标的清单。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">administer</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ədˈmɪnɪstə(r)/ · 美 /ədˈmɪnɪstər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Heritage is usually <b>administered</b> as a list of fixed coordinates</div>
+          <div class="wc-tr">文化遗产通常被当作一张固定坐标的清单来管理。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">register</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈredʒɪstə(r)/ · 美 /ˈredʒɪstər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>each entered into a <b>register</b> and protected there</div>
+          <div class="wc-tr">每一项被登记入册，并在那个地址上受到保护。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">category</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈkætəɡəri/ · 美 /ˈkætəɡɔːri/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>filtered them by keywords into 8,383 candidates across five <b>categories</b></div>
+          <div class="wc-tr">按关键词筛成横跨五个类别的 8,383 条候选记录。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">cluster</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈklʌstə(r)/ · 美 /ˈklʌstər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>They then ran a space-time <b>clustering</b> algorithm</div>
+          <div class="wc-tr">他们随后运行了一个时空聚类算法。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">resolve</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /rɪˈzɒlv/ · 美 /rɪˈzɑːlv/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the clusters <b>resolved</b> into three patterns that did not match the five categories</div>
+          <div class="wc-tr">这些簇归结为三种模式，而它们并不对应那五个类别。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">coincide</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌkəʊɪnˈsaɪd/ · 美 /ˌkoʊɪnˈsaɪd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>high visibility did not reliably <b>coincide</b> with warmer reception</div>
+          <div class="wc-tr">高可见性并不稳定地与更暖的评价重合。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">candid</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈkændɪd/ · 美 /ˈkændɪd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The authors are <b>candid</b> about what their map cannot show</div>
+          <div class="wc-tr">作者对自己这张地图画不出什么相当坦白。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">palanquin</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌpælənˈkiːn/ · 美 /ˌpælənˈkiːn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a lantern-crowned <b>palanquin</b> moves through Gegu</div>
+          <div class="wc-tr">一顶缀满灯笼的宝辇穿过葛沽老街。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">geotagged</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈdʒiːəʊtæɡd/ · 美 /ˈdʒiːoʊtæɡd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>hundreds of <b>geotagged</b> posts</div>
+          <div class="wc-tr">数百条带地理定位标签的帖子。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">procession</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /prəˈseʃn/ · 美 /prəˈseʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the Gegu parade formed a <b>procession</b> of gathering, departure, pauses and return in one day</div>
+          <div class="wc-tr">葛沽的宝辇巡游形成一支队伍：一天之内集结、出发、停顿又返回。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">visibility</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌvɪzəˈbɪləti/ · 美 /ˌvɪzəˈbɪləti/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Visibility</b> was uneven across the categories</div>
+          <div class="wc-tr">数字可见性在五个类别之间并不均衡。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">sentiment</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈsentɪmənt/ · 美 /ˈsentɪmənt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Even their <b>sentiment</b> tool</div>
+          <div class="wc-tr">就连他们的情感分析工具。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">annotator</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈænəteɪtə(r)/ · 美 /ˈænəteɪtər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>where two <b>annotators</b> agreed 90 per cent of the time</div>
+          <div class="wc-tr">两名标注者判断一致的帖子占 90%。</div>
+        </div>
+      </div>
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">the sixteenth night of the first lunar month</span><span class="zh">农历正月十六（夜）</span></li>
+          <li><span class="en">a lantern-crowned palanquin</span><span class="zh">缀满灯笼的宝辇</span></li>
+          <li><span class="en">press forward</span><span class="zh">向前挤</span></li>
+          <li><span class="en">hold phones high</span><span class="zh">把手机高高举起</span></li>
+          <li><span class="en">a fainter copy of it</span><span class="zh">它的一份更淡的副本</span></li>
+          <li><span class="en">geotagged posts</span><span class="zh">带地理定位标签的帖子</span></li>
+          <li><span class="en">a list of fixed coordinates</span><span class="zh">一张固定坐标的清单</span></li>
+          <li><span class="en">enter into a register</span><span class="zh">登记入册、列入名录</span></li>
+          <li><span class="en">folk culture</span><span class="zh">民俗文化</span></li>
+          <li><span class="en">switch on with sth</span><span class="zh">随……而开启、被激活</span></li>
+          <li><span class="en">daily use</span><span class="zh">日常使用</span></li>
+          <li><span class="en">filter ... by keywords</span><span class="zh">按关键词筛选……</span></li>
+          <li><span class="en">clean the set down to</span><span class="zh">把数据集清洗到……条</span></li>
+          <li><span class="en">a space-time clustering algorithm</span><span class="zh">时空聚类算法</span></li>
+          <li><span class="en">fall within 500 metres</span><span class="zh">落在 500 米范围内</span></li>
+          <li><span class="en">of each other</span><span class="zh">彼此之间</span></li>
+          <li><span class="en">in one neighbourhood</span><span class="zh">在同一个街坊／邻里范围</span></li>
+          <li><span class="en">less like a web than a night sky</span><span class="zh">与其说像一张网，不如说像夜空</span></li>
+          <li><span class="en">nearly four in five</span><span class="zh">近五分之四</span></li>
+          <li><span class="en">stay scattered as noise</span><span class="zh">散落在外，成为统计上的“噪声”</span></li>
+          <li><span class="en">the median cluster</span><span class="zh">规模居中的那个簇</span></li>
+          <li><span class="en">representative areas</span><span class="zh">代表性区域</span></li>
+          <li><span class="en">resolve into</span><span class="zh">分解为、归结为</span></li>
+          <li><span class="en">a route-linked chain of connected stops</span><span class="zh">由相连停靠点串成的线路关联链条</span></li>
+          <li><span class="en">a procession of gathering, departure, pauses and return</span><span class="zh">集结、出发、停顿与返回的巡游队列</span></li>
+          <li><span class="en">by contrast</span><span class="zh">相比之下</span></li>
+          <li><span class="en">a dispersed set of halls</span><span class="zh">一片分散的场馆</span></li>
+          <li><span class="en">on its own schedule</span><span class="zh">按各自的时间表</span></li>
+          <li><span class="en">uneven across the categories</span><span class="zh">在各类别之间不均衡</span></li>
+          <li><span class="en">the lunar calendar's great dates</span><span class="zh">农历的重要节庆日子</span></li>
+          <li><span class="en">leave fewer traces</span><span class="zh">留下更少的数字痕迹</span></li>
+          <li><span class="en">grid cells</span><span class="zh">网格单元</span></li>
+          <li><span class="en">draw little response</span><span class="zh">几乎引不起回应</span></li>
+          <li><span class="en">draw enormous heat</span><span class="zh">招来巨大的热度</span></li>
+          <li><span class="en">not the same as</span><span class="zh">并不等于</span></li>
+          <li><span class="en">total likes</span><span class="zh">点赞总量</span></li>
+          <li><span class="en">the share of positive posts</span><span class="zh">正面帖子的占比</span></li>
+          <li><span class="en">reliably coincide with</span><span class="zh">稳定地与……重合</span></li>
+          <li><span class="en">earn more favourable comments</span><span class="zh">收获更多好评</span></li>
+          <li><span class="en">a sentiment tool</span><span class="zh">情感分析工具</span></li>
+          <li><span class="en">three times in four</span><span class="zh">四分之三</span></li>
+          <li><span class="en">be candid about</span><span class="zh">对……坦率</span></li>
+          <li><span class="en">no population figures exist to weight them</span><span class="zh">没有人口数据可以给它们加权</span></li>
+          <li><span class="en">set aside</span><span class="zh">搁置、排除在外</span></li>
+          <li><span class="en">dominated by a single account</span><span class="zh">被单一账号主导</span></li>
+          <li><span class="en">a shopping street crowded with ...</span><span class="zh">挤满……的商业街</span></li>
+          <li><span class="en">trend online</span><span class="zh">在网上走红、形成热度</span></li>
+          <li><span class="en">be willing and able to do sth</span><span class="zh">既愿意又有能力做某事</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">The team started from more than 670,000 geotagged Weibo posts from Tianjin, filtered them by keywords into 8,383 candidates across five categories, from folk performance and festival customs to crafts, and cleaned them to 6,682 records.</div>
+        <div class="row"><b>主干：</b>The team started from ... posts, filtered them ... and cleaned them to 6,682 records（团队从 67 万余条帖子出发，筛成 8,383 条候选，再清洗到 6,682 条）——三个并列谓语 started / filtered / cleaned 共用一个主语。</div>
+        <div class="row"><b>难点：</b>① 主干是 <b>The team started from more than 670,000 geotagged Weibo posts from Tianjin</b>，两个 from 一个管来源、一个管地点；② <b>filtered them by keywords into 8,383 candidates</b> 与 <b>cleaned them to 6,682 records</b> 是并列的过去式谓语，them 都指前面那批帖子，by 表手段、into／to 表筛完的结果；③ <b>across five categories</b> 是介词短语，说明这 8,383 条横跨五个类别；④ <b>from folk performance and festival customs to crafts</b> 是 from ... to ... 的举例，补充说明类别，不是又一个地点；⑤ 读数字链要抓“层层收窄”：670,000 → 8,383 → 6,682，每一步都意味着被筛掉的可能正是“不被平台记录”的那部分民俗。</div>
+        <div class="row tr"><b>译文：</b>团队从天津 67 万余条带定位的微博出发，按关键词筛出横跨五个类别的 8,383 条候选记录——从民俗表演、节庆习俗到工艺——再清洗到 6,682 条。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">The result looks less like a web than a night sky: only 1,507 records, or 22.58 per cent, gathered into 68 clusters, while 5,167, nearly four in five, stayed scattered as noise.</div>
+        <div class="row"><b>主干：</b>The result looks less like a web than a night sky: only 1,507 records gathered into 68 clusters, while 5,167 stayed scattered as noise（结果不像一张网，更像夜空：只有 1,507 条聚成簇，其余散落）——冒号后解释前面的比喻。</div>
+        <div class="row"><b>难点：</b>① <b>less like A than B</b> 是“与其说像 A，不如说像 B”，不要读成“不像 A 像 B 一样少”；② 冒号后的核心对比由 <b>only ... while ...</b> 撑起：only 1,507 条聚成 68 个簇，while（而）5,167 条仍是散点；③ <b>or 22.58 per cent</b> 与 <b>nearly four in five</b> 都是插入的同位成分，前者换算占比，后者把 77.42% 说成更直观的“近五分之四”；④ <b>gathered into</b> 与 <b>stayed scattered as noise</b> 一聚一散，是这句的骨架；⑤ noise 是统计上的“噪声”，指归不进任何簇的离群记录，不是声音。</div>
+        <div class="row tr"><b>译文：</b>结果看上去不太像一张网，更像一片夜空：只有 1,507 条记录（22.58%）聚成了 68 个簇，其余 5,167 条、近五分之四，都散落成“噪声”。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Ancient Culture Street and the riverfront formed a route-linked chain of connected stops, while the Gegu parade formed a procession of gathering, departure, pauses and return in one day.</div>
+        <div class="row"><b>主干：</b>Ancient Culture Street and the riverfront formed a chain ..., while the Gegu parade formed a procession ...（古文化街与海河沿岸构成一条链条，而葛沽巡游构成一支队伍）——while 对比两种空间模式。</div>
+        <div class="row"><b>难点：</b>① 前半句主语是并列的 <b>Ancient Culture Street and the riverfront</b>，谓语 <b>formed</b> 用复数意义；<b>a route-linked chain of connected stops</b> 里 route-linked 是“由路线串联的”，of connected stops 说明链条由彼此相连的停靠点组成；② <b>while</b> 在这里表对比（而、然而），不是“当……时”；③ 后半句 <b>the Gegu parade formed a procession of gathering, departure, pauses and return in one day</b>：of 后四个名词把一场巡游拆成“集结—出发—停顿—返回”四个阶段，<b>in one day</b> 强调时间高度集中；④ 两种模式的差别不在“是什么”，而在“怎样占时间、怎样占空间”——这正是全文的核心论点；⑤ procession 是巡游队列，与 route-linked 形成“沿线反复点亮”与“一天内顺序推进”的对照。</div>
+        <div class="row tr"><b>译文：</b>古文化街与海河沿岸构成一条线路关联的链条，把相连的停靠点串起来；葛沽的宝辇巡游则是一支一天之内集结、出发、停顿又返回的巡游队伍。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Heat, however, is not affection: when the twelve areas were sorted by total likes and by the share of positive posts, high visibility did not reliably coincide with warmer reception.</div>
+        <div class="row"><b>主干：</b>Heat is not affection: when the twelve areas were sorted ..., high visibility did not reliably coincide with warmer reception（热度不是好感：按点赞与好评占比排序后，高可见性并不稳定对应好口碑）。</div>
+        <div class="row"><b>难点：</b>① <b>Heat, however, is not affection</b> 是全文的第二个反转句：heat 借指上段的 enormous heat（数字热度），affection 指真实的好感，两个抽象名词对举；② 冒号后 <b>when ... were sorted by ... and by ...</b> 是时间状语从句，两个 by 说明排序依据：点赞总量、正面帖占比；③ 主句主语 <b>high visibility</b>，谓语 <b>did not reliably coincide with</b>，宾语 <b>warmer reception</b>（更温暖的评价）；④ <b>reliably</b> 是关键限定：不是“从不重合”，而是“不能稳定地重合”，语气比 never 缓和得多；⑤ reception 这里不是“接待”，而是“（公众的）反应、评价”。</div>
+        <div class="row tr"><b>译文：</b>然而热度并不等于好感：作者按点赞总量和正面帖占比给十二个区域排序后发现，高可见性并不稳定地与更暖的口碑重合。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">The authors are candid about what their map cannot show: Weibo users choose to post, no population figures exist to weight them, and a geotag is not where an event happened.</div>
+        <div class="row"><b>主干：</b>The authors are candid about what their map cannot show: ... three clauses ...（作者坦率说明地图画不出什么：三条并列的限制）——冒号后三个分句并列解释。</div>
+        <div class="row"><b>难点：</b>① <b>be candid about</b> 后接由 <b>what their map cannot show</b> 引导的宾语从句，what 在从句里作 show 的宾语；② 冒号后是三个并列分句，用两个逗号和一个 and 串起：<b>Weibo users choose to post</b>（自选择发帖）、<b>no population figures exist to weight them</b>（没有人口数字可加权）、<b>a geotag is not where an event happened</b>（定位不等于事发地点）；③ 第二句里 <b>to weight them</b> 是不定式表用途，weight 作动词是“加权”，不是“重量”；④ 第三句 <b>where an event happened</b> 是表语从句，说明 geotag 与真实活动地点之间的落差；⑤ 学术写作里这种“作者先说自己不能做什么”的句子，往往比结论句更能说明研究的分寸。</div>
+        <div class="row tr"><b>译文：</b>作者对自己这张地图画不出什么相当坦白：微博用户是自己选择发帖的，没有可靠的人口数据可给他们加权，而一个地理标签也不等于活动真正发生的地点。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个具体得近乎热闹的夜晚开始。</b>农历正月十六，天津南缘葛沽镇的老街上，一顶缀满灯笼的宝辇被众人抬着向前走，人群举着手机往前挤。午夜过后巡游散场，但另一份更淡的副本留在了网上：数百条带地理定位的帖子，像夜空里的点点亮斑。作者没有急着赞美或哀叹，而是提出一个冷静的问题：<b>这些亮点究竟记录了什么？</b></p>
+      <p class="zh-sum"><b>第二段先摆出被默认的旧视角，再给出新提法。</b>文化遗产通常被当作一张固定坐标的清单来管理：一座庙、一个戏台、一间工坊，各自登记入册，并在那个地址上受到保护。这种“钉死位置”的做法清楚、便于行政，却漏掉了让民俗保持鲜活的东西——庙会只在特定日子开，戏台只在有人唱时才活，工坊的价值在于日复一日的动手。于是清华大学美术学院的研究者提出，把民俗读成一组“动态场景”：它们随节庆与日常使用而开启、关闭，而不是地图上一枚静止的图钉。</p>
+      <p class="zh-sum"><b>第三段交代数据与方法，数字链本身就是一层筛选。</b>团队从天津 67 万余条带定位的微博出发，按关键词筛出横跨五个类别的 8,383 条候选记录——五个类别大致是从民俗表演艺术、节庆习俗、民间信仰、休闲民俗实践到民间艺术与工艺——再清洗到 6,682 条。随后他们使用一个时空聚类算法：只有帖子彼此相距 500 米以内、相隔 72 小时以内，并且在同一个街坊至少凑到八条，才被算作一簇。这一步很关键：算法不认内容，只认“靠得够近、来得够密”。</p>
+      <p class="zh-sum"><b>第四段给出第一组结果，也是全文第一个反直觉之处。</b>如果以为民俗在网上会连成一张密网，数据给出的却更像一片夜空：只有 1,507 条记录、占 22.58%，聚成了 68 个簇；其余 5,167 条、占 77.42%，近五分之四，都散落成统计上的“噪声”，归不进任何簇。簇的规模中位数只有 13 条，最大的 160 条。作者从这些簇里归纳出十二个代表性区域，从市中心的古文化街，一直排到海边的妈祖文化园。换句话说，<b>被平台“看见”的民俗高度集中，而大量日常民俗几乎不留数字痕迹。</b></p>
+      <p class="zh-sum"><b>第五段是全文最见巧思的地方：三种空间组织模式，与五个内容类别对不上。</b>作者发现，比起亮点落在哪里，更耐人寻味的是它们怎样聚拢。古文化街与海河沿岸构成一条“线路关联”的链条：多个相连的停靠点沿线反复被点亮；葛沽的宝辇巡游是“巡游型”：一天之内集结、出发、停顿、返回，时间高度集中；天津文化中心则是“分散多节点”：剧场、博物馆、图书馆各自按自己的时间表被点亮，彼此独立却功能相关。三种模式说的是“怎样占时间、怎样占空间”，五个类别说的是“内容是什么”，<b>两套分类并不一一对应</b>——同一种民俗可以落在不同模式里，同一种模式也能容纳不同内容。</p>
+      <p class="zh-sum"><b>第六段拆的是“可见性”本身的不均匀。</b>节庆习俗铺开的范围最广，却只在农历几个大日子前后冒出尖峰；民间技艺与休闲民俗留下的痕迹更少，散落在工坊、店铺、博物馆与社区活动室里。更值得记的是两个“不等于”：一个类别可以覆盖很多网格单元，却几乎引不起回应；而几处舞台只要赶对了晚上，就能招来巨大的热度。前者说明“占地广”不等于“有人看”，后者说明“地点少”也能“热度高”——数字热度受可到达性、活动强度、视觉可识别性、旅游曝光和平台习惯共同影响。</p>
+      <p class="zh-sum"><b>第七段是第二次反转：热度高不等于口碑好。</b>作者按点赞总量和正面帖占比，把十二个区域排进四个象限：有的区域热度高、正面比例也高，有的热度高却评价复杂，还有几个更安静的地方，反而比最热闹的地方收获了更多好评。就连他们的情感分析工具，在 60 条由两名标注者独立复核、一致率达 90%（κ = 0.812）的帖子上测试，也只有 75% 与人工标签一致。这提醒读者：平台上的“热”，测的是曝光与流量；而“好”，是另一种需要更小心测量的东西。</p>
+      <p class="zh-sum"><b>第八段是作者自己踩下的刹车，也是全文可信度的来源。</b>他们坦率列出这张地图画不出的东西：微博用户是自己选择发帖的，没有可靠的人口数据可以给他们加权；一个地理标签不等于活动真正发生的地点；一串按时间排好的帖子也不等于人群真的按这个顺序移动。他们甚至主动把一簇被单一账号主导的区域，以及一条挤满商业、品牌化“庙会”帖子的商业街，排除在主要证据之外。基于词典的情感分类还会漏掉反讽、否定和多义。<b>所以这张图记录的是“选择性的数字可见性”，不是民俗的价值，更不是全民满意度。</b></p>
+      <p class="zh-sum"><b>第九段把讨论拉回意义层面。</b>这项研究最终提示的，是城市阅读自身时一次不大的转向：一种传统不活在它被钉在地图上的地方，而活在它被搬演的时刻。它的健康与否，较少取决于它在网上走得多亮，而取决于日历上是否还留着一群既愿意、也有能力把它传下去的人。作者没有给出“多办活动、多发帖”的廉价结论，也没有否定数字工具——恰恰相反，把坐标、时间与公众评价放在同一张图上，才能看见哪些传统被算法照亮，哪些正在安静地变暗。</p>
+      <p class="zh-sum"><b>从写作角度看，这篇文章的骨架值得直接迁移。</b>先给场景（正月十六的宝辇与高举的手机）→ 再立旧视角（固定坐标的清单）→ 亮出新提法（动态场景）→ 交代数据链（67 万→8,383→6,682）→ 第一组反直觉结果（77% 是噪声）→ 提出新分类（三种空间模式，且与五类内容错位）→ 第二重反转（热度不等于好评）→ 主动踩刹车（自选择、无分母、定位不等于地点）→ 最后落到一句可迁移的判断句（传统活在它被搬演的时刻）。这个“场景—方法—反转—限度—落点”的链条，既适用于文化类话题，也适用于任何用平台数据讲故事的议论文。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>Which of the following best states the main idea of the passage?<br>A. A Tsinghua team's map of geotagged Weibo posts suggests that Tianjin's folk culture is organised in space and time in ways that do not match its official categories, and that online heat reflects selective visibility rather than cultural worth.<br>B. The study proves that Tianjin residents have abandoned traditional festivals for commercial, brand-driven temple fairs, so heritage protection should now focus on shopping streets.<br>C. The study shows that craft workshops and community halls attract more likes than festival parades, and that digital campaigns should therefore shift funding towards quieter traditions.<br>D. The study argues that geotagged posts are a reliable census of cultural participation, since most of them cluster tightly around officially listed heritage sites.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文链条是「正月十六葛沽宝辇与举手机的人群（第 1 段）→ 旧视角把遗产管成固定坐标清单，清华团队提出读成动态场景（第 2 段）→ 67 万余条微博→8,383 条候选→6,682 条，500 米／72 小时／至少 8 条做时空聚类（第 3 段）→ 只有 1,507 条（22.58%）归入 68 个簇，5,167 条（77.42%）散落成噪声，归纳出 12 个代表性区域（第 4 段）→ 三种模式（线路关联、巡游、分散多节点）与五个内容类别并不对应（第 5 段）→ 可见性在类别间不均衡，覆盖广不等于热度高（第 6 段）→ 热度不等于好感，情感工具仅 75% 准确（第 7 段）→ 作者坦白自选择、无分母、定位不等于地点，并剔除异常簇（第 8 段）→ 传统活在它被搬演的时刻（第 9 段）」。A 覆盖了“三种模式与类别不匹配”“热度只是选择性可见性”两个核心判断。B 的“居民抛弃传统节庆、应转向商业街”与原文相反：商业化的金街内容恰恰被作者排除在主要证据之外；C 与原文相反：工艺与休闲民俗痕迹更少、引不起回应，几处舞台反而招来巨大热度；D 与原文相反：77.42% 的帖子并未聚成簇，作者也明确说帖子不能代表人口、定位不等于活动地点。</div>
+      <div class="q"><b>Why does the author mention that several quieter places earned more favourable comments than the busiest ones?<br>A. To show that high digital visibility and positive public evaluation do not reliably go together, a gap that matters because attention and funding increasingly follow platform numbers.<br>B. To prove that busy festival parades always annoy local residents and should be held less often in the old streets.<br>C. To argue that the sentiment tool is completely useless and that likes should never be counted in cultural research.<br>D. To explain why the authors excluded the single-account cluster and the shopping street from their main typology.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 7 段先给总判断 Heat, however, is not affection，再交代排序依据（点赞总量与正面帖占比），结论是高可见性并不稳定地与更暖的口碑重合，随后用“几个更安静的地方反而收获了更多好评”作例证；第 9 段也呼应“健康与否较少取决于它在网上走得多亮”。A 准确。B 属于无中生有：原文没有说巡游扰民，也没有主张少办。C 是过度推断：情感工具在 60 条人工复核样本上仍有 75% 准确率，作者只是提醒要谨慎解读，并未说它“完全无用”或“永远不该数点赞”。D 因果错位：作者剔除单一账号主导的簇与商业金街，是因为这些区域内容被少数账号或商业“庙会”主导、代表性不足，与“安静之处获好评”无关。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 866" width="100%" role="img" aria-label="文章结构图：从正月十六葛沽宝辇与举手机的人群，到清华团队把民俗读成动态场景，再到 6,682 条微博的时空聚类、三种空间模式、可见性与好评的错位，最后落到传统活在它被搬演的时刻">
+          <rect x="0" y="0" width="660" height="866" fill="#fffdf9"/>
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">地图能钉住戏台，钉不住一场巡游：从 6,682 条微博读出的三种空间</text>
+          <rect x="60" y="48" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">正月十六夜，葛沽宝辇穿过老街，人群把手机举过头顶</text>
+          <text x="76" y="112" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">午夜巡游散场，数百条带定位的帖子已把它标进另一张图</text>
+          <line x1="330" y1="122" x2="330" y2="138" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="138" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 旧视角与新提法（第 2 段）</text>
+          <text x="76" y="182" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">旧做法：把庙、戏台、工坊登记成一张固定坐标清单</text>
+          <text x="76" y="202" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">清华团队：民俗不是固定点，而是随节庆与日常开合的“动态场景”</text>
+          <line x1="330" y1="212" x2="330" y2="228" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="228" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="250" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 数据与方法（第 3 段）</text>
+          <text x="76" y="272" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">67 万余条带定位微博 → 8,383 条候选 → 6,682 条清洗记录</text>
+          <text x="76" y="292" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">时空聚类：500 米内、72 小时内、同街区至少 8 条才算一簇</text>
+          <line x1="330" y1="302" x2="330" y2="318" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="318" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="340" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 第一组结果（第 4 段）</text>
+          <text x="76" y="362" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">仅 1,507 条（22.58%）归入 68 个簇；77.42% 散落成“噪声”</text>
+          <text x="76" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">簇规模中位数 13 条、最大 160 条 → 归纳出 12 个代表性区域</text>
+          <line x1="330" y1="392" x2="330" y2="408" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="408" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="430" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 三种空间组织（第 5 段）</text>
+          <text x="76" y="452" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">线路关联（古文化街）、巡游（葛沽宝辇）、分散多节点（文化中心）</text>
+          <text x="76" y="472" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">三者与“五类民俗内容”并不一一对应：是什么 ≠ 怎样占地、何时点亮</text>
+          <line x1="330" y1="482" x2="330" y2="498" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="498" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="520" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 可见性不均衡（第 6 段）</text>
+          <text x="76" y="542" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">节庆习俗铺得最广，却只在农历大日子前后出现峰值</text>
+          <text x="76" y="562" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">工艺与休闲痕迹更少更散；覆盖广 ≠ 热度高，几处舞台就能引爆</text>
+          <line x1="330" y1="572" x2="330" y2="588" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="588" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="610" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 热度不等于好评（第 7 段）</text>
+          <text x="76" y="632" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">按点赞总量与正面帖占比排序：高可见性并不稳定对应好评</text>
+          <text x="76" y="652" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">有的安静之处反而好评更多；情感工具 60 条核验准确率 75%</text>
+          <line x1="330" y1="662" x2="330" y2="678" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="678" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="700" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 作者自己踩刹车（第 8 段）</text>
+          <text x="76" y="722" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">自选择发帖、无人口分母可加权、定位不等于活动地点</text>
+          <text x="76" y="742" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">剔除单一账号簇与商业“庙会”扎堆的金街：痕迹记的是曝光</text>
+          <line x1="330" y1="752" x2="330" y2="768" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="768" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="790" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑨ 落点（第 9 段）</text>
+          <text x="76" y="812" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">民俗不在被钉住的地方，而在被搬演的时刻</text>
+          <text x="76" y="832" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">健康与否，看日历上还有没有愿意且能够把它传下去的人</text>
+        </svg>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
