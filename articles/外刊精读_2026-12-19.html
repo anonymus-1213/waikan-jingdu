@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 每月多发的三百块，慢下了四岁的细胞钟</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Cash &amp; Clock · 人与社会 / 人与自我 / 成长叙事与代际 / 健康与身心 / 公共政策</div>
+  <h1>每月多发的三百块，慢下了四岁的细胞钟</h1>
+  <div class="deck">In the Baby's First Years trial, 1,000 low-income mothers were randomized to receive either $333 or $20 a month for their child's early years. At age four, children in the higher-payment group scored 0.17 standard deviations lower on DunedinPACE, a DNA-methylation clock of ageing pace, while a cognition-linked score refused to improve and their mothers' epigenetic measures did not budge. Small, secondary and far from proving long-term health benefits, the result is still a rare causal glimpse of income reaching the body.</div>
+  <div class="byline"><span><b>来源</b> Nature Human Behaviour 10: 2002–2015（2026，在线 2026-09-08）</span><span><b>作者</b> Raffington、Harden &amp; Noble 等（马克斯·普朗克人类发展研究所 / 哥伦比亚大学师范学院 / 得州大学奥斯汀分校）</span><span><b>日期</b> 2026-12-19</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 530 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-19.jpg" alt="写实摄影：社区诊所候诊室里，一位穿灰卫衣的母亲陪着穿深蓝 T 恤的四岁男孩坐在木桌旁，男孩手里拿着一支透明唾液采集小管；一位穿米色开衫的研究人员俯身在旁讲解，背景是普通候诊椅与透进晨光的窗户">
+    <figcaption>配图：社区诊所候诊区里，母亲陪着四岁男孩，研究人员俯身向他展示采集唾液的小管——四岁时的唾液，就是这篇论文的生物学读数来源（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>医院产房里，一千名美国低收入母亲被随机分进两组：孩子出生后，一组每月领 333 美元，另一组每月领 20 美元，没有附加条件，直接打进借记卡。<b>这就是随机对照试验 “Baby’s First Years” 的全部“药方”</b>——不是为了发钱而发钱，而是想知道：收入本身，能不能改变一个孩子身体的轨迹？</p>
+    <p>过去的观察研究只能告诉我们，贫困家庭的孩子更容易生病、更早患上慢性病、寿命更短，却分不清是钱的作用，还是伴随贫困的压力、住房与医疗条件在起作用。随机分组把这个问题变成一个因果实验：两组家庭在起点上大致可比，四年后如果身体指标出现差异，就更可能是那多出来的三百美元造成的。</p>
+    <p>研究者没有只测成绩，而是测了四岁孩子唾液里的 DNA 甲基化。高补助组儿童的衰老速度指标 <b>DunedinPACE 低了 0.17 个标准差</b>（95% CI −0.32 至 −0.01，P=0.037），效果不大却可检出；可另一个与认知相关的甲基化分数没有改善，母亲的五项表观遗传指标也<b>全部没有变化</b>。</p>
+    <p>作者自己把话说得很克制：指标原本在成人血液上开发，这里用在族裔多样的儿童唾液上；四岁前没有采样，补贴也将在孩子六岁后停止。所以本文的落点不是“发钱能抗衰”，而是一个更细的判断：<b>看得见的结果几乎没动，看不见的细胞节奏却可能慢了一点</b>。三个<b>熟词僻义</b>先记住：<b>refill</b>（按月自动续充，不是把杯子续满）、<b>trained</b>（用队列数据训练出评分，不是培训人）、<b>benefit</b>（补助金、救济金，不只是“好处”）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-19.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="10.129">Shortly after their babies were born in twelve American hospitals, a thousand low-income mothers were handed a debit card that would quietly <b class="kw" data-tip="v. 【熟词僻义】自动续充、按月补款：常见义是“把杯子、瓶子再装满、续杯”，这里指借记卡里的补助金每月自动补入。常见义：refill a glass 续杯；refill a prescription 续开处方药。搭配：refill a card／a monthly refill。提示：这笔钱不是一次性发放，而是像会员卡自动充值那样按月“续上”。">refill</b> every month.</span> <span class="s" data-t="10.129" data-e="17.013">Some carried 333 dollars a month and others 20, with no strings attached.</span></span></div>
+      <p class="para-tr">在十二家美国医院，孩子刚出生不久，一千名低收入母亲就领到一张借记卡，此后每个月卡里都会悄悄“续充”一笔钱。有的每月 333 美元，有的 20 美元，没有任何附加条件。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="17.013" data-e="30.171">Economists know that children raised in <b class="kw" data-tip="n. 贫困、贫穷：children raised in poverty 指在贫困家庭长大的孩子。常见义：live in poverty／the poverty line 贫困线；poverty of thought 思想的贫乏。搭配：childhood poverty／poverty alleviation 扶贫。提示：本文把贫困当作一个可以被随机试验检验的暴露因素，而不是煽情的背景。">poverty</b> fall ill more often, develop chronic disease earlier and die younger, yet such <b class="kw" data-tip="n. 相关性、相关关系：such correlations cannot show whether… 指“这类相关并不能说明……”。常见义：correlate v. 相互关联（correlate with）；correlation is not causation 相关不等于因果。搭配：a strong correlation between A and B／spurious correlation 虚假相关。提示：本文的论证起点正是相关不等于因果，所以研究者才需要随机对照试验。">correlations</b> cannot show whether money itself is the active ingredient.</span> <span class="s" data-t="30.171" data-e="40.816">The Baby’s First Years trial turned household income into a variable an experiment could change, <b class="kw" data-tip="v. 使随机化、随机分配：randomizing mothers at birth 指在孩子出生时把母亲随机分到高、低补助两组。常见义：random adj. 随机的、任意的；at random 随机地；randomized controlled trial（RCT）随机对照试验。搭配：randomize participants into two groups／randomly assigned。提示：随机化让两组在已知和未知的基线特征上都大致可比，从而把差异归因于补助本身。">randomizing</b> mothers at birth in four metropolitan areas.</span></span></div>
+      <p class="para-tr">经济学家知道，在贫困中长大的孩子更容易生病、更早患上慢性病、寿命也更短；但这类相关性无法说明，钱本身是不是那个有效成分。“最初几年”（Baby’s First Years）试验把家庭收入变成了实验真正能改变的量：母亲在孩子出生时被随机分组，分布在四个大都市区。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="40.816" data-e="50.855">To see whether the extra dollars reached the body, researchers examined the <b class="kw" data-tip="n. 表观基因组：epi-（在……之上）+ genome（基因组），指不改变 DNA 序列、却能影响基因开关的一套化学修饰。常见义：epigenetics 表观遗传学；epigenetic adj. 表观遗传的。搭配：the epigenome of saliva cells／epigenetic modification。提示：基因组像硬件，表观基因组更像决定哪些程序运行的开关面板。">epigenome</b>, chemical tags on DNA that help decide which genes are switched on.</span> <span class="s" data-t="50.855" data-e="66.368">At age four, 735 children and 777 mothers gave <b class="kw" data-tip="n. 唾液、口水：gave saliva 指提供唾液样本，本文用于提取 DNA 做甲基化检测。常见义：salivary adj. 唾液的（salivary DNA／salivary gland 唾液腺）。搭配：collect a saliva sample／spit into a tube。提示：用唾液而非抽血，是因为幼儿采唾液无创、依从性高，但这也带来跨组织解读的问题。">saliva</b>, from which they calculated DunedinPACE, a <b class="kw" data-tip="n. 生物标志物：bio-（生物）+ marker（标记），指能反映某种生理状态或疾病风险的客观指标，如本文的 DNA 甲基化评分。常见义：mark v. 标记；marker n. 标志。搭配：a biomarker of ageing／predictive biomarker。提示：生物标志物只说明与某种结局相关，并不自动等于疾病本身。">biomarker</b> <b class="kw" data-tip="v. 【熟词僻义】（用数据）训练、校准：a biomarker trained on a New Zealand birth cohort 指这个评分是用新西兰出生队列的数据“训练”出来的；常见义是“培训、训练运动员或医生”。常见义：train sb to do sth；staff training。搭配：a model trained on X／be trained on large datasets。提示：统计学与机器学习里的 train 不是教人，而是让算法从既有样本里学出权重，再拿去给别人打分。">trained</b> on a New Zealand birth cohort to gauge how fast the body wears out.</span> <span class="s" data-t="66.368" data-e="75.526">A second score, Epigenetic-g, tracked <b class="kw" data-tip="n. 甲基化：在 DNA 某些位点加上甲基（—CH₃）的化学修饰，不改变基因序列，却常影响基因是否表达。常见义：methyl n. 甲基；methylate v. 使甲基化；DNA methylation 是表观遗传时钟的主要原料。搭配：DNA methylation patterns／methylation levels。提示：本文的 DunedinPACE 与 Epigenetic-g 都是基于唾液 DNA 甲基化数据算出来的。">methylation</b> patterns linked to cognition; both were <b class="kw" data-tip="adj. 预先注册的、事先登记的：指研究者在看数据之前，就把假设、主要或次要结局与分析方案公开登记。常见义：register v. 登记、注册；registry n. 登记库。搭配：preregistered secondary outcomes／a preregistered analysis plan。提示：预注册是为了防止事后挑指标凑显著；本文的两项表观遗传指标都是预注册的次要结局，而非主要结局。">preregistered</b> as secondary outcomes.</span></span></div>
+      <p class="para-tr">为了看多出来的钱是否抵达了身体，研究者检查了表观基因组——附着在 DNA 上、帮助决定哪些基因开启的化学标签。四岁时，735 名儿童和 777 位母亲提供了唾液；团队据此算出 DunedinPACE——一种在新西兰出生队列上训练出来的生物标志物，用来衡量身体“磨损”得有多快。另一个分数 Epigenetic-g 则追踪与认知相关的甲基化模式；两者都预先注册为次要结局。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="75.526" data-e="92.592">The result was small but statistically detectable: children in the higher-payment group scored 0.17 standard deviations lower on DunedinPACE, with a confidence interval that just excluded zero and a P value of 0.037.</span> <span class="s" data-t="92.592" data-e="103.026">The gap survived <b class="kw" data-tip="n. 敏感性、敏感度：sensitivity checks 是统计中的敏感性检验或稳健性检验，用来看结果在换模型、换权重后是否仍站得住。常见义：sensitive adj. 敏感的、体贴的；sensitivity to light 光敏感。搭配：a sensitivity analysis／sensitivity checks。提示：本文对脱落家庭重新加权后，儿童 DunedinPACE 的差距仍然存在。">sensitivity</b> checks that reweighted the sample for dropouts, and its size is comparable to effects seen in respected early-childhood programmes.</span></span></div>
+      <p class="para-tr">结果不大，但统计上可以检出：高补助组的孩子在 DunedinPACE 上低 0.17 个标准差，置信区间刚好不跨零，P 值为 0.037。对脱落家庭重新加权之后，这一差距依然存在；其幅度与一些受认可的早期儿童项目中所见的效果大致相当。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="103.026" data-e="116.618">The cognition-linked score, by contrast, showed no sign of improvement, and in the authors’ preferred <b class="kw" data-tip="n. 模型设定、规格：in the authors’ preferred specification 指在作者更偏好的那种变量与模型写法下。常见义：specify v. 明确说明、指定；specifications 规格说明书。搭配：model specification／an alternative specification。提示：同一个指标换一种算法或设定，方向与显著性都可能变化，这也是作者对认知相关指标格外谨慎的原因。">specification</b> it pointed slightly the opposite way, a result they were careful not to call evidence of harm.</span> <span class="s" data-t="116.618" data-e="128.408">Mothers showed no change on any of five epigenetic measures, even though earlier papers from the same trial found the larger payments bought more books, shared reading and fresh produce.</span></span></div>
+      <p class="para-tr">相比之下，与认知挂钩的那个分数没有任何改善的迹象；在作者偏好的模型设定下，它甚至略微朝相反方向偏移——作者很谨慎，没有把这一结果说成伤害的证据。母亲方面，五项表观遗传指标都没有变化，尽管同一试验此前的论文发现，补助较高的家庭买了更多书，亲子共读和新鲜果蔬也更多。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="128.408" data-e="135.382">That contrast is what makes the paper worth reading closely, because the visible outcomes barely moved.</span> <span class="s" data-t="135.382" data-e="149.579">Extra cash did not lift four-year-olds’ vocabulary or <b class="kw" data-tip="adj. 执行的、管理的；n. 高管：executive function 是认知科学固定搭配“执行功能”，指计划、抑制冲动、切换注意等高级认知能力。常见义：chief executive officer（CEO）首席执行官；the executive branch 行政部门。搭配：executive function skills／executive control。提示：本文把它与词汇量表并列，作为四岁儿童看得见的认知与行为结局。">executive</b> function, nor make their mothers biologically younger, yet it appears to have slowed, by a <b class="kw" data-tip="adj. 不大的、适度的、有限的：by a modest amount 指“以不大的幅度”；与“谦虚”是同一个词的另一个义项。常见义：a modest income 不高的收入／a modest increase 小幅增长／be modest about one’s achievements 谦虚。搭配：a modest effect／modest gains。提示：学术论文里 modest 常是作者主动给自己降调的信号：结果真实存在，但别夸大。">modest</b> amount, the pace at which a young child’s cells keep time.</span></span></div>
+      <p class="para-tr">正是这种反差让这篇论文值得细读，因为看得见的结果几乎没动。额外的现金没有提高四岁儿童的词汇量或执行功能，也没有让他们的母亲在生物学上更年轻；但它似乎以不大的幅度，放慢了幼童细胞“对表”的节奏。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="149.579" data-e="161.237">Interpretation calls for <b class="kw" data-tip="n. 谨慎、警惕：calls for caution 指“需要保持谨慎”。常见义：cautious adj. 谨慎的；cast caution to the wind 不顾一切。搭配：interpret with caution／urge caution。提示：本文用这一句把前文的阳性结果放进“需要谨慎解读”的框架，是学术评论的标准转折。">caution</b>, because DunedinPACE was built from blood samples of mostly European-ancestry adults and applied here to far more diverse preschoolers’ saliva.</span> <span class="s" data-t="161.237" data-e="170.145">Such a cross-tissue leap may weaken rather than invent signals, and only about three-quarters of the original children had usable data.</span> <span class="s" data-t="170.145" data-e="179.882">No samples were collected before age four either, so the score cannot say whether the difference emerged at birth, during infancy or later.</span></span></div>
+      <p class="para-tr">解读仍需谨慎，因为 DunedinPACE 是用以欧洲血统成人为主的血液样本构建的，这里却用于族裔更加多样的学龄前儿童的唾液。这样的跨组织迁移可能削弱、而未必会凭空制造信号；此外，最初那批儿童里只有约四分之三有可用的数据。四岁之前也没有采集过样本，因此这个分数无法说明差异究竟出现在出生时、婴儿期，还是更晚。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="179.882" data-e="195.158">Whether the advantage lasts is a question the trial was never designed to answer, since payments stopped soon after the children’s sixth birthdays and nobody yet knows whether a slower epigenetic pace at four predicts adult disease or lifespan.</span> <span class="s" data-t="195.158" data-e="205.539">What biological ageing means in a still-growing child is also debated, because methylation patterns during <b class="kw" data-tip="n. 成熟、发育成熟过程：maturation 指身体或神经系统逐渐发育成熟的过程。常见义：mature adj. 成熟的／v. 成熟；immature 不成熟的。搭配：brain maturation／sexual maturation。提示：儿童期甲基化模式的变化可能同时反映发育成熟与衰老，因此把成人语境的“生物学衰老”直接套到四岁孩子身上存在概念争议。">maturation</b> may reflect growth as much as decline.</span></span></div>
+      <p class="para-tr">这个优势能否持续，是这项试验从未打算回答的问题：补助在孩子们六岁生日后不久便停止，也尚无人知道，四岁时更慢的表观遗传步伐能否预测成年后的疾病或寿命。在仍在生长的孩子身上，“生物学衰老”究竟意味着什么也仍有争议，因为发育成熟期间的甲基化模式，既可能反映成长，也可能反映衰退。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="205.539" data-e="217.855">Even so, the finding changes what a <b class="kw" data-tip="n. 【熟词僻义】补助金、津贴、救济金：a benefit cheque 指政府或项目发放的补助金支票（英式拼写 cheque，美式 check）；常见义是“好处、益处”。常见义：enjoy the benefits of…／for the benefit of…；v. 使受益。搭配：welfare benefits／child benefit／unemployment benefit。提示：本文通篇讲的 cash transfers，落到普通人语境就是 benefit；读时别只理解成抽象的“好处”。">benefit</b> cheque is: cash transfers are usually defended in dollars, by what a family buys, what a child learns, what a clinic saves.</span> <span class="s" data-t="217.855" data-e="226.171">This trial hints that the <b class="kw" data-tip="n. 账簿、账本；引申为账目清单：the ledger may also carry a biological line 指“账本上也许还能多记一笔生物学账目”。常见义：account book；to balance the ledger 把账做平。搭配：keep a ledger／a ledger line。提示：作者用记账比喻把花掉的钱与身体里的变化放进同一本账：看得见的收益没有增加，看不见的那一栏却可能有变化。">ledger</b> may also carry a biological line, too modest to celebrate and too <b class="kw" data-tip="adj. 顽固的、倔强的、难以忽视的：too stubborn to dismiss 指“（这个信号）太倔强了，无法被一笔带过”。常见义：a stubborn child 倔孩子／a stubborn stain 顽固污渍。搭配：stubbornly adv. 顽固地。提示：这里与 too modest to celebrate 形成对照：效应小，却不等于零。">stubborn</b> to dismiss.</span> <span class="s" data-t="226.171" data-e="232.618">A monthly payment cannot <b class="kw" data-tip="v. 废除、取消（法律、制度、贫困等）：cannot abolish poverty 指“无法消除贫困”。常见义：abolish slavery／abolish a tax；abolition n. 废除。辨析：abolish 多接制度、法律、贫困等抽象或系统对象，不接具体物品（具体物品用 remove）。搭配：abolish poverty／abolish the death penalty。提示：结尾用 cannot abolish… but may buy… 的让步结构，把结论收在一个克制但有力的落点上。">abolish</b> poverty, but it may buy a child a slightly slower clock.</span></span></div>
+      <p class="para-tr">即便如此，这一发现还是改变了“补助金支票”的含义：现金转移通常是用美元来辩护的——家庭买了什么、孩子学到了什么、诊所省下了什么。这项试验提示，账本上也许还能记上一笔生物学账目：它小到不值得庆祝，却又顽固得无法忽视。每月的补助消除不了贫困，但也许能为一个孩子买到一只稍微走得慢一点的钟。</p>
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">refill</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˌriːˈfɪl/ · 美 /ˌriːˈfɪl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a debit card that would quietly <b>refill</b> every month</div>
+          <div class="wc-tr">一张每个月都会悄悄续充的借记卡。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">trained</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /treɪnd/ · 美 /treɪnd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a biomarker <b>trained</b> on a New Zealand birth cohort</div>
+          <div class="wc-tr">一种在新西兰出生队列上训练出来的生物标志物。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">benefit</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈbenɪfɪt/ · 美 /ˈbenɪfɪt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the finding changes what a <b>benefit</b> cheque is</div>
+          <div class="wc-tr">这一发现改变了“补助金支票”的含义。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">income</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈɪnkʌm/ · 美 /ˈɪnkʌm/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>turned household <b>income</b> into a variable an experiment could change</div>
+          <div class="wc-tr">把家庭收入变成了一个实验能够改变的量。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">measure</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈmeʒə(r)/ · 美 /ˈmeʒər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Mothers showed no change on any of five epigenetic <b>measures</b></div>
+          <div class="wc-tr">母亲方面，五项表观遗传指标都没有变化。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">score</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /skɔː(r)/ · 美 /skɔːr/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>A second <b>score</b>, Epigenetic-g, tracked methylation patterns linked to cognition</div>
+          <div class="wc-tr">另一个分数 Epigenetic-g 追踪与认知相关的甲基化模式。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">disease</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /dɪˈziːz/ · 美 /dɪˈziːz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>develop chronic <b>disease</b> earlier and die younger</div>
+          <div class="wc-tr">更早患上慢性病，寿命也更短。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">poverty</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈpɒvəti/ · 美 /ˈpɑːvərti/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>children raised in <b>poverty</b> fall ill more often</div>
+          <div class="wc-tr">在贫困中长大的孩子更容易生病。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">correlations</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌkɒrəˈleɪʃnz/ · 美 /ˌkɔːrəˈleɪʃnz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>yet such <b>correlations</b> cannot show whether money itself is the active ingredient</div>
+          <div class="wc-tr">但这类相关性无法说明钱本身是不是那个有效成分。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">randomizing</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈrændəmaɪzɪŋ/ · 美 /ˈrændəmaɪzɪŋ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>randomizing</b> mothers at birth in four metropolitan areas</div>
+          <div class="wc-tr">在孩子出生时将母亲随机分组，分布在四个大都市区。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">sensitivity</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌsensəˈtɪvəti/ · 美 /ˌsensəˈtɪvəti/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The gap survived <b>sensitivity</b> checks that reweighted the sample for dropouts</div>
+          <div class="wc-tr">对脱落家庭重新加权后，这一差距依然存在。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">specification</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌspesɪfɪˈkeɪʃn/ · 美 /ˌspesɪfɪˈkeɪʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>in the authors’ preferred <b>specification</b> it pointed slightly the opposite way</div>
+          <div class="wc-tr">在作者偏好的模型设定下，它甚至略微朝相反方向偏移。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">modest</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈmɒdɪst/ · 美 /ˈmɑːdɪst/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>it appears to have slowed, by a <b>modest</b> amount, the pace at which a young child’s cells keep time</div>
+          <div class="wc-tr">它似乎以不大的幅度，放慢了幼童细胞“对表”的节奏。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">caution</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈkɔːʃn/ · 美 /ˈkɔːʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Interpretation calls for <b>caution</b></div>
+          <div class="wc-tr">解读仍需谨慎。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">executive</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪɡˈzekjətɪv/ · 美 /ɪɡˈzekjətɪv/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Extra cash did not lift four-year-olds’ vocabulary or <b>executive</b> function</div>
+          <div class="wc-tr">额外的现金没有提高四岁儿童的词汇量或执行功能。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">stubborn</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈstʌbən/ · 美 /ˈstʌbərn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>too modest to celebrate and too <b>stubborn</b> to dismiss</div>
+          <div class="wc-tr">它小到不值得庆祝，却又顽固得无法忽视。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">abolish</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əˈbɒlɪʃ/ · 美 /əˈbɑːlɪʃ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>A monthly payment cannot <b>abolish</b> poverty</div>
+          <div class="wc-tr">每月的补助消除不了贫困。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">epigenome</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌepɪˈdʒiːnəʊm/ · 美 /ˌepɪˈdʒiːnoʊm/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>researchers examined the <b>epigenome</b>, chemical tags on DNA</div>
+          <div class="wc-tr">研究者检查了表观基因组——DNA 上的化学标签。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">saliva</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /səˈlaɪvə/ · 美 /səˈlaɪvə/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>735 children and 777 mothers gave <b>saliva</b></div>
+          <div class="wc-tr">735 名儿童和 777 位母亲提供了唾液样本。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">biomarker</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈbaɪəʊmɑːkə(r)/ · 美 /ˈbaɪoʊmɑːrkər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>calculated DunedinPACE, a <b>biomarker</b> trained on a New Zealand birth cohort</div>
+          <div class="wc-tr">算出了 DunedinPACE——一种在新西兰出生队列上训练出来的生物标志物。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">methylation</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌmeθɪˈleɪʃn/ · 美 /ˌmeθɪˈleɪʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>tracked <b>methylation</b> patterns linked to cognition</div>
+          <div class="wc-tr">追踪与认知相关的甲基化模式。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">preregistered</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌpriːˈredʒɪstəd/ · 美 /ˌpriːˈredʒɪstərd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>both were <b>preregistered</b> as secondary outcomes</div>
+          <div class="wc-tr">两者都预先注册为次要结局。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">maturation</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌmætʃuˈreɪʃn/ · 美 /ˌmætʃuˈreɪʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>methylation patterns during <b>maturation</b> may reflect growth as much as decline</div>
+          <div class="wc-tr">发育成熟期间的甲基化模式既可能反映成长，也可能反映衰退。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">ledger</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈledʒə(r)/ · 美 /ˈledʒər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>This trial hints that the <b>ledger</b> may also carry a biological line</div>
+          <div class="wc-tr">这项试验提示，账本上也许还能记上一笔生物学账目。</div>
+        </div>
+      </div>
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">Shortly after their babies were born</span><span class="zh">孩子出生后不久</span></li>
+          <li><span class="en">a thousand low-income mothers</span><span class="zh">一千名低收入母亲</span></li>
+          <li><span class="en">with no strings attached</span><span class="zh">不附带任何条件</span></li>
+          <li><span class="en">develop chronic disease earlier</span><span class="zh">更早患上慢性病</span></li>
+          <li><span class="en">die younger</span><span class="zh">寿命更短</span></li>
+          <li><span class="en">the active ingredient</span><span class="zh">有效成分、真正起作用的东西</span></li>
+          <li><span class="en">turn household income into a variable</span><span class="zh">把家庭收入变成变量</span></li>
+          <li><span class="en">randomizing mothers at birth</span><span class="zh">在孩子出生时将母亲随机分组</span></li>
+          <li><span class="en">reach the body</span><span class="zh">抵达身体、在身体层面起作用</span></li>
+          <li><span class="en">chemical tags on DNA</span><span class="zh">DNA 上的化学标签</span></li>
+          <li><span class="en">switch genes on</span><span class="zh">开启基因</span></li>
+          <li><span class="en">at age four</span><span class="zh">到四岁时</span></li>
+          <li><span class="en">gauge how fast the body wears out</span><span class="zh">衡量身体磨损得多快</span></li>
+          <li><span class="en">patterns linked to cognition</span><span class="zh">与认知相关的模式</span></li>
+          <li><span class="en">secondary outcomes</span><span class="zh">次要结局</span></li>
+          <li><span class="en">small but statistically detectable</span><span class="zh">不大，但统计上可检出</span></li>
+          <li><span class="en">0.17 standard deviations lower</span><span class="zh">低 0.17 个标准差</span></li>
+          <li><span class="en">a confidence interval that just excluded zero</span><span class="zh">刚好不跨零的置信区间</span></li>
+          <li><span class="en">a P value of 0.037</span><span class="zh">P 值为 0.037</span></li>
+          <li><span class="en">survive sensitivity checks</span><span class="zh">在敏感性检验后依然成立</span></li>
+          <li><span class="en">reweight the sample for dropouts</span><span class="zh">针对脱落样本重新加权</span></li>
+          <li><span class="en">comparable to effects seen in</span><span class="zh">与……中所见效果相当</span></li>
+          <li><span class="en">respected early-childhood programmes</span><span class="zh">受认可的早期儿童项目</span></li>
+          <li><span class="en">show no sign of improvement</span><span class="zh">没有任何改善迹象</span></li>
+          <li><span class="en">point slightly the opposite way</span><span class="zh">略微朝相反方向偏移</span></li>
+          <li><span class="en">cast sth as evidence of harm</span><span class="zh">把……说成伤害的证据</span></li>
+          <li><span class="en">no measurable change</span><span class="zh">没有可测量的变化</span></li>
+          <li><span class="en">shared reading</span><span class="zh">亲子共读</span></li>
+          <li><span class="en">fresh produce</span><span class="zh">新鲜果蔬</span></li>
+          <li><span class="en">the visible outcomes barely moved</span><span class="zh">看得见的结果几乎没动</span></li>
+          <li><span class="en">lift vocabulary or executive function</span><span class="zh">提高词汇量或执行功能</span></li>
+          <li><span class="en">keep time</span><span class="zh">（生物钟）对时、计时</span></li>
+          <li><span class="en">calls for caution</span><span class="zh">需要谨慎</span></li>
+          <li><span class="en">a cross-tissue leap</span><span class="zh">跨组织的迁移</span></li>
+          <li><span class="en">weaken rather than invent signals</span><span class="zh">削弱而不是凭空制造信号</span></li>
+          <li><span class="en">usable data</span><span class="zh">可用的数据</span></li>
+          <li><span class="en">during infancy</span><span class="zh">在婴儿期</span></li>
+          <li><span class="en">soon after the children’s sixth birthdays</span><span class="zh">孩子们六岁生日后不久</span></li>
+          <li><span class="en">biological ageing</span><span class="zh">生物学衰老</span></li>
+          <li><span class="en">as much as decline</span><span class="zh">既可能……也可能……衰退</span></li>
+          <li><span class="en">be defended in dollars</span><span class="zh">用美元来辩护、以金额来衡量</span></li>
+          <li><span class="en">too modest to celebrate and too stubborn to dismiss</span><span class="zh">小到不值得庆祝，却顽固得无法忽视</span></li>
+          <li><span class="en">abolish poverty</span><span class="zh">消除贫困</span></li>
+          <li><span class="en">buy a child a slightly slower clock</span><span class="zh">为孩子买到一只稍慢的钟</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">At age four, 735 children and 777 mothers gave saliva, from which they calculated DunedinPACE, a biomarker trained on a New Zealand birth cohort to gauge how fast the body wears out.</div>
+        <div class="row"><b>主干：</b>735 children and 777 mothers gave saliva, from which they calculated DunedinPACE, a biomarker ...（735 名儿童和 777 位母亲提供了唾液样本，并据此算出 DunedinPACE——一种生物标志物……）——主句 + from which 定语从句 + 同位语。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>At age four</b> 是时间状语；主语 <b>735 children and 777 mothers</b>，谓语 <b>gave</b>，宾语 <b>saliva</b>。② <b>from which they calculated DunedinPACE</b> 是非限制性定语从句，which 指唾液样本，from which 即“从这些样本中”。③ DunedinPACE 后接同位语 <b>a biomarker</b>，用逗号引出，对术语下定义。④ <b>trained on a New Zealand birth cohort</b> 是过去分词短语作后置定语修饰 biomarker：这个标志物是在新西兰出生队列上“训练、校准”出来的。⑤ <b>to gauge how fast the body wears out</b> 是不定式作目的状语，how fast 引导宾语从句；wear out 是“磨损、耗损”，把生物学衰老写得像机器老化。</div>
+        <div class="row tr"><b>译文：</b>四岁时，735 名儿童和 777 位母亲提供了唾液样本；团队据此算出 DunedinPACE——一种在新西兰出生队列上训练出来的生物标志物，用来衡量身体“磨损”得有多快。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">The result was small but statistically detectable: children in the higher-payment group scored 0.17 standard deviations lower on DunedinPACE, with a confidence interval that just excluded zero and a P value of 0.037.</div>
+        <div class="row"><b>主干：</b>The result was small but statistically detectable: children ... scored 0.17 standard deviations lower on DunedinPACE ...（结果不大，但统计上可以检出：高补助组的孩子在 DunedinPACE 上低 0.17 个标准差……）——冒号后具体说明结果。</div>
+        <div class="row"><b>难点：</b>① 冒号前是主系表结构 <b>The result was small but statistically detectable</b>，but 并列两个形容词。② 冒号后主干 <b>children in the higher-payment group scored ... lower on DunedinPACE</b>，score 这里作动词“得分、在某指标上测得”。③ <b>0.17 standard deviations lower</b> 是效应量表达：低 0.17 个标准差（standard deviation 标准差），不是“低 0.17 分”。④ <b>with a confidence interval that just excluded zero and a P value of 0.037</b> 是 with 复合结构作伴随状语：that just excluded zero 是定语从句修饰 interval，“恰好不跨零”意味着达到 0.05 的显著水平。⑤ 读统计句先抓三点：方向（lower）、大小（0.17 SD）、不确定性（CI 与 P 值）。</div>
+        <div class="row tr"><b>译文：</b>结果不大，但统计上可以检出：高补助组的孩子在 DunedinPACE 上低 0.17 个标准差，置信区间刚好不跨零，P 值为 0.037。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">The gap survived sensitivity checks that reweighted the sample for dropouts, and its size is comparable to effects seen in respected early-childhood programmes.</div>
+        <div class="row"><b>主干：</b>The gap survived sensitivity checks ..., and its size is comparable to effects seen in respected early-childhood programmes.（这一差距在敏感性检验后依然存在，其幅度与一些受认可的早期儿童项目中所见的效果大致相当。）——and 连接两个并列分句。</div>
+        <div class="row"><b>难点：</b>① 前句主语 <b>The gap</b>，谓语 <b>survived</b>（这里不是“幸存”，而是“经受住、在……之后依然成立”），宾语 <b>sensitivity checks</b>。② <b>that reweighted the sample for dropouts</b> 是定语从句修饰 checks：reweight 指统计上“重新加权”，for dropouts 针对退出、掉队的家庭。③ and 后换主语 <b>its size</b>，谓语 is，表语 <b>comparable to effects</b>；be comparable to 表示“与……相当、可与……相比”。④ <b>seen in respected early-childhood programmes</b> 是过去分词短语作后置定语修饰 effects。⑤ 句子先给稳健性证据，再给效应大小的参照系，是论文里证明“小效应也有意义”的常见写法。</div>
+        <div class="row tr"><b>译文：</b>对脱落家庭重新加权后，这一差距依然存在；其幅度与一些受认可的早期儿童项目中所见的效果大致相当。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Extra cash did not lift four-year-olds’ vocabulary or executive function, nor make their mothers biologically younger, yet it appears to have slowed, by a modest amount, the pace at which a young child’s cells keep time.</div>
+        <div class="row"><b>主干：</b>Extra cash did not lift ..., nor make ..., yet it appears to have slowed ... the pace ...（额外现金没有提高……，也没有让母亲更年轻，但它似乎放慢了……的节奏。）——did not… nor… yet… 三层结构。</div>
+        <div class="row"><b>难点：</b>① 主语 <b>Extra cash</b>，谓语 <b>did not lift</b>，宾语 <b>vocabulary or executive function</b>；<b>nor make...</b> 是 nor 引导的并列否定，承接前面的 did not。② <b>make their mothers biologically younger</b> 是 make + 宾语 + 形容词宾补结构。③ <b>yet</b> 转折，it 指 extra cash，谓语 <b>appears to have slowed</b>，不定式完成式 have slowed 表示“已经造成的效果”。④ <b>by a modest amount</b> 是插入的状语，被逗号隔开，修饰 slowed：以不大的幅度。⑤ <b>the pace at which a young child’s cells keep time</b> 是定语从句修饰 pace；keep time 本指钟表走得准、对时，这里把细胞里的表观遗传时钟拟人化。⑥ 全句是全文枢纽：看得见的结果没变，看不见的细胞节奏却可能变了。</div>
+        <div class="row tr"><b>译文：</b>额外的现金没有提高四岁儿童的词汇量或执行功能，也没有让他们的母亲在生物学上更年轻；但它似乎以不大的幅度，放慢了幼童细胞“对表”的节奏。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Whether the advantage lasts is a question the trial was never designed to answer, since payments stopped soon after the children’s sixth birthdays and nobody yet knows whether a slower epigenetic pace at four predicts adult disease or lifespan.</div>
+        <div class="row"><b>主干：</b>Whether the advantage lasts is a question ... , since payments stopped ... and nobody yet knows whether ...（这个优势能否持续，是……的问题，因为补助停止……也没有人知道……）——主句 + since 原因状语从句，内含两个宾语从句。</div>
+        <div class="row"><b>难点：</b>① 主语是 <b>Whether the advantage lasts</b> 整个主语从句，谓语 is，表语 <b>a question</b>。② <b>the trial was never designed to answer</b> 是省略了关系词的定语从句修饰 question；be designed to do 表示“为做某事而设计”，暗含“试验原本就不是为回答长期问题而设”。③ <b>since</b> 引导原因状语从句，由 and 连接两个并列分句：payments stopped ... 与 nobody yet knows ...。④ <b>whether a slower epigenetic pace at four predicts adult disease or lifespan</b> 是 knows 的宾语从句；at four 指四岁时，predict 后接 adult disease or lifespan 作宾语。⑤ 作者用这个句子主动划出证据边界：随机试验能证明四年内出现了差异，却回答不了差异会不会留到成年。</div>
+        <div class="row tr"><b>译文：</b>这个优势能否持续，是这项试验从未打算回答的问题：补助在孩子们六岁生日后不久便停止，也尚无人知道，四岁时更慢的表观遗传步伐能否预测成年后的疾病或寿命。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一个听上去近乎“撒钱”的实验讲起。</b>2018 到 2019 年间，美国四个大都市区的十二家医院里，一千名低收入母亲在孩子刚出生后就被随机分进两组：一组每月领 333 美元，另一组每月只领 20 美元。钱没有任何用途限制，直接打进一张借记卡，此后数年按月补充。<b>研究者想知道的问题很朴素，也很难回答：钱本身，能不能改变一个孩子身体的轨迹？</b></p>
+      <p class="zh-sum"><b>第二段交代为什么非做随机试验不可。</b>经济学与流行病学早就观察到，在贫困中长大的孩子更容易生病、更早患上慢性病、寿命更短。但这些都是相关性：贫困家庭往往同时伴随更差的住房、更大的压力、更少的医疗与营养资源，谁也说不清究竟是哪一项在起作用。随机分组的意义在于，它让两组家庭在已知和未知的基线条件上都大致可比，于是后来出现的差异才更有可能被归因于那笔补助本身。</p>
+      <p class="zh-sum"><b>第三段解释“钱有没有抵达身体”是怎么测的。</b>作者没有只看孩子考了多少分，而是把目光投向表观基因组——附着在 DNA 上、帮助决定哪些基因开启的化学标签。孩子四岁时，735 名儿童和 777 位母亲提供了唾液样本。团队用这些样本计算了两种指标：一是 DunedinPACE，一种在新西兰出生队列上训练出来的“衰老速度”评分，数值越高表示身体在各器官系统上耗损得越快；二是 Epigenetic-g，一个试图从甲基化模式反映认知相关生物特征的分数。两项指标都被提前注册为次要结局，也就是说，不是看到数据之后再临时挑出来的。</p>
+      <p class="zh-sum"><b>第四段给出论文的“头条”结果。</b>高补助组的孩子在 DunedinPACE 上比低补助组低 0.17 个标准差，置信区间为 −0.32 到 −0.01，刚好不跨零，P 值为 0.037。对脱落家庭重新加权后，这个差距仍然存在。<b>0.17 个标准差不是一个大数字，但作者指出，它与一些受认可的早期儿童项目或营养干预所达到的效应量级大致相当。</b>在社会科学里，能把一个干预的因果效应做得“可检出”，本身就不容易。</p>
+      <p class="zh-sum"><b>第五段是全文最重要的“翻面”。</b>如果钱真的让孩子“老得更慢”，为什么与认知挂钩的 Epigenetic-g 没有同步改善？作者偏好的模型设定里，它甚至略微朝相反方向偏移；作者非常谨慎，只说没有发现改善的证据，并没有把反向结果解读成伤害。母亲方面同样平静：五项表观遗传指标全部没有变化。可是同一试验此前的论文明明发现，高补助家庭确实多买了书和玩具，亲子共读和新鲜果蔬也增加了——钱改变了消费与陪伴，却没有改变母亲的细胞时钟。</p>
+      <p class="zh-sum"><b>第六段把这一反差收成全文的核心判断。</b>额外现金没有提高四岁孩子的词汇量或执行功能，也没有让母亲在生物学上更年轻；但在看得见的结果几乎没动的同时，孩子细胞“对表”的节奏似乎以不大的幅度放慢了。作者没有声称这是“年轻了四岁”，因为 DunedinPACE 测的是速度而不是年龄，而且这个指标原本是为成人开发的。它只是提示：收入的影响也许先落在一条更隐蔽的通道上，而后才慢慢显现在行为或成绩里。</p>
+      <p class="zh-sum"><b>第七段开始层层设限。</b>其一，DunedinPACE 主要建立在欧洲血统成人的血液样本上，这里却用于族裔更多样的学龄前儿童唾液；跨组织、跨年龄、跨族裔的迁移既可能削弱真实信号，也可能带来偏差，作者认为更可能是“削弱”而非“制造”，但这仍是假设。其二，最初那批儿童里只有约四分之三有可用的甲基化数据，脱落本身可能不是随机的。其三，四岁前没有采过样，所以无法判断差异是出生时、婴儿期还是更晚出现的。其四，作者还提醒，儿童期甲基化变化究竟该叫“衰老”还是“发育成熟”，学界本身有争议。</p>
+      <p class="zh-sum"><b>第八段把时间尺度问题摆到台面上。</b>补助在孩子们六岁生日后不久便停止，四岁时看到的差异会不会随支持撤走而缩小甚至消失，谁也不知道。更关键的是，四岁的表观遗传评分能否预测成年后的疾病、收入或寿命，这篇论文回答不了；试验的主要结局也不是这些表观遗传指标，而是孩子的认知、行为与脑发育。作者用“小但可检出”来概括结果，并反复强调：证据来自一个特定人群、特定阶段、特定指标的次要分析。</p>
+      <p class="zh-sum"><b>第九段转到意义。</b>现金转移政策通常用美元来争论：家庭会拿钱买什么、孩子的成绩会不会提高、公共医疗能省多少钱。这项试验提示，评估补助的账本上也许还该有生物学一栏——不是说发钱能让人返老还童，而是说收入不只是社会变量，也可能通过压力、营养、睡眠、照护等路径进入身体，留下可测量的痕迹。<b>“补贴消除不了贫困，但也许能为一个孩子买到一只稍微走得慢一点的钟”，这句话的分寸在于：它承认限制，又不放弃那一点真实的希望。</b></p>
+      <p class="zh-sum"><b>从写作角度看，这篇文章的论述骨架非常清晰。</b>先用场景引入（一张每月自动续充的借记卡）→ 提出因果难题（相关不等于因果）→ 交代随机试验设计 → 解释测量工具（表观基因组、两种甲基化评分）→ 亮出核心数据（−0.17 SD、CI、P 值）→ 立刻翻面（认知指标没改善、母亲没变化）→ 用反差提炼主旨（看得见的结果没动，看不见的节奏变了）→ 集中列限（跨组织、脱落、无基线、概念争议、随访停止）→ 落到公共政策与预算的启示。<b>“场景—难题—设计—指标—数据—反转—限度—落点”这条链，可以直接迁移到任何讨论“一个小干预是否有意义”的议论文中。</b></p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>Which of the following best states the main idea of the passage?<br>A. A randomized trial of monthly unconditional cash transfers found a small slowdown in young children's epigenetic pace of ageing, even though cognitive measures and their mothers' biological indicators did not move, and the authors stress that the meaning of this signal remains uncertain.<br>B. The passage argues that unconditional cash transfers are a proven cure for poverty because they make low-income mothers biologically younger and raise their children's intelligence.<br>C. The study shows that epigenetic clocks developed for adults are worthless and that saliva tests cannot measure anything related to children's development.<br>D. The passage claims that four-year-old children who receive extra cash from the government will eventually live forever and never develop chronic disease.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文主线是「一千名低收入母亲在孩子出生时被随机分到每月 333 或 20 美元补助（第 1-2 段）→ 四岁时 735 名儿童与 777 位母亲提供唾液，计算 DunedinPACE 与 Epigenetic-g 两项预注册次要结局（第 3 段）→ 高补助组儿童 DunedinPACE 低 0.17 个标准差，CI 不跨零、P 为 0.037，重新加权后仍存在（第 4 段）→ 但认知相关分数无改善甚至略反向，母亲五项指标全部无变化（第 5 段）→ 看得见的结局几乎没动，细胞对表节奏似乎略慢（第 6 段）→ 跨组织、脱落、无四岁前样本等局限与概念争议（第 7-8 段）→ 补助的账本上也许该添一笔生物学账目（第 9 段）」。A 同时覆盖阳性结果、阴性对照与作者的不确定性。B 与原文相反：母亲指标无变化，也没有证明能治本或提高智力。C 过度否定：作者只是说指标存在局限和争议，没有说毫无价值。D 荒谬夸大：文章明确说能否持续、能否预测成年疾病仍未知。</div>
+      <div class="q"><b>Why do the authors interpret the cognition-linked score, Epigenetic-g, with particular caution?<br>A. Because it showed no sign of improvement, and under the authors' preferred specification it moved slightly in the direction opposite to their hypothesis, so they avoid strong claims in either direction.<br>B. Because it was calculated after the researchers had already seen the results and was never preregistered.<br>C. Because high cash payments made mothers score higher than their children on the same index.<br>D. Because four-year-olds could not produce enough saliva for the scoring algorithm to work.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 5 段指出：The cognition-linked score, by contrast, showed no sign of improvement, and in the authors' preferred specification it pointed slightly the opposite way, a result they were careful not to call evidence of harm。也就是说，作者本假设高补助会提升这个指标，实际不仅无改善，偏好的模型设定下还略向相反方向偏移，因此他们只陈述没有证据、并拒绝强解读。A 正确。B 与第 3 段相反：Epigenetic-g 与 DunedinPACE 都是预先注册的次要结局。C 无中生有：文中母亲与儿童分别测量，未做此类高低比较，母亲五项指标均无变化。D 曲解：735 名儿童确实成功提供了唾液样本，限制只在样本覆盖比例与组织差异。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 866" width="100%" role="img" aria-label="文章结构图：从无条件现金补助随机试验，到四岁儿童 DunedinPACE 低 0.17 个标准差、认知指标与母亲指标无变化，再到跨组织与持续性局限">
+          <rect x="0" y="0" width="660" height="866" fill="#fffdf9"/>
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">每月多发的三百块，慢下了四岁的细胞钟：从发钱到表观遗传的一本账</text>
+          <rect x="60" y="48" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">十二家美国医院里，一千名低收入母亲领到借记卡</text>
+          <text x="76" y="112" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">每月 333 或 20 美元，无条件、按月续充</text>
+          <line x1="330" y1="122" x2="330" y2="138" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="138" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 为什么做试验（第 2 段）</text>
+          <text x="76" y="182" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">贫困与早病、早逝相关，但相关不等于因果</text>
+          <text x="76" y="202" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">Baby’s First Years：出生时随机分组，四地随访</text>
+          <line x1="330" y1="212" x2="330" y2="228" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="228" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="250" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 怎么测（第 3 段）</text>
+          <text x="76" y="272" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">表观基因组：DNA 上帮基因开关的化学标签</text>
+          <text x="76" y="292" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">四岁唾液：735 名儿童、777 位母亲 → DunedinPACE</text>
+          <line x1="330" y1="302" x2="330" y2="318" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="318" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="340" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 核心结果（第 4 段）</text>
+          <text x="76" y="362" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">DunedinPACE 低 0.17 个标准差，CI 刚好不跨零</text>
+          <text x="76" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">P=0.037；脱落重新加权后差距仍在</text>
+          <line x1="330" y1="392" x2="330" y2="408" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="408" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="430" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 没变的部分（第 5 段）</text>
+          <text x="76" y="452" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">认知相关指标 Epigenetic-g：无改善，甚至反向</text>
+          <text x="76" y="472" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">母亲五项指标均无变化；此前只见花钱与共读增加</text>
+          <line x1="330" y1="482" x2="330" y2="498" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="498" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="520" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 反差（第 6 段）</text>
+          <text x="76" y="542" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">看得见的结局几乎没动：词汇、执行功能、母亲</text>
+          <text x="76" y="562" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">看不见的节奏似乎慢了：幼童细胞“对表”变缓</text>
+          <line x1="330" y1="572" x2="330" y2="588" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="588" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="610" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 为什么要谨慎（第 7 段）</text>
+          <text x="76" y="632" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">成人血液构建的时钟，用在多元族裔儿童唾液</text>
+          <text x="76" y="652" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">仅约四分之三可用数据，四岁前无样本</text>
+          <line x1="330" y1="662" x2="330" y2="678" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="678" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="700" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 边界（第 8 段）</text>
+          <text x="76" y="722" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">补贴六岁后不久停止，优势能否持续未知</text>
+          <text x="76" y="742" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">儿童“生物学衰老”概念有争议；不能预测成年</text>
+          <line x1="330" y1="752" x2="330" y2="768" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="768" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="790" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑨ 落点（第 9 段）</text>
+          <text x="76" y="812" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">现金转移不只用美元记账，也该记生物学账</text>
+          <text x="76" y="832" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">补贴消除不了贫困，或能买一只稍慢的钟</text>
+        </svg>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
