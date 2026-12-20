@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 播下的花只占百分之一，路缘的虫多了七倍</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Verge &amp; Pantry · 人与自然 / 生态与可持续 / 城市生物多样性 / 传粉昆虫 / 城市治理</div>
+  <h1>播下的花只占百分之一，路缘的虫多了七倍</h1>
+  <div class="deck">On fourteen Melbourne road verges, researchers replaced mown lawn with eleven native plants and followed insects for three summers: two years later the rebuilt strips held 7.15 times the abundance and 1.93 times the species richness of control lawns, with native bees responding fastest, beetles arriving a year late and butterflies and moths fading back to chance. A second study, sequencing pollen from 709 bee larvae in Cleveland, found that only about one percent of what cavity-nesting bees collected came from seeded wildflowers; most came from weeds nobody planted. A habitat can be ordered from a catalogue, but its tenants arrive on their own schedule.</div>
+  <div class="byline"><span><b>来源</b> Journal of Applied Ecology（2026-09-28 在线，DOI 10.1111/1365-2664.70567）；Landscape and Urban Planning 268（2026-04，DOI 10.1016/j.landurbplan.2025.105554）</span><span><b>作者</b> Philippa L. Bell、Georgia E. Garrard、Kirsten M. Parris（墨尔本大学）；Katherine J. Turo、Mary M. Gardiner 等（福特汉姆大学 / 俄亥俄州立大学）</span><span><b>日期</b> 2026-12-20</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 530 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-20.jpg" alt="写实摄影：墨尔本住宅街边，人行道与路缘之间的一条路缘绿带上，碎石覆盖物间开着本土野花，一只小蜂停在黄色小花上，背景是住宅门廊与晨光">
+    <figcaption>配图：住宅街的人行道与路缘之间，一条草坪被改成的“路缘花园”——碎石覆盖物间长着本土野花，一只小蜂正在花上停留（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>在墨尔本一条安静的住宅街上，人行道与路缘之间那条窄窄的草带，是一户人家从厨房窗户望出去唯一能看到的公共土地。十四户邻居同意让研究者在这块地上做一场实验：喷药、铲掉表土、铺上碎木覆盖物，再种下十一种本土植物。<b>他们想检验一个城市规划里被反复默念、却很少被对照检验的假设：把草坪换成野花，昆虫真的会来吗？</b></p>
+    <p>道路绿带占墨尔本公共绿地面积的三分之一以上，却几乎都被修成贴地的短草坪。团队做了配对的“前后—对照—影响”实验：十四条草带被改建，两百米内十四块面积、行道树都相当的草坪照常修剪，作为对照。三个夏天共记录到 1,828 只昆虫、六十二个物种——<b>种下一年后，改建草带上的昆虫数量是对照草坪的 4.07 倍，第二年达到 7.15 倍，物种丰富度约为 1.93 倍</b>。</p>
+    <p>但收益并不平均：本土蜂一年内涨了五倍多，甲虫到第二年才追上来（3.34 倍），蝴蝶与蛾第一年翻倍、第二年又回落到与对照无异的 1.35 倍；修剪过的草坪上西方蜜蜂最常见，而花园里占主导的是一种体形很小的本土隧蜂。<b>另一项在克利夫兰做的花粉 DNA 测序给出了更尖的提醒：检出的 133 个植物属里，播下的本土野花只贡献了约 1% 的花粉</b>，大头是没人播种的三叶草、百脉根等自生豆科植物；反而是在容忍这类植物的城市农场里，本土蜂幼虫更多。</p>
+    <p>两项研究都坦率列出了局限：一个市政辖区、非随机的对照、九成以上空置的诱集巢，也无法判断花园究竟“增加”了还是只是“集中”了传粉者。所以本文的落点不是“种花万能”，而是一个更细的判断：<b>花园不是自动贩卖机，住客按自己的时刻表到来</b>。三个<b>熟词僻义</b>先记住：<b>verge</b>（路缘绿带，不是“边缘”）、<b>logged</b>（逐条记录，不是“伐木”）、<b>trap</b>（诱集巢，不是“陷阱”）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-20.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="9.05">On a quiet street in Melbourne, the grass strip between footpath and kerb is the only public land a household sees from its kitchen window.</span> <span class="s" data-t="9.05" data-e="17.434">Fourteen neighbours agreed to let researchers spray that <b class="kw" data-tip="n. 【熟词僻义】路缘绿化带、（人行道与车行道之间的）临街草带：本义是“边缘、边界”（on the verge of 濒临），在澳大利亚和英国的街道语境里特指那条公共草带，正是本文改造的对象。搭配：road verge／grassy verge／nature strip（澳式说法）。提示：读城市政策文章时，verge 往往不是“边缘”，而是“那块地”。">verge</b>, scrape off its topsoil and replant eleven native species.</span></span></div>
+      <p class="para-tr">在墨尔本一条安静的住宅街上，人行道与路缘之间的那条草带，差不多是一户人家从厨房窗子里能看到的唯一一块公共土地。十四户邻居同意让研究者给那条路缘绿带喷药、刮去表土，再重新种上十一种本土植物。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="17.434" data-e="26.592">Such strips look like leftovers, yet road verges make up over a third of Melbourne’s public green space and are kept as close-cut lawn.</span> <span class="s" data-t="26.592" data-e="35.118">Councils plant <b class="kw" data-tip="n. 传粉者、传粉动物：指蜜蜂、蝴蝶、蛾、甲虫等替植物传粉的动物；pollinator garden 即“为传粉昆虫建的花园”。常见义：pollinate v. 给……授粉；pollination n. 授粉。搭配：pollinator plantings／pollinator-friendly。提示：本文的 pollinator 包括蜂、甲虫、蝶蛾，不只蜜蜂。">pollinator</b> gardens assuming flowers bring insects, but rarely test that <b class="kw" data-tip="n. 假设、想当然的前提：assuming flowers bring insects 中的 assuming 是“默认、想当然”，that assumption 指“花多就会把昆虫引来”这一未经验证的前提。常见义：assume v. 假定、承担；assumption 也可指“承担、就职”。搭配：test an assumption／on the assumption that…。提示：论文写作里 test an assumption 是常见的研究动机。">assumption</b> against a <b class="kw" data-tip="v. 割、修剪（mow 的过去分词）：a mown lawn 指“修剪过的草坪”，mown controls 是“照常修剪的对照草坪”。常见义：mow the lawn 割草；a mowing regime 修剪制度。提示：mow–mowed–mown，过去分词常作形容词；文中反复用 mown 对照，提醒读者差别不在“有没有草”，而在“怎么管”。">mown</b> lawn.</span> <span class="s" data-t="35.118" data-e="46.039">So the team ran a paired before–after–control–impact experiment: fourteen strips were rebuilt, and fourteen matching lawns within two hundred metres were left alone.</span></span></div>
+      <p class="para-tr">这样的草带看上去像边角料，可道路绿带占墨尔本公共绿地面积的三分之一还多，而且大多被修成贴地的短草坪。市政部门种“传粉者花园”时，默认花会把昆虫带来，却很少拿一块修剪过的草坪来检验这个假设。于是团队做了一个配对的“前后—对照—影响”实验：十四条草带被改建，两百米内十四块面积与行道树都相当的草坪则原样不动。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="46.039" data-e="55.816">Each garden was built as a <b class="kw" data-tip="n. 苗圃、育幼场所：文中把花园比作 nursery（为幼虫提供叶片、为成虫提供花蜜花粉），与 buffet（只来吃现成的自助餐）对照。常见义：托儿所、育儿室；a plant nursery 苗圃。搭配：a nursery for larvae／nurse v. 哺育。提示：这里取的是“养育幼体”的核心义，对应独居蜂把卵产在巢管、用花粉喂养幼虫。">nursery</b> rather than a <b class="kw" data-tip="n. 自助餐：a nursery rather than a buffet 意为“是育幼场而不是自助餐”——不仅供成虫取食，还要能养幼虫。常见义：a buffet lunch 自助午餐；buffet 也可作动词“反复推打、冲击”（buffeted by wind）。提示：文中是比喻用法，别理解成餐厅。">buffet</b>, offering nectar and pollen for adults, leaves for <b class="kw" data-tip="n. 幼虫（larva 的复数）：leaves for larvae 指为幼虫提供叶片；蜂类幼虫靠成虫采回的花粉和花蜜喂养。常见义：larva n. 幼虫（复数 larvae）；larval adj. 幼虫的。搭配：bee larvae／insect larvae。提示：larvae 是拉丁语复数，单数 larva，别写成 larvas。">larvae</b>, hollow stems and shelter.</span> <span class="s" data-t="55.816" data-e="67.75">Contractors sprayed each strip twice, removed the top ten centimetres of soil and laid <b class="kw" data-tip="n. 覆盖物、护根层：laid mulch from pruned street trees 指把行道树修剪下来的枝条粉碎后铺在土表，用来保水、抑草、增加有机质。常见义：mulch v. 给……铺覆盖物；sheet mulch 片状覆盖（用纸板加覆盖物压草）。搭配：coarse mulch／a layer of mulch。">mulch</b> from pruned street trees, then residents clipped plants to stay below half a metre.</span></span></div>
+      <p class="para-tr">每座花园都按“育幼场”而不是“自助餐”来设计：为成虫提供花蜜和花粉，为幼虫提供叶片，还有中空的茎和庇护所。承包商给每条草带喷了两次药，铲走表层十厘米的土，再铺上由修剪下来的行道树制成的覆盖物；之后由居民修剪，把植株控制在半米以下。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="67.75" data-e="75.092">Over three summers the team <b class="kw" data-tip="v. 【熟词僻义】记录、登记（数量）：logged 1,828 insects 指“记录到 1,828 只昆虫”。常见义：原木、伐木（log n. 原木；log in 登录；a ship’s log 航海日志）。搭配：log a sighting／log data／logged 500 hours。提示：科研语境里的 log 常是“逐条记下来”，与伐木无关。">logged</b> 1,828 insects from sixty-two species.</span> <span class="s" data-t="75.092" data-e="89.447">One year after planting, insect <b class="kw" data-tip="n. 个体数量、丰度：abundance 在生态学里指某物种的个体数（不同于 richness 物种数）；4.07 times that on control lawns 即“是对照草坪的 4.07 倍”。常见义：abundant adj. 丰富的、大量的；in abundance 大量地。搭配：insect abundance／species abundance。提示：读生态数据先分清 abundance（多少只）与 richness（多少种）。">abundance</b> on rebuilt strips was 4.07 times that on control lawns; by the second year it reached 7.15 times, and species richness roughly doubled.</span></span></div>
+      <p class="para-tr">三个夏天里，团队一共记录了 1,828 只昆虫、六十二个物种。种下一年后，改建草带上的昆虫个体数是对照草坪的 4.07 倍；到第二年达到 7.15 倍，物种丰富度大约翻了一倍。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="89.447" data-e="96.829">The gains were not shared equally, and the order in which insects arrived is the most interesting part of the paper.</span> <span class="s" data-t="96.829" data-e="109.5">Native bee abundance rose more than <b class="kw" data-tip="adv./adj. 五倍地、五倍的：rose more than fivefold 即“涨了五倍多”（变成原来的五倍以上）。常见义：-fold 后缀表“倍”：twofold 两倍、tenfold 十倍；five times 也可以表达同样意思。搭配：increase fivefold／a fivefold rise。">fivefold</b> within a year, while beetles showed nothing at first, at 1.13 times, before climbing to 3.34 times a year later.</span> <span class="s" data-t="109.5" data-e="122.921">Butterflies and moths doubled in year one, then slipped back to 1.35 times; honeybees remained commonest on mown controls, while the native sweat bee Lasioglossum <b class="kw" data-tip="v. 占主导、占多数：Lasioglossum dominated the gardens 指在花园里记录到的蜂中，隧蜂属数量最多。常见义：dominate v. 支配、控制；dominant adj. 占优势的；domination n. 支配。搭配：dominate the sample／a dominant species。提示：生态论文里 dominate 常只表示“数量上占多数”，不带贬义。">dominated</b> the gardens.</span></span></div>
+      <p class="para-tr">但这些收益并不是平均分配的，不同昆虫到场的先后顺序，是这篇论文最有意思的部分。本土蜂的个体数量在一年内涨了五倍多；甲虫一开始毫无变化（1.13 倍），一年后才爬到 3.34 倍。蝴蝶与蛾第一年翻了一倍，随后又回落到 1.35 倍；西方蜜蜂在修剪过的对照草坪上仍然最多，而在花园里占主导的，是一种体型很小的本土蜂——隧蜂属。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="122.921" data-e="131.237">Removing topsoil may have <b class="kw" data-tip="v. 迫使离开原处、挪走：may have displaced beetles that shelter in it 指铲走表土可能把栖居其中的甲虫一并带走。常见义：displace v. 取代、顶替；displacement n. 位移、流离失所；displaced people 流离失所者。搭配：displace native species／be displaced from…。">displaced</b> beetles that shelter in it, and butterflies already find white clover on mown lawns.</span> <span class="s" data-t="131.237" data-e="138.066">The authors also say the quick chemical clearing they used is not a method they would recommend to residents.</span></span></div>
+      <p class="para-tr">铲走表土，可能把在其中栖居的甲虫一并带走了；而蝴蝶本来就能在修剪过的草坪上找到白三叶。作者还说，他们为了图快而使用的化学清理法，并不是他们愿意推荐给居民的做法。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="138.066" data-e="156.408">A second study sharpens the question of what insects eat: in Cleveland, Ohio, researchers placed <b class="kw" data-tip="n. 【熟词僻义】诱集器、诱集巢：trap nests 指用成束的纸管或苇管做成的人工巢，诱使独居蜂入住，以便统计幼虫和花粉，并不是抓虫的陷阱。常见义：陷阱、圈套（fall into a trap）；v. 困住。搭配：trap nest／pitfall trap（陷阱法）／light trap（灯诱）。提示：生态学里的 trap 常是“取样工具”，而不是伤害动物。">trap</b> nests on nine urban farms and ten prairie plantings, collected 709 bee larvae from 129 nests and <b class="kw" data-tip="v. 测序、测定序列：sequenced the pollen beside them 指对蜂巢里储存的花粉做 DNA 条形码测序，以鉴定蜜蜂究竟采了哪些植物。常见义：sequence n. 顺序、一系列；v. 按顺序排列。搭配：DNA sequencing／metabarcoding（宏条形码）。">sequenced</b> the pollen beside them.</span> <span class="s" data-t="156.408" data-e="170.987">Of 133 plant <b class="kw" data-tip="n. 属（genus 的复数）：Of 133 plant genera detected 指“检出的 133 个植物属”。常见义：genus n. 属（分类阶元，介于科与种之间）；species 种；family 科。搭配：a genus of plants／type genus 模式属。提示：genera 是拉丁语复数，单数是 genus，别与 general 混淆。">genera</b> detected, only fifteen <b class="kw" data-tip="v. 超过、高于：only fifteen exceeded half a percent of all pollen 指只有十五个属的花粉占到全部花粉的 0.5% 以上。常见义：exceed v. 超过（数量、限度）；exceedingly adv. 极其；excess n. 过量。搭配：exceed expectations／exceed the limit。">exceeded</b> half a percent of all pollen, and although twenty-two native wildflowers bloomed on the prairies, they supplied roughly one percent of the bees’ pollen.</span> <span class="s" data-t="170.987" data-e="183.724">Clover, Lotus and Securigera made up the bulk, and the urban farms, which tolerated such <b class="kw" data-tip="adj. 自生的、自发的：spontaneous vegetation 是生态学用语，指没有人工播种、自己长出来的植被，也就是口语里的“杂草”。常见义：spontaneous applause 自发的掌声；spontaneously adv. 自发地。搭配：spontaneous vegetation（USV）／spontaneous recovery。提示：论文用这个中性词替代 weeds，态度差别很明显。">spontaneous</b> vegetation, produced more native bee larvae than the purpose-built plantings.</span></span></div>
+      <p class="para-tr">另一项研究把“昆虫到底吃什么”这个问题问得更尖锐：在俄亥俄州克利夫兰，研究者把诱集巢放在九处城市农场和十处草原式种植地上，从 129 个蜂巢里收集了 709 只蜂幼虫，并对巢里储存的花粉做了测序。检出的 133 个植物属中，只有十五个属的花粉占比超过 0.5%；草原上虽有二十二种播下的本土野花正在开放，它们只贡献了蜜蜂所采花粉的约 1%。真正的大头是豆科的三叶草属、百脉根属和 Securigera 属；而那些容忍这类自生植物的城市农场，养育出的本土蜂幼虫反而比专门建造的种植地更多。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="183.724" data-e="197.066">Both papers are <b class="kw" data-tip="adj. 坦率的、直言不讳的：Both papers are candid about their limits 即“两篇论文都坦率交代了局限”。常见义：candid advice 直率的建议；candour n. 坦率。搭配：be candid about／to be candid（说实话）。">candid</b> about their limits: Melbourne’s trial was a proof of concept in one council area, with non-randomised controls, uneven survey rounds and garden care that varied by household.</span> <span class="s" data-t="197.066" data-e="206.224">Cleveland’s nests were more than ninety percent empty, and neither study can say whether the gardens add pollinators or merely concentrate them.</span></span></div>
+      <p class="para-tr">两篇论文都很坦白地交代了局限：墨尔本的试验只是在一个市政辖区里做的概念验证，对照不是随机分配的，调查轮次不均，各户的养护方式也各不相同。克利夫兰的诱集巢有九成以上是空的；而且两项研究都无法回答，这些花园究竟是“增加”了传粉者，还是只是把它们“集中”了过来。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="206.224" data-e="220.145">Still, the two results fit together into a useful correction: a pollinator garden is not a vending machine <b class="kw" data-tip="v. 分发、配给；（机器）售出：a vending machine dispensing the species printed on its seed packet 指“吐出种子袋上印着的物种的自动贩卖机”。常见义：dispense v. 分配、施予；dispense with 省掉、免除；dispenser n. 出液器、自动售货机。搭配：dispense medicine／dispense advice。">dispensing</b> the species printed on its seed packet, but a habitat whose <b class="kw" data-tip="n. 租户、住户；引申为“住客”：a habitat whose tenants arrive on their own schedule 把栖息地比作房子，昆虫是“按自己时间搬来的住客”。常见义：tenant n. 房客、佃户；v. 租用；tenancy n. 租约。搭配：sitting tenants／tenant farmers。">tenants</b> arrive on their own schedule.</span> <span class="s" data-t="220.145" data-e="232.249">Planting is worth doing where a verge was only ever lawn, yet the honest measure of success is what <b class="kw" data-tip="v. 孵化、破壳；（计划）成形：what hatches 指“有什么在这里孵化”，对应独居蜂在巢管里产卵、幼虫孵化。常见义：hatch v. 孵出；n. 舱口（escape hatch）；hatch a plan 策划。搭配：eggs hatch／newly hatched larvae。">hatches</b>, what returns, and whether the strip next door is left wild enough to let them in.</span></span></div>
+      <p class="para-tr">尽管如此，两个结果拼在一起，构成了一个有用的修正：一座传粉者花园不是自动贩卖机，不会吐出种子袋上印着的那些物种；它是一片栖息地，住客按自己的时刻表搬进来。在一条从来只是草坪的绿带上种花，是值得做的；但衡量成功的老实标准，不是订购了多少株花苗，而是有什么在这里孵化、什么会回来，以及隔壁那条草带是否被留得足够“野”，好让它们进得来。</p>
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">verge</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /vɜːdʒ/ · 美 /vɜːrdʒ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>let researchers spray that <b>verge</b>, scrape off its topsoil and replant eleven native species</div>
+          <div class="wc-tr">让研究者给那条路缘绿带喷药、刮去表土，再种上十一种本土植物。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">logged</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /lɒɡd/ · 美 /lɔːɡd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Over three summers the team <b>logged</b> 1,828 insects from sixty-two species</div>
+          <div class="wc-tr">三个夏天里，团队一共记录了 1,828 只昆虫、六十二个物种。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">trap</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /træp/ · 美 /træp/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>researchers placed <b>trap</b> nests on nine urban farms and ten prairie plantings</div>
+          <div class="wc-tr">研究者把诱集巢放在九处城市农场和十处草原式种植地上。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">nursery</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈnɜːsəri/ · 美 /ˈnɜːrsəri/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Each garden was built as a <b>nursery</b> rather than a buffet</div>
+          <div class="wc-tr">每座花园都按“育幼场”而不是“自助餐”来设计。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">dominated</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈdɒmɪneɪtɪd/ · 美 /ˈdɑːmɪneɪtɪd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the native sweat bee Lasioglossum <b>dominated</b> the gardens</div>
+          <div class="wc-tr">在花园里占主导的，是一种体型很小的本土蜂——隧蜂属。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">assumption</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əˈsʌmpʃn/ · 美 /əˈsʌmpʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>but rarely test that <b>assumption</b> against a mown lawn</div>
+          <div class="wc-tr">却很少拿一块修剪过的草坪来检验这个假设。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">mown</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /məʊn/ · 美 /moʊn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>but rarely test that assumption against a <b>mown</b> lawn</div>
+          <div class="wc-tr">却很少拿一块修剪过的草坪来检验这个假设。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">abundance</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əˈbʌndəns/ · 美 /əˈbʌndəns/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>insect <b>abundance</b> on rebuilt strips was 4.07 times that on control lawns</div>
+          <div class="wc-tr">改建草带上的昆虫个体数是对照草坪的 4.07 倍。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">displaced</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /dɪsˈpleɪst/ · 美 /dɪsˈpleɪst/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Removing topsoil may have <b>displaced</b> beetles that shelter in it</div>
+          <div class="wc-tr">铲走表土，可能把在其中栖居的甲虫一并带走了。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">exceeded</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪkˈsiːdɪd/ · 美 /ɪkˈsiːdɪd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>only fifteen <b>exceeded</b> half a percent of all pollen</div>
+          <div class="wc-tr">只有十五个属的花粉占比超过 0.5%。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">spontaneous</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /spɒnˈteɪniəs/ · 美 /spɑːnˈteɪniəs/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the urban farms, which tolerated such <b>spontaneous</b> vegetation, produced more native bee larvae than the purpose-built plantings</div>
+          <div class="wc-tr">那些容忍这类自生植物的城市农场，养育出的本土蜂幼虫反而比专门建造的种植地更多。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">tenants</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈtenənts/ · 美 /ˈtenənts/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>but a habitat whose <b>tenants</b> arrive on their own schedule</div>
+          <div class="wc-tr">它是一片栖息地，住客按自己的时刻表搬进来。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">hatches</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈhætʃɪz/ · 美 /ˈhætʃɪz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the honest measure of success is what <b>hatches</b>, what returns</div>
+          <div class="wc-tr">衡量成功的老实标准，是什么在这里孵化、什么会回来。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">pollinator</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈpɒlɪneɪtə(r)/ · 美 /ˈpɑːlɪneɪtər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Councils plant <b>pollinator</b> gardens assuming flowers bring insects</div>
+          <div class="wc-tr">市政部门种“传粉者花园”时，默认花会把昆虫带来。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">buffet</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈbʊfeɪ/ · 美 /bəˈfeɪ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Each garden was built as a nursery rather than a <b>buffet</b></div>
+          <div class="wc-tr">每座花园都按“育幼场”而不是“自助餐”来设计。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">larvae</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈlɑːviː/ · 美 /ˈlɑːrviː/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>offering nectar and pollen for adults, leaves for <b>larvae</b>, hollow stems and shelter</div>
+          <div class="wc-tr">为成虫提供花蜜和花粉，为幼虫提供叶片，还有中空的茎和庇护所。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">mulch</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /mʌltʃ/ · 美 /mʌltʃ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>laid <b>mulch</b> from pruned street trees</div>
+          <div class="wc-tr">铺上由修剪下来的行道树制成的覆盖物。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">fivefold</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈfaɪvfəʊld/ · 美 /ˈfaɪvfoʊld/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Native bee abundance rose more than <b>fivefold</b> within a year</div>
+          <div class="wc-tr">本土蜂的个体数量在一年内涨了五倍多。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">sequenced</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈsiːkwənst/ · 美 /ˈsiːkwənst/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>collected 709 bee larvae from 129 nests and <b>sequenced</b> the pollen beside them</div>
+          <div class="wc-tr">从 129 个蜂巢里收集了 709 只蜂幼虫，并对巢里储存的花粉做了测序。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">genera</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈdʒenərə/ · 美 /ˈdʒenərə/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Of 133 plant <b>genera</b> detected, only fifteen exceeded half a percent of all pollen</div>
+          <div class="wc-tr">检出的 133 个植物属中，只有十五个属的花粉占比超过 0.5%。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">candid</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈkændɪd/ · 美 /ˈkændɪd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Both papers are <b>candid</b> about their limits</div>
+          <div class="wc-tr">两篇论文都很坦白地交代了局限。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">dispensing</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /dɪˈspensɪŋ/ · 美 /dɪˈspensɪŋ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a pollinator garden is not a vending machine <b>dispensing</b> the species printed on its seed packet</div>
+          <div class="wc-tr">一座传粉者花园不是自动贩卖机，不会吐出种子袋上印着的那些物种。</div>
+        </div>
+      </div>
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">the grass strip between footpath and kerb</span><span class="zh">人行道与路缘之间的草带</span></li>
+          <li><span class="en">scrape off its topsoil</span><span class="zh">刮去表土</span></li>
+          <li><span class="en">replant eleven native species</span><span class="zh">重新种上十一种本土植物</span></li>
+          <li><span class="en">make up over a third of public green space</span><span class="zh">占公共绿地面积三分之一以上</span></li>
+          <li><span class="en">kept as close-cut lawn</span><span class="zh">被修成贴地的短草坪</span></li>
+          <li><span class="en">test that assumption against a mown lawn</span><span class="zh">拿一块修剪过的草坪检验这个假设</span></li>
+          <li><span class="en">a paired before–after–control–impact experiment</span><span class="zh">配对的“前后—对照—影响”实验</span></li>
+          <li><span class="en">within two hundred metres</span><span class="zh">两百米范围内</span></li>
+          <li><span class="en">a nursery rather than a buffet</span><span class="zh">育幼场而非自助餐</span></li>
+          <li><span class="en">hollow stems and shelter</span><span class="zh">中空的茎与庇护所</span></li>
+          <li><span class="en">the top ten centimetres of soil</span><span class="zh">表层十厘米的土壤</span></li>
+          <li><span class="en">mulch from pruned street trees</span><span class="zh">由修剪下来的行道树制成的覆盖物</span></li>
+          <li><span class="en">stay below half a metre</span><span class="zh">保持在半米以下</span></li>
+          <li><span class="en">species richness roughly doubled</span><span class="zh">物种丰富度大约翻倍</span></li>
+          <li><span class="en">the gains were not shared equally</span><span class="zh">收益并非平均分配</span></li>
+          <li><span class="en">more than fivefold</span><span class="zh">五倍以上</span></li>
+          <li><span class="en">showed nothing at first</span><span class="zh">起初毫无变化</span></li>
+          <li><span class="en">slipped back to 1.35 times</span><span class="zh">回落到 1.35 倍</span></li>
+          <li><span class="en">remained commonest on mown controls</span><span class="zh">在修剪过的对照草坪上仍然最常见</span></li>
+          <li><span class="en">dominated the gardens</span><span class="zh">在花园里占主导</span></li>
+          <li><span class="en">beetles that shelter in it</span><span class="zh">在其中栖居的甲虫</span></li>
+          <li><span class="en">white clover</span><span class="zh">白三叶</span></li>
+          <li><span class="en">quick chemical clearing</span><span class="zh">快速的化学清理</span></li>
+          <li><span class="en">a proof of concept</span><span class="zh">概念验证</span></li>
+          <li><span class="en">non-randomised controls</span><span class="zh">非随机分配的对照</span></li>
+          <li><span class="en">uneven survey rounds</span><span class="zh">调查轮次不均</span></li>
+          <li><span class="en">more than ninety percent empty</span><span class="zh">九成以上是空的</span></li>
+          <li><span class="en">add pollinators or merely concentrate them</span><span class="zh">增加传粉者还是只是集中它们</span></li>
+          <li><span class="en">fit together into a useful correction</span><span class="zh">拼在一起构成一个有用的修正</span></li>
+          <li><span class="en">a vending machine dispensing…</span><span class="zh">吐出……的自动贩卖机</span></li>
+          <li><span class="en">the species printed on its seed packet</span><span class="zh">种子袋上印着的物种</span></li>
+          <li><span class="en">arrive on their own schedule</span><span class="zh">按自己的时刻表到来</span></li>
+          <li><span class="en">left wild enough to let them in</span><span class="zh">留得足够“野”，好让它们进得来</span></li>
+          <li><span class="en">purpose-built plantings</span><span class="zh">专门建造的种植地</span></li>
+          <li><span class="en">spontaneous vegetation</span><span class="zh">自生植物</span></li>
+          <li><span class="en">exceed half a percent of all pollen</span><span class="zh">超过全部花粉的 0.5%</span></li>
+          <li><span class="en">Of 133 plant genera detected</span><span class="zh">检出的 133 个植物属中</span></li>
+          <li><span class="en">made up the bulk</span><span class="zh">占了大头</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">So the team ran a paired before–after–control–impact experiment: fourteen strips were rebuilt, and fourteen matching lawns within two hundred metres were left alone.</div>
+        <div class="row"><b>主干：</b>So the team ran a paired before–after–control–impact experiment: fourteen strips were rebuilt, and fourteen matching lawns ... were left alone.（于是团队做了一个配对的“前后—对照—影响”实验：十四条草带被改建，十四块匹配的草坪原样不动。）——主句 + 冒号解释。</div>
+        <div class="row"><b>难点：</b>① 主干 <b>the team ran a ... experiment</b>；<b>paired</b> 指“配对的”，即每个改造点都配一个条件相近的对照点。② <b>before–after–control–impact</b>（BACI）是生态学里经典的设计缩写：before/after 比较改造前后，control/impact 比较对照点与改造点，连字符连接四个名词作定语。③ 冒号后是两个被 and 并列的分句，均为被动语态：<b>fourteen strips were rebuilt</b> 与 <b>fourteen matching lawns ... were left alone</b>，后者省略了重复的 were。④ <b>matching</b> 是现在分词作定语，“条件相匹配的”；<b>within two hundred metres</b> 是空间范围状语，说明对照点离改造点足够近。⑤ 读方法句先抓“几个点、怎么配、量什么”，这句一次性交代了前两项。</div>
+        <div class="row tr"><b>译文：</b>于是团队做了一个配对的“前后—对照—影响”实验：十四条草带被改建，两百米内十四块条件相匹配的草坪则原样不动。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">One year after planting, insect abundance on rebuilt strips was 4.07 times that on control lawns; by the second year it reached 7.15 times, and species richness roughly doubled.</div>
+        <div class="row"><b>主干：</b>insect abundance on rebuilt strips was 4.07 times that on control lawns; by the second year it reached 7.15 times ...（改建草带上的昆虫个体数是对照草坪的 4.07 倍；到第二年达到 7.15 倍……）——分号连接两个并列分句。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>One year after planting</b> 是时间状语；主语 <b>insect abundance on rebuilt strips</b>，谓语 was，表语 <b>4.07 times</b>。② <b>that on control lawns</b> 里的 that 是代词，替代前面的 abundance（不是“那个”），这是比较句避免重复的常用写法：A be X times that on B。③ 分号后 <b>by the second year</b> 表示“到第二年为止”，主语 it 指 abundance，谓语 reached。④ and 并列 <b>species richness roughly doubled</b>，roughly 是“大约”，doubled 是不及物动词“翻倍”。⑤ 注意两个指标分开说：个体数（abundance）涨到 7 倍，物种数（richness）只翻倍，这正是下文“收益不平均”的伏笔。</div>
+        <div class="row tr"><b>译文：</b>种下一年后，改建草带上的昆虫个体数是对照草坪的 4.07 倍；到第二年达到 7.15 倍，物种丰富度大约翻了一倍。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Native bee abundance rose more than fivefold within a year, while beetles showed nothing at first, at 1.13 times, before climbing to 3.34 times a year later.</div>
+        <div class="row"><b>主干：</b>Native bee abundance rose more than fivefold ..., while beetles showed nothing at first ... before climbing to 3.34 times ...（本土蜂数量一年内涨了五倍多，而甲虫起初毫无变化……一年后才爬到 3.34 倍。）——while 对比 + before 时间链。</div>
+        <div class="row"><b>难点：</b>① 前分句主语 <b>Native bee abundance</b>，谓语 <b>rose</b>，<b>more than fivefold</b> 是副词性程度状语，表示“变成原来的五倍多”。② <b>while</b> 在此不是“当……时”，而是对比连词“而”，把蜂与甲虫的响应速度摆在一起。③ <b>showed nothing at first</b> 是“起初没有显示出任何效应”；<b>at 1.13 times</b> 是插入的补充说明，给出具体估计值。④ <b>before climbing to 3.34 times a year later</b>：before 后接动名词 climbing，逻辑主语仍是 beetles；“时间词 a year later”放在句末。⑤ 全句用“一年内 vs 一年后”的时间差，说明不同昆虫对同一种花园的响应有快有慢。</div>
+        <div class="row tr"><b>译文：</b>本土蜂的个体数量在一年内涨了五倍多；甲虫一开始毫无变化（1.13 倍），一年后才爬到 3.34 倍。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Of 133 plant genera detected, only fifteen exceeded half a percent of all pollen, and although twenty-two native wildflowers bloomed on the prairies, they supplied roughly one percent of the bees’ pollen.</div>
+        <div class="row"><b>主干：</b>only fifteen exceeded half a percent of all pollen, and although twenty-two native wildflowers bloomed ..., they supplied roughly one percent of the bees’ pollen.（只有十五个属超过全部花粉的 0.5%；尽管有二十二种本土野花开放，它们只提供了约 1% 的花粉。）——and 连接转折复句。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>Of 133 plant genera detected</b> 是范围状语前置，“在检出的 133 个植物属中”；detected 是过去分词作后置定语修饰 genera。② 主句主语 <b>only fifteen</b>（= only fifteen genera），谓语 <b>exceeded</b>，宾语 <b>half a percent of all pollen</b>。③ and 后是 <b>although</b> 引导的让步状语从句：<b>twenty-two native wildflowers bloomed on the prairies</b>；主句主语 they 指这些野花，谓语 supplied，宾语 <b>roughly one percent of the bees’ pollen</b>。④ 两个数字形成尖锐对照：0.5%（进入前十五名的门槛）对 1%（播下野花的总贡献），说明“种了什么”与“蜂采了什么”几乎脱节。⑤ 注意 percent 与 percentage 的区别：half a percent＝0.5%，后面直接跟 of。</div>
+        <div class="row tr"><b>译文：</b>检出的 133 个植物属中，只有十五个属的花粉占比超过 0.5%；草原上虽有二十二种播下的本土野花正在开放，它们只贡献了蜜蜂所采花粉的约 1%。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Still, the two results fit together into a useful correction: a pollinator garden is not a vending machine dispensing the species printed on its seed packet, but a habitat whose tenants arrive on their own schedule.</div>
+        <div class="row"><b>主干：</b>the two results fit together into a useful correction: a pollinator garden is not a vending machine ..., but a habitat whose tenants arrive on their own schedule.（两个结果拼成一个有用的修正：传粉者花园不是自动贩卖机……而是一片栖息地，住客按自己的时刻表到来。）——not A but B 对比 + 冒号解释。</div>
+        <div class="row"><b>难点：</b>① <b>Still</b> 是副词“尽管如此”，承接上段的局限而不推翻结论；主干 <b>the two results fit together into a useful correction</b>，fit together into 表示“拼合成为一个”。② 冒号后是 correction 的同位解释，主干是 <b>a pollinator garden is not A, but B</b>：not… but… 的对比结构，把 garden 重新定义为 habitat。③ <b>dispensing the species printed on its seed packet</b> 是现在分词短语作后置定语修饰 vending machine；printed on its seed packet 又是过去分词短语修饰 species。④ <b>whose tenants arrive on their own schedule</b> 是关系从句修饰 habitat；tenant 原指“房客”，这里把昆虫写成不请自来的“住客”。⑤ 这句是全文的落点：拒绝“下单即到货”的工程思维，把成功标准交还给时间与周边的野生环境。</div>
+        <div class="row tr"><b>译文：</b>尽管如此，两个结果拼在一起，构成了一个有用的修正：一座传粉者花园不是自动贩卖机，不会吐出种子袋上印着的那些物种；它是一片栖息地，住客按自己的时刻表搬进来。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从一条不起眼的街边草带讲起。</b>在澳大利亚墨尔本，人行道和车行道之间那条窄窄的草地，平时只是被割得贴地的短草。十四户居民同意让研究者把自家门前这条“路缘绿带”（verge）交给他们做实验：喷两次药、铲去表层十厘米的土、铺上由修剪行道树制成的覆盖物，再种下十一种本土植物。研究者想检验的是城市规划里一句被反复默念、却很少被对照检验的话：把草坪换成野花，昆虫真的会来吗？</p>
+      <p class="zh-sum"><b>第二段交代为什么值得认真对待。</b>这样的草带看上去像边角料，但道路绿带占墨尔本公共绿地面积的三分之一以上，是一块一直被低估的城市空间。过去很多城市都会建“传粉者花园”，逻辑是花多了、蜂就多；问题在于，新建的栖息地很少被评估：昆虫到底有没有来、来了多少、是不是“播种的那批”植物，这些几乎没人回答。于是团队没有只做一次“种完就走”的调查，而是设计了标准的前后—对照—影响（BACI）实验：十四条草带被改建，两条街之内十四块面积、行道树都相当的普通草坪照常修剪，作为对照；种植前、种植后第一年、第二年各调查一轮，一共跨了三个夏天。</p>
+      <p class="zh-sum"><b>第三段说明“花园”是怎么设计的。</b>最关键的一句是：每座花园是“育幼场”而不是“自助餐”。自助餐只招待成虫吃喝，育幼场则要照顾完整的生活史：成虫有花蜜和花粉，幼虫有叶片，还有中空的茎可以产卵、有覆盖物和植株可以躲藏。研究者并非随手撒种，而是从澳大利亚生物名录里挑出在当地最常见昆虫科中出现的本土植物，并满足“原产大墨尔本、耐修剪、不高于半米、与至少一种目标昆虫有关联”等条件。为了压住杂草，承包商先喷两次除草剂、铲掉表土十厘米、再铺上碎木覆盖物；之后由居民按需浇水修剪，把植株控制在半米以内。</p>
+      <p class="zh-sum"><b>第四段给出最硬的数字。</b>三个夏天里，团队一共记录到 1,828 只昆虫、六十二个物种（或形态种）。种下一年后，改建草带上的昆虫个体数已经是修剪草坪的 4.07 倍；到第二年，这个数字涨到 7.15 倍（95% 可信区间 4.24–12.13），物种丰富度也从 1.44 倍升至约 1.93 倍，基本是“数量多出七倍、种类翻了一番”。<b>一块原本只长草的窄条，两年之内变成了整条街上昆虫最密集的地方。</b></p>
+      <p class="zh-sum"><b>第五段是全文最有意思的“分层”。</b>总数字很漂亮，但不同昆虫的响应差别极大，而且先后有序。本土蜂来得最快：一年内个体数量涨了五倍多，物种数也翻了一倍；到第二年仍然维持在四倍以上。甲虫则慢了一拍：第一年只有 1.13 倍，可信区间跨过 1，等于没有变化；第二年才追到 3.34 倍。蝴蝶与蛾第一年翻倍（2.01 倍），第二年却回落到 1.35 倍，与对照已无法区分。更细的一点是：在修剪过的对照草坪上，最常见的是西方蜜蜂；而在新建花园里占主导的，是一种体形很小、常被忽视的本土隧蜂（Lasioglossum）。</p>
+      <p class="zh-sum"><b>第六段解释“为什么慢、为什么退”。</b>作者给出两个机制性的猜测。其一，清园时铲走表层十厘米土，可能把本来在里面栖居或越冬的甲虫一并带走了，所以甲虫要到第二年、当地面植被和枯落物重新积累起来才回来；其二，蝴蝶和蛾并不“缺”花——修剪过的草坪上本来就有白三叶等蜜源，它们第一年可能被新花吸引，但长期看并不会因为整块翻新就留在原地，降低修剪频率也许就够了。作者还专门提醒：他们为了把杂草清零而用的“喷药加铲土”是快速但化学化的做法，并不推荐居民照搬，想要同样的效果可以用覆膜或太阳能消毒等更温和的方式。</p>
+      <p class="zh-sum"><b>第七段把镜头切到美国克利夫兰，给出第二重反转。</b>另一项研究关心的是：蜂到底把什么采回巢里喂孩子。研究者在九处城市农场和十处“草原式”传粉种植地上放了诱集巢，两年里从 129 个蜂巢里收集了 709 只蜂幼虫，并对巢里储存的花粉做了 DNA 测序。结果发现：检出的 133 个植物属里，只有十五个属的花粉占比超过 0.5%；草原上虽有二十二种播下的本土野花正在盛开，它们加起来只占蜜蜂所采花粉的约 1%。真正占大头的是豆科的三叶草属（在优势蜂种巢中占 51%）、百脉根属和 Securigera 属——都是没人播种、自己长出来的“杂草”。更出乎意料的是，那些本来为多种目的而建、对自生植物更宽容的城市农场，养育出的本土蜂幼虫反而比专门为传粉者建的草原种植地更多；而绿地斑块的连通性越好、越不孤立，蜂巢里的花粉种类和幼虫数量也越高。</p>
+      <p class="zh-sum"><b>第八段集中列限，提醒读者别把结论用过头。</b>墨尔本这边：这是在一个市政辖区里做的小规模“概念验证”，对照点不是随机分配的（居民自愿报名），第二年因为预算只做了两轮调查，各户的浇水、除草、修剪也各不相同，更没有追踪昆虫种群本身是否真的增加——有可能只是把周围的虫“吸”到了花园里。克利夫兰那边：诱集巢有九成以上是空的，样本高度偏向一种外来蜂（占幼虫总数 76%），只覆盖“在腔洞里筑巢”的蜂这一个类群，早春蜂与晚花之间还存在物候错位，而且景观数据来自 2011 年的航拍图。两项研究都只跟了几年，也都回答不了“长期能不能自我维持”。</p>
+      <p class="zh-sum"><b>第九段给出全文的判断句。</b>两个结果拼在一起，并不是说“种花没用”，而是纠正了一种工程化的想象：花园不是自动贩卖机，按下按钮就会掉出种子袋上写着的那些物种。它更像一套房子，住客有自己的时间表：蜂先来，甲虫后到，蝶蛾可能只是路过；而真正喂饱它们的，往往不是花坛里精心栽下的那几株，而是路边、缝隙、隔壁院子里没人拔掉的野草。</p>
+      <p class="zh-sum"><b>第十段回到“值不值得做”。</b>答案仍然是值得，尤其是当一条绿带从来只是一块草坪的时候：只要一次改造，就能把一块生态意义上的“水泥边角”变成有花、有蜂、有幼虫的栖息地；而且路缘的数量巨大，可复制性很强。但作者把成功的标准换了：不是订购了多少株花，不是种下去那天有多整齐，而是<b>有什么在这里孵化、什么会回来，以及隔壁那条草带是否被留得足够“野”，好让它们进得来</b>。对城市来说，这比“多种树、多种花”的口号更难，因为它要求把修剪的频率降下来、把清扫的冲动收一收、把“杂草”当作资源而不是敌人；对读者来说，这也是一个可以迁移的审题眼光：看见一个漂亮的干预数字时，先问一句——它到底对谁有效，又是什么在真正起作用。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>Which of the following best states the main idea of the passage?<br>A. Replacing mown lawns with native plantings can sharply increase urban insect numbers, yet the responses differ by taxon and much of what bees actually eat comes from unplanted weeds, so a garden should be judged as a habitat rather than a delivery of listed species.<br>B. Planting native wildflowers on road verges is a guaranteed solution to the global decline of pollinators, because every insect group increased sevenfold within one year and fed almost entirely on seeded plants.<br>C. The two studies show that urban farms are useless for bees and that city councils should stop building pollinator gardens until more research is done.<br>D. The passage argues that mown lawns are better for insects than flower gardens because butterflies and moths prefer white clover and beetles need bare topsoil.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文由两条线索合成：墨尔本路缘绿带 BACI 实验（第 1–6 段）——改建两年后昆虫个体数为对照的 7.15 倍、物种丰富度约 1.93 倍，但蜂最快、甲虫迟一年、蝶蛾回落，作者还提醒清园方式的副作用；克利夫兰花粉 DNA 研究（第 7 段）——133 个植物属中仅 15 个超过 0.5%，播下的本土野花只占约 1% 花粉，大头是自生杂草，城市农场反而养育更多本土蜂幼虫；第 8 段列限，第 9–10 段落到“花园是栖息地而不是自动贩卖机”。A 同时覆盖了“有效”“不均衡”“吃什么另说”“判断标准要换”。B 与原文相反：7.15 倍是昆虫总数、并非每个类群，且播下植物只占约 1%。C 过度否定：城市农场是“支持更多幼虫”的一方，作者也未建议停建花园。D 曲解：文中只说蝶蛾对翻新反应不持久、降低修剪或已足够，并未说草坪整体优于花园。</div>
+      <div class="q"><b>Why does the author mention the Cleveland pollen-sequencing study in paragraph 7?<br>A. To show that what bees provision their nests with is largely unplanted vegetation, which complicates the simple assumption that seeding flowers automatically feeds the insects a garden is meant to support.<br>B. To prove that urban farms produce more food than prairie plantings and should replace all pollinator gardens in cities.<br>C. To argue that DNA sequencing is a more reliable method than trapping insects in any ecological study.<br>D. To explain why Melbourne's butterflies and moths disappeared from the rebuilt verges in the second year.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 7 段的关键数据是：Of 133 plant genera detected, only fifteen exceeded half a percent of all pollen, and ... twenty-two native wildflowers bloomed on the prairies, they supplied roughly one percent of the bees' pollen；Clover, Lotus and Securigera made up the bulk。也就是说，蜂采回来的主要是没人播种的豆科自生植物，虽然城市农场（容忍这类植物）比专门种植地养育了更多本土蜂幼虫，但这恰恰说明“种花=喂蜂”的链条比想象中复杂。A 准确。B 过度延伸：文中比较的是蜂幼虫，而非农作物产量，也没有主张取消传粉者花园。C 无中生有：文中并未把测序与诱集巢对立为优劣。D 错配因果：蝶蛾回落的原因在第 6 段（草坪上已有白三叶、翻新未必必要），与克利夫兰的花粉数据无关。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 866" width="100%" role="img" aria-label="文章结构图：墨尔本路缘绿带种植实验使昆虫丰度升至七倍，但蜂、甲虫、蝶蛾响应不同；克利夫兰花粉测序显示播下野花仅占蜂采花粉约百分之一">
+          <rect x="0" y="0" width="660" height="866" fill="#fffdf9"/>
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">播下的花只占百分之一，路缘的虫多了七倍：两条证据链</text>
+          <rect x="60" y="48" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">墨尔本住宅街，人行道与路缘间的一条草带</text>
+          <text x="76" y="112" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">十四户同意：喷药、铲表土、种十一种本土植物</text>
+          <line x1="330" y1="122" x2="330" y2="138" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="138" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 为什么做（第 2 段）</text>
+          <text x="76" y="182" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">路缘占公共绿地三分之一以上，却多被修成短草坪</text>
+          <text x="76" y="202" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">BACI 实验：14 条改建 + 14 块匹配草坪作对照</text>
+          <line x1="330" y1="212" x2="330" y2="228" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="228" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="250" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 怎么种（第 3 段）</text>
+          <text x="76" y="272" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">按“育幼场”设计：花蜜花粉、叶片、中空茎与庇护</text>
+          <text x="76" y="292" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">喷药两次、铲表土 10 cm、铺碎木覆盖物、限高半米</text>
+          <line x1="330" y1="302" x2="330" y2="318" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="318" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="340" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 总结果（第 4 段）</text>
+          <text x="76" y="362" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">三个夏天：1,828 只昆虫、62 个物种</text>
+          <text x="76" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">丰度 4.07 倍→7.15 倍；丰富度 1.44→1.93 倍</text>
+          <line x1="330" y1="392" x2="330" y2="408" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="408" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="430" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 谁先来（第 5 段）</text>
+          <text x="76" y="452" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">本土蜂一年涨 5 倍多；甲虫 1.13→3.34 倍（迟一年）</text>
+          <text x="76" y="472" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">蝶蛾先翻倍后回落 1.35 倍；隧蜂主导花园</text>
+          <line x1="330" y1="482" x2="330" y2="498" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="498" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="520" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 为什么慢（第 6 段）</text>
+          <text x="76" y="542" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">铲表土可能带走栖居甲虫；蝶蛾本有白三叶可用</text>
+          <text x="76" y="562" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">化学清园不推荐给居民：可覆膜或太阳能消毒</text>
+          <line x1="330" y1="572" x2="330" y2="588" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="588" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="610" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 吃什么（第 7 段）</text>
+          <text x="76" y="632" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">克利夫兰：709 只蜂幼虫、129 巢、133 个植物属</text>
+          <text x="76" y="652" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">播下野花仅占约 1% 花粉；三叶草等豆科占大头</text>
+          <line x1="330" y1="662" x2="330" y2="678" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="678" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="700" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 限度（第 8 段）</text>
+          <text x="76" y="722" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">一个辖区、对照非随机、轮次不均、养护差异大</text>
+          <text x="76" y="742" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">九成巢为空，只跟几年，无法区分“增加”或“集中”</text>
+          <line x1="330" y1="752" x2="330" y2="768" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="768" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="790" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑨ 落点（第 9–10 段）</text>
+          <text x="76" y="812" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">花园不是自动贩卖机，住客按自己的时间表来</text>
+          <text x="76" y="832" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">成功不在订了多少花，而在孵化、回访与隔壁的野</text>
+        </svg>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
