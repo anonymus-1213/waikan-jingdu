@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 转圈的那一秒，注意力去了别处</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Screen &amp; Pause · 人与社会 / 教育与学习方式 / 在线学习 / 注意力 / 数字鸿沟</div>
+  <h1>转圈的那一秒，注意力去了别处</h1>
+  <div class="deck">In two field studies covering more than 80,000 learners, researchers found that loading delays of just one or two seconds predicted fewer completed assignments, later starts, more multitasking and lower scores. A small randomised test pointed the same way: with an artificial three-second pause, only 54 per cent of readers finished an article, against 70 per cent who never waited. The authors call these brief pauses microdelays and argue that the digital divide now includes how smoothly the web works, not only whether it arrives.</div>
+  <div class="byline"><span><b>来源</b> Nature Human Behaviour（2026-10-08 在线，DOI 10.1038/s41562-026-02598-y）</span><span><b>作者</b> Asaf Mazar、Geoff Tomaino、Abubakir Siedahmed、Ahmad Abdolsaheb、Neil T. Heffernan、Ziv Carmon、Angela L. Duckworth（宾夕法尼亚大学沃顿商学院 / 佛罗里达大学 / 伍斯特理工学院 / freeCodeCamp / INSEAD）</span><span><b>日期</b> 2026-12-21</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 530 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-21.jpg" alt="写实摄影：晚上，一名中学生坐在书桌前做在线作业，笔记本电脑屏幕上是一个正在加载的数学题页面，她侧头看向手边的手机">
+    <figcaption>配图：晚上做在线作业的学生——题目还没加载出来，她的注意力已经滑向了手边的手机（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>晚上八点，一个十五岁的学生打开老师布置的在线数学作业，点下“下一题”。页面转了一秒半，她顺手瞥了一眼手机；等题目终于出现，她得读两遍才进入状态。<b>几乎所有人都把这种时刻怪到“网速慢”头上，却几乎没有人去数它。</b></p>
+    <p>一组心理学家与平台研究者把这些短暂的加载停顿命名为“微延迟”（microdelays），并问了一个一直摆在眼前的问题：<b>一两秒的等待，究竟会让一个学习者付出什么？</b>他们先做了一项小规模的随机实验：约五百名成年人读一篇在线文章，有的被刻意加上三秒延迟，有的没有。结果，被延迟的读者只有 <b>54% 读完了文章，而从未等待的那组是 70%</b>；更耐人寻味的是，当被问到“在线学习难在哪里”时，几乎没有参与者提到网速慢。</p>
+    <p>更硬的证据来自两个真实平台的田野研究：美国一个在线数学作业平台上的 <b>26,707 名学生</b>，以及一门免费编程课上、多数在拉丁美洲的 <b>55,184 名学习者</b>，合计超过八万人。研究者没有拿“快学生”和“慢学生”比，而是把<b>每个学习者和自己比</b>：同一个人，加载快的时候和加载慢的时候，之后的行为有什么不同。数学与编程一共八项结果——完成率、耗时、开始时间、得分、主动投入、任务切换、课时数、到达关键节点——全部指向同一个方向。</p>
+    <p>论文也坦率交代了局限：田野研究是准实验、随机实验只有成年人读一篇文章、两个平台并非有代表性的课堂样本，两位作者与提供数据的机构有关联。但它的落点依然具体：<b>数字鸿沟不再只是“谁有网”，还包括“有网的人用得顺不顺”</b>；最便宜的修法也许在代码里，而不在孩子身上。三个<b>熟词僻义</b>先记住：<b>lag</b>（延迟、滞后，不是“落后”）、<b>friction</b>（让人多等一步的阻力）、<b>held</b>（结论依然成立，不是“被握住”）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-21.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="6.747">At eight in the evening, a fifteen-year-old opens the online maths homework and presses “Next”.</span> <span class="s" data-t="6.747" data-e="15.092">The page <b class="kw" data-tip="v. （网页）转圈、正在加载：The page spins 指页面上那个转圈的加载图标，而不是“旋转”什么东西。常见义：spin v. 旋转、纺纱（spin a wheel）；n. 旋转、兜风。搭配：my head is spinning 头晕；spin out of control 失控。提示：口语里说“页面在转圈”，英文正是 the page is spinning，写作时可以把这种画面直接搬进句子。">spins</b> for a second and a half, so she <b class="kw" data-tip="v. 瞥一眼、迅速看一下：glance at her phone 指趁加载的间隙快速扫一眼手机。常见义：glance n. 一瞥（at a glance 一眼就；a glance at the headline）；glance through 浏览。辨析：glance 强调“快速地看”这个动作，glimpse 强调“瞥见”的结果（catch a glimpse of）。">glances</b> at her phone; when the question appears, she has to read it twice.</span></span></div>
+      <p class="para-tr">晚上八点，一个十五岁的学生打开老师布置的在线数学作业，点下“下一题”。页面转了一秒半，她随手瞥了一眼手机；等题目出现，她得读两遍才能进入状态。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="15.092" data-e="21.697">Almost everyone blames such moments on a slow connection, and almost nobody counts them.</span> <span class="s" data-t="21.697" data-e="32.118">Calling these <b class="kw" data-tip="adj. 短暂的：brief loading lags 指只持续一两秒的加载停顿。常见义：简短的（a brief speech）、简要的；n. 摘要、案情简述（a legal brief）；v. 向……简要介绍（brief sb on sth）。搭配：for a brief moment／in brief 简言之。提示：本文的 microdelay 之所以“微”，靠的就是 brief 与 one or two seconds。">brief</b> loading <b class="kw" data-tip="n. 【熟词僻义】延迟、滞后（的一小段时间）：loading lags 指页面加载时的那段等待。常见义：lag v. 落后、掉队（lag behind）；lag n. 滞后、时间差（a time lag；jet lag 时差反应）。搭配：a lag of two seconds。提示：lag 取的是“时间差”义，不是“落后”；本文把它压缩成 microdelays，指短到一两秒的加载滞后。">lags</b> “microdelays”, a team of psychologists and platform researchers asked what one or two seconds actually cost a learner.</span></span></div>
+      <p class="para-tr">几乎所有人都把这种时刻怪到网速慢头上，却几乎没有人去数它。一组心理学家与平台研究者把这些短暂的加载停顿称为“微延迟”（microdelays），并问了一个问题：一两秒的等待，究竟会让一个学习者付出什么？</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="32.118" data-e="42.434">Education increasingly happens on screens, yet the digital divide is still measured in devices and <b class="kw" data-tip="n. 带宽：指网络单位时间内能传输的数据量，日常常被用来代指“网速”。常见义：（无线电）带宽；引申为“精力、余量”（I don’t have the bandwidth for this）。搭配：limited bandwidth／bandwidth gap／broadband 宽带。提示：digital divide 早期按“有没有网、有没有设备”衡量，bandwidth 则是衡量“网有多快”的指标，本文说这种口径漏掉了体验质量。">bandwidth</b>, while loading speed is left to engineers.</span> <span class="s" data-t="42.434" data-e="52.382">The authors first ran a small <b class="kw" data-tip="adj. 随机分配的：a randomised experiment 指把参与者随机分到不同条件（如加延迟／不加延迟）的正式实验，是判断因果的黄金标准。常见义：randomise v. 使随机化；random adj. 随机的。搭配：randomised controlled trial（RCT）随机对照试验。拼写：英式 randomised，美式 randomized，本文用英式拼写。">randomised</b> experiment in which about five hundred adults read an online article with or without an <b class="kw" data-tip="adj. 人为的、刻意加入的：an artificial three-second delay 指研究者故意加上的 3 秒延迟，不是网络自然产生的。常见义：人造的（artificial intelligence 人工智能）、人工的、不自然的（an artificial smile）。搭配：artificial delay／artificially adv. 人为地。提示：读实验设计时，artificial 提醒你“这是研究者拧的旋钮”，与真实世界的自然延迟要分开看。">artificial</b> three-second delay.</span> <span class="s" data-t="52.382" data-e="64.882">Only 54 per cent of delayed readers finished, against 70 per cent who never waited; few participants, asked what makes online learning hard, mentioned slow internet at all.</span></span></div>
+      <p class="para-tr">教育越来越多地发生在屏幕上，可数字鸿沟仍然主要用“有没有设备、带宽多大”来衡量，加载速度则被留给工程师去操心。作者先做了一项小规模的随机实验：约五百名成年人阅读一篇在线文章，有的被刻意加上三秒延迟，有的没有。结果，被延迟的读者只有 54% 读完了文章，而从未等待的那组是 70%；当被问到“在线学习难在哪里”时，几乎没有参与者提到网速慢。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="64.882" data-e="85.526">To test whether that <b class="kw" data-tip="n. 【熟词僻义】阻力、摩擦成本：行为科学里指“让一件事多做一步、多等一会儿”的小障碍，本文的 microdelays 就是一种 friction。常见义：物理上的“摩擦力”；引申为“冲突、不和”（friction between teams）。搭配：reduce friction／frictionless adj. 顺畅无阻的。提示：作者 Asaf Mazar 把这类研究直接归在 friction 标签下，与“接种点太远”这类小障碍同类——小摩擦，大后果。">friction</b> mattered in ordinary study, the team turned to two platforms that record loading times: an American maths platform with 26,707 students, and a free coding course with 55,184 <b class="kw" data-tip="adj. 有抱负的、志在成为……的：aspiring programmers 指正在自学、希望成为程序员的人。常见义：aspire v. 渴望、有志于（aspire to do sth）；aspiration n. 抱负、愿望。搭配：aspiring writers／an aspiring engineer。提示：aspiring 只说明“想成为”，不说明“已经是”，翻译时不要译成“有抱负的程序员”而丢了“准”字。">aspiring</b> programmers, mostly in Latin America.</span> <span class="s" data-t="85.526" data-e="96.158">Rather than comparing fast students with slow ones, the researchers compared each learner with themselves, linking quicker and slower <b class="kw" data-tip="n. 尝试、（一次）作答：attempts after slower loads 指同一次作业里，加载变慢之后的那一次作答。常见义：attempt v./n. 试图、尝试（attempt to do sth）；an attempt at sth。搭配：first attempt／on the first attempt 第一次就。提示：平台数据里的 attempt 是一次可被记录的行为单元，相当于“一次作答记录”。">attempts</b> to what followed.</span></span></div>
+      <p class="para-tr">为了检验这种阻力在平常的学习中是否同样要紧，团队转向两个会记录每次页面加载时长的平台：一个美国数学平台上有 26,707 名学生；还有一门免费编程课，55,184 名有志成为程序员的人跟着学，多数在拉丁美洲。研究者没有拿“快学生”和“慢学生”比，而是把每个学习者和自己比，把他更快和更慢的作答与之后发生的事情对应起来。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="96.158" data-e="106.605">In the maths data, attempts after slower loads were less likely to be completed, took longer, began later after the page appeared and earned lower scores.</span> <span class="s" data-t="106.605" data-e="112.895">That gap between the page being ready and the student typing was the team’s measure of <b class="kw" data-tip="n. 分心、注意力被引开：the team’s measure of distraction 指“页面就绪后学生隔多久才开始打字”这一行为指标。常见义：distract v. 使分心（distract sb from sth）；distracted adj. 心不在焉的；a distraction 分散注意的事物。搭配：be easily distracted／drive without distraction。提示：本文的“分心”不是问学生有没有走神，而是用一段可测的延迟时间来代替。">distraction</b>.</span></span></div>
+      <p class="para-tr">在数学数据里，加载较慢之后的那次作答，更不容易被完成、耗时更长、页面出现后更晚才开始、得分也更低。其中“页面就绪”到“学生开始打字”的这段间隔，就是团队衡量“分心”的指标。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="112.895" data-e="125.303">The coding course showed the same pattern: slower loads predicted less time actively <b class="kw" data-tip="adj. 投入的、专注的：actively engaged 指学习者真正花在任务上的专注时间。常见义：忙于、从事（engaged in）；已订婚（They are engaged.）；占线、被占用（the line is engaged）。搭配：student engagement 学习投入度；engage with 投入地参与。提示：engagement 在教育研究里常译“学习投入”，包括行为、认知与情感三个层面，本文测的是最可量化的行为投入。">engaged</b>, more <b class="kw" data-tip="n. 同时做多件事、多任务切换：multitasked more often 指学习时更频繁地切去干别的事。常见义：multi- 前缀“多”＋ task 任务；心理学里更中性的说法是 task-switching（任务切换）。提示：认知科学普遍认为人不是在“并行处理”，而是在任务之间快速来回切换，每次切换都有成本——这正是本文“注意力被带走”的落点。">multitasking</b>, fewer lessons finished and a smaller chance of reaching a key <b class="kw" data-tip="n. 里程碑、阶段性目标：a key milestone 指课程中必须到达的某个关键节点（例如完成一个认证项目）。常见义：mile＋stone，原指路边标记里程的石碑；引申为“重要进展”。搭配：reach a milestone／a major milestone。提示：本文的“到达里程碑的可能性更低”，衡量的是学习能否走完一整段，而不只是某一次答对。">milestone</b>.</span> <span class="s" data-t="125.303" data-e="135.526">Across the two field studies, eight outcomes pointed the same way, and the authors report that the pattern <b class="kw" data-tip="v. 【熟词僻义】依然成立、保持有效（hold 的过去式）：the pattern held across a range of statistical specifications 指换用多种统计设定，结论依然站得住。常见义：hold v. 握住、举行、容纳（hold a meeting）；n. 掌控（take hold）。搭配：hold true（同样成立）／hold up（站得住脚）／the rule still holds。提示：学术写作里 Results held 是“结果稳健”的常用说法，不能按字面译成“被握住”。">held</b> across a range of statistical <b class="kw" data-tip="n. （统计）模型设定：a range of statistical specifications 指研究者换用不同的变量、固定效应或模型形式去检验同一个问题。常见义：specify v. 明确说明、指定；specification n. 规格、规格说明（technical specifications）。搭配：model specification／specification curve 规格曲线。提示：作者说结果在多种 specifications 下成立，意思不是“每一种设定都显著”，而是“换了很多种算法，方向大体不变”。">specifications</b>.</span></span></div>
+      <p class="para-tr">编程课呈现出同样的模式：加载越慢，主动投入的时间越少，任务切换越多，完成的课时越少，到达某个关键节点的可能性也越低。两项田野研究里，八项结果指向同一个方向；作者还报告，这一模式在一系列统计设定下都站得住。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="135.526" data-e="149.342">The design has a clever <b class="kw" data-tip="n. 替代物、替代方案：a clever substitute for a control group 指用“同一个人快慢不同时的对比”来代替传统对照组。常见义：substitute v. 用……代替（substitute A for B）；n. 替代者、替补；a substitute teacher 代课老师。搭配：a substitute for sth／there is no substitute for…。提示：准实验没有随机分组，就得靠“自己跟自己比”来构造一个反事实。">substitute</b> for a control group: because the same person meets fast and slow pages at different moments, stable explanations such as prior <b class="kw" data-tip="n. 学业成就、达到的水平：prior attainment 指学生此前的成绩或学业基础。常见义：attain v. 达到、获得；educational attainment 受教育程度。搭配：academic attainment／the attainment gap 成绩差距。提示：教育研究里 prior attainment 几乎是一个固定搭配，用来控制“起点不同”。">attainment</b> or motivation cannot explain it.</span> <span class="s" data-t="149.342" data-e="161.921">What it cannot rule out is everything else that changes between attempts, from a harder problem to a noisy network; and because the delay rarely enters the learner’s account, it stays easy to overlook.</span> <span class="s" data-t="161.921" data-e="171.934">The real cost is plausibly less the seconds spent waiting than the break at the <b class="kw" data-tip="n. 边界、分界：the boundary between two learning actions 指一个学习动作结束、下一个还没开始的交界处。常见义：边界、界限（national boundaries）；personal boundaries 个人边界。搭配：cross a boundary／on the boundary between A and B。提示：本文用 boundary 而不是 interval，强调的不是“等了多久”，而是“在两件事的交界处被打断”。">boundary</b> between two learning actions, just when attention is ready to move on.</span></span></div>
+      <p class="para-tr">这个设计有一个巧妙的对照组替代方案：同一个人会在不同时刻遇到快页面和慢页面，因此像原有学业基础或学习动机这类稳定的解释，无法说明差异从何而来。它无法排除的是两次作答之间其他所有变化——题目更难，或网络恰好抖动；而延迟本身很少进入学习者自己的叙述，所以它始终容易被忽视。真正的代价，合理地说，不在于等待的那几秒，而在于两个学习动作交界处的断裂——恰好在注意力准备往下走的那一刻。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="171.934" data-e="185.974">The paper is candid about its limits: the field studies were <b class="kw" data-tip="adj. 准实验的：指没有随机分组、但利用自然发生的变化来做因果推断的研究设计。常见义：quasi- 前缀“类似、半”（quasi-judicial 准司法的）；experiment 实验。搭配：a quasi-experimental field study。提示：准实验比实验室实验更贴近真实世界，但说服力弱于随机对照试验——本文两项田野研究都属于此类，作者也没有回避。">quasi-experimental</b>, the randomised test involved adults reading one article, and the data come from two platforms rather than a <b class="kw" data-tip="adj. 有代表性的、能代表总体的：a representative sample 指抽样结果能推广到更大人群。常见义：n. 代表（sales representative 销售代表）；represent v. 代表、体现。搭配：be representative of。提示：本文的数据来自两个平台的使用者，不是随机抽取的课堂样本，所以作者把“外推”列为局限。">representative</b> sample.</span> <span class="s" data-t="185.974" data-e="194.645">Two authors are tied to the organisations that supplied the data, and the first author alone <b class="kw" data-tip="v. 实施、进行（研究、分析）：conducted the statistical analysis 指做了统计分析。常见义：conduct v. 进行、组织（conduct a survey）；n. 行为、举止（code of conduct）；conductor 指挥、（列车的）售票员。搭配：conduct a study／conduct an experiment。提示：论文里的“谁来做分析”属于科研诚信披露，读论文时值得多看一眼。">conducted</b> the statistical analysis.</span></span></div>
+      <p class="para-tr">论文坦率地交代了局限：两项田野研究属于准实验；随机实验是成年人读一篇文章；数据来自两个平台，而不是有代表性的样本。有两位作者与提供数据的机构有关联，统计分析由第一作者独自完成。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="194.645" data-e="206.697">Still, the practical <b class="kw" data-tip="n. 含义、启示、实际影响：the practical implication 指这项研究对现实做法的启示。常见义：imply v. 暗示、意味着；implications for policy 政策含义。搭配：have implications for／by implication 言下之意。提示：implication 不等于“结论”，它更强调“所以我们应该怎么做”。">implication</b> is concrete: if a second of delay can loosen a learner’s grip, reliability and responsiveness belong alongside textbooks and teacher training.</span> <span class="s" data-t="206.697" data-e="221.763">The digital divide is no longer only about who has the internet but about how smoothly it works for those who do, and the cheapest fix may sit in the code rather than in the child: <b class="kw" data-tip="v. 预加载（preload 的现在分词）：指在用户点“下一题”之前，先把题目内容悄悄下载好。常见义：pre- 前缀“预先”＋ load v. 装载、加载。搭配：preload images／lazy loading 懒加载（相反的按需加载策略）。提示：这是作者提到的“代码里的修法”，但并未在研究中测试，属于合理猜想而非已证实的干预。">preloading</b> the next question and designing for the slow phone.</span></span></div>
+      <p class="para-tr">不过，它对现实的启示很具体：如果一秒的延迟就能让学习者松开手里的专注，那么“可靠”和“响应快”就该和课本、师资培训相提并论。数字鸿沟不再只是“谁有网”，还包括“有网的人用得顺不顺”；而最便宜的修法也许在代码里，而不在孩子身上：预加载下一道题，为那部慢手机做设计。</p>
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">lags</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /læɡz/ · 美 /læɡz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Calling these brief loading <b>lags</b> “microdelays”</div>
+          <div class="wc-tr">把这些短暂的加载延迟称为“微延迟”。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">friction</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈfrɪkʃn/ · 美 /ˈfrɪkʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>To test whether that <b>friction</b> mattered in ordinary study</div>
+          <div class="wc-tr">为了检验这种阻力在平常的学习中是否同样要紧。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">held</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /held/ · 美 /held/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the pattern <b>held</b> across a range of statistical specifications</div>
+          <div class="wc-tr">这一模式在一系列统计设定下都站得住。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">spins</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /spɪnz/ · 美 /spɪnz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The page <b>spins</b> for a second and a half</div>
+          <div class="wc-tr">页面转了一秒半。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">brief</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /briːf/ · 美 /briːf/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Calling these <b>brief</b> loading lags “microdelays”</div>
+          <div class="wc-tr">把这些短暂的加载延迟称为“微延迟”。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">artificial</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˌɑːtɪˈfɪʃl/ · 美 /ˌɑːrtɪˈfɪʃl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>with or without an <b>artificial</b> three-second delay</div>
+          <div class="wc-tr">有的被刻意加上三秒延迟，有的没有。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">glances</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɡlɑːnsɪz/ · 美 /ɡlænsɪz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>so she <b>glances</b> at her phone</div>
+          <div class="wc-tr">于是她瞥了一眼手机。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">randomised</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈrændəmaɪzd/ · 美 /ˈrændəmaɪzd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The authors first ran a small <b>randomised</b> experiment</div>
+          <div class="wc-tr">作者先做了一项小规模的随机实验。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">attempts</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əˈtempts/ · 美 /əˈtempts/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>attempts</b> after slower loads were less likely to be completed</div>
+          <div class="wc-tr">加载较慢之后的那次作答，更不容易被完成。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">distraction</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /dɪˈstrækʃn/ · 美 /dɪˈstrækʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>was the team’s measure of <b>distraction</b></div>
+          <div class="wc-tr">是团队衡量“分心”的指标。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">engaged</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪnˈɡeɪdʒd/ · 美 /ɪnˈɡeɪdʒd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>slower loads predicted less time actively <b>engaged</b></div>
+          <div class="wc-tr">加载越慢，主动投入的时间越少。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">substitute</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈsʌbstɪtjuːt/ · 美 /ˈsʌbstɪtuːt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The design has a clever <b>substitute</b> for a control group</div>
+          <div class="wc-tr">这个设计有一个巧妙的对照组替代方案。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">boundary</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈbaʊndri/ · 美 /ˈbaʊndri/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the break at the <b>boundary</b> between two learning actions</div>
+          <div class="wc-tr">两个学习动作交界处的断裂。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">representative</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌreprɪˈzentətɪv/ · 美 /ˌreprɪˈzentətɪv/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>rather than a <b>representative</b> sample of classrooms</div>
+          <div class="wc-tr">而不是有代表性的课堂样本。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">implication</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌɪmplɪˈkeɪʃn/ · 美 /ˌɪmplɪˈkeɪʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Still, the practical <b>implication</b> is concrete</div>
+          <div class="wc-tr">不过，它对现实的启示很具体。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">bandwidth</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈbændwɪdθ/ · 美 /ˈbændwɪdθ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the digital divide is still measured in devices and <b>bandwidth</b></div>
+          <div class="wc-tr">数字鸿沟仍然用设备和带宽来衡量。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">aspiring</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /əˈspaɪərɪŋ/ · 美 /əˈspaɪərɪŋ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>55,184 <b>aspiring</b> programmers, mostly in Latin America</div>
+          <div class="wc-tr">55,184 名有志成为程序员的人，多数在拉丁美洲。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">multitasking</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌmʌltiˈtɑːskɪŋ/ · 美 /ˌmʌltiˈtæskɪŋ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>more <b>multitasking</b>, fewer lessons finished</div>
+          <div class="wc-tr">任务切换更多，完成的课时更少。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">milestone</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈmaɪlstəʊn/ · 美 /ˈmaɪlstoʊn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a smaller chance of reaching a key <b>milestone</b></div>
+          <div class="wc-tr">到达某个关键节点的可能性更低。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">specifications</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌspesɪfɪˈkeɪʃnz/ · 美 /ˌspesɪfɪˈkeɪʃnz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>across a range of statistical <b>specifications</b></div>
+          <div class="wc-tr">在一系列统计设定下。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">attainment</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /əˈteɪnmənt/ · 美 /əˈteɪnmənt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>stable explanations such as prior <b>attainment</b> or motivation</div>
+          <div class="wc-tr">像原有学业基础或学习动机这类稳定的解释。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">quasiexperimental</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌkwɑːzi ɪksperɪˈmentl/ · 美 /ˌkweɪzaɪ ɪksperɪˈmentl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the field studies were <b>quasi-experimental</b></div>
+          <div class="wc-tr">两项田野研究属于准实验。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">preloading</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌpriːˈləʊdɪŋ/ · 美 /ˌpriːˈloʊdɪŋ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>preloading</b> the next question, designing for the slow phone</div>
+          <div class="wc-tr">预加载下一道题，并为慢手机做设计。</div>
+        </div>
+      </div>
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">at eight in the evening</span><span class="zh">晚上八点</span></li>
+          <li><span class="en">presses “Next”</span><span class="zh">点下“下一题”</span></li>
+          <li><span class="en">for a second and a half</span><span class="zh">一秒半钟</span></li>
+          <li><span class="en">when the question appears</span><span class="zh">等题目出现的时候</span></li>
+          <li><span class="en">read it twice</span><span class="zh">读两遍</span></li>
+          <li><span class="en">blame such moments on a slow connection</span><span class="zh">把这种时刻怪到网速慢头上</span></li>
+          <li><span class="en">loading lags</span><span class="zh">加载延迟</span></li>
+          <li><span class="en">what one or two seconds actually cost</span><span class="zh">一两秒究竟让学习者付出什么</span></li>
+          <li><span class="en">the digital divide</span><span class="zh">数字鸿沟</span></li>
+          <li><span class="en">measured in devices and bandwidth</span><span class="zh">用设备和带宽来衡量</span></li>
+          <li><span class="en">left to engineers</span><span class="zh">被留给工程师去管</span></li>
+          <li><span class="en">a small randomised experiment</span><span class="zh">一项小规模的随机实验</span></li>
+          <li><span class="en">with or without an artificial three-second delay</span><span class="zh">无论有没有人为加入的三秒延迟</span></li>
+          <li><span class="en">against 70 per cent who never waited</span><span class="zh">相比之下从未等待的那组是 70%</span></li>
+          <li><span class="en">mentioned slow internet at all</span><span class="zh">压根没提到网速慢</span></li>
+          <li><span class="en">in ordinary study</span><span class="zh">在平常的学习中</span></li>
+          <li><span class="en">a free coding course</span><span class="zh">一门免费编程课</span></li>
+          <li><span class="en">mostly in Latin America</span><span class="zh">大多在拉丁美洲</span></li>
+          <li><span class="en">compared each learner with themselves</span><span class="zh">把每个学习者和自己比</span></li>
+          <li><span class="en">less likely to be completed</span><span class="zh">更不容易被完成</span></li>
+          <li><span class="en">began later after the page appeared</span><span class="zh">页面出现后更晚才开始</span></li>
+          <li><span class="en">earned lower scores</span><span class="zh">得分更低</span></li>
+          <li><span class="en">the team’s measure of distraction</span><span class="zh">团队衡量“分心”的指标</span></li>
+          <li><span class="en">showed the same pattern</span><span class="zh">呈现出同样的模式</span></li>
+          <li><span class="en">less time actively engaged</span><span class="zh">主动投入的时间更少</span></li>
+          <li><span class="en">reaching a key milestone</span><span class="zh">到达一个关键节点</span></li>
+          <li><span class="en">pointed the same way</span><span class="zh">指向同一个方向</span></li>
+          <li><span class="en">held across a range of statistical specifications</span><span class="zh">在一系列统计设定下都成立</span></li>
+          <li><span class="en">a clever substitute for a control group</span><span class="zh">巧妙的对照组替代方案</span></li>
+          <li><span class="en">prior attainment or motivation</span><span class="zh">原有学业基础或学习动机</span></li>
+          <li><span class="en">cannot easily explain it</span><span class="zh">难以解释这一差异</span></li>
+          <li><span class="en">rule out</span><span class="zh">排除</span></li>
+          <li><span class="en">stays easy to overlook</span><span class="zh">依然容易被忽视</span></li>
+          <li><span class="en">the boundary between two learning actions</span><span class="zh">两个学习动作之间的交界</span></li>
+          <li><span class="en">ready to move on</span><span class="zh">准备继续往下</span></li>
+          <li><span class="en">candid about its limits</span><span class="zh">坦率交代局限</span></li>
+          <li><span class="en">a representative sample</span><span class="zh">有代表性的样本</span></li>
+          <li><span class="en">tied to the organisations</span><span class="zh">与提供数据的机构有关联</span></li>
+          <li><span class="en">conducted the statistical analysis</span><span class="zh">做了统计分析</span></li>
+          <li><span class="en">loosen a learner’s grip</span><span class="zh">让学习者松开手里的专注</span></li>
+          <li><span class="en">reliability and responsiveness</span><span class="zh">可靠性与响应速度</span></li>
+          <li><span class="en">belong alongside textbooks and teacher training</span><span class="zh">与课本、师资培训相提并论</span></li>
+          <li><span class="en">the cheapest fix may sit in the code</span><span class="zh">最便宜的修法也许在代码里</span></li>
+          <li><span class="en">designing for the slow phone</span><span class="zh">为那部慢手机做设计</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">To test whether that friction mattered in ordinary study, the team turned to two platforms that record loading times: an American maths platform used by 26,707 students, and a free coding course followed by 55,184 aspiring programmers, mostly in Latin America.</div>
+        <div class="row"><b>主干：</b>To test whether that friction mattered ..., the team turned to two platforms that record loading times: an American maths platform ... and a free coding course ...（为了检验这种阻力在平常的学习中是否要紧，团队转向两个会记录加载时长的平台：一个美国数学平台……和一门免费编程课……）——目的状语 + 主句 + 冒号列举。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>To test whether that friction mattered in ordinary study</b> 是目的状语，不定式 to test 的逻辑主语是主句的 the team；whether 引导宾语从句，mattered 在这里是“要紧、有影响”。② 主干 <b>the team turned to two platforms</b>；<b>that record loading times</b> 是限制性定语从句修饰 platforms，record 是“记录”，不是“唱片”。③ 冒号后是 two platforms 的同位语，用 and 并列两项：<b>an American maths platform with 26,707 students</b> 与 <b>a free coding course with 55,184 aspiring programmers</b>；两个 with 短语都作后置定语，分别说明平台上的学生人数与课程的学习者人数。④ <b>mostly in Latin America</b> 是补充说明，修饰 55,184 名学习者而不是平台。⑤ 这句一次性交代了“研究谁、在哪研究、多大样本”，是方法段的标准写法。</div>
+        <div class="row tr"><b>译文：</b>为了检验这种阻力在平常的学习中是否同样要紧，团队转向两个会记录每次页面加载时长的平台：一个美国数学平台，上面有 26,707 名学生；还有一门免费编程课，55,184 名有志成为程序员的人跟着学，多数在拉丁美洲。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Only 54 per cent of delayed readers finished, against 70 per cent who never waited; few participants, asked what makes online learning hard, mentioned slow internet at all.</div>
+        <div class="row"><b>主干：</b>Only 54 per cent of delayed readers finished, against 70 per cent who never waited; few participants ... mentioned slow internet at all.（被延迟的读者只有 54% 读完，而从未等待的那组是 70%；几乎没有参与者提到网速慢。）——分号连接两个对比分句。</div>
+        <div class="row"><b>难点：</b>① 前分句主语 <b>Only 54 per cent of delayed readers</b>，谓语 finished（此处为不及物动词“读完、完成阅读”）；<b>against 70 per cent who never waited</b> 里的 against 是“与……相比”，是数据对比的固定用法。② <b>who never waited</b> 是定语从句修饰前面的 70 per cent（指那 70% 的人）；never waited 指没有被加上人为延迟的那一组。③ 分号后 <b>few participants ... mentioned slow internet at all</b>：<b>asked what makes online learning hard</b> 是过去分词短语作后置定语（= who were asked...），at all 用于否定句加强语气，“压根没有”。④ 两个数字一升一降（54 对 70）说明实验效应；后半句则点出本文的关键——这个障碍在当事人的叙述里几乎“不可见”。⑤ 注意 per cent 分开写（英式），后接 of 时也可写作 54% of。</div>
+        <div class="row tr"><b>译文：</b>结果，被延迟的读者只有 54% 读完了文章，而从未等待的那组是 70%；当被问到“在线学习难在哪里”时，几乎没有参与者提到网速慢。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">The design has a clever substitute for a control group: because the same person meets fast and slow pages at different moments, stable explanations such as prior attainment or motivation cannot explain it.</div>
+        <div class="row"><b>主干：</b>The design has a clever substitute for a control group: because the same person meets fast and slow pages at different moments, stable explanations ... cannot easily explain it.（这个设计有一个巧妙的对照组替代方案：同一个人会在不同时刻遇到快慢不同的页面，因此……稳定的解释无法说明差异。）——主句 + 冒号解释 + because 原因状语从句。</div>
+        <div class="row"><b>难点：</b>① 主干 <b>The design has a clever substitute for a control group</b>；substitute for 表示“对……的替代物”。冒号后的内容解释这个 substitute 为什么成立。② <b>because the same person meets fast and slow pages at different moments</b> 是原因状语从句：<b>the same person</b> 是核心——每个人自己跟自己比（个体内比较），<b>meets</b> 在此是“遇到、碰上”。③ 主句主语 <b>stable explanations such as prior attainment or motivation</b>（像原有学业基础或学习动机这类稳定的解释），谓语 <b>cannot explain</b>，宾语 it 指前文提到的结果差异。④ 逻辑要点：成绩好、家庭条件好、动机强这些“稳定变量”在同一个人身上不变，因此难以解释他在快页面与慢页面下表现出的差异；这是准实验设计用“个体内变异”模拟对照组的思路，但不等同于随机分组。⑤ 读长句时先抓冒号前后的“总—分”关系，再把 because 从句单独拎出来。</div>
+        <div class="row tr"><b>译文：</b>这个设计有一个巧妙的对照组替代方案：同一个人会在不同时刻遇到快页面和慢页面，因此像原有学业基础或学习动机这类稳定的解释，无法说明差异从何而来。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">What it cannot rule out is everything else that changes between attempts, from a harder problem to a noisy network; and because the delay rarely enters the learner’s account, it stays easy to overlook.</div>
+        <div class="row"><b>主干：</b>What it cannot rule out is everything else that changes between attempts ...; and because the delay rarely enters the learner’s account, it stays easy to overlook.（它无法排除的是两次作答之间其他所有变化……；而因为延迟很少进入学习者自己的叙述，它始终容易被忽视。）——主语从句 + 分号并列。</div>
+        <div class="row"><b>难点：</b>① 前分句是 <b>What it cannot rule out</b> 引导的主语从句，“它无法排除的东西”；主语从句作主语时谓语用单数 is；it 指这项研究设计。② 表语 <b>everything else that changes between attempts</b>，that 引导定语从句修饰 everything else；<b>from a harder problem to a noisy network</b> 用 from...to... 举例，说明“其他变量”既可能是题目难度，也可能是网络抖动。③ 分号后 <b>because the delay rarely enters the learner’s account</b> 是原因状语从句：<b>account</b> 在此是“叙述、说法”（不是“账户”）；<b>it stays easy to overlook</b> 是主句，stay 作系动词“保持”，overlook 是“忽视、漏看”。④ 这句承担“边界 + 机制”双重功能：一方面承认准实验有残余混杂，另一方面点出微延迟的隐蔽性——它不在学习者的自我报告中出现，所以容易被研究者和自己同时忽略。⑤ 写作时可模仿“What it cannot rule out is...; and because..., it stays...”这一让步加解释的框架。</div>
+        <div class="row tr"><b>译文：</b>它无法排除的是两次作答之间其他所有变化——题目更难，或网络恰好抖动；而延迟本身很少进入学习者自己的叙述，所以它始终容易被忽视。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">The digital divide is no longer only about who has the internet but about how smoothly it works for those who do, and the cheapest fix may sit in the code rather than in the child: preloading the next question, designing for the slow phone.</div>
+        <div class="row"><b>主干：</b>The digital divide is no longer only about who has the internet but about how smoothly it works for those who do, and the cheapest fix may sit in the code rather than in the child: preloading ... and designing ...（数字鸿沟不再只是关于谁有网，还包括有网的人用得顺不顺；最便宜的修法也许在代码里而不在孩子身上：预加载……为慢手机设计。）——not only...but... 对比 + 并列分句 + 冒号说明。</div>
+        <div class="row"><b>难点：</b>① 主干是 <b>The digital divide is no longer only about A but about B</b>：A＝<b>who has the internet</b>（谁有网，接入问题），B＝<b>how smoothly it works for those who do</b>（有网的人用得顺不顺，体验质量问题）；those who do 中 do 替代 have the internet，避免重复。② and 并列第二个分句 <b>the cheapest fix may sit in the code rather than in the child</b>，may 表示推测，rather than 对比“在代码里”与“在孩子身上”，point 是“问题不在学生不够努力”。③ 冒号后 <b>preloading the next question, designing for the slow phone</b> 用两个动名词短语（以逗号并列）具体说明“代码里的修法”。④ 这是全文的落点句：把“数字鸿沟”的定义从“有没有”推进到“好不好用”，并把责任从学习者转移到平台设计；注意作者用的是 may，属于合理推论，不是研究已经验证的干预。⑤ 仿写骨架：X is no longer only about ______ but about ______, and the cheapest fix may sit in ______ rather than in ______.</div>
+        <div class="row tr"><b>译文：</b>数字鸿沟不再只是“谁有网”，还包括“有网的人用得顺不顺”；而最便宜的修法也许在代码里，而不在孩子身上：预加载下一道题，并为那部在拥挤公交上打开的慢手机做设计。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>这篇文章从晚上八点的一个瞬间讲起。</b>一个十五岁的学生在做老师布置的在线数学作业，点下“下一题”之后，页面转了一秒半；她顺手瞥了一眼手机，等题目终于出现，她得读两遍才进入状态。几乎每个人都有过这样的时刻，也几乎所有人都把它归咎于“网速慢”，然后忘掉。来自宾夕法尼亚大学沃顿商学院、佛罗里达大学、伍斯特理工学院、freeCodeCamp 与 INSEAD 的研究者，把这种短到一两秒的加载停顿命名为“微延迟”（microdelays），并认真追问：它在学习中到底拿走了什么？</p>
+      <p class="zh-sum"><b>第二段交代为什么这个问题长期被忽略。</b>教育越来越多地搬到屏幕上，可我们衡量“数字鸿沟”的口径仍停留在“有没有设备、带宽多大”；加载速度被当成工程师的事，而不是学习环境的一部分。于是，一个本可以测量的变量，既不在学校的评估表里，也不在学习者的自我叙述里。作者在文章标题与摘要中反复用的词是 overlooked（被忽视的）：微延迟不是新现象，而是一个一直存在、却没人去数的障碍。</p>
+      <p class="zh-sum"><b>第三段是研究一：一个先行的随机实验。</b>约五百名成年人被安排阅读一篇在线文章，分到“正常加载”和“人为加入三秒延迟”两种条件。结果，被延迟的读者只有 54% 读完了文章，而从未等待的那组是 70%。更耐人寻味的是随后的调查：当被问到“在线学习难在哪里”时，几乎没有参与者把“网速慢”列为答案。也就是说，这个变量在行为上留下了清楚的痕迹，在当事人的感受里却近乎隐形——这正是它容易被研究者、教师和学生同时忽略的原因。</p>
+      <p class="zh-sum"><b>第四段转向真实世界：两项田野研究。</b>团队没有把人请进实验室，而是找到了两个本来就会记录每次页面加载时长的平台：一个美国在线数学作业平台，26,707 名中小学生在上面做了数月的练习；还有一门免费的编程课，55,184 名有志成为程序员的学习者跟着学，多数在拉丁美洲。两项加起来超过八万人。关键的设计在于比较方式：研究者没有拿“网快的学生”和“网慢的学生”对比——那会把家庭条件、设备新旧、学习动机全都混进来——而是把<b>每个学习者和自己比</b>：同一个人，加载快的时候和加载慢的时候，之后的行为有什么不同。</p>
+      <p class="zh-sum"><b>第五段是数学数据的结果。</b>在加载较慢之后的那次作答里，学生更不容易把作业做完，花的时间更长，页面出现后更晚才开始动手，最后的得分也更低。这里最值得学的是“分心”的操作化定义：研究者没有去问学生“你走神了吗”，而是测量<b>页面已经就绪、学生却迟迟没有开始打字</b>的那段间隔。一个模糊的心理概念，被翻译成了一个可以从后台日志里读出来的时间差。这种把抽象概念落到可测行为上的做法，是社会科学论文很值得模仿的手艺。</p>
+      <p class="zh-sum"><b>第六段是编程课的结果，以及“稳健性”的表述。</b>编程课呈现出同样的模式：加载越慢，学习者主动投入的时间越少，任务切换（multitasking）越多，完成的课时越少，到达某个关键课程节点（例如完成一个认证项目）的可能性也越低。两项田野研究一共八项结果——数学四项、编程四项——全部指向同一个方向。作者还报告，这一模式在一系列统计设定（statistical specifications）下都站得住：换句话说，换用不同的模型形式、控制变量或固定效应，结论的方向大体不变。</p>
+      <p class="zh-sum"><b>第七段解释为什么“自己跟自己比”能谈因果，以及它谈不了什么。</b>因为同一个人在不同时刻遇到快慢不同的页面，像原有学业基础、家庭背景、学习动机这类稳定的差异就无法解释他在两种时刻的表现差别，这相当于用个体内的变异构造了一个“反事实”。但它不能排除两次作答之间其他一切会变的东西：这道题恰好更难，网络恰好抖动，或者他那一刻正好被别的事分心。作者也坦承，延迟本身很少出现在学习者的自我报告中，所以它既真实又隐蔽。至于代价从何而来，更合理的解释不是“等掉的那几秒”本身，而是<b>两个学习动作交界处的断裂</b>：注意力刚好准备往下走，页面却停住了，人于是切去了别处，再回来时要重新启动。</p>
+      <p class="zh-sum"><b>第八段集中列限，并交代利益关系。</b>第一，两项田野研究都是准实验，不是随机分组，作者只能说结果“支持因果解释”，不能说已经证明因果。第二，真正随机的实验只有约五百名成年人读一篇文章，样本小、人群不同、任务单一，不能直接等同于中小学生做日常作业。第三，数据来自两个平台的使用者，不是有代表性的课堂样本，外推到其他学科、其他平台、其他年龄段都要谨慎。第四，有两位作者与提供数据的机构有直接关联（一位受雇于 freeCodeCamp，一位创办了 ASSISTments），统计分析由第一作者独自完成；论文同时说明两家机构都是非营利的免费产品。这些披露不推翻结论，但提醒读者：读研究时要看谁出钱、谁出数据、谁做分析。</p>
+      <p class="zh-sum"><b>第九段把结论落到现实。</b>如果一两秒的延迟就能让学习者松开手里的专注，那么对学校、平台和政策制定者来说，“可靠”和“响应快”就不再只是技术指标，而应当和课本、师资培训、课程设计放在同一张桌上讨论。作者提出的方向包括：学校在真实设备、真实网络条件下测试学习平台；平台检查“下一题”“提交答案”“打开课程”这些切换点的等待；用预加载、减少不必要的数据传输、支持断断续续的网络来降低摩擦；政策上则把“可靠性和响应速度”纳入数字教育的目标，而不只是统计“有没有接入”。需要强调的是，这些修法在论文里属于合理建议，并未作为干预被检验。</p>
+      <p class="zh-sum"><b>最后回到读者可以带走的东西。</b>这篇文章最值得学的，不只是“网速很重要”这个结论，而是一种审题眼光：一个看起来微不足道的变量——一两秒——只要它恰好落在学习链条最脆弱的接缝上，就可能累积成可测量的差距。对学习者来说，它提醒我们把“防打扰”做在每一次切换之前：把手机放远一点，把下一题先打开，给慢网络留一点余量。对政策制定者来说，数字鸿沟不再只是“谁有网”，还包括“有网的人用得顺不顺”。真正的落点是：最贵的往往不是带宽，而是那句“加载中”恰好在一个人准备继续的那一刻出现；而最便宜的修法，也许在代码里，而不在孩子的自制力里。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>Which of the following best states the main idea of the passage?<br>A. Brief loading delays of one or two seconds, though easily overlooked, were linked in two large field studies to poorer engagement and achievement, and a small randomised test pointed the same way, suggesting that the digital divide now includes how smoothly online learning works.<br>B. A large randomised controlled trial proved that slow internet is the single most important cause of gaps in education, and that banning online homework would close the achievement gap.<br>C. The two field studies show that microdelays affect only examination scores, not day-to-day learning behaviours such as starting on time or finishing a lesson.<br>D. The passage argues that online learning is ineffective for everyone and that students should return to paper textbooks and handwritten homework.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文由三层证据叠加：先行的随机实验（约 500 名成人读文章，人为延迟 3 秒使读完比例从 70% 降到 54%，且很少有人提到网速），两项田野研究（美国数学平台 26,707 名学生、免费编程课 55,184 名学习者，八项结果同向），以及第 7–8 段的机制与局限。落点在第 9 段：数字鸿沟不再只是“谁有网”，还包括“用得顺不顺”。A 准确。B 与原文相反：田野研究是准实验而非随机对照，作者也从未主张禁止在线作业；样本来自两个平台，不能证明“唯一最重要的原因”。C 错：微延迟同时影响完成率、开始时间、分心、得分、投入时间、任务切换、课时数与里程碑，远不止分数。D 过度引申：文章指出的是加载延迟这一可改进的障碍，并未否定在线学习本身。</div>
+      <div class="q"><b>Why does the author mention that few participants mentioned slow internet when asked what makes online learning hard?<br>A. To explain why microdelays are so easy to overlook: the obstacle leaves a measurable trace in behaviour while remaining almost invisible in learners’ own accounts.<br>B. To prove that adults are less observant than school students and therefore should not be asked about their learning.<br>C. To argue that slow internet is not really a problem and that the earlier experiment should be disregarded.<br>D. To suggest that surveys are a more reliable method than platform logs for studying learning behaviour.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 3 段先说实验效应：被延迟的读者只有 54% 读完，而对照组是 70%；紧接着说“当被问到在线学习难在哪里时，几乎没有参与者提到网速慢”。这一反差正是第 2 段“几乎没有人去数它”的呼应，也是第 7 段“延迟很少进入学习者自己的叙述，所以始终容易被忽视”的依据。A 准确。B 无中生有：文章没有比较成人与学生的观察力，也没有否定问卷。C 与实验数据直接矛盾，作者从未建议忽略实验。D 反向：文章恰恰用平台的客观日志来弥补自我报告看不到的东西。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 866" width="100%" role="img" aria-label="文章结构图：两项田野研究覆盖八万余名学习者，发现一两秒的加载微延迟与更少的完成、更晚的开始、更多的任务切换和更低的得分相关；小规模随机实验同向；落点是数字鸿沟还包括在线学习的顺畅程度">
+          <rect x="0" y="0" width="660" height="866" fill="#fffdf9"/>
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">转圈的那一秒，注意力去了别处：从实验到平台的证据链</text>
+          <rect x="60" y="48" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">晚上八点，在线数学作业，点下“下一题”</text>
+          <text x="76" y="112" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">页面转了一秒半，她瞥向手机，题目出现后读了两遍</text>
+          <line x1="330" y1="122" x2="330" y2="138" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="138" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 被忽视的变量（第 2 段）</text>
+          <text x="76" y="182" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">大家都怪网速慢，却没人去数它</text>
+          <text x="76" y="202" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">命名 microdelays：短到一两秒的加载滞后</text>
+          <line x1="330" y1="212" x2="330" y2="228" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="228" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="250" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 先行实验（第 3 段）</text>
+          <text x="76" y="272" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">约 500 名成人读文章，加／不加 3 秒人为延迟</text>
+          <text x="76" y="292" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">读完比例 70% → 54%；很少人提到网速慢</text>
+          <line x1="330" y1="302" x2="330" y2="318" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="318" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="340" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 两项田野研究（第 4 段）</text>
+          <text x="76" y="362" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">美国数学平台 26,707 人；免费编程课 55,184 人</text>
+          <text x="76" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">不比较快慢学生，而是同一个人快慢时刻对比</text>
+          <line x1="330" y1="392" x2="330" y2="408" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="408" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="430" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 数学结果（第 5 段）</text>
+          <text x="76" y="452" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">完成更少、耗时更长、页面就绪后更晚开始</text>
+          <text x="76" y="472" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">得分更低；“更晚开始”就是分心指标</text>
+          <line x1="330" y1="482" x2="330" y2="498" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="498" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="520" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 编程结果（第 6 段）</text>
+          <text x="76" y="542" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">主动投入更少、任务切换更多、课时更少</text>
+          <text x="76" y="562" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">到达关键节点更难；八项结果同向，多种设定成立</text>
+          <line x1="330" y1="572" x2="330" y2="588" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="588" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="610" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 机制与设计（第 7 段）</text>
+          <text x="76" y="632" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">同一个人比自己：成绩、动机等稳定因素难解释</text>
+          <text x="76" y="652" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">代价是两次学习动作交界处的断裂，而非那几秒</text>
+          <line x1="330" y1="662" x2="330" y2="678" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="678" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="700" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 限度（第 8 段）</text>
+          <text x="76" y="722" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">田野为准实验；随机实验仅成人读一篇文章</text>
+          <text x="76" y="742" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">两个平台非代表样本；作者与平台有关联</text>
+          <line x1="330" y1="752" x2="330" y2="768" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="768" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="790" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑨ 落点（第 9 段）</text>
+          <text x="76" y="812" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">数字鸿沟不只看“有没有网”，还看“顺不顺畅”</text>
+          <text x="76" y="832" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">最便宜的修法或在代码里：预加载、为慢手机设计</text>
+        </svg>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
