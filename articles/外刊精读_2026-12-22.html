@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 都掉了二十二公斤，一组变强，一组变弱</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Dose &amp; Barbell · 人与自我 / 健康与身心 / 运动训练 / 减重药物</div>
+  <h1>都掉了二十二公斤，一组变强，一组变弱</h1>
+  <div class="deck">In a 40-week randomised trial, 120 adults aged 50 to 70 took tirzepatide for weight loss. Those who also did supervised resistance training three times a week lost about the same 22 kilograms, and the same 17 kilograms of fat, as those who did not, yet lost 1.09 kilograms less lean soft tissue and grew stronger on all three strength tests, while the drug-only group grew weaker.</div>
+  <div class="byline"><span><b>来源</b> Nature Medicine（2026-11-09 在线，DOI 10.1038/s41591-026-04752-5）</span><span><b>作者</b> Daniel J. Green、Andrew Haynes、Destiny R. Underwood、Evangeline R. Winterton、Abbey A. Green、Robin M. Daly、Elena S. George、Leanne Lester、Louise H. Naylor、Graham S. Hillis、P. Gerry Fegan、Bu B. Yeap（西澳大学人类科学学院 / HealthSpan Institute、德肯大学、曼彻斯特都会大学等）</span><span><b>日期</b> 2026-12-22</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 527 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-22.jpg" alt="写实摄影：阳光照进健身房力量区，一位年长男子坐在腿举器械前，双脚抵住踏板、双手握住把手，身旁是配重片与拉力器械">
+    <figcaption>配图：阳光照进健身房的力量区——一位年长男子坐在腿举器械前，双脚抵住踏板、双手握住把手（图片来源：The New Daily 报道配图，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>清晨六点半，珀斯的健身房里，五十八岁的男人已经坐上了腿举机——距离他每周一次的那一针，才过去四天。<b>他是 120 名志愿者之一</b>，参加一项试验，回答减重药时代一直悬着的问题：当药物把体重拿走，<b>它顺便带走的，究竟是哪一部分身体？</b></p>
+    <p>司美格鲁肽、替尔泊肽这类药物，如今能把体重压低 20% 到 25%。秤上的数字掉得漂亮，医生却开始不安：<b>瘦软组织</b>（肌肉、器官、骨骼、皮肤和水分）会跟着脂肪一起流失，而它关系到力气与独立生活的能力。澳大利亚珀斯的研究者让 120 名 50 至 70 岁的成人都接受替尔泊肽，其中一半再加每周三次监督下的渐进抗阻训练。</p>
+    <p>40 周后，两组在秤上几乎一模一样：单用药组减重 <b>22.61 kg</b>、减脂 17.19 kg；加训练组减重 22.28 kg、减脂 17.98 kg，差别都小于随机波动。但瘦软组织分别少了 <b>4.67 kg 与 3.57 kg</b>，相差 1.09 kg；更醒目的是力量：单用药组卧推、高位下拉、伸膝三项各掉 4.09、4.42、4.42 kg，加训练组反而涨了 4.68、8.58、5.88 kg。而两组里只有 15% 到 17% 的人觉得自己变虚了——<b>力气变弱，是感觉不出来的</b>。</p>
+    <p>论文也坦率列了限度：单中心、运动无法设盲、没有安慰剂组、DXA 只是间接测量、40 周看不出跌倒或骨折，药企免费供药而部分作者报告了酬金。但它的落点很硬：<b>秤只记录掉了多少，不记录掉的是什么</b>；如果治疗的目标是更长、更能自理的寿命，那么杠铃应当和注射笔写在同一张处方上。先记三个<b>熟词僻义</b>：<b>lean</b>（瘦的、去脂的）、<b>arm</b>（试验中的一组）、<b>scale</b>（体重秤）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-22.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="8.839">At half past six in a Perth gym, a fifty-eight-year-old man is already on the leg press, four days after his weekly injection.</span> <span class="s" data-t="8.839" data-e="18.711">He is one of 120 volunteers in a trial asking what obesity medicine left open: when a drug removes weight, what leaves with it?</span></span></div>
+      <p class="para-tr">清晨六点半，珀斯的一家健身房里，五十八岁的男人已经坐在腿举机上——四天前，他才打完本周的那一针。他是 120 名志愿者之一，参加一项试验。试验要回答的是减重药物留下的那个问题：当药物把体重拿走时，还有什么会跟着一起离开？</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="18.711" data-e="28.539">Drugs such as semaglutide and tirzepatide now cut body weight by 20 to 25 per cent, a <b class="kw" data-tip="n. 下降、降幅：a drop that made them famous 指体重下降的幅度。常见义：v. 掉落、落下（drop the keys）；下降、降低（prices dropped）；n. 一滴（a drop of water）、落差。搭配：a sharp drop／drop by 25 per cent／drop out 退出。提示：新闻和数据写作里 a drop 几乎固定译作“降幅”，不要按字面理解成“一滴”。">drop</b> that made them famous and left clinicians uneasy.</span> <span class="s" data-t="28.539" data-e="40.145"><b class="kw" data-tip="adj. 【熟词僻义】瘦的、去脂的：lean soft tissue 指去掉脂肪后的“瘦软组织”，包括肌肉、器官、骨骼、皮肤与水分。常见义：v. 倾斜、倚靠（lean against the wall）；倚重（lean on）；adj. 瘦而健康的、精简的（a lean budget）。搭配：lean body mass 瘦体重／lean mass 去脂体重。提示：阅读减重研究时 lean 常与 fat 对举，不是“贫穷”，也不是“倾斜”；它衡量的是脂肪之外的身体成分。">Lean</b> soft tissue, including muscle, organs, bones, skin and water, leaves with fat in any weight loss, and losing it may cost strength and independence.</span></span></div>
+      <p class="para-tr">司美格鲁肽和替尔泊肽这类药物，如今能把体重降低 20% 到 25%，这一降幅让它们名声大噪，也让临床医生心里发紧。瘦软组织——包括肌肉、器官、骨骼、皮肤和水分——在任何一种减重过程中都会随脂肪一同流失，而失去它，代价可能是力量和独立生活的能力。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="40.145" data-e="51.961">To test whether that cost can be reduced, Daniel Green and colleagues in Perth followed 120 adults aged 50 to 70, all <b class="kw" data-tip="adj. 久坐少动的：sedentary adults 指几乎不运动、每周中高强度活动不足 60 分钟的人。常见义：sedentary lifestyle 久坐的生活方式；sedentary job 案头工作。搭配：sedentary behaviour 静坐行为。提示：本研究把“起点久坐”写进纳入标准，既保证两组起点相同，也提醒你结论只适用于这类人——本来就常锻炼的人未必有同样的肌肉流失。">sedentary</b> and none with diabetes.</span> <span class="s" data-t="51.961" data-e="64.25">All received tirzepatide for 40 weeks, and half were randomly <b class="kw" data-tip="v. 分配、指派（过去分词）：randomly assigned to add... 指被随机分到“加训练”那一组。常见义：assign sb to do sth／assign a task 布置任务；assign a grade 打分。搭配：randomly assigned 随机分配；be assigned to 被分到。提示：随机分配（random assignment）是随机对照试验与观察性研究的分水岭；看到 assigned 就该问：分配是否真随机、两组人数是否接近（本试验 61 对 59）。">assigned</b> to add three supervised one-hour sessions a week of <b class="kw" data-tip="adj. 渐进的、逐步加量的：progressive resistance training 指每周逐步增加重量或强度的抗阻训练。常见义：持续的（a progressive decline）；主张改革的（progressive policies）；进行时的（progressive tense）。搭配：progressive overload 渐进超负荷。提示：这里的 progressive 与政治立场无关；训练若永远用同一重量，肌肉适应后就不再受到足以保留它的刺激。">progressive</b> resistance training, from squats to overhead presses.</span> <span class="s" data-t="64.25" data-e="74.303"><b class="kw" data-tip="n. 出勤、到场率：Attendance reached 91 per cent 指计划中的训练课实际到场率达到 91%。常见义：attend v. 参加、出席（attend a meeting）；照料（attend to a patient）；注意（attend to details）。搭配：attendance rate／class attendance／take attendance 点名。提示：依从性（adherence）与出勤率相关但不相同——出勤只记人来没来，是否按标准完成组数与重量还要另看；论文两者都报，别混。">Attendance</b> reached 91 per cent, and every eight weeks DXA scans tracked body <b class="kw" data-tip="n. 构成、组成；（身体）成分：body composition 指脂肪、肌肉、骨骼和水分在体重中各占多少。常见义：作文、作曲、作品；chemical composition 化学成分。搭配：body composition／change in composition。提示：体重相同的人，身体成分可以完全不同；本文的整个论证就建立在“秤只称总重量、DXA 才看成分”这一区分上。">composition</b> while one-repetition tests measured three lifts.</span></span></div>
+      <p class="para-tr">为了检验这份代价能否被减轻，丹尼尔·格林（Daniel Green）和同事在珀斯追踪了 120 名 50 至 70 岁的成年人，他们全都久坐少动，且无人患糖尿病。所有人都接受为期 40 周的替尔泊肽治疗；其中一半人被随机分配，每周额外参加三次、每次一小时、有监督的渐进抗阻训练，动作从深蹲一直到过顶推举。出勤率达到 91%，并且每八周做一次 DXA 扫描来追踪身体成分，同时用单次最大重复（1RM）测试衡量三个动作的力量。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="74.303" data-e="93.947">At 40 weeks the two <b class="kw" data-tip="n. 【熟词僻义】（试验的）组、臂：the two arms 指随机分出的两个试验组，即单用药组与加训练组。常见义：arm n. 手臂（复数 arms 也指武器）；v. 武装、配备（arm sb with sth）。搭配：treatment arm／control arm／three-arm trial。提示：临床试验把每一组叫一个 arm，源自“分叉出去的支臂”；读到 the training arm 别译成“训练的手臂”，它说的是“加训练的那一组”。">arms</b> looked <b class="kw" data-tip="adj. 完全相同的：looked identical on the scale 指两组在体重秤上的读数几乎一样。常见义：identical twins 同卵双胞胎；be identical to／with 与……相同。搭配：virtually identical／identical results。提示：这里的“相同”是统计意义上的“差异不超过随机波动”，不是每名受试者都掉了同样多的体重；均值巧合掩盖了个体差异。">identical</b> on the <b class="kw" data-tip="n. 【熟词僻义】体重秤：on the scale 指站在秤上称出的读数。常见义：规模（on a large scale）、刻度、比例尺、等级（a scale of 1 to 10）；鱼鳞；v. 攀登、调整规模（scale up／down）。搭配：step on the scale 上秤；tip the scales at 重达。提示：文末“秤只记录掉了多少”用的是同一个 scale；它与 scale up（扩大规模）无关，靠上下文（weight、kg）即可判断。">scale</b>: the drug-only group lost 22.61 kg and 17.19 kg of fat, the training group 22.28 kg and 17.98 kg, differences no larger than chance.</span> <span class="s" data-t="93.947" data-e="101.329">Blood pressure, glucose and <b class="kw" data-tip="n. 胆固醇：血液中的一种脂质，过高与心血管疾病风险相关。常见义：cholesterol level／high cholesterol；HDL 与 LDL 俗称“好”“坏”胆固醇。搭配：total cholesterol／blood lipids 血脂。提示：本文中两组的血压、空腹血糖、糖化血红蛋白与血脂等改善幅度相近，组间无显著差异；HDL 未随时间变化。论文说 improved similarly 是概括，具体指标要读数据表。">cholesterol</b> improved similarly, so on those measures training added nothing.</span></span></div>
+      <p class="para-tr">第 40 周时，两个试验组在体重秤上看起来一模一样：只用药物的一组减掉 22.61 公斤体重、17.19 公斤脂肪，加训练的一组减掉 22.28 公斤体重、17.98 公斤脂肪，差异都不超过随机波动的范围。血压、血糖和胆固醇的改善幅度也相近；所以如果只看体重秤和这些指标，训练什么也没增加。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="101.329" data-e="124.158">The <b class="kw" data-tip="n. 分歧、分化：The divergence appeared in... 指两组结果在体重秤之外的地方开始分道扬镳。常见义：diverge v. 分歧、偏离（diverge from）；divergent thinking 发散思维。搭配：a divergence between A and B／growing divergence。提示：前一句刚说秤上两组 identical，这里立刻用 divergence 转折，是典型的“先打平、再分叉”论证节奏；抓住这个信号词就能预判下一句要讲差异。">divergence</b> appeared in <b class="kw" data-tip="n. （生物）组织：lean soft tissue 指身体中除脂肪以外的软组织；muscle tissue 肌肉组织。常见义：tissue paper 纸巾、棉纸；a tissue of lies 一派谎言。搭配：soft tissue／scar tissue。提示：tissue 在医学语境里是可数名词（different tissues），不要译成“纸巾”；“瘦软组织”同时包含肌肉、水分与器官，比“肌肉”范围大，所以论文用 DXA 估算而非直接称重。">tissue</b> the scale cannot separate: lean soft tissue fell by 4.67 kg with the drug alone and 3.57 kg with training, a <b class="kw" data-tip="n. 差距、缺口：a gap of 1.09 kg 指两组瘦组织流失量之间相差 1.09 公斤。常见义：缝隙、间隔（a gap in the fence）；空白（fill the gap）；代沟（generation gap）。搭配：bridge the gap／close the gap／a widening gap。提示：统计里的 gap 是两组均值之差，不等于每个人都多保住 1.09 公斤；论文同时给出 95% 置信区间 0.43–1.75，说明个体差异仍然很大。">gap</b> of 1.09 kg (95% CI 0.43–1.75; P&lt;0.001).</span> <span class="s" data-t="124.158" data-e="139.539">Lean tissue in the arms and legs fell by 3.55 kg and 2.92 kg, roughly 2.5 kg and 2.0 kg of <b class="kw" data-tip="adj. 骨骼的：skeletal muscle 指附着在骨骼上、受意识控制的肌肉，也是减重时最容易被动员的“可动用储备”。常见义：skeleton n. 骨骼、骨架、提纲；skeletal adj. 骨干的、极瘦的（a skeletal figure）。搭配：skeletal muscle mass 骨骼肌量。提示：DXA 测的是四肢瘦软组织，约七成对应骨骼肌；论文据此估算出 2.5 与 2.0 公斤——这是换算值，不是直接测量。">skeletal</b> muscle, most of it lost by week 24.</span></span></div>
+      <p class="para-tr">分歧出现在体重秤无法区分的那种组织里：瘦软组织在单用药组减少了 4.67 公斤，在加训练组只减少了 3.57 公斤，相差 1.09 公斤（95% 置信区间 0.43 至 1.75；P<0.001）。四肢的瘦软组织分别减少 3.55 公斤与 2.92 公斤，约合 2.5 公斤与 2.0 公斤骨骼肌；大部分流失都发生在第 24 周之前。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="139.539" data-e="155.579">Strength told a sharper story: with the drug alone, bench press fell by 4.09 kg, lat pulldown by 4.42 kg and knee extension by 4.42 kg, roughly 6 to 9 per cent weaker.</span> <span class="s" data-t="155.579" data-e="169.408">With training, the same lifts rose by 4.68, 8.58 and 5.88 kg, about 11 to 18 per cent stronger (P&lt;0.001).</span> <span class="s" data-t="169.408" data-e="178.579">Yet only 15 to 17 per cent of either group felt weak or tired, so declining strength is not reliably felt by patients.</span></span></div>
+      <p class="para-tr">力量讲了一个更尖锐的故事：只用药的那一组，卧推下降 4.09 公斤，高位下拉下降 4.42 公斤，膝伸展下降 4.42 公斤，约弱了 6% 到 9%。而加训练的一组，同样三个动作分别上升 4.68、8.58 和 5.88 公斤，约强了 11% 到 18%（P<0.001）。然而两组中都只有 15% 到 17% 的人表示感到虚弱或疲倦——也就是说，力量下降不是患者靠感觉就能可靠察觉的事。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="178.579" data-e="197.592">An energy deficit starves every tissue, but muscle is expensive, and the body keeps only what it is asked to work; mechanical <b class="kw" data-tip="n. 负荷、负重：mechanical load 指肌肉承受的机械张力，例如杠铃压在身上产生的负荷。常见义：v. 装载、装货（load the truck）；装填（load a gun）；n. 负担、工作量（workload）、负载（a heavy load）。搭配：mechanical loading／load-bearing／a load of。提示：生物学里“给组织加负荷”是信号而不只是重量：骨骼、肌腱和肌肉都靠 load 告诉身体“这里还在用”；本段的关键因果词正是 load。">load</b> signals the muscle is still in use, while repetition teaches the nervous system to <b class="kw" data-tip="v. 募集、征募：recruit more fibres 指神经系统动员更多肌纤维参与收缩。常见义：招募新成员、新兵（recruit volunteers）；n. 新兵、新成员。搭配：recruit participants 招募受试者／motor unit recruitment 运动单位募集。提示：同一个词在论文里既指“招募 120 名受试者”，又指“募集肌纤维”，靠宾语区分；力量训练初期的快速进步主要来自这种神经募集能力提升，而非肌肉变粗。">recruit</b> more <b class="kw" data-tip="n. 纤维（英式拼写，美式 fibers）：muscle fibres 指构成肌肉的肌纤维细胞。常见义：dietary fibre 膳食纤维；cotton fibre 棉纤维。搭配：muscle fibre／fibre intake。提示：本文语境中，受试者会得到蛋白质、水分与膳食纤维（fibre）的一般建议；此处 fibres 用复数，专指肌纤维——同一词根，两种语境。">fibres</b>, explaining why strength rose as lean tissue <b class="kw" data-tip="v. 缩小、萎缩（shrink 的过去式）：lean tissue shrank 指瘦组织的量变小。常见义：shrink v. 收缩、缩水（the shirt shrank）；使减少（shrink the gap）；n. 精神科医生（口语）。搭配：shrink from 退缩；shrink by 10 per cent。提示：注意不规则变化 shrink–shrank–shrunk；本句用 shrank 与 rose 并置：组织在缩，力量在涨，这种对照是作者解释机制时的核心张力。">shrank</b>.</span></span></div>
+      <p class="para-tr">能量缺口会让每一种组织都“断粮”，但肌肉是昂贵的组织，身体只保留“被要求工作”的那部分；机械负荷发出信号：这块肌肉还在被使用。与此同时，反复发力教会神经系统募集更多肌纤维——这或许能解释为什么瘦组织在缩水，力量却在上升。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="197.592" data-e="209.908">The authors are careful about what it cannot show: it ran at one centre, exercise cannot be blinded, there was no placebo arm, and DXA measures lean tissue <b class="kw" data-tip="adv. 间接地：measures lean tissue indirectly 指 DXA 并非直接称出肌肉，而是通过 X 射线吸收差异推算。常见义：indirect adj. 间接的（an indirect effect）；directly 直接地。搭配：indirectly measure／indirectly affect。提示：作者把 DXA 的间接性列为局限，是因为它把水分、器官也算进瘦软组织；更精确的方法如 MRI 或 D3-肌酸稀释法成本高、难做大样本，这是权衡而非缺陷。">indirectly</b>.</span> <span class="s" data-t="209.908" data-e="221.803">Forty weeks is too short to show whether strength means fewer falls, <b class="kw" data-tip="n. 监督、指导：under supervision 指训练时有专业人员在旁指导并纠正动作。常见义：supervise v. 监督、管理；supervisor n. 导师、主管。搭配：under the supervision of／close supervision／supervised exercise。提示：本试验 91% 的出勤率是在监督下取得的；作者提醒，放到普通门诊或社区，缺少人手与场地时能否维持还是未知数——这是“疗效”到“实效”的常见落差。">supervision</b> may be hard to repeat in clinics, and the maker supplied the drug free while some authors report fees.</span></span></div>
+      <p class="para-tr">作者对这项试验说明不了什么也很谨慎：它只在单一中心进行，运动无法设盲，也没有安慰剂组；DXA 只是间接测量瘦组织；而且受试者仅 50 至 70 岁、没有糖尿病和心脏病，起点又久坐——衰弱的老人或更年轻的患者反应可能不同。40 周也太短，看不出力量更强是否意味着更少跌倒；有监督的模式在普通诊所未必能复制；药企免费提供了药物但未参与其他环节，而部分作者报告了来自药企的酬金。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="221.803" data-e="232.105">The message is plain: the scale records how much weight has gone, not how much was fat, and a <b class="kw" data-tip="n. 处方、药方：a prescription ending with a pen 指只开到注射笔为止的处方。常见义：prescribe v. 开药、规定；prescription drugs 处方药；引申为“秘方、对策”。搭配：write a prescription／fill a prescription 配药／exercise prescription 运动处方。提示：作者玩了一个双关：ending with a pen 既指处方写到“注射笔”就结束，也暗示停笔不再往下写；exercise prescription 正是他们主张补上的那一行。">prescription</b> ending with a pen leaves the rest to chance.</span> <span class="s" data-t="232.105" data-e="243.434">If the aim is a longer <b class="kw" data-tip="n. 健康寿命：指人保持健康、能自理、能工作的年数，与 lifespan（寿命）相对。常见义：lifespan n. 寿命；health span 也写作两个词。搭配：extend healthspan／longer healthspan。提示：这是老龄化研究的热词：医学目标从“活得更久”转向“活得更久且更健康”；作者所在机构的 HealthSpan Institute 即以此命名。注意作者说的是“理论上”可延长健康寿命，试验并未直接测寿命。">healthspan</b> rather than a smaller number, resistance training belongs beside the drug, and clinics should measure strength, not trust how patients feel.</span></span></div>
+      <p class="para-tr">信息再直白不过：体重秤记录的是掉了多少重量，而不是其中多少是脂肪；一张以注射笔收尾的处方，把其余的留给了运气。如果目标是一个更长的健康寿命，而不是一个更小的数字，那么抗阻训练应当和药物并列，诊所应当去测量力量，而不是相信患者的感觉。</p>
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">lean</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /liːn/ · 美 /liːn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Lean</b> soft tissue, including muscle, organs, bones, skin and water</div>
+          <div class="wc-tr">瘦软组织，包括肌肉、器官、骨骼、皮肤和水分。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">arms</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ɑːmz/ · 美 /ɑːrmz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the two <b>arms</b> looked identical on the scale</div>
+          <div class="wc-tr">两个试验组在体重秤上看起来一模一样。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">scale</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /skeɪl/ · 美 /skeɪl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the two arms looked identical on the <b>scale</b></div>
+          <div class="wc-tr">两个试验组在体重秤上看起来一模一样。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">drop</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /drɒp/ · 美 /drɑːp/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>cut body weight by 20 to 25 per cent, a <b>drop</b> that made them famous</div>
+          <div class="wc-tr">把体重降低 20% 到 25%，这一降幅让它们名声大噪。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">assigned</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /əˈsaɪnd/ · 美 /əˈsaɪnd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>half were randomly <b>assigned</b> to add three supervised one-hour sessions</div>
+          <div class="wc-tr">其中一半被随机分配，每周额外增加三次一小时的有监督训练。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">attendance</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /əˈtendəns/ · 美 /əˈtendəns/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Attendance</b> reached 91 per cent</div>
+          <div class="wc-tr">出勤率达到 91%。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">gap</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ɡæp/ · 美 /ɡæp/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>gap</b> of 1.09 kg</div>
+          <div class="wc-tr">相差 1.09 公斤。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">load</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ləʊd/ · 美 /loʊd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>mechanical <b>load</b> signals the muscle is still in use</div>
+          <div class="wc-tr">机械负荷发出信号：这块肌肉还在被使用。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">sedentary</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈsedntri/ · 美 /ˈsednteri/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>all <b>sedentary</b> and none with diabetes</div>
+          <div class="wc-tr">他们全都久坐少动，且无人患糖尿病。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">progressive</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /prəˈɡresɪv/ · 美 /prəˈɡresɪv/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>three supervised one-hour sessions a week of <b>progressive</b> resistance training</div>
+          <div class="wc-tr">每周三次、每次一小时有监督的渐进抗阻训练。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">composition</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌkɒmpəˈzɪʃn/ · 美 /ˌkɑːmpəˈzɪʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>DXA scans tracked body <b>composition</b></div>
+          <div class="wc-tr">DXA 扫描追踪身体成分。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">identical</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /aɪˈdentɪkl/ · 美 /aɪˈdentɪkl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the two arms looked <b>identical</b> on the scale</div>
+          <div class="wc-tr">两个试验组在体重秤上看起来一模一样。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">tissue</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈtɪʃuː/ · 美 /ˈtɪʃuː/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The divergence appeared in <b>tissue</b> the scale cannot separate</div>
+          <div class="wc-tr">分歧出现在体重秤无法区分的那种组织里。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">fibres</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈfaɪbəz/ · 美 /ˈfaɪbərz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>recruit more <b>fibres</b>, explaining why strength rose</div>
+          <div class="wc-tr">募集更多肌纤维——这或许能解释为什么力量会上升。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">shrank</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ʃræŋk/ · 美 /ʃræŋk/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>as lean tissue <b>shrank</b></div>
+          <div class="wc-tr">在瘦组织缩水的同时。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">indirectly</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌɪndəˈrektli/ · 美 /ˌɪndəˈrektli/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>DXA measures lean tissue <b>indirectly</b></div>
+          <div class="wc-tr">DXA 只是间接测量瘦组织。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">supervision</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌsuːpəˈvɪʒn/ · 美 /ˌsuːpərˈvɪʒn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>supervision</b> may be hard to repeat in clinics</div>
+          <div class="wc-tr">有监督的模式在普通门诊未必能复制。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">prescription</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /prɪˈskrɪpʃn/ · 美 /prɪˈskrɪpʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>prescription</b> ending with a pen leaves the rest to chance</div>
+          <div class="wc-tr">一张以注射笔收尾的处方，把其余的都交给了运气。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">cholesterol</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /kəˈlestərɒl/ · 美 /kəˈlestərɔːl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Blood pressure, glucose and <b>cholesterol</b> improved similarly</div>
+          <div class="wc-tr">血压、血糖和胆固醇的改善幅度相近。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">divergence</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /daɪˈvɜːdʒəns/ · 美 /daɪˈvɜːrdʒəns/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The <b>divergence</b> appeared in tissue the scale cannot separate</div>
+          <div class="wc-tr">分歧出现在体重秤无法区分的那种组织里。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">skeletal</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈskelətl/ · 美 /ˈskelətl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>roughly 2.5 kg and 2.0 kg of <b>skeletal</b> muscle</div>
+          <div class="wc-tr">约合 2.5 公斤与 2.0 公斤骨骼肌。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">recruit</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /rɪˈkruːt/ · 美 /rɪˈkruːt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>teaches the nervous system to <b>recruit</b> more fibres</div>
+          <div class="wc-tr">教会神经系统募集更多肌纤维。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">healthspan</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈhelθspæn/ · 美 /ˈhelθspæn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>If the aim is a longer <b>healthspan</b> rather than a smaller number</div>
+          <div class="wc-tr">如果目标是一个更长的健康寿命，而不是一个更小的数字。</div>
+        </div>
+      </div>
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">At half past six in a Perth gym</span><span class="zh">清晨六点半，在珀斯的一家健身房</span></li>
+          <li><span class="en">already on the leg press</span><span class="zh">已经坐上腿举机</span></li>
+          <li><span class="en">four days after his weekly injection</span><span class="zh">打完每周一针后的第四天</span></li>
+          <li><span class="en">one of 120 volunteers</span><span class="zh">120 名志愿者之一</span></li>
+          <li><span class="en">what obesity medicine left open</span><span class="zh">减重医学悬而未决的问题</span></li>
+          <li><span class="en">when a drug removes weight</span><span class="zh">当药物拿走体重时</span></li>
+          <li><span class="en">what leaves with it</span><span class="zh">还有什么跟着一起离开</span></li>
+          <li><span class="en">cut body weight by 20 to 25 per cent</span><span class="zh">把体重降低 20% 到 25%</span></li>
+          <li><span class="en">left clinicians uneasy</span><span class="zh">让临床医生心里发紧</span></li>
+          <li><span class="en">lean soft tissue</span><span class="zh">瘦软组织</span></li>
+          <li><span class="en">leaves with fat in any weight loss</span><span class="zh">在任何减重过程中随脂肪一同流失</span></li>
+          <li><span class="en">cost strength and independence</span><span class="zh">以力量和独立生活能力为代价</span></li>
+          <li><span class="en">To test whether that cost can be reduced</span><span class="zh">为了检验这份代价能否被减轻</span></li>
+          <li><span class="en">adults aged 50 to 70</span><span class="zh">50 至 70 岁的成年人</span></li>
+          <li><span class="en">randomly assigned to add</span><span class="zh">被随机分配，额外增加</span></li>
+          <li><span class="en">supervised one-hour sessions</span><span class="zh">有监督的一小时训练课</span></li>
+          <li><span class="en">progressive resistance training</span><span class="zh">渐进抗阻训练</span></li>
+          <li><span class="en">from squats to overhead presses</span><span class="zh">从深蹲一直到过顶推举</span></li>
+          <li><span class="en">Attendance reached 91 per cent</span><span class="zh">出勤率达到 91%</span></li>
+          <li><span class="en">every eight weeks</span><span class="zh">每八周一次</span></li>
+          <li><span class="en">tracked body composition</span><span class="zh">追踪身体成分</span></li>
+          <li><span class="en">one-repetition tests</span><span class="zh">单次最大重复测试</span></li>
+          <li><span class="en">looked identical on the scale</span><span class="zh">在体重秤上看起来一模一样</span></li>
+          <li><span class="en">the drug-only group</span><span class="zh">只用药物的一组</span></li>
+          <li><span class="en">no larger than chance</span><span class="zh">不超过随机波动的范围</span></li>
+          <li><span class="en">on those measures</span><span class="zh">仅凭这些指标</span></li>
+          <li><span class="en">training added nothing</span><span class="zh">训练没有带来任何额外变化</span></li>
+          <li><span class="en">the scale cannot separate</span><span class="zh">体重秤无法区分</span></li>
+          <li><span class="en">with the drug alone</span><span class="zh">单用药物</span></li>
+          <li><span class="en">most of it lost by week 24</span><span class="zh">大部分流失都发生在第 24 周之前</span></li>
+          <li><span class="en">Strength told a sharper story</span><span class="zh">力量讲了一个更尖锐的故事</span></li>
+          <li><span class="en">lat pulldown</span><span class="zh">高位下拉</span></li>
+          <li><span class="en">knee extension</span><span class="zh">膝伸展</span></li>
+          <li><span class="en">the same lifts rose by</span><span class="zh">同样几个动作上升了</span></li>
+          <li><span class="en">felt weak or tired</span><span class="zh">感到虚弱或疲倦</span></li>
+          <li><span class="en">declining strength</span><span class="zh">正在下降的力量</span></li>
+          <li><span class="en">not reliably felt by patients</span><span class="zh">不是患者能可靠感觉到的</span></li>
+          <li><span class="en">An energy deficit starves every tissue</span><span class="zh">能量缺口让每一种组织“断粮”</span></li>
+          <li><span class="en">what it is asked to work</span><span class="zh">被要求工作的那部分</span></li>
+          <li><span class="en">mechanical load</span><span class="zh">机械负荷</span></li>
+          <li><span class="en">still in use</span><span class="zh">仍在使用中</span></li>
+          <li><span class="en">teaches the nervous system to recruit</span><span class="zh">教会神经系统去募集</span></li>
+          <li><span class="en">strength rose as lean tissue shrank</span><span class="zh">瘦组织缩水的同时力量上升</span></li>
+          <li><span class="en">what it cannot show</span><span class="zh">它无法证明的东西</span></li>
+          <li><span class="en">exercise cannot be blinded</span><span class="zh">运动无法设盲</span></li>
+          <li><span class="en">there was no placebo arm</span><span class="zh">没有安慰剂组</span></li>
+          <li><span class="en">measures lean tissue indirectly</span><span class="zh">间接测量瘦组织</span></li>
+          <li><span class="en">too short to show</span><span class="zh">时间太短，无法显示</span></li>
+          <li><span class="en">hard to repeat in clinics</span><span class="zh">在诊所难以复制</span></li>
+          <li><span class="en">supplied the drug free</span><span class="zh">免费提供药物</span></li>
+          <li><span class="en">report fees</span><span class="zh">报告酬金</span></li>
+          <li><span class="en">how much weight has gone</span><span class="zh">掉了多少重量</span></li>
+          <li><span class="en">not how much was fat</span><span class="zh">而不是其中多少是脂肪</span></li>
+          <li><span class="en">ending with a pen</span><span class="zh">以一支注射笔收尾</span></li>
+          <li><span class="en">leaves the rest to chance</span><span class="zh">把其余的交给运气</span></li>
+          <li><span class="en">a longer healthspan</span><span class="zh">更长的健康寿命</span></li>
+          <li><span class="en">belongs beside the drug</span><span class="zh">应当与药物并列</span></li>
+          <li><span class="en">measure strength</span><span class="zh">测量力量</span></li>
+          <li><span class="en">not trust how patients feel</span><span class="zh">而不是相信患者的感觉</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">All received tirzepatide for 40 weeks, and half were randomly assigned to add three supervised one-hour sessions a week of progressive resistance training, from squats to overhead presses.</div>
+        <div class="row"><b>主干：</b>All received tirzepatide for 40 weeks, and half were randomly assigned to add ...（所有人都接受 40 周替尔泊肽治疗，其中一半被随机分配，额外加入……）——简单句 + and 并列被动句。</div>
+        <div class="row"><b>难点：</b>① 前一分句 <b>All received tirzepatide for 40 weeks</b> 是简单的主谓宾结构，for 40 weeks 表示持续时间；All 指 120 名受试者。② and 后 <b>half were randomly assigned to add...</b> 是被动语态：half 指一半受试者，were assigned to do 表示“被分配去做某事”，to add 是不定式；randomly 强调分组由随机程序决定，不是研究者挑人。③ <b>three supervised one-hour sessions a week</b> 是“每周三次、每次一小时、有监督的训练课”：supervised 与 one-hour 都是前置定语，a week 是频率状语。④ <b>of progressive resistance training</b> 修饰 sessions，说明训练类型是“渐进式抗阻训练”；from squats to overhead presses 用 from...to... 举例，说明动作从深蹲、腿举、硬拉一直到胸推、肩推。⑤ 这句把“干预剂量”（频率、时长、类型、监督）一次交代清楚，是随机对照试验方法段的典型写法，读论文时可把它抄进笔记。</div>
+        <div class="row tr"><b>译文：</b>所有人都接受为期 40 周的替尔泊肽治疗；其中一半人被随机分配，每周额外参加三次、每次一小时、有监督的渐进抗阻训练，动作从深蹲一直到过顶推举。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">The divergence appeared in tissue the scale cannot separate: lean soft tissue fell by 4.67 kg with the drug alone and 3.57 kg with training, a gap of 1.09 kg (95% CI 0.43–1.75; P&lt;0.001).</div>
+        <div class="row"><b>主干：</b>The divergence appeared in tissue ...: lean soft tissue fell by 4.67 kg ... and 3.57 kg ..., a gap of 1.09 kg (...).（分歧出现在体重秤无法区分的那种组织里：瘦软组织分别下降 4.67 公斤与 3.57 公斤，相差 1.09 公斤。）——主句 + 冒号解释 + 同位语。</div>
+        <div class="row"><b>难点：</b>① 主干 <b>The divergence appeared in tissue</b>：divergence 是“分歧、分化”，与前一句的 identical 形成转折；<b>the scale cannot separate</b> 是省略了关系词的定语从句，修饰 tissue（= that the scale cannot separate），separate 在此是“区分、分辨”，不是“分开两个人”。② 冒号后的完整分句解释前面的 tissue：<b>lean soft tissue fell by 4.67 kg with the drug alone and 3.57 kg with training</b>；后半句省略了谓语 fell by，完整应为 and fell by 3.57 kg with training，这种省略让对比更紧凑。③ <b>a gap of 1.09 kg</b> 是前面两个数字之差的同位语（1.09 = 4.67 − 3.57）；括号里的 95% CI 0.43–1.75 是 95% 置信区间，P<0.001 表示“若两组真无差别，出现这么大差异的概率不到千分之一”。④ 注意 with training 是“在同时训练的条件下”，与 with the drug alone（单用药物）对举；整句的论证力量在于：秤看不出差别的地方，组织成分看出了差别。</div>
+        <div class="row tr"><b>译文：</b>分歧出现在体重秤无法区分的那种组织里：瘦软组织在单用药物时减少了 4.67 公斤，在加训练时只减少 3.57 公斤，相差 1.09 公斤（95% 置信区间 0.43 至 1.75；P&lt;0.001）。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Strength told a sharper story: with the drug alone, bench press fell by 4.09 kg, lat pulldown by 4.42 kg and knee extension by 4.42 kg, roughly 6 to 9 per cent weaker.</div>
+        <div class="row"><b>主干：</b>Strength told a sharper story: with the drug alone, bench press fell by 4.09 kg, lat pulldown by 4.42 kg and knee extension by 4.42 kg, roughly 6 to 9 per cent weaker.（力量讲了一个更尖锐的故事：单用药物时，卧推、高位下拉与膝伸展分别下降 4.09、4.42、4.42 公斤，约弱了 6% 到 9%。）——主句 + 冒号具体说明 + 省略谓语的并列 + 形容词短语作结果状语。</div>
+        <div class="row"><b>难点：</b>① <b>Strength told a sharper story</b> 是拟人表达：如果说瘦组织的差异还只是数字，力量的变化“讲出了更尖锐的故事”，即更有临床意义的发现；sharper 是 sharp 的比较级。② 冒号后 <b>with the drug alone</b> 是条件状语“在单用药物的情况下”；三个并列主语 bench press、lat pulldown、knee extension 之后只在第一个分句出现谓语 fell by，后两个分句承前省略，完整为 lat pulldown fell by 4.42 kg and knee extension fell by 4.42 kg。③ 句末 <b>roughly 6 to 9 per cent weaker</b> 是形容词短语作补充说明，表示三种动作相对基线下降的百分比范围（分别是 8.4%、6.5%、9.0%）；注意 weaker 的逻辑主语是受试者而不是 bench press。④ 下一句用 With training 开头，同样的三个动作改为 rose by +4.68、+8.58、+5.88 kg，形成一降一升的镜像结构，这正是段落的核心对比。</div>
+        <div class="row tr"><b>译文：</b>力量讲了一个更尖锐的故事：只用药的那一组，卧推下降 4.09 公斤，高位下拉下降 4.42 公斤，膝伸展下降 4.42 公斤，约弱了 6% 到 9%。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">An energy deficit starves every tissue, but muscle is expensive, and the body keeps only what it is asked to work; mechanical load signals the muscle is still in use, while repetition teaches the nervous system to recruit more fibres, explaining why strength rose as lean tissue shrank.</div>
+        <div class="row"><b>主干：</b>An energy deficit starves every tissue ..., but muscle is expensive, and the body keeps only what it is asked to work; mechanical load signals ..., while repetition teaches ..., explaining why strength rose as lean tissue shrank.（能量缺口让每种组织断粮，但肌肉是昂贵的组织，身体只保留被要求工作的部分；机械负荷发出信号，反复发力教会神经系统募集更多肌纤维，从而解释了为何组织在缩而力量在涨。）——分号连接两个并列复合句 + 现在分词作结果状语。</div>
+        <div class="row"><b>难点：</b>① 分号前是 but 连接的转折并列句：<b>An energy deficit starves every tissue</b>（starve 此处为“使……断供、挨饿”，不是“饿死”）说明能量缺口影响所有组织；<b>muscle is expensive</b> 中的 expensive 不是“价格贵”，而是“维持成本高”；<b>the body keeps only what it is asked to work</b> 中 what 引导宾语从句，be asked to work 是被动结构“被要求工作”。② 分号后 <b>mechanical load signals the muscle is still in use</b>：signal 此处作动词“发出信号”，后接省略 that 的宾语从句；<b>while repetition teaches the nervous system to recruit more fibres</b> 用 while 对比另一条并行机制（机械负荷 vs 神经募集），teach sb to do sth 中的 to recruit 是不定式作宾语补足语。③ 句末 <b>explaining why strength rose as lean tissue shrank</b> 是现在分词短语作结果状语，解释前面两种机制带来的结果；why 引导宾语从句，as 引导时间状语从句“在……的同时”。④ 整句把“秤上看不见的机制”讲成两条腿：负荷告诉身体“肌肉还在用”，神经学会“用得更有效率”，所以力量和瘦组织可以背道而驰。⑤ 仿写骨架：A does B, but C is ______, and ______ only what ______; X signals ______, while Y teaches ______, explaining why ______ as ______.</div>
+        <div class="row tr"><b>译文：</b>能量缺口会让每一种组织都“断粮”，但肌肉是昂贵的组织，身体只保留“被要求工作”的那部分；机械负荷发出信号：这块肌肉还在被使用；而反复发力教会神经系统募集更多肌纤维——这就解释了为什么瘦组织在缩水，力量却在上升。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Forty weeks is too short to show whether strength means fewer falls, supervision may be hard to repeat in clinics, and the maker supplied the drug free while some authors report fees.</div>
+        <div class="row"><b>主干：</b>Forty weeks is too short to show whether strength means fewer falls, supervision may be hard to repeat ..., and the maker supplied the drug free while some authors report fees.（40 周太短，无法证明力量是否意味着更少跌倒；有监督的模式在诊所难以复制；药企免费提供了药物，而部分作者报告了酬金。）——三个并列分句，最后一句含 while 对比。</div>
+        <div class="row"><b>难点：</b>① 第一个分句 <b>Forty weeks is too short to show whether...</b>：时间长度作主语视为单数，用 is；too...to... 表示“太……而不能”；whether 引导宾语从句，说明 40 周的随访还看不出力量差异能否转化为更少跌倒或骨折。② 第二个分句 <b>supervision may be hard to repeat in clinics</b>：supervision 指试验中专业人员现场监督的训练模式；be hard to repeat 是“难以复制”，in clinics 指普通诊所——这是从“理想试验”到“真实世界”的外推问题。③ 第三个分句 <b>the maker supplied the drug free while some authors report fees</b>：the maker 指替尔泊肽生产商，supply sth free 意为“免费提供”；while 在此是对比连词“而”，引出利益冲突披露（部分作者报告酬金，费用来自这家厂商，前文已点明 the maker）。④ 三个分句用逗号加 and 并列，一口气交代“时间限度、推广限度、利益关系”三类边界，是论文局限段落常见的紧凑写法；阅读时要把 while 的“对比”义与“当……时”区分开。</div>
+        <div class="row tr"><b>译文：</b>40 周时间太短，无法证明力量更强是否意味着更少跌倒；有监督的模式在诊所也许难以复制；药企免费提供了药物，而部分作者报告了酬金。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>文章从一个清晨的健身房画面开始。</b>珀斯，早上六点半，五十八岁的男人已经坐上腿举机——四天前他刚打完本周的替尔泊肽注射。他是 120 名志愿者之一，参加一项名为 T-REx（替尔泊肽与抗阻训练）的随机对照试验。试验要回答的是减重药物时代一个悬着的问题：当药物高效地把体重拿走，它顺便带走的究竟是哪一部分身体；如果同时练力量，能不能改变这份“带走清单”？</p>
+      <p class="zh-sum"><b>第二段交代背景与担忧。</b>司美格鲁肽、替尔泊肽这类肠促胰素类药物，如今能把体重降低 20% 到 25%，减重幅度远超以往。但体重下降的同时，瘦软组织也在流失。瘦软组织包括肌肉、器官、骨骼、皮肤和水分，它不等于肌肉，却与力量、行动能力和独立生活密切相关。作者指出，无论通过节食、运动、药物还是手术减重，瘦组织都会掉一部分——这不是新药独有的问题；真正的问题是：能否让它少掉一点？</p>
+      <p class="zh-sum"><b>第三段是研究设计，也是读临床试验时最值得学习的部分。</b>研究者在珀斯招募了 120 名 50 至 70 岁的成年人，男性与绝经后女性各半；他们都属于肥胖，或超重并至少合并一项体重相关疾病，均无糖尿病，起点都久坐少动（每周中高强度活动不足 60 分钟）。所有人接受 40 周替尔泊肽治疗，剂量逐步上调，多数达到每周 15 毫克。其中一半被随机分配到“加训练”组：每周三次、每次约一小时、有专业人员监督的渐进抗阻训练，动作包括深蹲、腿举、硬拉、胸推与肩推，强度逐步增加；出勤率高达 91%。评估有两条线：每八周一次 DXA 扫描测身体成分，并用单次最大重复（1RM）测试卧推、高位下拉和膝伸展三项力量。</p>
+      <p class="zh-sum"><b>第四段是第一个结果：在体重秤上，两组打平。</b>40 周后，单用药组平均减重 22.61 公斤、减脂 17.19 公斤；加训练组平均减重 22.28 公斤、减脂 17.98 公斤。两组差异都没有超过随机波动（P 分别为 0.694 与 0.700）。血压、空腹血糖、胰岛素、糖化血红蛋白和血脂的改善幅度也相近，组间无显著差异；饮食日记（后 60 名受试者中 57 人完成）显示能量和蛋白质摄入相似。换句话说，如果只看秤和这些指标，每周三次的力量训练似乎什么也没多做——这正是本段作为“反转前夜”的作用：先把“训练没用”的错觉摆出来，后面的对比才有力量。</p>
+      <p class="zh-sum"><b>第五段是真正的分歧：瘦软组织。</b>总量上，单用药组流失 4.67 公斤瘦软组织，加训练组流失 3.57 公斤，相差 1.09 公斤（95% 置信区间 0.43 至 1.75；P<0.001），相当于少流失近四分之一。四肢瘦软组织同样有差（3.55 对 2.92 公斤）。论文按“四肢瘦软组织的流失约七成对应骨骼肌”换算，估算单用药组约掉 2.5 公斤骨骼肌、加训练组约掉 2.0 公斤。时间进程也值得注意：大部分流失发生在前 24 周（第 24 周时两组分别减少 4.97 与 3.64 公斤），之后趋于平台。必须强调：抗阻训练并没有阻止瘦组织流失，只是让它变少；所有受试者的瘦软组织都在下降。</p>
+      <p class="zh-sum"><b>第六段是第二个、也更实用的反转：力量的方向完全相反。</b>单用药组三项力量全部下降：卧推 −4.09 公斤（−8.4%）、高位下拉 −4.42 公斤（−6.5%）、膝伸展 −4.42 公斤（−9.0%）。加训练组三项全部上升：+4.68 公斤（+10.7%）、+8.58 公斤（+15.7%）、+5.88 公斤（+17.5%），组间交互作用均 P<0.001。也就是说，同样减掉二十多公斤，一组“轻了也弱了”，另一组“轻了却更强了”。更值得注意的是最后一句：两组中只有 15% 到 17% 的人自述感到虚弱或疲倦，比例相近——力量下滑几乎无法靠主观感受察觉，只能靠测试发现。</p>
+      <p class="zh-sum"><b>第七段解释机制：为什么秤上一样，力量却分道扬镳。</b>文章给出两层解释。第一层是能量分配：减重药造成显著能量缺口，身体会从各种组织抽取燃料，而肌肉是维持成本很高的组织，只有在被使用、被需要时才值得保留；机械负荷（杠铃与器械带来的张力）每周出现三次，等于不断发出“这块肌肉还在用”的信号。第二层是神经适应：反复的抗阻动作训练神经系统更有效地募集肌纤维，让同样的肌肉收缩出更大的力量，所以短期内力量上升可以快于肌肉体积的变化。作者也排除了饮食解释：两组能量与蛋白质摄入相近，且所有人都得到同样的蛋白质、水分与纤维建议。</p>
+      <p class="zh-sum"><b>第八段集中交代局限与利益披露。</b>第一，单中心、开放标签：运动无法设盲，受试者知道自己有没有练，力量测试者也难以设盲（DXA 由设盲分析员读取）。第二，没有非肠促胰素的安慰剂对照臂，也没有单独运动组，因此无法拆分“训练相对于不训练”的全部效应，更不能说明替代药物。第三，DXA 只是间接测量瘦软组织（其中还包含水分、器官等），未用 MRI 或 D3-肌酸稀释等更精确方法；换算成骨骼肌 2.5 与 2.0 公斤也是估算。第四，人群为 50 至 70 岁、无糖尿病与心血管疾病、起点久坐者，不能直接外推到更衰弱的高龄老人、年轻人或已患糖尿病的人。第五，40 周太短，看不出瘦组织或力量的差异是否转化为更少跌倒、骨折或失能；91% 的出勤率来自有监督的训练课，普通社区与门诊未必能复制。第六，替尔泊肽由生产商免费提供（研究由研究者发起，厂商未参与设计、实施与评估），部分作者申报了来自药企的演讲酬金或顾问费用。</p>
+      <p class="zh-sum"><b>第九段给出落点与现实含义。</b>作者、西澳大学教授丹尼·格林（Danny Green）的观点是：减重治疗的目标不该只是秤上的数字下降，而应是健康寿命（healthspan）——能自理、能工作、远离失能性慢病的年数。试验显示，抗阻训练并没有让减重变慢，却让身体成分和力量走向了更好的方向，因此它应当被视为药物治疗的一部分，而不是可有可无的附加项。对普通读者来说，这一结论也有可带走的日常版本：如果正在使用此类减重药，或身边有人正在用，值得和医生讨论如何在力所能及的范围内加入规律的力量训练，而不是只盯着体重；当然，具体方案应遵医嘱，从低强度、正确动作开始，循序渐进。</p>
+      <p class="zh-sum"><b>最后是读这篇文章的方法论收获。</b>它示范了一个漂亮的实验叙事：先给出“秤上完全相同”的平局，再指出“秤看不见的组织”与“主观感觉不到的力量”两处盲区，于是同样的 22 公斤在不同人身上意味着不同的后果。它也提醒我们区分几组常被混用的概念：体重、脂肪量、瘦软组织、骨骼肌与力量不是同一件事；统计显著、临床意义与个体感受也不是同一件事。最值得记住的一句判断是：<b>秤只记录掉了多少，不记录掉的是什么</b>；而在减重药越来越普及的时代，决定一个人“轻得健不健康”的，也许正是那张处方上有没有写下“去练力量”这一行。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>Which of the following best states the main idea of the passage?<br>A. In a 40-week randomised trial, adults on tirzepatide who added supervised resistance training lost about the same weight and fat as those who did not, yet lost less lean soft tissue and gained strength instead of losing it, suggesting that training belongs alongside weight-loss drugs.<br>B. Resistance training prevented almost all lean tissue loss and let participants build new muscle while taking tirzepatide, proving that weight-loss drugs are unnecessary.<br>C. Tirzepatide alone was shown to damage muscles permanently, so the trial recommends that the drug be withdrawn from the market.<br>D. The trial showed that losing weight more slowly is the only way to protect strength, because the trained group lost far less weight than the untrained group.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文由“打平—分叉—反转”三层构成：两组体重（22.61 对 22.28 公斤）与脂肪（17.19 对 17.98 公斤）下降相当；瘦软组织少流失 1.09 公斤（4.67 对 3.57 公斤）；力量一降一升（单用药 −4.09/−4.42/−4.42 公斤，加训练 +4.68/+8.58/+5.88 公斤）；第 8 段列限度，第 9 段落点在“抗阻训练应与减重药并列”。A 准确。B 与原文相反：训练组仍流失 3.57 公斤瘦软组织，只是更少，且两组减重幅度相同，不能推出“药物不必要”。C 过度引申且与原文矛盾：论文没有说药物造成永久损伤，更未建议退市；它讨论的是任何减重都会伴随的瘦组织流失。D 与数据相反：训练组减重 22.28 公斤，并未比对照组的 22.61 公斤“少减很多”。</div>
+      <div class="q"><b>Why does the author mention that only 15 to 17 per cent of either group reported feeling weak or tired?<br>A. To stress that declining strength may go unnoticed by patients, so it has to be measured rather than judged by how people feel.<br>B. To show that participants who trained felt more tired than those who did not train.<br>C. To prove that tirzepatide has no side effects other than tiredness.<br>D. To suggest that self-reported tiredness is a more accurate measure of muscle loss than strength tests.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 6 段先给出三项力量一降一升的客观数据，紧接着说两组中都只有 15% 到 17% 的人自述虚弱或疲倦，频率相近，所以“力量下降不是患者靠感觉就能可靠察觉的事”；第 9 段也呼应“诊所也许需要测量力量，而不是相信患者感觉”。A 准确。B 错：两组的比例相近（15%–17%），并未说训练组更累。C 错：论文报告恶心约半数、呕吐与便秘等约三分之一，且与是否训练无关，不能推出“除疲倦外无副作用”。D 与原文相反：自述感觉不可靠，才需要客观的力量测试。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 866" width="100%" role="img" aria-label="文章结构图：T-REx 试验中 120 名 50 至 70 岁成人全部使用替尔泊肽 40 周，加抗阻训练的一半与单用药组减重和减脂相当，但少流失 1.09 公斤瘦软组织，三项力量上升而单用药组下降；落点是秤只记录掉了多少，不记录掉的是什么">
+          <rect x="0" y="0" width="660" height="866" fill="#fffdf9"/>
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">药负责掉秤，杠铃决定留下什么：T-REx 试验的证据链</text>
+          <rect x="60" y="48" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">清晨健身房，58 岁男子坐上腿举机，四天前刚打完每周一针</text>
+          <text x="76" y="112" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">他是 120 名志愿者之一：药物拿走体重时，还带走了什么？</text>
+          <line x1="330" y1="122" x2="330" y2="138" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="138" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 问题（第 2 段）</text>
+          <text x="76" y="182" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">GLP-1 药物减重 20%–25%，医生担心瘦组织流失</text>
+          <text x="76" y="202" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">瘦软组织＝肌肉＋器官＋骨骼＋皮肤＋水分，代价是力量</text>
+          <line x1="330" y1="212" x2="330" y2="228" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="228" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="250" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 试验设计（第 3 段）</text>
+          <text x="76" y="272" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">120 名 50–70 岁久坐成人，无糖尿病，全部用替尔泊肽 40 周</text>
+          <text x="76" y="292" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">随机一半加每周 3 次监督抗阻训练，出勤率 91%</text>
+          <line x1="330" y1="302" x2="330" y2="318" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="318" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="340" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 秤上打平（第 4 段）</text>
+          <text x="76" y="362" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">单用药 −22.61 kg（脂肪 −17.19）；加训练 −22.28 kg（−17.98）</text>
+          <text x="76" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">血压、血糖、胆固醇改善相近：只看秤，训练“没用”</text>
+          <line x1="330" y1="392" x2="330" y2="408" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="408" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="430" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 瘦组织分歧（第 5 段）</text>
+          <text x="76" y="452" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">总瘦软组织 −4.67 vs −3.57 kg，少流失 1.09 kg（P&lt;0.001）</text>
+          <text x="76" y="472" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">四肢 −3.55 vs −2.92 kg，约合骨骼肌 2.5 vs 2.0 kg</text>
+          <line x1="330" y1="482" x2="330" y2="498" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="498" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="520" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 力量反转（第 6 段）</text>
+          <text x="76" y="542" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">单用药：卧推 −4.09／下拉 −4.42／伸膝 −4.42 kg（约 −6~9%）</text>
+          <text x="76" y="562" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">加训练：+4.68／+8.58／+5.88 kg（约 +11~18%）；仅 15–17% 觉虚弱</text>
+          <line x1="330" y1="572" x2="330" y2="588" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="588" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="610" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 机制（第 7 段）</text>
+          <text x="76" y="632" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">能量缺口抽走燃料，肌肉按“用进废退”被保留或拆解</text>
+          <text x="76" y="652" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">机械负荷＋神经募集更多肌纤维：组织在缩，力量在涨</text>
+          <line x1="330" y1="662" x2="330" y2="678" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="678" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="700" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 限度（第 8 段）</text>
+          <text x="76" y="722" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">单中心、无法设盲、无安慰剂臂、DXA 只能间接测量</text>
+          <text x="76" y="742" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">40 周看不到跌倒骨折；监督依从率难复制；药企供药</text>
+          <line x1="330" y1="752" x2="330" y2="768" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="768" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="790" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑨ 落点（第 9 段）</text>
+          <text x="76" y="812" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">秤只记录掉了多少，不记录掉的是什么</text>
+          <text x="76" y="832" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">目标若是健康寿命：抗阻训练应与药物同列，并测量力量</text>
+        </svg>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
