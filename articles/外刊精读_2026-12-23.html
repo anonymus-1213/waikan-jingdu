@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 它省下的是电，不一定省下的是钱</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Coil &amp; Ledger · 人与社会 / 科技与创新 / 能源转型 / 家庭取暖</div>
+  <h1>它省下的是电，不一定省下的是钱</h1>
+  <div class="deck">A good heat pump gives three or four units of warmth per unit of electricity it draws, yet two years of field data from 1,023 units in ten countries show the best are two to three times as efficient as the worst, and a model of 21,609 homes in California finds only 15 per cent come out ahead, because what decides the bill is what the machine replaces, how it is set and how the tariff charges.</div>
+  <div class="byline"><span><b>来源</b> Nature Communications 16: 2834（2025-03-22，DOI 10.1038/s41467-025-58014-y）；Nature Energy（2026-11-19 在线，DOI 10.1038/s41560-026-02155-x）；预印本 Research Square（2026-11-13，DOI 10.21203/rs.3.rs-11529036/v1，尚未同行评审）</span><span><b>作者</b> Tobias Brudermueller、Ugne Potthoff、Elgar Fleisch、Felix Wortmann、Thorsten Staake（苏黎世联邦理工学院 / 圣加仑大学 / 班贝格大学）；Cristina Crespo Montanés、Salma Elmallah、Duncan Callaway（加州大学伯克利分校 / 亚利桑那州立大学）；Ugne Potthoff、Constanze Bongs、Thorsten Staake、Felix Wortmann（苏黎世联邦理工学院 / 卡尔斯鲁厄应用科学大学 / 班贝格大学 / 圣加仑大学）</span><span><b>日期</b> 2026-12-23</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 540 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-23.jpg" alt="写实摄影：一月清晨的荷兰砖砌联排住宅，一台灰色热泵外机挂在砖墙上，一位穿深色工装的技师蹲在机器旁检修，旁边停着一辆自行车，窗内透出暖灯">
+    <figcaption>配图：一月清晨的荷兰砖砌联排住宅——一台热泵外机挂在砖墙上，安装技师蹲在机器旁检查管路与仪表，窗内亮着暖灯（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>一月清晨，荷兰小镇，砖墙上挂着的一台热泵启动了，走廊里的电表开始转起来。它自己并不产热，只是把室外冷空气里残存的那点热量搬进屋里。<b>可是同一台机器，为什么到了有的家庭账单降了，到了另一些家庭反而更贵？</b></p>
+    <p>采暖与热水占去建筑能耗的大约一半，各国政府因此把热泵当作脱碳的核心设备：一台好的机组每消耗一度电，能送出三到四度电的热量。承诺听上去很直白——<b>省电，也省钱</b>。但过去两年里，三份研究从三个方向戳了戳这句承诺：一份是苏黎世团队 2025 年发表的现场传感器数据，一份是伯克利 2026 年 11 月的加州账本，还有一份苏黎世联邦理工学院的预印本。</p>
+    <p>现场数据来自 10 个国家 1,023 台热泵、两年的运行记录：<b>同样室外温度下，最好的系统效率是最差者的二到三倍</b>，17% 的空气源机组没达到欧洲标准，约十分之一是相对房子配大了。更便宜的一招是调参数——供暖曲线下调一度，户均能耗降了 2.6%，七分之一的机组升了一级。账本那头，加州 21,609 户燃气采暖家庭里<b>只有 15% 净现值为正</b>；原本有空调的家庭 53% 到 72% 能打平，没有的不到一成。原因不玄：热泵接下的是一笔本来就该花的钱，而每度电 35 到 48 美分的电价里，藏着输电网的历史账单。</p>
+    <p>三份证据都有边界：单一厂商、模型而非实测账单、预印本尚未评审。但落点很硬：<b>效率不是家庭买到的一种属性，而是机器与房子、设定、电价之间的匹配</b>；标签记录的是工厂造了什么，账单记录的是房子和电网决定了什么。先记三个<b>熟词僻义</b>：<b>spread</b>（离散幅度）、<b>fit</b>（匹配）、<b>draws</b>（耗用）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-23.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="8.483">On a January morning in a Dutch town, a heat pump against a brick wall switches on and the hallway meter starts to turn.</span> <span class="s" data-t="8.483" data-e="17.248">It makes no heat; it moves what warmth is left in the cold air outside into the rooms, and the bill depends on that journey.</span></span></div>
+      <p class="para-tr">一月清晨，荷兰小镇，砖墙上挂着的一台热泵启动了，走廊里的电表开始转起来。它自己并不产热；它把室外冷空气里残存的那点热量搬进屋里，而账单的高低，就取决于这段搬运。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="17.248" data-e="27.074">Heating and hot water absorb about half the energy used in buildings, so governments made the heat pump the centrepiece of <b class="kw" data-tip="n. 脱碳：指逐步减少化石燃料使用、削减二氧化碳排放的过程。常见义：carbon n. 碳；decarbonise v. 脱碳；carbon-neutral adj. 碳中和的。搭配：the centrepiece of decarbonisation 脱碳的核心；the heating transition 供暖转型。提示：英式拼写 -isation，美式写作 decarbonization；构词是 de-（去除）＋carbon＋-ise＋-ation，同族还有 deforestation（毁林）、de-icing（除冰）。">decarbonisation</b>.</span> <span class="s" data-t="27.074" data-e="35.91">A good unit yields three or four units of warmth per unit of electricity it <b class="kw" data-tip="v. 【熟词僻义】消耗、取用（电、水等）：electricity it draws 指机组从电网“拉”进来的电。常见义：画（draw a picture）；拉、拖（draw the curtain）；吸引（draw a crowd）；平局（end in a draw）。搭配：draw power 耗电；draw on 依靠、动用；draw up 起草。提示：能源类文章里 draw 几乎都译作“耗用”；这句里 draws 与 yields 对照：一边是吃进去的电，一边是吐出来的热，比值就是效率。">draws</b>, promising lower bills and lower emissions.</span></span></div>
+      <p class="para-tr">采暖与热水占去了建筑所用能源的大约一半，所以各国政府把热泵当成了脱碳的核心。一台好的机组，每消耗一度电可以送出三到四度电的热量，听起来账单和排放都会一起降下来。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="35.91" data-e="46.867">When Tobias Brudermueller and colleagues examined two years of data from 1,023 heat pumps in ten countries, what stood out was not an <b class="kw" data-tip="n. 平均数：not an average but a spread 指重点不在“平均值”，而在“离散幅度”。常见义：adj. 平均的（average temperature）；普通的、平庸的（an average student）；on average 平均而言。搭配：above／below average；an average of 平均为。提示：统计类文章常用 not an average but a spread／range 这类对照句——均值相同，个体差异可以很大；读数字时先问是均值还是分布。">average</b> but a <b class="kw" data-tip="n. 【熟词僻义】差距、离散幅度：not an average but a spread 指最好与最差机组之间拉开的距离。常见义：v. 传播、涂抹（spread butter）；展开（spread out）；n. 传播、蔓延（the spread of disease）；一桌丰盛的饭菜。搭配：a wide／narrow spread；the spread between A and B。提示：口语里 spread 是“抹酱”，统计和财经语境里常指“价差、利差、分布宽度”，如 yield spread；本文的 spread 概括的是“二到三倍”这种差距。">spread</b>.</span> <span class="s" data-t="46.867" data-e="61.358">At the same outdoor temperature the best systems were two to three times as efficient as the worst, 17 per cent of air-source units failed the European standard, and one in ten was <b class="kw" data-tip="adj. 选型过大的：one in ten was oversized for its house 指机器的能力超出了房子的实际需要。常见义：oversize adj. 超大号的；oversize v. 使过大；反义 undersized 偏小。搭配：oversized for 对……来说太大；oversizing n. 选型偏大。提示：热泵和空调一样按需启停，容量过大就会频繁启停（cycling），每次启动都要付出额外损耗；电器世界里“买大一号”并不总是好事。">oversized</b> for its house.</span></span></div>
+      <p class="para-tr">托比亚斯·布鲁德米勒（Tobias Brudermueller）和同事查看了十个国家 1,023 台热泵两年的数据，最抢眼的不是平均值，而是离散幅度。在同样的室外温度下，最好的系统效率是最差者的二到三倍；17% 的空气源机组没达到欧洲能效标准；还有大约十分之一是相对房子配大了。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="61.358" data-e="71.113">Lowering the heating curve by one degree cut household energy use by 2.6 per cent and lifted one in seven air-source units a class higher.</span> <span class="s" data-t="71.113" data-e="80.656">That curve is set by the <b class="kw" data-tip="n. 安装人员、安装商：set by the installer 指由上门安装的技师设定。常见义：install v. 安装（install software）；installation n. 安装、装置；installment n. 分期付款的一期。搭配：heating installer 暖通安装工；installer settings 安装参数。提示：本文最关键的动作（调供暖曲线）发生在安装那一天，由 installer 而不是住户决定；一项技术能否被用好，常常卡在这个中间人手里。">installer</b> and rarely touched again, so a unit that left the <b class="kw" data-tip="n. 工厂：left the factory good 指从出厂时是好的。常见义：factory worker 工人；factory farming 集约化养殖。搭配：leave the factory 出厂；factory settings 出厂设置。提示：“出厂合格”和“装进房子后合格”是两件事：测试台给出的是标准工况下的成绩，房子给出的却是另一套工况——本文的核心区分就压在这个词上。">factory</b> good can spend its life as a <b class="kw" data-tip="adj. 平庸的、中不溜的：performing like a mediocre one 指表现平平，不算坏却远不出色。常见义：mediocrity n. 平庸、平庸之人；反义 excellent、outstanding。搭配：a mediocre result；mediocre performance。提示：mediocre 的语气比 bad 温和，指“本该更好，却只是过得去”；文章说一台出厂的好机器“活成了平庸的一台”，落点在“没有坏，只是没被调好”。">mediocre</b> one.</span></span></div>
+      <p class="para-tr">把供暖曲线下调一度，家庭能耗就降低了 2.6%，七分之一的空气源机组还升了一个能效等级。这条曲线是安装人员上门那天设好的，之后几乎没人再动；于是一台出厂时很优秀的机器，可能一辈子都在以平庸的状态运行。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="80.656" data-e="91.188">Yet an efficient machine may still not pay: in November 2026, Cristina Crespo Montanés and colleagues <b class="kw" data-tip="v. 建模、用模型估算（model 的过去式）：modelled 21,609 gas-heated homes 指用计算机模型推演这些家庭的成本与收益。常见义：n. 模型、模特、型号；v. 模仿、当模特（model clothes）；adj. 模范的（a model student）。搭配：model A on B 以 B 为蓝本；modelling n. 建模。提示：读到 modelled／estimated／projected 要立刻分清：这是模型算出来的，不是抄电表量出来的——第 8 段正是把这一点写进了局限。">modelled</b> 21,609 gas-heated homes in California.</span> <span class="s" data-t="91.188" data-e="101.297">Only 15 per cent ended up with a positive net present value, and the clearest dividing line was whether the house already had air conditioning.</span></span></div>
+      <p class="para-tr">可是机器再高效，也未必划算：2026 年 11 月，克里斯蒂娜·克雷斯波·蒙塔内斯（Cristina Crespo Montanés）和同事对加利福尼亚 21,609 户燃气取暖的家庭做了建模。只有 15% 的家庭净现值为正，而最清晰的分界线，是这户人家原本有没有空调。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="101.297" data-e="112.254">Where a heat pump <b class="kw" data-tip="v. 取代、替换：replaces both a furnace and an air conditioner 指一台机器顶替两台旧设备。常见义：replace A with B 用 B 换掉 A；replacement n. 替换、替代品。搭配：replace the old with the new。提示：本文最反直觉的发现就藏在这个动词后面：省不省钱，很大程度上取决于这台机器“顶掉了几件本来就要买的东西”。">replaces</b> both a <b class="kw" data-tip="n. 供暖炉、锅炉：烧燃气或燃油、把热水或热风送进屋里的旧式取暖设备。常见义：熔炉（steel furnace）；冶金高炉（blast furnace）。搭配：gas furnace 燃气炉。提示：英美独立住宅冬天常见的 furnace 多为燃气；换 heat pump 时它被拆掉，所以英文报道常说 swap a gas furnace for a heat pump；本文的对比正是“只换一台”还是“连空调一起换”。">furnace</b> and an <b class="kw" data-tip="adj. 老化的、渐老的：an ageing air conditioner 指用了多年、快到报废期的空调。常见义：age v. 变老、老化；n. 年龄、时代；aged adj. 年迈的、陈年的。搭配：ageing population 老龄化人口；ageing equipment 老化设备。提示：英式拼写 ageing，美式 aging；这里带着经济学味道——不是说它已经坏了，而是说它“迟早要换”，所以那笔换机钱本来就要花。">ageing</b> air conditioner, 53 to 72 per cent of homes broke even, since it takes over a purchase already due.</span> <span class="s" data-t="112.254" data-e="127.452">Where there was no air conditioner to replace, fewer than one in ten came out ahead, and the <b class="kw" data-tip="n. 费率表、电价（公用事业收费标准）：the tariff finished the argument 指电价决定了最终结果。常见义：（进口）关税（impose a tariff on steel）；价目表。搭配：electricity tariff 电价；time-of-use tariff 分时电价；tariff reform 电价改革。提示：注意区分 tariff（关税、公用事业费率表）与 fee、price；本文的 tariff 不是“关税”，而是电网向家庭收多少钱一度的价格表。">tariff</b> finished the argument: households paid 35 to 48 cents a kilowatt-hour, nearly triple the <b class="kw" data-tip="adj. 边际的：marginal cost 指每多发一度电所增加的成本。常见义：微小的、不显著的（a marginal difference）；边缘的（a marginal seat 边缘席位）。搭配：marginal cost 边际成本；marginal benefit 边际收益；marginalised 被边缘化的。提示：经济学里 marginal 是“多一个单位带来的”，别译成“微不足道”；文中的对比是：家庭按 35–48 美分付费，而多发一度电的边际成本只有 12–16 美分，中间的差额装着电网的历史成本。">marginal</b> cost of delivery.</span> <span class="s" data-t="127.452" data-e="136.288">A fixed charge graded by income, plus a marginal rate per unit, raised the share breaking even to between 45 and 65 per cent.</span></span></div>
+      <p class="para-tr">当热泵同时替换掉一台锅炉和一台老空调时，53% 到 72% 的家庭能打平，因为它接下的是一笔本来就该花的钱。而没有空调可替换的家庭，只有不到十分之一划算；电价把这场争论收了尾：家庭每度电付 35 到 48 美分，几乎是输电边际成本的三倍。改成按收入分档的固定费、再加上按度计的边际电价之后，能打平的家庭比例升到了 45% 至 65%。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="136.288" data-e="144.558"><b class="kw" data-tip="n. 效率：energy efficiency 指每消耗一单位能量能换来多少有用产出。常见义：efficient adj. 高效的；effective adj. 有效的。搭配：energy efficiency standard 能效标准；efficiency class 能效等级。提示：efficient 管“省”，effective 管“成”，中文都译“有效”，英语里分工清楚；本文里 efficiency 是物理量（一度电换几度热），而账单是经济量（省不省钱），两者不由同一个因素决定。">Efficiency</b> is therefore less a property a household buys than a <b class="kw" data-tip="n. 【熟词僻义】匹配、契合：a fit between a machine and the conditions 指机器与条件之间的吻合程度。常见义：adj. 适合的（fit for purpose）；健康的、强健的（keep fit）；v. 合适、装得下（the key fits）；n. 发作（a fit of coughing）。搭配：a good／poor fit；fit with 与……相符。提示：统计与工程里 fit 是“拟合、匹配度”（goodness of fit）；本文用它把“效率”从商品属性改写成一种关系：同一台机器，fit 不同，表现就不同。">fit</b> between a machine and the conditions it works in.</span> <span class="s" data-t="144.558" data-e="155.515">A November 2026 <b class="kw" data-tip="n. 预印本：论文在正式同行评审之前先公开挂在网上的版本。常见义：print v. 印刷；n. 印刷品。搭配：post a preprint；peer review 同行评审；preprint server 预印本平台。提示：读科普文章看到 preprint 要立刻下调一档信任：它还没经过同行评审，数字可能有变；本文第 8 段也把“尚未经过同行评审”写进了局限——学会标注证据的“成熟度”是精读学术新闻的重要习惯。">preprint</b> from ETH Zurich asks what each unit should achieve at the temperatures it met, then applies the <b class="kw" data-tip="n. 基准、参照标准：applies the benchmark to 10,087 installations 指把这套“应达到的水平”套到上万套装置上。常见义：v. 以……为基准来比较（benchmark against）；金融里指基准指数。搭配：set a benchmark；benchmark against peers。提示：本文方法妙在“基准不是一条固定线，而是按每台机器遇到的温度算出来的期望值”；有了个体化基准，才能分清算术题的“条件难”和机器的“本身差”。">benchmark</b> to 10,087 installations.</span> <span class="s" data-t="155.515" data-e="168.027">It <b class="kw" data-tip="v. 标出、提醒注意（flag 的第三人称单数）：flags 5.1 per cent 指在数据里把有问题的样本标出来。常见义：n. 旗、旗帜；v. 变弱、疲软（the market is flagging）；n. 石板（flagstone）。搭配：flag a problem 标出问题；red flag 危险信号。提示：数据新闻里 flag 是“系统标记出”，不是“挥旗子”；它后面的宾语就是被挑出来的对象，读到它要追问：按什么标准标、标出来之后怎么办。">flags</b> 5.1 per cent whose efficiency was both low and far below expectation; those systems generated 2.3 times as many service calls, while a cut-off of 3.0 separated nothing.</span> <span class="s" data-t="168.027" data-e="176.439">A score of 2.8, the authors note, may be expected in a house with <b class="kw" data-tip="n. 暖气片、散热器（radiator 的复数）：靠较高水温散热的末端设备。常见义：radiate v. 辐射、散发；radiation n. 辐射。搭配：radiator system 暖气片系统；underfloor heating 地暖。提示：同样一台热泵，给暖气片送水约需 55℃，给地暖送水只要 35℃ 左右，温差越大越费电——所以“能不能把供水温度降下来”是热泵省不省电的第一杠杆。">radiators</b> and a fault in one with <b class="kw" data-tip="adj. 地面下的：underfloor heating 指埋在地板下的盘管地暖。常见义：floor n. 地板、楼层；under prep. 在……之下。搭配：underfloor heating 地暖；underfloor insulation 地板下保温。提示：underfloor 是“介词＋名词”复合作定语的典型，同类还有 underground（地下的）、underwater（水下的）；地暖水温低、散热面积大，是热泵最理想的搭档。">underfloor</b> heating.</span></span></div>
+      <p class="para-tr">所以说，效率与其说是家庭买到的一种属性，不如说是机器与它所处条件之间的匹配。苏黎世联邦理工学院 2026 年 11 月的一篇预印本把这一点问得更细：它先算每台机组在它实际遇到的温度下本该达到什么水平，再把这个基准套到 10,087 套装置上。结果标出了 5.1% 的机组，效率既低、又远低于自身预期；这些系统后来的报修次数是别人的 2.3 倍，而传统上“3.0 以下算差”的界线什么也区分不出来。作者提醒：2.8 分在有暖气片的房子里可能是正常值，在地暖房子里却是故障。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="176.439" data-e="188.88">All three studies have limits: the field data came from one manufacturer, the California work was a model rather than measured bills, and the preprint is not yet peer-reviewed.</span></span></div>
+      <p class="para-tr">三项研究都有局限：现场数据来自单一厂商，加州那项是模型而不是实测账单，预印本还没有经过同行评审。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="188.88" data-e="198.847">The lesson is not that heat pumps fail, since the best perform impressively, but that heating a home is a system question, not a product one.</span> <span class="s" data-t="198.847" data-e="208.956">Before signing, a household should ask what the machine replaces, how hard the coldest night will push it, and how the tariff prices each unit.</span> <span class="s" data-t="208.956" data-e="215.671">The label records what the factory built; the <b class="kw" data-tip="n. 账单：the bill records what the house and the grid decided 指账单记下的是房子与电网共同决定的那个结果。常见义：v. 开账单、收费（bill sb for sth）；n. 法案（pass a bill）；n. 鸟嘴。搭配：electricity bill 电费单；foot the bill 买单；a bill of fare 菜单。提示：本文用 bill 与 label 对举：label 是出厂时的承诺，bill 是住进去以后的结果——读任何“省钱”主张，都要问它比较的是标签还是账单。">bill</b> records what the house and the grid decided.</span></span></div>
+      <p class="para-tr">结论并不是热泵不行——最好的那批表现相当出色——而是给房子供暖是一个系统问题，不是产品问题。签字之前，家庭该问清楚：这台机器替换的是什么？最冷的那一夜会把它逼到多紧？当地电价怎么算每一度？标签记录的是工厂造了什么，账单记录的是房子和电网决定了什么。</p>
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">spread</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /spred/ · 美 /spred/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>what stood out was not an average but a <b>spread</b></div>
+          <div class="wc-tr">最抢眼的不是平均值，而是离散幅度。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">fit</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /fɪt/ · 美 /fɪt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>fit</b> between a machine and the conditions it works in</div>
+          <div class="wc-tr">机器与它所处条件之间的匹配。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">draws</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /drɔːz/ · 美 /drɔːz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>per unit of electricity it <b>draws</b></div>
+          <div class="wc-tr">每消耗一度电。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">average</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈævərɪdʒ/ · 美 /ˈævərɪdʒ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>what stood out was not an <b>average</b> but a spread</div>
+          <div class="wc-tr">最抢眼的不是平均值，而是离散幅度。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">bill</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /bɪl/ · 美 /bɪl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>bill</b> records what the house and the grid decided</div>
+          <div class="wc-tr">账单记录的是房子和电网决定了什么。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">factory</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈfæktri/ · 美 /ˈfæktri/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a unit that left the <b>factory</b> good</div>
+          <div class="wc-tr">一台出厂时很优秀的机器。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">replaces</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /rɪˈpleɪsɪz/ · 美 /rɪˈpleɪsɪz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Where a heat pump <b>replaces</b> both a furnace and an ageing air conditioner</div>
+          <div class="wc-tr">当热泵同时替换掉一台锅炉和一台老空调时。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">installer</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪnˈstɔːlə(r)/ · 美 /ɪnˈstɔːlər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>set by the <b>installer</b> and rarely touched again</div>
+          <div class="wc-tr">由安装人员设定，之后几乎没人再动。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">furnace</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈfɜːnɪs/ · 美 /ˈfɜːrnɪs/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>both a <b>furnace</b> and an ageing air conditioner</div>
+          <div class="wc-tr">一台锅炉和一台老空调。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">ageing</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈeɪdʒɪŋ/ · 美 /ˈeɪdʒɪŋ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>an <b>ageing</b> air conditioner, 53 to 72 per cent of homes broke even</div>
+          <div class="wc-tr">一台老空调；53% 到 72% 的家庭能打平。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">modelled</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈmɒdld/ · 美 /ˈmɑːdld/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>modelled</b> 21,609 gas-heated homes in California</div>
+          <div class="wc-tr">对加利福尼亚 21,609 户燃气取暖的家庭做了建模。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">efficiency</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪˈfɪʃnsi/ · 美 /ɪˈfɪʃnsi/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Efficiency</b> is therefore less a property a household buys</div>
+          <div class="wc-tr">因此效率与其说是家庭买到的一种属性。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">radiators</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈreɪdieɪtəz/ · 美 /ˈreɪdieɪtərz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>may be expected in a house with <b>radiators</b> and a fault</div>
+          <div class="wc-tr">在有暖气片的房子里可能是正常值。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">decarbonisation</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌdiːkɑːbənaɪˈzeɪʃn/ · 美 /diːˌkɑːrbənəˈzeɪʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the centrepiece of <b>decarbonisation</b></div>
+          <div class="wc-tr">脱碳的核心。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">oversized</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌəʊvəˈsaɪzd/ · 美 /ˌoʊvərˈsaɪzd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>one in ten was <b>oversized</b> for its house</div>
+          <div class="wc-tr">大约十分之一是相对房子配大了。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">mediocre</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌmiːdiˈəʊkə(r)/ · 美 /ˌmiːdiˈoʊkər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>can spend its life as a <b>mediocre</b> one</div>
+          <div class="wc-tr">可能一辈子都在以平庸的状态运行。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">tariff</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈtærɪf/ · 美 /ˈtærɪf/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the <b>tariff</b> finished the argument</div>
+          <div class="wc-tr">电价把这场争论收了尾。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">marginal</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈmɑːdʒɪnl/ · 美 /ˈmɑːrdʒɪnl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>nearly triple the <b>marginal</b> cost of delivery</div>
+          <div class="wc-tr">几乎是输电边际成本的三倍。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">benchmark</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈbentʃmɑːk/ · 美 /ˈbentʃmɑːrk/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>then applies the <b>benchmark</b> to 10,087 installations</div>
+          <div class="wc-tr">再把这个基准套到 10,087 套装置上。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">flags</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /flæɡz/ · 美 /flæɡz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>It <b>flags</b> 5.1 per cent whose efficiency was both low</div>
+          <div class="wc-tr">它标出了 5.1% 的机组，效率既低。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">preprint</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈpriːprɪnt/ · 美 /ˈpriːprɪnt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>A November 2026 <b>preprint</b> from ETH Zurich asks</div>
+          <div class="wc-tr">苏黎世联邦理工学院 2026 年 11 月的一篇预印本发问。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">underfloor</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌʌndəˈflɔː(r)/ · 美 /ˌʌndərˈflɔːr/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a fault in one with <b>underfloor</b> heating</div>
+          <div class="wc-tr">在地暖房子里却是故障。</div>
+        </div>
+      </div>
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">a heat pump against a brick wall</span><span class="zh">贴在砖墙上的一台热泵</span></li>
+          <li><span class="en">switches on</span><span class="zh">启动、开机</span></li>
+          <li><span class="en">the hallway meter starts to turn</span><span class="zh">走廊里的电表开始转起来</span></li>
+          <li><span class="en">It makes no heat</span><span class="zh">它自己并不产热</span></li>
+          <li><span class="en">what warmth is left in the cold air outside</span><span class="zh">室外冷空气里残存的那点热量</span></li>
+          <li><span class="en">the bill depends on that journey</span><span class="zh">账单取决于这段搬运</span></li>
+          <li><span class="en">absorb about half the energy used in buildings</span><span class="zh">占去建筑所用能源的大约一半</span></li>
+          <li><span class="en">the centrepiece of decarbonisation</span><span class="zh">脱碳的核心</span></li>
+          <li><span class="en">yields three or four units of warmth</span><span class="zh">送出三到四份热量</span></li>
+          <li><span class="en">per unit of electricity it draws</span><span class="zh">每消耗一度电</span></li>
+          <li><span class="en">what stood out was not an average but a spread</span><span class="zh">最抢眼的不是平均值，而是离散幅度</span></li>
+          <li><span class="en">two to three times as efficient as the worst</span><span class="zh">效率是最差者的二到三倍</span></li>
+          <li><span class="en">failed the European standard</span><span class="zh">没达到欧洲标准</span></li>
+          <li><span class="en">oversized for its house</span><span class="zh">相对房子配大了</span></li>
+          <li><span class="en">lowering the heating curve by one degree</span><span class="zh">把供暖曲线下调一度</span></li>
+          <li><span class="en">lifted one in seven air-source units a class higher</span><span class="zh">让七分之一的空气源机组升了一级</span></li>
+          <li><span class="en">set by the installer</span><span class="zh">由安装人员设定</span></li>
+          <li><span class="en">rarely touched again</span><span class="zh">之后几乎没人再动</span></li>
+          <li><span class="en">spend its life as a mediocre one</span><span class="zh">一辈子像台平庸的机器</span></li>
+          <li><span class="en">an efficient machine may still not pay</span><span class="zh">高效的机器也未必划算</span></li>
+          <li><span class="en">ended up with a positive net present value</span><span class="zh">最终净现值为正</span></li>
+          <li><span class="en">the clearest dividing line</span><span class="zh">最清晰的分界线</span></li>
+          <li><span class="en">broke even</span><span class="zh">收支相抵、打平</span></li>
+          <li><span class="en">takes over a purchase already due</span><span class="zh">接下一笔本来就该花的钱</span></li>
+          <li><span class="en">came out ahead</span><span class="zh">占了便宜、划算</span></li>
+          <li><span class="en">the tariff finished the argument</span><span class="zh">电价把这场争论收了尾</span></li>
+          <li><span class="en">cents a kilowatt-hour</span><span class="zh">每千瓦时多少美分</span></li>
+          <li><span class="en">nearly triple the marginal cost of delivery</span><span class="zh">几乎是输电边际成本的三倍</span></li>
+          <li><span class="en">a fixed charge graded by income</span><span class="zh">按收入分档的固定费</span></li>
+          <li><span class="en">raised the share breaking even</span><span class="zh">提高了能打平的家庭比例</span></li>
+          <li><span class="en">less a property a household buys than a fit</span><span class="zh">与其说是买到的属性，不如说是匹配</span></li>
+          <li><span class="en">the conditions it works in</span><span class="zh">它所处的工作条件</span></li>
+          <li><span class="en">asks what each unit should achieve</span><span class="zh">追问每台机组本该达到什么水平</span></li>
+          <li><span class="en">at the temperatures it met</span><span class="zh">在它实际遇到的温度下</span></li>
+          <li><span class="en">applies the benchmark to</span><span class="zh">把那个基准套用到</span></li>
+          <li><span class="en">far below expectation</span><span class="zh">远低于预期</span></li>
+          <li><span class="en">generated 2.3 times as many service calls</span><span class="zh">产生的报修次数是别人的 2.3 倍</span></li>
+          <li><span class="en">a cut-off of 3.0 separated nothing</span><span class="zh">3.0 这条界线什么也区分不出来</span></li>
+          <li><span class="en">a fault in one with underfloor heating</span><span class="zh">在地暖房子里却是故障</span></li>
+          <li><span class="en">have limits</span><span class="zh">有局限</span></li>
+          <li><span class="en">came from one manufacturer</span><span class="zh">来自单一厂商</span></li>
+          <li><span class="en">a model rather than measured bills</span><span class="zh">是模型而非实测账单</span></li>
+          <li><span class="en">is not yet peer-reviewed</span><span class="zh">还没有经过同行评审</span></li>
+          <li><span class="en">a system question, not a product one</span><span class="zh">系统问题，不是产品问题</span></li>
+          <li><span class="en">how hard the coldest night will push it</span><span class="zh">最冷的那一夜会把它逼到多紧</span></li>
+          <li><span class="en">the label records what the factory built</span><span class="zh">标签记录的是工厂造了什么</span></li>
+          <li><span class="en">what the house and the grid decided</span><span class="zh">房子和电网决定了什么</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">At the same outdoor temperature the best systems were two to three times as efficient as the worst, 17 per cent of air-source units failed the European standard, and one in ten was oversized for its house.</div>
+        <div class="row"><b>主干：</b>At the same outdoor temperature the best systems were two to three times as efficient as the worst, 17 per cent of air-source units failed the European standard, and one in ten was oversized for its house.（在同样的室外温度下，最好的系统效率是最差者的二到三倍；17% 的空气源机组没达到欧洲标准；还有约十分之一是相对房子配大了。）——状语前置 + 三个并列分句，一层比一层具体。</div>
+        <div class="row"><b>难点：</b>① 句首 <b>At the same outdoor temperature</b> 是条件状语前置，相当于“控制变量”：先把温度这一外部条件锁死，后面的比较才成立；它修饰的是整句而不是某一个分句。② 第一分句 <b>the best systems were two to three times as efficient as the worst</b> 是倍数比较结构：two to three times as + 形容词 + as，the worst 后省略了 systems；efficient 指“每度电换多少热”的效率。③ 第二分句 <b>17 per cent of air-source units failed the European standard</b>：air-source 是“空气源”，与 ground-source（地源）相对；fail 在此是“未达到（标准）”，不是“考试不及格”。④ 第三分句 <b>one in ten was oversized for its house</b>：one in ten 作主语视为单数，配 was；oversized for its house 是形容词短语，for 点明参照对象是“它要供的那栋房子”，不是绝对值。⑤ 三个分句分别对应三个发现——离散幅度、不达标比例、选型错误——全部建立在同一温度条件下，读论文时抓住“前提状语”，就能预判后面每个数字都在回答同一个问题。</div>
+        <div class="row tr"><b>译文：</b>在同样的室外温度下，最好的系统效率是最差者的二到三倍；17% 的空气源机组没达到欧洲标准；还有大约十分之一是相对房子配大了。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Where there was no air conditioner to replace, fewer than one in ten came out ahead, and the tariff finished the argument: households paid 35 to 48 cents a kilowatt-hour, nearly triple the marginal cost of delivery.</div>
+        <div class="row"><b>主干：</b>Where there was no air conditioner to replace, fewer than one in ten came out ahead, and the tariff finished the argument: households paid 35 to 48 cents a kilowatt-hour, nearly triple the marginal cost of delivery.（没有空调可替换的家庭，只有不到十分之一划算；电价把这场争论收了尾：家庭每度电付 35 到 48 美分，几乎是输电边际成本的三倍。）——地点状语从句 + and 并列 + 冒号解释 + 倍数短语。</div>
+        <div class="row"><b>难点：</b>① <b>Where there was no air conditioner to replace</b> 里的 Where 不是“在哪里”，而是表示情形与条件，可换成 In cases where／For homes where；to replace 是不定式作后置定语，修饰 air conditioner（可被替换的空调）。② 主句 <b>fewer than one in ten came out ahead</b>：fewer than＋比例作主语视为单数；come out ahead 是习语“占到便宜、结果是赚的”，与上一句的 broke even（打平）形成程度递进。③ <b>the tariff finished the argument</b> 是拟人：字面“电价结束了这场争论”，意思是“电价一算，就没什么可争的了”——它给出了最后一击。④ 冒号后的分句解释前句：households paid 35 to 48 cents a kilowatt-hour 交代“按度计价”的实际价格；<b>nearly triple the marginal cost of delivery</b> 是倍数作同位语修饰前面的 35 to 48 cents，nearly triple 前省略了 being 或 at。⑤ 全句的论证链是“没有旧空调可摊薄成本 → 家庭几乎不回本 → 电价结构让差距更大”，照应第 6 段开头有空调家庭 53%–72% 能打平的数据。</div>
+        <div class="row tr"><b>译文：</b>没有空调可替换的家庭，只有不到十分之一划算；电价把这场争论收了尾：家庭每度电要付 35 到 48 美分，几乎是输电边际成本的三倍。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">It flags 5.1 per cent whose efficiency was both low and far below expectation; those systems generated 2.3 times as many service calls, while a cut-off of 3.0 separated nothing.</div>
+        <div class="row"><b>主干：</b>It flags 5.1 per cent whose efficiency was both low and far below expectation; those systems generated 2.3 times as many service calls, while a cut-off of 3.0 separated nothing.（它标出了 5.1% 的机组，效率既低、又远低于自身预期；这些系统后来产生的报修次数是别人的 2.3 倍，而 3.0 这条界线什么也区分不出来。）——分号连接两个分句 + whose 定语从句 + while 对比。</div>
+        <div class="row"><b>难点：</b>① <b>It flags 5.1 per cent</b>：It 指上一句的预印本；flag 作动词“标记出”；5.1 per cent 后省去 of installations，是前面 10,087 套装置的比例。② <b>whose efficiency was both low and far below expectation</b> 是关系代词 whose 引导的定语从句，修饰 5.1 per cent；both...and 连接两个判断标准：low 是绝对水平低，far below expectation 是与“它在这些温度下本该达到的水平”相比也差——两个条件同时满足，才被标出。③ 分号后 <b>those systems generated 2.3 times as many service calls</b>：倍数比较，完整形式是 2.3 times as many service calls as other systems，比较对象被省略；service call 指售后报修上门。④ <b>while a cut-off of 3.0 separated nothing</b> 中 while 表对比“而”；cut-off 是“分界线、临界值”；separated nothing 字面是“什么也没分开”，意思是这条绝对分数线并不能把会出问题的机器和不会出问题的机器分开——这是全文方法观点：绝对阈值失灵。⑤ 全文两个标准的分野在这句完成：不看“分数够不够高”，而看“分数是不是低于它自己的预期”。</div>
+        <div class="row tr"><b>译文：</b>它标出了 5.1% 的机组，效率既低、又远低于自身预期；这些系统后来产生的报修次数是别人的 2.3 倍，而“3.0 以下算差”这条界线什么也区分不出来。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">A score of 2.8, the authors note, may be expected in a house with radiators and a fault in one with underfloor heating.</div>
+        <div class="row"><b>主干：</b>A score of 2.8, the authors note, may be expected in a house with radiators and a fault in one with underfloor heating.（作者提醒：2.8 分在有暖气片的房子里可能是正常值，在地暖房子里却是故障。）——插入语 + 并列的两个省略结构。</div>
+        <div class="row"><b>难点：</b>① <b>the authors note</b> 是插入语，放在主语和谓语之间，读时可先跳过，句架是 A score of 2.8 may be expected in a house with radiators。② <b>a score of 2.8</b> 是主语：score 指季节性能因子（SPF）的数值，2.8 意味着一度电换回 2.8 度热。③ <b>and a fault in one with underfloor heating</b> 与前面的 may be expected 并列且承前省略动词，完整为 and (may be) a fault in one (= a house) with underfloor heating；one 是代词，避免重复 house。④ 同样是 2.8：暖气片系统供水温度高、温差大，这个分数属于正常；地暖系统供水温度低、本该更省，2.8 就说明有故障——同一个数字，两种条件，两种结论。⑤ 这正是全文的题眼：效率不是一个孤立的数字，而是数字与条件的比值；读数必须带着条件读。</div>
+        <div class="row tr"><b>译文：</b>作者提醒：2.8 分在有暖气片的房子里可能是正常值，在地暖房子里却是故障。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">All three studies have limits: the field data came from one manufacturer, the California work was a model rather than measured bills, and the preprint is not yet peer-reviewed.</div>
+        <div class="row"><b>主干：</b>All three studies have limits: the field data came from one manufacturer, the California work was a model rather than measured bills, and the preprint is not yet peer-reviewed.（三项研究都有局限：现场数据来自单一厂商，加州那项是模型而非实测账单，预印本还没有经过同行评审。）——主句 + 冒号 + 三个并列分句。</div>
+        <div class="row"><b>难点：</b>① <b>All three studies have limits</b> 是总起句，冒号后逐条展开，形成“总—分”结构；limits 是“局限”而非“限制”。② 三个分句分别指向三种不同的证据弱点：<b>the field data came from one manufacturer</b> 是数据来源（只有一家厂商的机器）；<b>the California work was a model rather than measured bills</b> 是方法性质（模型推演而非真实账单，rather than 连接同类名词，前后对举）；<b>the preprint is not yet peer-reviewed</b> 是证据成熟度（尚未同行评审）。③ 注意时态与语态：前两个分句用一般过去时陈述事实，第三个用一般现在时 is not yet peer-reviewed，因为“尚未评审”是当前状态。④ 这句是学术报道的“三查”模板：谁给的数、怎么算的、审过没有；学会对每条证据问这三个问题，比记住任何一个数字都更有用。</div>
+        <div class="row tr"><b>译文：</b>三项研究都有局限：现场数据来自单一厂商，加州那项是模型而不是实测账单，预印本还没有经过同行评审。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum"><b>文章从一个冬天的画面开始。</b>一月清晨，荷兰小镇，一排砖砌联排住宅，一台灰色热泵外机挂在砖墙上，走廊里的电表开始转。作者用一句话把热泵的物理讲清楚：它自己并不“产热”，而是把室外冷空气里残存的热量搬进屋里——每消耗一度电，好的机组能送出三到四度电的热量。接着抛出全文的问题：既然机器这么好，为什么有的家庭换了它账单下降，有的家庭反而更贵？三份 2025 至 2026 年的研究从三个方向回答：现场传感器数据、家庭账本模型，以及一套“按条件算预期”的新基准。</p>
+      <p class="zh-sum"><b>第二段交代背景与承诺。</b>建筑约占全球终端能耗的 30%，其中采暖和热水又占去大约一半，因此各国把热泵当成脱碳的核心设备，补贴、禁燃令与装机目标层层加码；全球热泵已承担约 12% 的建筑供暖需求。承诺很直白：同样的室温，更少的电，更低的排放，更低的账单。文章没有急着否定这句承诺，而是先把“效率”这个词拆开：实验室标签上的效率、装进房子以后的效率、折算成钱之后的账单，是三样不同的东西。</p>
+      <p class="zh-sum"><b>第三段是第一份证据：现场数据。</b>苏黎世联邦理工学院与圣加仑大学、班贝格大学的 Tobias Brudermueller、Ugne Potthoff 等人在《Nature Communications》（2025 年 3 月 22 日，16: 2834）分析了 10 个欧洲国家 1,023 台住宅热泵两年的传感器记录（2021 年 3 月至 2023 年 4 月，最长 777 天，室外温度不高于 15℃ 的日观测 18.5 万条）。在同样的室外温度下，效率最高与最低的系统相差二到三倍；按季节性能系数（SCOP）对照欧洲能效标准，17% 的空气源机组（105 台，阈值 3.01）不达标，而地源机组只有 2%（2 台，阈值 3.14）；约十分之一（7%–11%）的机器相对房子选型偏大，偏小的约 1%。作者的解释很朴素：性能不是贴在机器上的一个常数，它由机器、房子、末端散热设备和设定参数共同决定。</p>
+      <p class="zh-sum"><b>第四段给出一个便宜得惊人的杠杆。</b>研究者把供暖曲线整体下调 1℃，结果 708 台受试机组的季节性能系数平均提高 0.11，家庭能耗下降约 2.61%；12 台原本“需要优化”的空气源机组转为“可选优化”，88 台（占空气源机组的 14.38%）能效标签升了一级。欧洲此前一项 49 台机组的研究给出过几乎一致的结论（每降 1K 提升 0.10 至 0.13）。问题在于，这条曲线是安装人员上门那天设的，住户此后几乎不会去动它——也就是说，一台出厂时合格甚至优秀的机器，可能因为安装环节的一个参数，一辈子按“平庸”的水平运行。这是文章反复强调的“性能差距”的第一种来源：调试与设定。</p>
+      <p class="zh-sum"><b>第五段是第二份证据，也是全文的反转：省电不等于省钱。</b>加州大学伯克利分校的 Cristina Crespo Montanés、亚利桑那州立大学的 Salma Elmallah 与伯克利的 Duncan Callaway 在《Nature Energy》（2026 年 11 月 19 日在线）建模了加州 21,609 户燃气采暖的家庭，比较不同电气化路径下的设备成本、账单变化与生命周期净现值。结果是在所模拟的各种情景中，只有 15% 的家庭净现值为正；而成本效益最高的一组，是原本就有中央空调的家庭——电气化采暖有 53% 到 72% 能打平，没有空调的家庭不到 10%。原因并不神秘：可逆式热泵同时替代老锅炉和老空调，一笔投资顶两笔，省下了本来就要花的空调钱；没有空调的家庭则要从零付出一整台设备的钱，还得加上配电箱升级等隐性成本。</p>
+      <p class="zh-sum"><b>第六段解释电价怎样把差距继续拉大。</b>研究指出，加州居民按量计费的电价常在每千瓦时 0.35 至 0.48 美元，而多发一度电的边际成本只有 0.12 至 0.16 美元，前者接近后者的三倍；差额里装着电网加固、山火防治、历史资产回收等固定成本，被摊进了每一度电里。用燃气取暖的家庭从不直接看到这些成本，改成电采暖后却要按度承担，于是“高效”的机器在账单上未必赢。作者模拟了两部制电价——按收入分档的固定月费，加上按边际成本计量的电费——结果全州能打平的家庭比例从 15% 升到 45% 至 65%；面向中低收入家庭的定向补贴同样显著改善结果。结论是：电价结构本身就是能源转型的一部分，而不是技术之外的细节。</p>
+      <p class="zh-sum"><b>第七段引入第三份证据，把“效率”重新定义。</b>苏黎世联邦理工学院的 Ugne Potthoff、Constanze Bongs、Thorsten Staake 与 Felix Wortmann 在 2026 年 11 月 13 日挂出的预印本（Research Square，尚未同行评审）提出：用一条绝对分数线判断热泵好坏并不公平，因为效率高度依赖运行条件。他们的做法是，先根据每台机器的实验室数据与热力学关系，算出它在实际遇到的室外温度与供水温度下“本该达到”的季节性能因子，再拿实测值与之相比；该方法在 176 台热泵上校准，中位绝对百分比误差为 7.03%，随后被直接套用到 10,087 套装置。结果识别出 5.1% 的机组既绝对效率偏低、又远低于自身应有水平；这些系统后来的报修记录是其他系统的 2.3 倍，而用“3.0 以下算差”的绝对阈值分组，两组之间几乎看不出差别。作者举了一个极好的例子：2.8 分对高温暖气片系统可能是正常表现，对低温地暖系统却是故障——同一个数字，两种条件，两种含义。</p>
+      <p class="zh-sum"><b>第八段把三条线索合成一个解释框架。</b>为什么同一台机器会有如此不同的表现？文章隐含地给出了三层机制。第一层是选型：容量配大了，机器频繁启停，每次启动都有损耗；配小了，最冷的日子只能靠电辅热硬扛。第二层是调试与末端：供暖曲线、供水温度、暖气片还是地暖，决定了机器“要爬的坡”有多陡，降 1℃ 就能省 2.6% 的电，说明这里藏着大量免费效率。第三层是与房子和账单的匹配：有没有旧空调可以一并替换、当地电价如何计价、补贴给到谁，决定了同样的物理效率最终变成什么样的现金流。三层叠加，才有“效率是匹配，不是属性”这句判断。</p>
+      <p class="zh-sum"><b>第九段是必须交代的限度。</b>第一，现场数据来自单一制造商，作者明确说结论需要用其他厂商的数据验证；建筑保温、占用率、末端类型等信息缺失，部分机组因模型拟合不佳（125 台，12.21%）或观测不足（190 台，18.57%）被剔除，缺失超过 3 小时的日期整天删除，可能带来选择偏差。第二，加州那项是模型而非实测账单，依赖智能电表数据与建筑特征假设，折现率取 5.19%，电价与补贴政策变化会改变结果；加州的高电价与燃气基础设施状况也不能直接搬到别处。第三，预印本尚未经过同行评审，176 台校准、7.03% 的误差意味着个体判断仍有噪声。第四，三项研究都没有长期追踪同一个家庭：一台今天调得好的机器，三年后、换了一任住户之后是否还好，没有人知道。最后别忘了，效率高不等于排放低——如果电力来自燃煤，热泵的气候账要另算。</p>
+      <p class="zh-sum"><b>最后是读这篇文章的方法论收获。</b>它示范了一种漂亮的证据结构：先立一个常识性的承诺（省电又省钱），再用现场数据把“效率”打散成一条二到三倍的分布，然后用账本把它反转成“省电未必省钱”，最后用“按条件计算的基准”说明为什么绝对数字会骗人。对读者而言，最可迁移的判断是结尾那句话：<b>标签记录的是工厂造了什么，账单记录的是房子和电网决定了什么</b>。它也提醒我们区分几组常被混用的概念：效率与能耗、能耗与账单、平均值与离散幅度、绝对阈值与个体预期。如果哪天家里真要装热泵或换空调，不妨照着作者的三问去谈：这台机器替换的是什么？最冷的那一夜会把它逼到多紧？当地电价怎么算每一度？</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>Which of the following best states the main idea of the passage?<br>A. Heat pumps are efficient machines whose real performance and payback depend less on the product than on the house, the installer's settings and the tariff, so field data, household accounts and context-adjusted benchmarks have to be read together.<br>B. Heat pumps are an overrated technology: field data show that most units fail European standards, and almost no household recovers its investment.<br>C. The main obstacle to heat pumps is customer ignorance: once families learn to lower their heating curve by one degree, the technology pays for itself everywhere.<br>D. The California study proves that heat pumps make financial sense only for rich households with air conditioning, so subsidies for the technology should be abandoned.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>全文三层：①现场数据（最好与最差差 2–3 倍、17% 空气源机组不达标、约一成选型偏大、供暖曲线降 1℃ 省 2.6%）；②家庭账本（仅 15% 净现值为正、原有空调的家庭 53%–72% 打平、电价近三倍于边际成本、两部制电价升至 45%–65%）；③按条件计算的基准（5.1% 既低又远低于预期、报修 2.3 倍、3.0 阈值失灵）；第 8 段列局限，第 9 段落点在“系统问题而非产品问题”。A 准确。B 错：17% 指空气源机组未达标而非“大多数”，文章也明确说“最好的那批表现相当出色”,与“几乎没人回本”同 53%–72% 的数据矛盾。C 错：1℃ 杠杆只是其中一环，文章同时给出电价结构与替换对象，并未说“到处都能回本”。D 错：研究认为定向补贴对中低收入家庭效果显著，作者主张的是电价改革与定向激励，而非取消补贴；“只对富裕家庭划算”并非原文结论。</div>
+      <div class="q"><b>Why does the author mention that a score of 2.8 may be expected in a house with radiators but a fault in one with underfloor heating?<br>A. To show that the same efficiency figure can mean normal performance or a fault depending on operating conditions, which is why a fixed cut-off misleads.<br>B. To prove that underfloor heating is always more efficient than radiators.<br>C. To argue that houses with radiators should never install heat pumps.<br>D. To explain why the preprint has not yet been accepted by peer review.<br></b><br><b>答案：A</b><br>
+        <b>解析：</b>第 7 段先给出“5.1% 被标出”与“报修 2.3 倍”，再引作者原例：2.8 分在高温暖气片系统可能是正常值，在低温地暖系统却是故障；因此“3.0 以下算差”的绝对阈值分组，两组几乎看不出差别。A 准确。B 错：原文只说地暖供水温度低、同一分数的含义不同，并未比较两种末端谁更高效。C 错：过度引申，原文没有“不该装”的任何建议。D 错：预印本尚未评审与 2.8 的例子无关，作者也并未说它被拒。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 866" width="100%" role="img" aria-label="文章结构图：热泵每度电可送出三到四度热，但十个国家一千零二十三台机组的现场数据显示最好与最差相差二到三倍，加州两万多户家庭的建模显示只有一成半净现值为正，预印本按实际温度计算预期效率后标出百分之五点一的机组；落点是效率是机器与房子、设定和电价的匹配，标签写工厂造了什么，账单写房子与电网决定了什么">
+          <rect x="0" y="0" width="660" height="866" fill="#fffdf9"/>
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">省电不等于省钱：三份证据连成的一条链</text>
+          <rect x="60" y="48" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">荷兰小镇一月清晨：砖墙上的热泵启动，走廊里的电表开始转</text>
+          <text x="76" y="112" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">它不产热，只搬热；账单取决于这段搬运走得好不好</text>
+          <line x1="330" y1="122" x2="330" y2="138" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="138" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 承诺（第 2 段）</text>
+          <text x="76" y="182" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">采暖与热水占建筑能耗约一半，热泵成了脱碳核心</text>
+          <text x="76" y="202" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">好机器每度电送出三到四度热，账单与排放一起降</text>
+          <line x1="330" y1="212" x2="330" y2="228" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="228" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="250" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 现场数据（第 3 段）</text>
+          <text x="76" y="272" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">Nature Communications：10 国 1,023 台热泵，两年传感器记录</text>
+          <text x="76" y="292" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">最好与最差差 2–3 倍；17% 空气源未达标；一成配大</text>
+          <line x1="330" y1="302" x2="330" y2="318" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="318" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="340" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 一个旋钮（第 4 段）</text>
+          <text x="76" y="362" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">供暖曲线下调 1℃：户均能耗降 2.6%，七分之一升一级</text>
+          <text x="76" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">曲线由安装人员设定，此后几乎无人再动</text>
+          <line x1="330" y1="392" x2="330" y2="408" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="408" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="430" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 账本反转（第 5 段）</text>
+          <text x="76" y="452" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">Nature Energy：加州 21,609 户燃气采暖家庭建模</text>
+          <text x="76" y="472" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">仅 15% 净现值为正；分界线是有没有现成空调</text>
+          <line x1="330" y1="482" x2="330" y2="498" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="498" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="520" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 电价（第 6 段）</text>
+          <text x="76" y="542" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">有空调可替换：53%–72% 打平；没有：不足一成</text>
+          <text x="76" y="562" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">35–48 美分一度，近三倍边际成本；两部制后升到 45%–65%</text>
+          <line x1="330" y1="572" x2="330" y2="588" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="588" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="610" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 基准（第 7 段）</text>
+          <text x="76" y="632" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">预印本：按实际温度算每台应达到的水平，套用 10,087 套</text>
+          <text x="76" y="652" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">5.1% 既低又远低于预期，报修 2.3 倍；3.0 界线失灵</text>
+          <line x1="330" y1="662" x2="330" y2="678" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="678" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="700" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 限度（第 8 段）</text>
+          <text x="76" y="722" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">单一厂商；模型而非实测账单；预印本尚未经过同行评审</text>
+          <text x="76" y="742" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">没有长期追踪同一家庭，也不知道三年后是否还调得对</text>
+          <line x1="330" y1="752" x2="330" y2="768" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="768" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="790" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑨ 落点（第 9 段）</text>
+          <text x="76" y="812" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">给房子供暖是系统问题，不是产品问题</text>
+          <text x="76" y="832" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">标签写工厂造了什么，账单写房子与电网决定了什么</text>
+        </svg>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
