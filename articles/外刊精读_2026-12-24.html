@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 拉链剪得掉，里衬剪不掉</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Seam &amp; Sort · 人与自然 / 生态与可持续 / 废旧纺织品 / 循环经济</div>
+  <h1>拉链剪得掉，里衬剪不掉</h1>
+  <div class="deck">A Dutch material-flow study finds that even if every discarded garment were ideally sorted, reuse and recycling could reach only about 40 per cent, because 61 per cent of what is thrown away is blended; a screening of 47,522 garments from H&M and Uniqlo finds that 55.1 per cent carry a sewn-in feature — a lining, a trim, an unlabelled zip — that slows sorting before recycling can begin.</div>
+  <div class="byline"><span><b>来源</b> Resources, Conservation and Recycling 234: 109030（2026-08，DOI 10.1016/j.resconrec.2026.109030）；Waste Management 226: 115853（2026-10，在线 2026-10-30，DOI 10.1016/j.wasman.2026.115853）；Sustainable Production and Consumption 69: 122–133（2026-11，DOI 10.1016/j.spc.2026.09.008）；Data in Brief 67: 113017（2026-08，DOI 10.1016/j.dib.2026.113017）</span><span><b>作者</b> Marieke T. Brouwer、Evelien Maaskant（瓦赫宁根大学与研究中心）；Kai Li、Grit Walther（亚琛工业大学运营管理教席；莱顿大学环境科学研究所 CML）</span><span><b>日期</b> 2026-12-24</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 529 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-24.jpg" alt="写实摄影：欧洲一家纺织品分拣厂的车间，传送带上堆满旧衣，穿荧光背心、戴手套的工人在手工分拣，前景一位工人举起一件深色夹克查看里衬，上方架着扫描装置，背景是打包成捆的旧衣物">
+    <figcaption>配图：欧洲一家纺织品分拣厂的车间——传送带上堆满旧衣，穿荧光背心、戴手套的工人在手工分拣，前景一位工人举起一件深色夹克查看里衬，上方架着扫描装置（图片来源：写实摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>在荷兰一家纺织品分拣厂里，一包旧衣服被拆开，一件夹克顺着传送带滑到近红外灯下。不到一秒，光束读出了它表层的纤维，一股气流把它送向再穿、回收或者焚烧。<b>可是，决定这件夹克能不能被回收的，真的是这一刻吗？</b></p>
+    <p>自 2025 年 1 月起，欧盟各国必须单独收集废旧纺织品；布鲁塞尔还在起草生态设计规则，将要求时装附带一份数字产品护照，列明每件衣服的成分。承诺画成了一个圆：收上来、分拣、把旧纤维纺成新纱。可瓦赫宁根大学 2026 年 8 月发表在《资源、保护与循环》上的荷兰物质流研究算了一笔账：<b>即便所有被丢弃的衣服都被理想地分拣，再使用加回收的上限也只有约 40%，真正闭环的只有 5%</b>——因为 61% 的旧衣是混纺。</p>
+    <p>上限为什么这么低？亚琛工业大学的李凯与格里特·瓦尔特在《废弃物管理》2026 年 10 月号上，筛查了 H&amp;M 与优衣库在英国、澳大利亚网店的 <b>47,522 个颜色款变体</b>：<b>55.1% 至少带一种核心干扰指标</b>；里衬、多层结构、饰边、涂层这类“保留型屏障”占 44.9%，高于拉链、纽扣等可拆卸五金的 27.2%；带五金的变体里，93.4% 连材质都没写。配套论文发在《可持续生产与消费》：50.3% 的变体至少违反一条近红外分拣的基本规则。</p>
+    <p>两项研究都有边界：两个品牌、两个英语市场、几周网页数据；荷兰模型只算一国，还假设理想分拣。但落点很硬：<b>一件衣服的第二次生命，在它还只是纸样时就定了</b>——拉链剪得掉，里衬剪不掉。先记三个<b>熟词僻义</b>：<b>hardware</b>（服装五金）、<b>trims</b>（辅料饰边）、<b>retained</b>（保留在成衣上的）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-24.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="9.853">At a textile sorting plant in the Netherlands, a bale of used clothes is cut open and a jacket moves down a conveyor under a near-infrared lamp.</span> <span class="s" data-t="9.853" data-e="19.671">In a <b class="kw" data-tip="n. 一小部分、零头：a fraction of a second 指不到一秒的极短时间。常见义：分数（1/3、2/5 等）；小数。搭配：a fraction of 一小部分；for a fraction of the cost 花零头的钱。提示：科技报道常用 in a fraction of a second 写速度，比 in a moment 更精确；注意它和 fracture（骨折、断裂）形近义远。">fraction</b> of a second the beam reads the fibres on its surface, and a jet of air sends the garment toward reuse, recycling or the <b class="kw" data-tip="n. 焚烧炉：分拣后无法回收的衣物被送去烧掉的设施。常见义：incinerate v. 焚烧、火化；incineration n. 焚烧。搭配：waste incinerator 垃圾焚烧炉；send sth to the incinerator 送去焚烧。提示：纺织循环文章里常见三条去向——reuse（再穿）、recycle（再生）、incineration（焚烧）；认清这条链，就能读懂回收率为什么总被高估。">incinerator</b>.</span></span></div>
+      <p class="para-tr">在荷兰一家纺织品分拣厂里，一包旧衣服被拆开，一件夹克顺着传送带滑到一盏近红外灯下。不到一秒，光束读出了它表层的纤维成分，一股气流把它送向再穿、回收或者焚烧炉。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="19.671" data-e="34.184">Since January 2025, EU countries have had to collect <b class="kw" data-tip="n. 纺织品（textile 的复数）：collect textiles separately 指单独收集旧衣旧布。常见义：n. 纺织材料；adj. 纺织的（the textile industry 纺织业）。搭配：separate collection of textiles 纺织品分类收集；textile waste 纺织废料。提示：中文的“衣物”和“布料”在英文里常由 textiles 一词统称；读音 /ˈtekstaɪlz/，重音在第一音节，别读成 tex-TILES。">textiles</b> separately, and Brussels is drafting <b class="kw" data-tip="n. 生态设计：在设计阶段就考虑耐用、可修、可回收。常见义：eco- 是“生态、环境”的构词前缀（eco-friendly 环保的；ecosystem 生态系统）；design n./v. 设计。搭配：ecodesign rules 生态设计规则；EU ecodesign rules 欧盟生态设计法规。提示：欧盟《可持续产品生态设计法规》（ESPR）把纺织品列为优先品类，核心思路正是本文的落点——回收率不只由分拣厂决定，也在设计时就被决定。">ecodesign</b> rules that will <b class="kw" data-tip="v. 迫使、要求（法律或规则使人必须做）：rules that will oblige fashion to carry a passport 指规则强制时装业携带护照。常见义：施恩惠、帮……的忙（Much obliged. 非常感谢）。搭配：oblige sb to do sth；be obliged to do sth 不得不做。提示：主动的 oblige 语气正式，接近 require、compel；被动 be obliged to 还可表示“因感激而乐意”，要靠上下文分辨。">oblige</b> fashion to carry a digital product passport listing what each garment contains.</span> <span class="s" data-t="34.184" data-e="41.421">The promise is a circle: collect the old clothes, sort them, and turn the fibre back into new yarn.</span></span></div>
+      <p class="para-tr">自 2025 年 1 月起，欧盟各国必须单独收集废旧纺织品；布鲁塞尔还在起草生态设计规则，将要求时装附带一份数字产品护照，列明每件衣服里装了什么。承诺很圆：收上来，分好类，把旧纤维纺成新纱。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="41.421" data-e="57.224">A material-flow study of Dutch clothing by Marieke Brouwer and Evelien Maaskant of Wageningen University, published in Resources, Conservation and Recycling in August 2026, asked how far that circle could close.</span> <span class="s" data-t="57.224" data-e="75.895">Even if every <b class="kw" data-tip="adj. 被丢弃的：every discarded garment 指每一件被扔掉的衣物。常见义：discard v. 丢弃、抛弃（discard old habits 改掉旧习惯）；n. 被抛弃的人或物。搭配：discarded clothes 旧衣；discard A for B 弃 A 取 B。提示：比 throw away 更书面、更中性；学术文章里 discarded textile、post-consumer garment 是“消费后废旧纺织品”的固定说法。">discarded</b> garment were sorted with <b class="kw" data-tip="adj. 机械的：mechanical fibre-to-fibre recycling 指用撕碎、开松等物理机械方法把旧布还原成纤维。常见义：机械的、机动的（mechanical fault 机械故障）；呆板的（a mechanical reply 机械的回答）。搭配：mechanical recycling 机械回收；mechanical engineering 机械工程。提示：与 chemical recycling（化学回收，如解聚成单体）相对；机械法成本低，但怕混纺和杂物，这正是本文讲里衬、拉链的原因。">mechanical</b> fibre-to-fibre recycling as the <b class="kw" data-tip="n. 优先事项、优先：as the priority 指放在优先位置。常见义：prior adj. 先前的、优先的；prioritise v. 优先处理。搭配：give priority to 优先考虑；top priority 头等大事。提示：写作里 as a priority 是好用的状语；读政策类文章要留意“优先”二字——它常意味着资源有限，只能先顾一头。">priority</b>, the national reuse and recycling rate would reach only about 40 per cent, with only 5 per cent returning as closed-loop recycling, because 61 per cent of discarded textiles are <b class="kw" data-tip="n. 混纺面料（由两种以上纤维混纺而成）：61 per cent are blends 指六成以上是混纺。常见义：v. 混合、调和（blend the flour and eggs）；n. 混合体（a blend of tea 拼配茶）。搭配：cotton-polyester blend 涤棉混纺；a blend of A and B。提示：纺织语境里 blend 是产品类别而非动作；混纺比纯纺更难分离，是纤维到纤维回收的头号对手。">blends</b>.</span></span></div>
+      <p class="para-tr">瓦赫宁根大学的玛丽克·布劳沃（Marieke Brouwer）和埃弗琳·马斯坎特（Evelien Maaskant）在《资源、保护与循环》2026 年 8 月号上做了一项荷兰服装的物质流研究，追问这个圆究竟能合上多少。答案是：即便每一件被丢弃的衣服都按“机械纤维到纤维回收优先”来分拣，全国再使用与回收率也只能到约 40%，其中真正以闭环回收回到新衣的只有 5%，因为被丢弃的纺织品里有 61% 是混纺。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="75.895" data-e="84.947">Technology or consumers are usually blamed for this shortfall, but a second line of evidence points upstream, to the pattern table.</span> <span class="s" data-t="84.947" data-e="107.237">In Waste Management in October 2026, Kai Li and Grit Walther, then at RWTH Aachen University, screened 47,522 colour-specific garment <b class="kw" data-tip="n. 变体、款式（variant 的复数）：47,522 colour-specific garment variants 指按颜色区分的 47,522 个服装款式。常见义：n. 变体、异体；adj. 不同的、变异的。搭配：a variant of 一种……的变体；colour variant 颜色款。提示：同一款衣服的不同颜色，成分可能并不一样，所以研究以“颜色款”为单位；读数字时要记住分母是款式数，不是件数。">variants</b> offered online by H&M and Uniqlo in Britain and Australia to see which features would <b class="kw" data-tip="v. 妨碍、干扰：interfere with sorting 指妨碍分拣。常见义：介入、干涉（interfere in sb's affairs 干涉他人事务）。搭配：interfere with sth 妨碍某事；interference n. 干扰。提示：interfere with 与 interfere in 要分清：with 是“对某物起妨碍作用”，in 是“插手别人的事”；本文用 with，宾语是 sorting 和原料制备。">interfere</b> with sorting and <b class="kw" data-tip="n. 原料、进料：recycling feedstock 指送进回收线的原料。常见义：feed v. 喂养、供给；n. 饲料；stock n. 库存、股票。搭配：recycling feedstock 回收原料；feedstock preparation 原料制备。提示：化工与循环经济里，feedstock 是“投入生产线的料”；回收商挑的是“机器能接受的原料”，所以一件衣服能否回收，取决于它作为原料干不干净。">feedstock</b> preparation.</span></span></div>
+      <p class="para-tr">人们习惯把缺口归咎于技术，或者消费者，但第二条证据链指向更上游——制版台。2026 年 10 月《废弃物管理》上，当时在亚琛工业大学的李凯（Kai Li）和格里特·瓦尔特（Grit Walther）筛查了 H&M 和优衣库在英国与澳大利亚网店上架的 47,522 个颜色款服装变体，想看哪些设计细节会干扰分拣和原料制备。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="107.237" data-e="114.434">More than half the sample, 55.1 per cent, carried at least one core <b class="kw" data-tip="n. 干扰物、干扰因素：a core disruptor indicator 指一个核心干扰指标。常见义：disrupt v. 扰乱、打断（disrupt a meeting）；商业语境里指“颠覆者”（market disruptor）。搭配：disruptor indicator 干扰指标；external disruptor 外部干扰。提示：-or 后缀表“造成……的人或物”；本文的 disruptor 不是“颠覆行业的新公司”，而是“让分拣和回收卡壳的衣物特征”。">disruptor</b> indicator.</span> <span class="s" data-t="114.434" data-e="132.592">What struck the authors was where those features sat: <b class="kw" data-tip="v. 【熟词僻义】保留在成衣上的（retain 的过去分词）：retained-barrier indicators 指剪不掉、拆不掉的“保留型屏障”，如里衬、多层结构、涂层。常见义：保持、保留（retain heat 保温；retain information 记住信息）；聘任（retain a lawyer 聘请律师）。搭配：retained barriers 保留型屏障；retain value 保值。提示：与 removable（可拆卸的）相对：拉链、纽扣能拆，里衬和粘合层留着，所以后者对回收的阻碍更根本。">retained</b>-barrier indicators such as linings, multilayers, trims and coatings affected 44.9 per cent of variants, well above the 27.2 per cent that carried removable <b class="kw" data-tip="n. 【熟词僻义】五金配件：zips, buttons and other hardware 指拉链、纽扣等服装五金。常见义：（计算机）硬件（hardware and software 软硬件）；金属器具、五金制品。搭配：garment hardware 服装五金；removable hardware 可拆卸五金。提示：服装行业把拉链、铆钉、按扣、气眼统称 hardware；本文的关键对比是：可拆卸五金占 27.2%，而剪不掉的屏障占 44.9%——问题不只在拉链。">hardware</b> like zips or buttons.</span></span></div>
+      <p class="para-tr">超过一半——55.1%——的变体至少带有一种核心“干扰物”指标。让作者注意的是这些特征藏在哪里：里衬、多层结构、饰边、涂层等“保留型屏障”指标影响了 44.9% 的变体，远高于带拉链、纽扣等可拆卸五金的 27.2%。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="132.592" data-e="144.526"><b class="kw" data-tip="n. 里衬、内衬（lining 的复数）：衣服里面那一层布。常见义：line n. 线、排队；v. 沿……排列；加衬里（line a coat with silk）；lining 也可指“衬里材料”。搭配：jacket lining 夹克里衬；polyester lining 涤纶里衬；lining and shell 里衬与面料。提示：买外套时标签常在“里料/内衬”一栏写 100% polyester；里衬往往与外壳纤维不同，又缝在里面，是分拣机最难识别的部分。">Linings</b> and multilayer construction alone appeared in 23.0 per cent of garments, fabric <b class="kw" data-tip="n. 【熟词僻义】辅料、饰边：fabric trims 指缝在衣服上的装饰性布条、花边、贴饰。常见义：v. 修剪（trim the hedge）；削减（trim the budget）；adj. 整齐的、苗条的。搭配：garment trims 服装辅料；trim the edges 修剪边缘。提示：服装行业的 trim 统称一切“非主体面料”——花边、织带、贴布、绳扣；面积不大，却足以让一件纯棉衣服在分拣线上被判成混纺。">trims</b> in 19.9 per cent and secondary components in 10.8 per cent.</span> <span class="s" data-t="144.526" data-e="157.618">A zip can be cut off before shredding; a <b class="kw" data-tip="adj. 粘合的：a bonded lining 指用胶粘合而非缝线固定的里衬。常见义：bond n. 纽带、债券；v. 粘合、建立关系（bond with sb）；bonded warehouse 保税仓库。搭配：bonded fabric 粘合布；bonded lining 粘合衬。提示：粘合衬加热压上去，比分缝的里衬更薄更平整，但也更难拆——分拣前的“预处理”想把它拿掉，只能冒损伤面料的风险。">bonded</b> lining or a polyester pocket bag inside a cotton shirt cannot; each turns a pure garment into a mixture that recyclers must either <b class="kw" data-tip="v. 稀释、冲淡：dilute the mixture 指把混了杂纤维的料掺进别的批次里降浓度。常见义：稀释液体（dilute the juice with water）；削弱、降低（dilute the effect 削弱效果）。搭配：dilute A with B；diluted adj. 稀释的。提示：回收里“稀释”不是好词——掺进去能过机器，却把再生纤维的品质拉低；本文用 either dilute or turn away 写回收商的两难。">dilute</b> or turn away.</span> <span class="s" data-t="157.618" data-e="163.803">The commonest mismatch was a nylon or elastane shell paired with a polyester lining.</span></span></div>
+      <p class="para-tr">仅里衬和多层结构就出现在 23.0% 的服装上，织物饰边占 19.9%，次级部件占 10.8%。拉链可以在撕碎前剪掉；可一件棉衬衫里缝着的粘合衬或涤纶口袋布剪不掉；它们每一件都把纯料衣服变成混合物，回收商只能要么稀释、要么拒收。最常见的不匹配，是尼龙或氨纶外层配涤纶里衬。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="163.803" data-e="174.224">The information gap is just as <b class="kw" data-tip="adj. 顽固的、难消除的：The information gap is just as stubborn 指信息缺口同样难以弥合。常见义：固执的（a stubborn child）；棘手的、难治的（a stubborn cough）。搭配：a stubborn problem 顽疾；stubbornly adv. 顽固地。提示：这里用的是“难以消除”的引申义，不是“人固执”；主语是 gap，读的时候要能把形容词的拟人意味翻成“同样难解决”。">stubborn</b>: among variants with at least one hardware indicator, 93.4 per cent named no material at all.</span> <span class="s" data-t="174.224" data-e="188.342">A <b class="kw" data-tip="n. 配套的、同批的（作定语）：a companion analysis 指用同一批数据做的配套研究。常见义：同伴、伴侣（a travelling companion）；v. 陪伴。搭配：companion study/paper 姊妹研究；companion volume 配套卷。提示：学术里的 companion paper 指“用同一批数据、从另一角度写的论文”，不是“陪伴”；本文两篇论文同出一组作者与同一数据集，可以互相印证，却不能当作两份独立证据。">companion</b> analysis in Sustainable Production and Consumption found that 50.3 per cent of the same variants broke at least one basic rule for near-infrared sorting, rising to 99 per cent for socks.</span></span></div>
+      <p class="para-tr">信息缺口同样顽固：在至少带一个五金指标的变体里，93.4% 完全没有说明材质。同一批数据在《可持续生产与消费》上的配套分析发现，50.3% 的变体至少违反一条近红外分拣的基本规则，袜子更高达 99%。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="188.342" data-e="190.882">Both studies have limits.</span> <span class="s" data-t="190.882" data-e="208.276">The garment data cover two fast-fashion retailers in two English-speaking markets for a few weeks in 2026, and record what web pages claim not what a laboratory would measure; the Dutch model covers one small country and <b class="kw" data-tip="v. 假设、假定：assumes every item is sorted ideally 指假设每件都被理想地分拣。常见义：承担（assume responsibility 承担责任）；呈现（assume a new look 呈现新貌）；就职。搭配：assume that；assume responsibility for。提示：读研究结论要盯住 assume——它标出模型的前提；前提越理想，结论就越像“上限”而非“预测”。">assumes</b> every item is sorted ideally.</span></span></div>
+      <p class="para-tr">两项研究都有边界。服装数据覆盖两个快时尚零售品牌、两个英语市场、2026 年的几周时间，记录的是网页宣称而非实验室实测；荷兰的模型只覆盖一个小国，还假设每一件都被理想地分拣。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="208.276" data-e="214.75">None of this makes recycling pointless; it locates the bottleneck earlier than the clothes bank.</span> <span class="s" data-t="214.75" data-e="223.592">Whether a shirt can become a shirt again is <b class="kw" data-tip="v. 确定、定下（settle 的过去分词）：is settled while it is still a drawing 指在还是图纸时就已定下。常见义：定居（settle in Shanghai）；解决（settle a dispute 解决争端）；安顿；结算（settle the bill 结账）。搭配：settle on 选定；settle for 勉强接受。提示：本文用被动 is settled 强调“由别人替你定好了”；同根词 settlement n. 定居点、和解、结算。">settled</b> while it is still a drawing, by a lining chosen for drape and a zip chosen for cost.</span> <span class="s" data-t="223.592" data-e="228.092">A garment's second life is decided before its first.</span></span></div>
+      <p class="para-tr">这一切并不说明回收没有意义，只是说明瓶颈比旧衣回收箱来得更早。一件衬衫能不能再变回衬衫，在它还只是纸样时就已经定了——由一片为了垂坠感挑的里衬、一条为了省成本挑的拉链决定。一件衣服的第二次生命，在它第一次之前就被定了。</p>
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">retained</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /rɪˈteɪnd/ · 美 /rɪˈteɪnd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>retained</b>-barrier indicators such as linings, multilayers, trims and coatings affected 44.9 per cent of variants</div>
+          <div class="wc-tr">里衬、多层结构、饰边、涂层等“保留型屏障”指标影响了 44.9% 的变体。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">hardware</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈhɑːdweə(r)/ · 美 /ˈhɑːrdwer/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the 27.2 per cent that carried removable <b>hardware</b> like zips or buttons</div>
+          <div class="wc-tr">带拉链、纽扣等可拆卸五金的 27.2%。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">trims</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /trɪmz/ · 美 /trɪmz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>fabric <b>trims</b> in 19.9 per cent and secondary components in 10.8 per cent</div>
+          <div class="wc-tr">织物饰边占 19.9%，次级部件占 10.8%。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">fraction</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈfrækʃn/ · 美 /ˈfrækʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>In a <b>fraction</b> of a second the beam reads the fibres on its surface</div>
+          <div class="wc-tr">不到一秒，光束就读出了它表层的纤维。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">priority</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /praɪˈɒrəti/ · 美 /praɪˈɔːrəti/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>with mechanical fibre-to-fibre recycling as the <b>priority</b></div>
+          <div class="wc-tr">把机械纤维到纤维回收放在优先位置。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">companion</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /kəmˈpæniən/ · 美 /kəmˈpæniən/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>A <b>companion</b> analysis in Sustainable Production and Consumption found</div>
+          <div class="wc-tr">《可持续生产与消费》上的一项配套分析发现。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">assumes</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /əˈsjuːmz/ · 美 /əˈsuːmz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the Dutch model covers one small country and <b>assumes</b> every item is sorted ideally</div>
+          <div class="wc-tr">荷兰的模型只覆盖一个小国，还假设每一件都被理想地分拣。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">settled</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈsetld/ · 美 /ˈsetld/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Whether a shirt can become a shirt again is <b>settled</b> while it is still a drawing</div>
+          <div class="wc-tr">一件衬衫能不能再变回衬衫，在它还只是纸样时就已经定了。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">textiles</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈtekstaɪlz/ · 美 /ˈtekstaɪlz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>EU countries have had to collect <b>textiles</b> separately</div>
+          <div class="wc-tr">欧盟各国必须单独收集废旧纺织品。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">oblige</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /əˈblaɪdʒ/ · 美 /əˈblaɪdʒ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>ecodesign rules that will <b>oblige</b> fashion to carry a digital product passport</div>
+          <div class="wc-tr">将要求时装业附带数字产品护照的生态设计规则。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">discarded</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /dɪˈskɑːdɪd/ · 美 /dɪˈskɑːrdɪd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Even if every <b>discarded</b> garment were sorted with mechanical fibre-to-fibre recycling as the priority</div>
+          <div class="wc-tr">即便每一件被丢弃的衣服都按机械纤维到纤维回收优先来分拣。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">blends</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /blendz/ · 美 /blendz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>61 per cent of discarded textiles are <b>blends</b></div>
+          <div class="wc-tr">被丢弃的纺织品里有 61% 是混纺。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">interfere</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌɪntəˈfɪə(r)/ · 美 /ˌɪntərˈfɪr/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>would <b>interfere</b> with sorting and feedstock preparation</div>
+          <div class="wc-tr">会干扰分拣和原料制备。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">mechanical</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /məˈkænɪkl/ · 美 /məˈkænɪkl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>mechanical</b> fibre-to-fibre recycling as the priority</div>
+          <div class="wc-tr">把机械纤维到纤维回收放在优先位置。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">linings</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈlaɪnɪŋz/ · 美 /ˈlaɪnɪŋz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Linings</b> and multilayer construction alone appeared in 23.0 per cent of garments</div>
+          <div class="wc-tr">仅里衬和多层结构就出现在 23.0% 的服装上。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">dilute</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /daɪˈluːt/ · 美 /daɪˈluːt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a mixture that recyclers must either <b>dilute</b> or turn away</div>
+          <div class="wc-tr">回收商只能要么稀释、要么拒收的混合物。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">stubborn</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈstʌbən/ · 美 /ˈstʌbərn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>The information gap is just as <b>stubborn</b></div>
+          <div class="wc-tr">信息缺口同样顽固。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">incinerator</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ɪnˈsɪnəreɪtə(r)/ · 美 /ɪnˈsɪnəreɪtər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a jet of air sends the garment toward reuse, recycling or the <b>incinerator</b></div>
+          <div class="wc-tr">一股气流把衣服送向再穿、回收或者焚烧炉。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">ecodesign</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈiːkəʊdɪzaɪn/ · 美 /ˈekoʊdɪzaɪn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Brussels is drafting <b>ecodesign</b> rules</div>
+          <div class="wc-tr">布鲁塞尔正在起草生态设计规则。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">variants</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈveəriənts/ · 美 /ˈveriənts/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>screened 47,522 colour-specific garment <b>variants</b></div>
+          <div class="wc-tr">筛查了 47,522 个按颜色区分的服装变体。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">feedstock</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈfiːdstɒk/ · 美 /ˈfiːdstɑːk/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>would interfere with sorting and <b>feedstock</b> preparation</div>
+          <div class="wc-tr">会干扰分拣和原料制备。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">disruptor</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /dɪsˈrʌptə(r)/ · 美 /dɪsˈrʌptər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>carried at least one core <b>disruptor</b> indicator</div>
+          <div class="wc-tr">至少带有一种核心“干扰物”指标。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">bonded</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈbɒndɪd/ · 美 /ˈbɑːndɪd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a <b>bonded</b> lining or a polyester pocket bag inside a cotton shirt cannot</div>
+          <div class="wc-tr">可一件棉衬衫里的粘合衬或涤纶口袋布剪不掉。</div>
+        </div>
+      </div>
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">a bale of used clothes</span><span class="zh">一包旧衣服（bale 指压实打包的大捆）</span></li>
+          <li><span class="en">move down a conveyor</span><span class="zh">顺着传送带向前移动</span></li>
+          <li><span class="en">under a near-infrared lamp</span><span class="zh">在一盏近红外灯下</span></li>
+          <li><span class="en">in a fraction of a second</span><span class="zh">不到一秒；一瞬间</span></li>
+          <li><span class="en">read the fibres on its surface</span><span class="zh">读出表层的纤维成分</span></li>
+          <li><span class="en">a jet of air</span><span class="zh">一股气流</span></li>
+          <li><span class="en">send ... toward ...</span><span class="zh">把……送向……</span></li>
+          <li><span class="en">collect ... separately</span><span class="zh">单独收集……</span></li>
+          <li><span class="en">draft ecodesign rules</span><span class="zh">起草生态设计规则</span></li>
+          <li><span class="en">a digital product passport</span><span class="zh">数字产品护照</span></li>
+          <li><span class="en">turn the fibre back into new yarn</span><span class="zh">把旧纤维重新纺成新纱</span></li>
+          <li><span class="en">a material-flow study</span><span class="zh">物质流研究</span></li>
+          <li><span class="en">how far that circle could close</span><span class="zh">这个圆能合上多少</span></li>
+          <li><span class="en">mechanical fibre-to-fibre recycling</span><span class="zh">机械纤维到纤维回收</span></li>
+          <li><span class="en">as the priority</span><span class="zh">作为优先事项</span></li>
+          <li><span class="en">the reuse and recycling rate</span><span class="zh">再使用与回收率</span></li>
+          <li><span class="en">closed-loop recycling</span><span class="zh">闭环回收</span></li>
+          <li><span class="en">be blamed for</span><span class="zh">被归咎于</span></li>
+          <li><span class="en">a second line of evidence</span><span class="zh">第二条证据链</span></li>
+          <li><span class="en">point upstream, to the pattern table</span><span class="zh">指向更上游的制版台</span></li>
+          <li><span class="en">colour-specific garment variants</span><span class="zh">按颜色区分的服装款式</span></li>
+          <li><span class="en">interfere with sorting</span><span class="zh">干扰分拣</span></li>
+          <li><span class="en">feedstock preparation</span><span class="zh">原料制备</span></li>
+          <li><span class="en">more than half the sample</span><span class="zh">样本中超过一半</span></li>
+          <li><span class="en">carry the ... indicator</span><span class="zh">带有某种指标</span></li>
+          <li><span class="en">what struck the authors was ...</span><span class="zh">让作者注意的是……</span></li>
+          <li><span class="en">retained-barrier indicators</span><span class="zh">保留型屏障指标</span></li>
+          <li><span class="en">removable hardware</span><span class="zh">可拆卸五金</span></li>
+          <li><span class="en">multilayer construction</span><span class="zh">多层结构</span></li>
+          <li><span class="en">secondary components</span><span class="zh">次级部件</span></li>
+          <li><span class="en">cut off before shredding</span><span class="zh">在撕碎前剪掉</span></li>
+          <li><span class="en">turn a pure garment into a mixture</span><span class="zh">把纯料衣服变成混合物</span></li>
+          <li><span class="en">either dilute or turn away</span><span class="zh">要么稀释、要么拒收</span></li>
+          <li><span class="en">the commonest mismatch</span><span class="zh">最常见的不匹配</span></li>
+          <li><span class="en">an elastane shell</span><span class="zh">氨纶外层</span></li>
+          <li><span class="en">the information gap</span><span class="zh">信息缺口</span></li>
+          <li><span class="en">name no material at all</span><span class="zh">完全没有说明材质</span></li>
+          <li><span class="en">break at least one basic rule</span><span class="zh">违反至少一条基本规则</span></li>
+          <li><span class="en">record what web pages claim</span><span class="zh">记录网页的宣称</span></li>
+          <li><span class="en">assume every item is sorted ideally</span><span class="zh">假设每件都被理想地分拣</span></li>
+          <li><span class="en">locate the bottleneck earlier</span><span class="zh">把瓶颈定位得更早</span></li>
+          <li><span class="en">chosen for drape / chosen for cost</span><span class="zh">为垂坠感而挑 / 为省成本而挑</span></li>
+          <li><span class="en">a garment's second life</span><span class="zh">一件衣服的第二次生命</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Even if every discarded garment were sorted with mechanical fibre-to-fibre recycling as the priority, the national reuse and recycling rate would reach only about 40 per cent, with only 5 per cent returning as closed-loop recycling, because 61 per cent of discarded textiles are blends.</div>
+        <div class="row"><b>主干：</b>the reuse and recycling rate would reach only about 40 per cent。</div>
+        <div class="row"><b>难点：</b>① Even if 引导让步状语从句，从句用虚拟语气 were sorted，主句用 would reach；② with only 5 per cent returning ... 是 with 复合结构，作伴随补充；③ because 引导原因状语从句，交代上限为何这么低；④ fibre-to-fibre 是“名词到名词”的复合修饰语，作 recycling 的前置定语。</div>
+        <div class="row tr"><b>译文：</b>即便每一件被丢弃的衣服都按“机械纤维到纤维回收优先”来分拣，全国再使用与回收率也只能达到约 40%，其中真正以闭环回收回到新衣的仅占 5%，因为被丢弃的纺织品中有 61% 是混纺。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">In Waste Management in October 2026, Kai Li and Grit Walther, then at RWTH Aachen University, screened 47,522 colour-specific garment variants offered online by H&amp;M and Uniqlo in Britain and Australia to see which features would interfere with sorting and feedstock preparation.</div>
+        <div class="row"><b>主干：</b>Kai Li and Grit Walther screened 47,522 colour-specific garment variants。</div>
+        <div class="row"><b>难点：</b>① 两个逗号之间的 then at RWTH Aachen University 是插入语，交代作者当时的单位；② offered online by H&M and Uniqlo in Britain and Australia 是过去分词短语后置修饰 variants；③ to see which features ... 是目的状语，which 引导宾语从句；④ 句首 In Waste Management in October 2026 交代期刊与时间，不是地点。</div>
+        <div class="row tr"><b>译文：</b>2026 年 10 月，当时在亚琛工业大学的李凯和格里特·瓦尔特在《废弃物管理》上刊出研究：他们筛查了 H&amp;M 与优衣库在英国、澳大利亚网店上架的 47,522 个颜色款服装变体，想看哪些设计细节会干扰分拣和原料制备。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">What struck the authors was where those features sat: retained-barrier indicators such as linings, multilayers, trims and coatings affected 44.9 per cent of variants, well above the 27.2 per cent that carried removable hardware like zips or buttons.</div>
+        <div class="row"><b>主干：</b>What struck the authors was where those features sat。</div>
+        <div class="row"><b>难点：</b>① What struck the authors 是主语从句，was 后接 where 引导的表语从句；② 冒号后的分句具体解释“位置”指什么；③ such as ... 举例说明 retained-barrier indicators；④ well above ... 作补充说明，that carried ... 是修饰 the 27.2 per cent 的定语从句（that 指代 variants）。</div>
+        <div class="row tr"><b>译文：</b>让作者注意的是这些特征“藏”在哪里：里衬、多层结构、饰边、涂层这类保留型屏障指标影响了 44.9% 的变体，远高于带拉链、纽扣等可拆卸五金的 27.2%。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">A zip can be cut off before shredding; a bonded lining or a polyester pocket bag inside a cotton shirt cannot; each turns a pure garment into a mixture that recyclers must either dilute or turn away.</div>
+        <div class="row"><b>主干：</b>A zip can be cut off; a bonded lining or a polyester pocket bag cannot（第二分句省略 can be cut off）。</div>
+        <div class="row"><b>难点：</b>① 两个分号把三种情况并列对照，cannot 后省略了 be cut off，避免重复；② inside a cotton shirt 是介词短语后置修饰 a polyester pocket bag；③ each 指前面两种剪不掉的部件；④ that recyclers must either dilute or turn away 是修饰 a mixture 的定语从句，either ... or ... 并列两个动词。</div>
+        <div class="row tr"><b>译文：</b>拉链可以在撕碎前剪掉；可一件棉衬衫里的粘合衬或涤纶口袋布剪不掉；它们每一件都把纯料衣服变成混合物，回收商只能要么稀释、要么拒收。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Whether a shirt can become a shirt again is settled while it is still a drawing, by a lining chosen for drape and a zip chosen for cost.</div>
+        <div class="row"><b>主干：</b>Whether a shirt can become a shirt again is settled。</div>
+        <div class="row"><b>难点：</b>① Whether ... again 是主语从句作全句主语，谓语用单数 is settled；② while it is still a drawing 是时间状语从句，it 指 a shirt；③ by a lining ... and a zip ... 是被动语态的动作执行者，说明由什么定下；④ chosen for drape / chosen for cost 是两个过去分词短语，分别后置修饰 lining 和 zip。</div>
+        <div class="row tr"><b>译文：</b>一件衬衫能不能再变回衬衫，在它还只是一张纸样时就已经定了——由一片为了垂坠感挑的里衬、一条为了省成本挑的拉链决定。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum">文章从一个具体画面切入：荷兰一家纺织品分拣厂里，一包旧衣被拆开，一件夹克顺着传送带滑到近红外灯下；不到一秒，光束读出表层的纤维，一股气流把它送向再穿、回收或焚烧。交代完场景，作者给出制度背景：自 2025 年 1 月起，欧盟国家必须单独收集废旧纺织品；布鲁塞尔还在起草生态设计规则，将要求时装携带一份数字产品护照，列明每件衣服的成分。承诺于是画成了一个圆：收上来、分拣、把旧纤维纺成新纱。</p>
+      <p class="zh-sum">第一份证据来自瓦赫宁根大学的玛丽克·布劳沃（Marieke Brouwer）与埃弗琳·马斯坎特（Evelien Maaskant），2026 年 8 月发表于《资源、保护与循环》（Resources, Conservation and Recycling）第 234 卷，文章号 109030，DOI 10.1016/j.resconrec.2026.109030。他们对荷兰服装做了一项细致的物质流分析，追踪衣物从购买到生命终点的去向（参照年 2024）。结论像一个天花板：即便所有被丢弃的纺织品都按“机械纤维到纤维回收优先”来分拣，全国再使用与回收率也只能达到约 40%——其中再使用 22±9%、闭环回收 5±2%、开环回收 13±5%；原因之一是被丢弃的纺织品中有 61% 是混纺，成分异质、难以分离。作者还提醒，衡量循环不能只看再使用率与回收率，还要看衣物在衣柜里留了多久、材料在过程中损耗了多少。</p>
+      <p class="zh-sum">如果上限已经写死，是什么把上限压得这么低？作者把矛头从“技术不行”和“消费者不配合”挪开，指向更上游的制版台。第二组证据来自李凯（Kai Li）与格里特·瓦尔特（Grit Walther，亚琛工业大学运营管理教席，第一作者同时隶属莱顿大学环境科学研究所 CML），2026 年 10 月发表于《废弃物管理》（Waste Management）第 226 卷，文章号 115853，DOI 10.1016/j.wasman.2026.115853。他们抓取了 H&M 与优衣库在英国、澳大利亚四个网站在 2026 年 3 月 24 日至 4 月 8 日间的产品页面，整理出 47,522 个按颜色区分的服装变体，逐一筛查哪些日常设计细节会成为分拣与原料制备的干扰物。</p>
+      <p class="zh-sum">核心数字是 55.1%：超过一半的变体至少带一种核心干扰指标（保守口径 48.9%，扩展口径 69.6%）。更值得注意的是这些特征的结构：里衬、多层结构、饰边、涂层、次级部件这类“保留型屏障”影响了 44.9% 的变体，明显高于拉链、纽扣等“可拆卸五金”的 27.2%。具体到单项，里衬或多层结构占 23.0%，织物饰边占 19.9%，次级部件占 10.8%，表面印花或涂层占 3.1%，装饰性附件占 2.0%。</p>
+      <p class="zh-sum">为什么“保留”比“可拆”更麻烦？作者的解释是：拉链、纽扣可以在撕碎前剪掉；粘合里衬、缝在棉衬衫里的涤纶口袋布剪不掉，它们把一件“纯棉”衣服变成混合物，回收商要么把它掺进别的批次稀释、要么拒收。最常见的不匹配组合是尼龙或氨纶外层配涤纶里衬，以及棉质面料配涤纶口袋布。近红外分拣机读的是表面反射光谱，隐藏层的存在会让“看到的成分”和“真实的构造”不一致，这正是自动化分拣的软肋。</p>
+      <p class="zh-sum">信息缺口同样顽固：在至少带一个五金指标的变体里，93.4% 根本没有标明该五金的材质——网页会写“拉链”“按扣”，却不写它是金属还是塑料。同一批数据在《可持续生产与消费》（Sustainable Production and Consumption）第 69 卷（2026 年 11 月，122–133 页，DOI 10.1016/j.spc.2026.09.008）的配套分析进一步量化了分拣后果：50.3% 的变体至少违反一条近红外分拣的基本规则，袜子类更高达 99%。</p>
+      <p class="zh-sum">讨论部分，作者把矛头指向政策设计：数字产品护照若只记录纤维成分，作用有限；真正需要的是“组件级信息”——闭合件类型、部件材质、附着方式、涂层、里料与次级部件的差异。可观测的服装特征还可以为生产者责任延伸（EPR）收费和回收标准提供更技术化的依据。作者也坦承，这些指标只能提示哪里需要额外的物理检查或工艺验证，不能替代实物审计与回收试验。</p>
+      <p class="zh-sum">文章的局限写得清楚：服装数据只覆盖两个快时尚品牌、两个英语市场、2026 年春季的几周；记录的是零售商网页的宣称，而不是实验室实测；荷兰的物质流模型只覆盖一个小国，参照年 2024，并假设所有衣物都被理想地分拣；两项研究都没有追踪衣服真正进入回收线后的实际产出。</p>
+      <p class="zh-sum">即便如此，两条证据链拼在一起仍然有力：荷兰研究给出“最多能回收多少”，亚琛研究解释“为什么连这个上限都难达到”——答案不在回收箱，而在设计稿。结尾的落点也由此推出：一件衬衫能不能再变成衬衫，在它还只是纸样的时候就定了；为垂坠感挑的里衬、为省成本挑的拉链，替它做了决定。对消费者而言，读完能带走的判断是：环保不止是“少买”，还包括看懂一件衣服里缝了什么。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. What is the main point of the passage?<br>A. Near-infrared scanners are too slow to handle Europe's used clothing.<br>B. Recycling rates are capped less by sorting machines than by design details sewn into ordinary garments.<br>C. Fast-fashion brands should stop disclosing fibre composition on their web pages.<br>D. Dutch consumers throw away more clothes than consumers in Britain and Australia.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>全文由两组证据支撑这一主旨：荷兰物质流研究给出上限——即便理想分拣，再使用与回收也只约 40%，闭环仅 5%，因 61% 为混纺；李凯与瓦尔特的筛查则指出原因在于衣服本身缝进了剪不掉的里衬、饰边、次级部件（55.1% 至少一项干扰指标，保留型屏障 44.9% 高于可拆卸五金 27.2%）。A 与原文相反，扫描不到一秒；C 无依据，原文只说披露不完整；D 文中没有比较两国消费者的丢弃量。</div>
+      <div class="q"><b>2. Why does the author mention a polyester pocket bag inside a cotton shirt?<br>A. To show that polyester is more expensive than cotton.<br>B. To give an example of a hidden component that turns a pure-looking garment into a blend recyclers cannot easily accept.<br>C. To prove that H&M and Uniqlo use low-quality materials.<br>D. To explain how near-infrared lamps read fibre composition.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>该例位于第 6 段，紧接“拉链可以剪掉、粘合衬和口袋布剪不掉”，说明隐藏的次级部件会把“纯棉”衣服变成混合物，使回收商只能稀释或拒收；第 7 段 93.4% 五金未标材质、50.3% 违反近红外分拣规则进一步印证。A、C 无据；D 与例子要说明的“剪不掉”无关。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 866" width="100%" role="img" aria-label="文章结构图：荷兰物质流研究显示即便理想分拣，旧衣再使用与回收上限也只有四成，闭环仅百分之五，因为六成一为混纺；亚琛团队筛查四万七千五百二十二个服装变体，五成五至少带一种干扰指标，里衬饰边等保留型屏障超过可拆卸五金，九成三五金未标材质；落点是瓶颈不在回收箱而在制版台，一件衣服的第二次生命在纸样阶段就已定下">
+          <rect x="0" y="0" width="660" height="866" fill="#fffdf9"/>
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">从回收箱往回追：一件衣服的第二次生命定在哪里</text>
+          <rect x="60" y="48" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">荷兰分拣厂：一包旧衣拆开，夹克滑到近红外灯下</text>
+          <text x="76" y="112" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">不到一秒光束读出表层纤维，气流送向再穿、回收或焚烧</text>
+          <line x1="330" y1="122" x2="330" y2="138" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="138" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 承诺（第 2 段）</text>
+          <text x="76" y="182" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">2025 年 1 月起欧盟须单独收集废旧纺织品</text>
+          <text x="76" y="202" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">生态设计规则酝酿中：数字产品护照列明成分</text>
+          <line x1="330" y1="212" x2="330" y2="228" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="228" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="250" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 上限（第 3 段）</text>
+          <text x="76" y="272" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">瓦赫宁根物质流研究（RCR 2026-08）：荷兰旧衣</text>
+          <text x="76" y="292" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">理想分拣下再使用+回收仅约 40%；闭环 5%；61% 混纺</text>
+          <line x1="330" y1="302" x2="330" y2="318" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="318" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="340" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 追问（第 4 段）</text>
+          <text x="76" y="362" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">Waste Management 2026-10：李凯与瓦尔特</text>
+          <text x="76" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">筛查 H&M、优衣库 47,522 个颜色款：哪些设计干扰分拣</text>
+          <line x1="330" y1="392" x2="330" y2="408" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="408" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="430" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 分布（第 5 段）</text>
+          <text x="76" y="452" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">55.1% 至少带一种核心干扰物指标</text>
+          <text x="76" y="472" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">保留型屏障 44.9% 对可拆卸五金 27.2%：问题藏在结构里</text>
+          <line x1="330" y1="482" x2="330" y2="498" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="498" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="520" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 细节（第 6 段）</text>
+          <text x="76" y="542" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">里衬/多层 23.0%；饰边 19.9%；次级部件 10.8%</text>
+          <text x="76" y="562" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">拉链可剪，粘合衬与涤纶口袋布剪不掉 → 稀释或拒收</text>
+          <line x1="330" y1="572" x2="330" y2="588" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="588" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="610" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 信息（第 7 段）</text>
+          <text x="76" y="632" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">带五金指标的变体中 93.4% 未标材质</text>
+          <text x="76" y="652" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">配套研究：50.3% 违反近红外分拣规则，袜子 99%</text>
+          <line x1="330" y1="662" x2="330" y2="678" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="678" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="700" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 限度（第 8 段）</text>
+          <text x="76" y="722" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">两品牌、两市场、几周网页数据，非实验室实测</text>
+          <text x="76" y="742" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">荷兰模型仅一国，且假设理想分拣</text>
+          <line x1="330" y1="752" x2="330" y2="768" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="768" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="790" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑨ 落点（第 9 段）</text>
+          <text x="76" y="812" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">瓶颈不在回收箱，而在制版台</text>
+          <text x="76" y="832" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">一件衬衫的第二次生命，在它还只是纸样时就定了</text>
+        </svg>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
