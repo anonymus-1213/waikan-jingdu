@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 饭会吃完，做饭的人留下</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Kitchen &amp; Kin · 人与自我 / 成长叙事与代际 / 健康与身心 / 家庭教育</div>
+  <h1>饭会吃完，做饭的人留下</h1>
+  <div class="deck">A two-year study of 3,641 Japanese children finds that those whose caregivers scored highest on five everyday cooking skills had resilience scores 8.75 points higher and prosocial-behaviour scores 9.51 points higher at ages 11 to 12, with family cohesion and everyday conversation mediating more of the link than vegetables did.</div>
+  <div class="byline"><span><b>来源</b> BMC Psychology 14: 891（2026-05-01，DOI 10.1186/s40359-026-04658-4）；A-CHILD 队列（东京都足立区，2018-10 基线 / 2020-10 追访）</span><span><b>作者</b> Yukako Tani、Aya Isumi、Takeo Fujiwara（东京科学大学公共卫生系 / 卫生政策系）</span><span><b>日期</b> 2026-12-25</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 534 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-25.jpg" alt="写实摄影：东京一间公寓厨房的傍晚，系围裙的照护者在灶台前用汤勺搅动一锅味噌汤，蒸汽升起，前景餐桌旁一名十岁男孩拿着笔、面前摊着作业本，转头望向厨房">
+    <figcaption>配图：东京一间公寓的厨房，照护者站在灶台前给一锅味噌汤调味，餐桌旁的孩子拿着笔、转头说话（图片来源：写实场景摄影，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>傍晚六点半，东京一间公寓的厨房里，照护者削着蔬菜，给一锅味噌汤调味，同时竖起一只耳朵听餐桌旁那个十岁孩子说话。<b>问题是：这些傍晚的时光，除了让孩子吃饱，还会在他身上留下什么？</b></p>
+    <p>东京科学大学的 Tani、Isumi 与 Fujiwara 2026 年 5 月在《BMC Psychology》发表纵向研究，追踪东京都足立区的 A-CHILD 队列：2018 年 4,605 对亲子作答，两年后 87% 再次回答，3,641 对进入分析。照护者烹饪技能最高四分位组的孩子，<b>心理韧性高 8.75 分、亲社会行为高 9.51 分</b>（0–100 分量表），标准化效应为 0.54 与 0.45。</p>
+    <p>但加入四年级基线分数后，差距缩到 <b>4.73 分和 6.61 分</b>（效应 0.29 与 0.31）——一部分优势早已存在。九条中介路径里最强的一条也不是饮食，而是<b>家庭凝聚力（22.4% / 21.7%）</b>；吃早餐、与照护者共进晚餐几乎不随烹饪技能变化：九成孩子都做到了，<b>分开家庭的不是同一张餐桌本身</b>。</p>
+    <p>边界写得很清楚：一位照护者（92% 是母亲）同时评定技能与孩子、未测饭菜质量、足立区公立校、2020 年 10 月追访、尽责与时间等混杂难以排除。先记三个<b>熟词僻义</b>：<b>season</b>（给菜调味）、<b>model</b>（以身示范）、<b>count</b>（要紧、重要）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-25.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="9.813">At half past six in a Tokyo apartment, a caregiver <b class="kw" data-tip="v. 削（果皮、蔬菜皮）：peels vegetables 指给蔬菜削皮。常见义：n. 果皮（banana peel 香蕉皮）；v. 剥落（paint peels 油漆剥落）。搭配：peel potatoes 削土豆皮；peel off 剥掉。提示：写厨房动作时，peel、chop、stir、simmer 是一组高频动词；peel 作名词时多为不可数或单数，如 lemon peel。">peels</b> vegetables and <b class="kw" data-tip="v. 【熟词僻义】给……调味：seasons miso soup 指往味噌汤里加盐、酱油等调味。常见义：n. 季节（four seasons 四季）；v. 使适应（season sb to sth）。搭配：season the soup with salt 给汤加盐调味；seasoning n. 调味料。提示：调味义的 season 与“季节”同形异源；看到 a seasoned traveller（经验丰富的旅行者）也别按季节去理解。">seasons</b> miso soup while keeping one ear on a ten-year-old at the table.</span> <span class="s" data-t="9.813" data-e="18.066">The question a team at the Institute of Science Tokyo asked is whether those hours leave anything in the child besides a full stomach.</span></span></div>
+      <p class="para-tr">傍晚六点半，东京一间公寓里，照护者站在灶台前，一边削着蔬菜、给一锅味噌汤调味，一边竖起一只耳朵，听餐桌旁那个十岁孩子说话。东京科学大学的一个团队想回答的是：这些傍晚的时光，除了让孩子吃饱，还会在他身上留下什么？</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="18.066" data-e="28.224">Early adolescence is when most mental-health problems first appear, with peak onset around fifteen and three-quarters of cases beginning by twenty-five.</span> <span class="s" data-t="28.224" data-e="39.539">Two capacities are thought to <b class="kw" data-tip="v. 缓冲、保护：buffer that risk 指缓冲这种风险。常见义：n. 缓冲物、缓冲区（a buffer zone 缓冲区）；缓冲器。搭配：buffer sb from sth 使某人免受……冲击；buffer against 缓冲。提示：学术写作里常见 X buffers the effect of Y；名词动词同形，先看它在句中作谓语还是主语。">buffer</b> that risk: <b class="kw" data-tip="n. 心理韧性、复原力：指在困境中仍能良好适应的能力。常见义：resilient adj. 有韧性的、能迅速恢复的；resile v. 弹回（罕用）。搭配：build resilience 培养韧性；emotional resilience 情绪韧性。提示：心理学里 resilience 不等于“坚强不哭”，核心是承受冲击后的恢复与适应；重音在第二音节 /rɪˈzɪliəns/。">resilience</b>, adapting well when circumstances turn hostile, and <b class="kw" data-tip="adj. 亲社会的：prosocial behaviour 指主动帮助、合作、分享等利他行为。常见义：pro- 前缀表示“支持、亲善”，反义词 antisocial 反社会的。搭配：prosocial behaviour 亲社会行为；prosocial motivation 亲社会动机。提示：别把 prosocial 与 social 混为一谈：social 是中性的“社交的”，prosocial 强调“对他人有益”。">prosocial</b> behaviour, acting for others' welfare.</span> <span class="s" data-t="39.539" data-e="46.158">Yet researchers have looked at parenting or shared meals, not at a skill a household can learn.</span></span></div>
+      <p class="para-tr">青春期早期是大多数心理健康问题首次冒头的窗口：发病高峰在 15 岁左右，约四分之三的病例在 25 岁前开始。有两种能力被认为能缓冲这一风险：心理韧性（resilience），即处境变糟时仍能良好适应；亲社会行为（prosocial behaviour），即为他人福祉而行动。然而，研究者大多在教养方式或共同进餐中寻找它们的来源，而不是在一个家庭真正学得会的技能里找。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="46.158" data-e="58.645">Tani, Isumi and Fujiwara published a <b class="kw" data-tip="adj. 纵向的（研究）：longitudinal study 指对同一批人反复追踪多年。常见义：纵向的（longitudinal axis 纵轴）；经度的。搭配：longitudinal cohort 纵向队列；longitudinal data 纵向数据。提示：与之相对的是 cross-sectional（横断面的，只测一次）；看到 longitudinal，就要问“追了多久、失访多少”。">longitudinal</b> study in BMC Psychology in May 2026 using the A-CHILD <b class="kw" data-tip="n. 队列（同一时间出生或经历同一事件、被长期追踪的一群人）：the A-CHILD cohort 指 A-CHILD 队列。常见义：古罗马军团；同辈群体。搭配：birth cohort 出生队列；cohort study 队列研究。提示：公共卫生论文里 cohort 常与 longitudinal 连用；它指“人”的集合，不是“年份段”。">cohort</b> of families in Adachi City, Tokyo.</span> <span class="s" data-t="58.645" data-e="79.382">In October 2018, 4,605 pairs across 69 elementary schools answered questions on five cooking skills, from peeling fruit to making miso soup and <b class="kw" data-tip="v. 炖、焖（stew 的现在分词）：stewing dishes 指炖菜。常见义：n. 炖菜（beef stew 炖牛肉）；v. 忧虑、闷闷不乐（stew over a problem）。搭配：stew beef 炖牛肉；stew in one's own juice 自作自受。提示：stew、simmer、boil 程度不同：stew 是慢火久炖，simmer 是微沸。">stewing</b> dishes; two years later 87 per cent replied again, leaving 3,641 to analyse.</span></span></div>
+      <p class="para-tr">Tani、Isumi 与 Fujiwara 于 2026 年 5 月在《BMC Psychology》发表了一项纵向研究，使用的是追踪东京都足立区家庭的 A-CHILD 队列。2018 年 10 月，69 所小学的 4,605 对亲子回答了关于五项烹饪技能的问卷，从削水果到做味噌汤、炖菜；两年后，87% 的人再次作答，最终剩下 3,641 对可纳入分析。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="79.382" data-e="88.408">Outcomes were two caregiver-rated scales from 0 to 100: an eight-item resilience <b class="kw" data-tip="n. 量表、测量指标：an eight-item resilience measure 指包含 8 个题目的韧性测量工具。常见义：v. 测量、衡量（measure the effect）；n. 措施（take measures 采取措施）；尺度。搭配：a measure of X 衡量 X 的指标；tape measure 卷尺。提示：读研究要分清 measure（测量工具）与 indicator（指标）；eight-item 表示量表的题目数量。">measure</b> and a five-item prosocial scale.</span> <span class="s" data-t="88.408" data-e="107.697">After <b class="kw" data-tip="v. 调整、校正（adjust 的现在分词）：adjusting for X 指用统计方法排除 X 的干扰。常见义：调节、适应（adjust to a new life 适应新生活）。搭配：adjust for confounders 校正混杂因素；adjust to 适应。提示：论文里的 adjusting for 不是“为了……而调整”，而是“把……列为协变量加以控制”，是观察性研究的关键动作。">adjusting</b> for household income, parental education and the caregiver's mental health, children in the top <b class="kw" data-tip="n. 四分之一；四分位组：top quarter 指排在前 25% 的那一组。常见义：一刻钟（a quarter past six 六点一刻）；季度（quarterly adj. 季度的）；25 美分硬币。搭配：the top quarter 前四分之一；a quarter of a century 二十五年。提示：统计论文常用 quartile（四分位数）分组，Q1 是最低组、Q4 是最高组；别理解成“四分之一年”。">quarter</b> outscored the bottom by 8.75 points on resilience (confidence interval 7.38 to 10.1) and 9.51 on prosocial behaviour.</span> <span class="s" data-t="107.697" data-e="117.079">Those <b class="kw" data-tip="adj. 标准化的：standardised effect 指把系数除以标准差得到的效应量，便于跨指标比较。常见义：standard n. 标准；v. 使标准化；standardised test 标准化考试。搭配：standardised effect size 标准化效应量；standardise v. 使标准化。提示：英式拼写 standardised，美式为 standardized；Cohen's d 是最常见的标准化效应量，0.2、0.5、0.8 常被当作小、中、大的参照。">standardised</b> effects of 0.54 and 0.45 top the one to three points tied to parental social networks.</span></span></div>
+      <p class="para-tr">结果指标是两个由照护者评定的量表，均换算为 0–100 分：一个 8 条目的韧性量表和 5 条目的亲社会量表。在调整了家庭收入、父母教育程度和照护者自身心理健康之后，烹饪技能处于最高四分位组的照护者所养的孩子，在心理韧性上比最低组高 8.75 分（置信区间 7.38 至 10.1），在亲社会行为上高 9.51 分。这两个标准化效应量分别为 0.54 和 0.45，高于通常与父母社交网络相关的一到三分。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="117.079" data-e="135.697">Once fourth-grade scores were added, the gaps narrowed to 4.73 and 6.61, with effects of 0.29 and 0.31, so part of the advantage was already there before the survey began; what remains is modest and a <b class="kw" data-tip="n. 相关、相关性：a correlation, not an effect 强调两变量同变，但不能证明因果。常见义：correlate v. 相关；correlated adj. 相关的。搭配：positive correlation 正相关；correlation does not imply causation 相关不等于因果。提示：观察性研究里 correlation 与 association 基本同义；作者主动说 not an effect，是在划清结论强度，别读成“效果”。">correlation</b>, not an effect.</span></span></div>
+      <p class="para-tr">然而，一旦把四年级时的基线分数也放进模型，差距就缩小到 4.73 分和 6.61 分，效应量为 0.29 和 0.31。也就是说，一部分优势在调查开始前就已存在；两年后剩下的那部分虽然不大，却是一种真实的相关，而不是因果效应。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="135.697" data-e="148.421">Tested against nine pathways, the strongest was not diet but family <b class="kw" data-tip="n. 凝聚力、结合：family cohesion 指家庭成员之间的信任、凝聚力与相互支持。常见义：cohere v. 连贯、凝聚；cohesive adj. 有凝聚力的（a cohesive team）。搭配：social cohesion 社会凝聚力；family cohesion 家庭凝聚力。提示：社会学术语 social capital（社会资本）在本文里指的就是家庭内部这种关系资源。">cohesion</b>, at 22.4 per cent of the resilience <b class="kw" data-tip="n. 联系、关联：the resilience link 指烹饪技能与韧性之间的关联。常见义：v. 连接、联系（link A to B）；n. 链接、纽带。搭配：a link between A and B；weak link 薄弱环节。提示：本文里 link 用来避免重复 association，都是中性的统计说法；不要因为中文说“联系”就当作因果链条。">link</b> and 21.7 per cent of the prosocial one.</span> <span class="s" data-t="148.421" data-e="162.355">Talking about news accounted for 16.3 and 11.4 per cent, vegetable intake for 14.3 on resilience only, and cooking together for 11.0 on prosocial behaviour only.</span> <span class="s" data-t="162.355" data-e="172.803">Yet eating breakfast and dinner with a caregiver barely <b class="kw" data-tip="v. 变化、不同（vary 的过去式）：barely varied with cooking skill 指几乎不随烹饪技能而变化。常见义：vary v. 变化、使多样化；varied adj. 多种多样的（varied interests）。搭配：vary with 随……变化；vary from A to B 从 A 到 B 不等。提示：区分 varied（过去式或形容词）与 various（各种各样的）。">varied</b> with cooking skill, since nine in ten children did both; the table itself separated nothing.</span></span></div>
+      <p class="para-tr">研究团队对照九条可能路径做了检验，发现最强的一条不是饮食，而是家庭凝聚力：它解释了韧性关联的 22.4%、亲社会关联的 21.7%；聊新闻分别解释 16.3% 和 11.4%，蔬菜摄入只在韧性上解释 14.3%，一起做饭只在亲社会行为上解释 11.0%。值得注意的是，是否吃早餐、是否与照护者共进晚餐，几乎不随烹饪技能变化，因为九成以上孩子两样都做到了；真正区分这些家庭的，不是同一张餐桌本身。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="172.803" data-e="183.145">The authors read this through social learning theory: a caregiver who cooks is <b class="kw" data-tip="v. 【熟词僻义】示范、以自身行为作出榜样（model 的现在分词）：modelling care and cooperation 指用做饭的行为向孩子示范关怀与合作。常见义：n. 模型；模特；v. 建模、仿造。搭配：model sth for sb 为某人示范；role model 榜样。提示：英式拼写 modelling 双写 l，美式 modeling；社会学习理论里 modelling 是核心概念，指观察者通过模仿榜样习得行为。">modelling</b> care and cooperation for a child watching more closely than adults assume.</span> <span class="s" data-t="183.145" data-e="191.461">They also cite ofukuro no aji, the taste of mother's cooking, now the taste of home as fathers and grandparents cook.</span> <span class="s" data-t="191.461" data-e="199.618">Yet they <b class="kw" data-tip="v. 承认（通常指承认不利或难以否认的事）：concede that ... 承认……。常见义：让出、割让（concede territory）；认输（concede the election）。搭配：concede that 承认；concede defeat 认输。提示：讨论部分常用 concede 引出作者主动交代的局限，语气比 admit 正式；读到它就知道后面是作者在自设边界。">concede</b> that a caregiver who cooks well may simply be more organised, more <b class="kw" data-tip="adj. 尽责的、认真的：a conscientious caregiver 指做事仔细负责的人。常见义：conscience n. 良心；conscious adj. 有意识的。搭配：be conscientious about sth 对某事一丝不苟；conscientious objection 良心拒服兵役。提示：三个形近词别混：conscience（良心）、conscious（清醒的）、conscientious（尽责的）。">conscientious</b> or less pressed for time.</span></span></div>
+      <p class="para-tr">作者用社会学习理论来理解这一点：一个会做饭的照护者，其实是在为一个远比大人以为的更留心观察的孩子示范关怀与合作。他们还提到日语里的「おふくろの味」（ofukuro no aji，妈妈的味道）；如今父亲和祖辈也下厨，它已常被当作「家的味道」。但作者也承认，会做饭的照护者也许只是更有条理、更尽责，或者只是时间没那么紧。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="199.618" data-e="211.447">The design cannot rule that out: one caregiver, 92 per cent of them mothers, rated both, no meal was tasted, and follow-up came in October 2020.</span> <span class="s" data-t="211.447" data-e="220.789">A five-item scale cannot capture everything a kitchen does, and a caregiver who fails at miso soup may raise a child well in other ways.</span></span></div>
+      <p class="para-tr">研究设计排除不了这些解释：只有一位照护者（92% 是母亲）同时评定烹饪技能和孩子；没有一顿饭被真正品尝或检测；追访在 2020 年 10 月完成。五道题的技能量表也装不下一间厨房所做的一切，一个不会做味噌汤的照护者，仍可能用另外的方式把孩子养得很好。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="220.789" data-e="231.618">So the practical <b class="kw" data-tip="n. 含义、启示、可能的影响：the practical implication 指这项研究的实际启示。常见义：暗示、牵连（by implication 含蓄地）。搭配：have implications for 对……有影响；practical implications 实践启示。提示：读论文的“启示”要看作者有没有越界：本文的 implication 建立在相关研究上，不是因果处方。">implication</b> is cheap: cooking classes for caregivers cost less than most adolescent mental-health programmes and give families something to do together.</span> <span class="s" data-t="231.618" data-e="241.342">What <b class="kw" data-tip="v. 【熟词僻义】要紧、重要：What counts in a home is ... 指一个家里真正重要的东西是……。常见义：v. 数数、计算（count to ten）；n. 总数、计数。搭配：what counts is 重要的是；count for little 无足轻重；count on 指望。提示：count 表“重要”时通常不及物，常用 what counts / it counts 句式；别误读成“计算”。">counts</b> in a home is rarely the <b class="kw" data-tip="n. 营养：the nutrition on the plate 指盘子里的营养成分。常见义：nutrient n. 营养素；nutritious adj. 有营养的。搭配：nutrition facts 营养成分表；balanced nutrition 均衡营养。提示：nutrition（过程/学科）与 nutrient（物质）不同；本文用 nutrition 与 attention 对照，点出“吃什么”不是唯一变量。">nutrition</b> on the plate; it is the recurring hours when somebody shows up, keeps an ear on the day and pays attention.</span></span></div>
+      <p class="para-tr">话虽如此，这个实践启示却便宜得出奇：给照护者开烹饪课，花费低于大多数青少年心理健康项目，还能给一家人一件一起做的事。一个家里真正要紧的，很少只是盘子里的营养；而是那些反复出现的时光——有人出现，竖起耳朵听你过完的一天，并且专心在意。</p>
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">seasons</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈsiːznz/ · 美 /ˈsiːznz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>seasons</b> miso soup while keeping one ear on a ten-year-old at the table</div>
+          <div class="wc-tr">给味噌汤调味，同时竖着一只耳朵留意餐桌旁那个十岁孩子。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">modelling</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈmɒdəlɪŋ/ · 美 /ˈmɑːdəlɪŋ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a caregiver who cooks is <b>modelling</b> care and cooperation</div>
+          <div class="wc-tr">会做饭的照护者其实是在示范关怀与合作。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">counts</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /kaʊnts/ · 美 /kaʊnts/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>What <b>counts</b> in a home is rarely the nutrition on the plate</div>
+          <div class="wc-tr">一个家里真正要紧的，很少只是盘子里的营养。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">measure</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈmeʒə(r)/ · 美 /ˈmeʒər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>an eight-item resilience <b>measure</b> and a five-item prosocial scale</div>
+          <div class="wc-tr">一个 8 条目的韧性量表和一个 5 条目的亲社会量表。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">adjusting</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /əˈdʒʌstɪŋ/ · 美 /əˈdʒʌstɪŋ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>After <b>adjusting</b> for household income, parental education and the caregiver's mental health</div>
+          <div class="wc-tr">在调整了家庭收入、父母教育程度和照护者自身心理健康之后。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">quarter</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈkwɔːtə(r)/ · 美 /ˈkwɔːrtər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>children in the top <b>quarter</b> outscored the bottom by 8.75 points on resilience</div>
+          <div class="wc-tr">最高四分位组的孩子心理韧性比最低组高 8.75 分。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">link</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /lɪŋk/ · 美 /lɪŋk/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>at 22.4 per cent of the resilience <b>link</b> and 21.7 per cent of the prosocial one</div>
+          <div class="wc-tr">占韧性关联的 22.4%、亲社会关联的 21.7%。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">varied</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈveərid/ · 美 /ˈverid/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>barely <b>varied</b> with cooking skill, since nine in ten children did both</div>
+          <div class="wc-tr">几乎不随烹饪技能变化，因为九成孩子两样都做到了。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">peels</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /piːlz/ · 美 /piːlz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a caregiver <b>peels</b> vegetables and seasons miso soup</div>
+          <div class="wc-tr">照护者削着蔬菜，给味噌汤调味。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">resilience</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /rɪˈzɪliəns/ · 美 /rɪˈzɪliəns/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>resilience</b>, adapting well when circumstances turn hostile</div>
+          <div class="wc-tr">心理韧性，即处境变糟时仍能良好适应。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">stewing</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈstjuːɪŋ/ · 美 /ˈstuːɪŋ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>making miso soup and <b>stewing</b> dishes</div>
+          <div class="wc-tr">做味噌汤和炖菜。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">correlation</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌkɒrəˈleɪʃn/ · 美 /ˌkɔːrəˈleɪʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>what remains is modest and a <b>correlation</b>, not an effect</div>
+          <div class="wc-tr">剩下的是不大的相关性，而不是因果效应。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">concede</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /kənˈsiːd/ · 美 /kənˈsiːd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Yet they <b>concede</b> that a caregiver who cooks well may simply be more organised</div>
+          <div class="wc-tr">但他们承认，会做饭的照护者也许只是更有条理。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">implication</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌɪmplɪˈkeɪʃn/ · 美 /ˌɪmplɪˈkeɪʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>So the practical <b>implication</b> is cheap</div>
+          <div class="wc-tr">所以这个实践启示便宜得出奇。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">nutrition</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /njuˈtrɪʃn/ · 美 /nuˈtrɪʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>rarely the <b>nutrition</b> on the plate; it is the recurring hours</div>
+          <div class="wc-tr">很少只是盘子里的营养，而是那些反复出现的时光。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">buffer</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈbʌfə(r)/ · 美 /ˈbʌfər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Two capacities are thought to <b>buffer</b> that risk</div>
+          <div class="wc-tr">有两种能力被认为可以缓冲这一风险。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">prosocial</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌprəʊˈsəʊʃl/ · 美 /ˌproʊˈsoʊʃl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>prosocial</b> behaviour, acting for others' welfare</div>
+          <div class="wc-tr">亲社会行为，即为他人福祉而行动。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">longitudinal</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌlɒŋɡɪˈtjuːdɪnl/ · 美 /ˌlɑːŋɡɪˈtuːdənl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>published a <b>longitudinal</b> study in BMC Psychology in May 2026</div>
+          <div class="wc-tr">2026 年 5 月在《BMC Psychology》上发表了一项纵向研究。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">cohort</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈkəʊhɔːt/ · 美 /ˈkoʊhɔːrt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>using the A-CHILD <b>cohort</b> of families in Adachi City, Tokyo</div>
+          <div class="wc-tr">使用的是追踪东京都足立区家庭的 A-CHILD 队列。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">standardised</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈstændədaɪzd/ · 美 /ˈstændərdaɪzd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>Those <b>standardised</b> effects of 0.54 and 0.45</div>
+          <div class="wc-tr">这两个标准化效应量分别为 0.54 和 0.45。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">cohesion</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /kəʊˈhiːʒn/ · 美 /koʊˈhiːʒn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the strongest was not diet but family <b>cohesion</b></div>
+          <div class="wc-tr">最强的一条路径不是饮食，而是家庭凝聚力。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">conscientious</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌkɒnʃiˈenʃəs/ · 美 /ˌkɑːnʃiˈenʃəs/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>more <b>conscientious</b> or less pressed for time</div>
+          <div class="wc-tr">更尽责，或者只是时间没那么紧。</div>
+        </div>
+      </div>
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">at half past six</span><span class="zh">傍晚六点半</span></li>
+          <li><span class="en">keep one ear on ...</span><span class="zh">竖起一只耳朵留意……</span></li>
+          <li><span class="en">a ten-year-old at the table</span><span class="zh">餐桌旁那个十岁的孩子</span></li>
+          <li><span class="en">leave anything in the child besides a full stomach</span><span class="zh">除了让孩子吃饱，还在孩子身上留下什么</span></li>
+          <li><span class="en">early adolescence</span><span class="zh">青春期早期</span></li>
+          <li><span class="en">peak onset around fifteen</span><span class="zh">发病高峰在十五岁左右</span></li>
+          <li><span class="en">three-quarters of cases</span><span class="zh">四分之三的病例</span></li>
+          <li><span class="en">be thought to buffer that risk</span><span class="zh">被认为可以缓冲这一风险</span></li>
+          <li><span class="en">adapt well when circumstances turn hostile</span><span class="zh">处境变糟时仍能良好适应</span></li>
+          <li><span class="en">acting for others' welfare</span><span class="zh">为他人福祉而行动</span></li>
+          <li><span class="en">parenting or shared meals</span><span class="zh">教养方式或共同进餐</span></li>
+          <li><span class="en">a skill a household can learn</span><span class="zh">一个家庭学得会的技能</span></li>
+          <li><span class="en">a longitudinal study</span><span class="zh">纵向研究</span></li>
+          <li><span class="en">the A-CHILD cohort</span><span class="zh">A-CHILD 队列</span></li>
+          <li><span class="en">from peeling fruit to making miso soup</span><span class="zh">从削水果到做味噌汤</span></li>
+          <li><span class="en">two years later 87 per cent replied again</span><span class="zh">两年后 87% 再次作答</span></li>
+          <li><span class="en">leaving 3,641 to analyse</span><span class="zh">最终剩下 3,641 对可分析</span></li>
+          <li><span class="en">caregiver-rated scales</span><span class="zh">由照护者评定的量表</span></li>
+          <li><span class="en">rescaled from 0 to 100</span><span class="zh">换算为 0–100 分</span></li>
+          <li><span class="en">outscore the bottom by ... points</span><span class="zh">比最低组高出……分</span></li>
+          <li><span class="en">confidence interval 7.38 to 10.1</span><span class="zh">置信区间 7.38 至 10.1</span></li>
+          <li><span class="en">standardised effects</span><span class="zh">标准化效应量</span></li>
+          <li><span class="en">parental social networks</span><span class="zh">父母的社交网络</span></li>
+          <li><span class="en">Once fourth-grade scores were added</span><span class="zh">一旦把四年级时的基线分数加入模型</span></li>
+          <li><span class="en">the gaps narrowed to ...</span><span class="zh">差距缩小到……</span></li>
+          <li><span class="en">a correlation, not an effect</span><span class="zh">是相关，不是因果效应</span></li>
+          <li><span class="en">tested against nine pathways</span><span class="zh">对照九条可能路径逐一检验</span></li>
+          <li><span class="en">not diet but family cohesion</span><span class="zh">不是饮食，而是家庭凝聚力</span></li>
+          <li><span class="en">account for ... per cent of the resilience link</span><span class="zh">解释了韧性关联的……%</span></li>
+          <li><span class="en">vegetable intake</span><span class="zh">蔬菜摄入</span></li>
+          <li><span class="en">cooking together</span><span class="zh">一起做饭</span></li>
+          <li><span class="en">barely vary with cooking skill</span><span class="zh">几乎不随烹饪技能变化</span></li>
+          <li><span class="en">nine in ten children</span><span class="zh">九成孩子</span></li>
+          <li><span class="en">social learning theory</span><span class="zh">社会学习理论</span></li>
+          <li><span class="en">model care and cooperation</span><span class="zh">示范关怀与合作</span></li>
+          <li><span class="en">watch more closely than adults assume</span><span class="zh">比大人以为的更留心观察</span></li>
+          <li><span class="en">the taste of mother's cooking</span><span class="zh">妈妈做的菜的味道</span></li>
+          <li><span class="en">be pressed for time</span><span class="zh">时间紧迫</span></li>
+          <li><span class="en">rule that out</span><span class="zh">排除这种解释</span></li>
+          <li><span class="en">92 per cent of them mothers</span><span class="zh">其中 92% 是母亲</span></li>
+          <li><span class="en">fails at miso soup</span><span class="zh">不会做味噌汤</span></li>
+          <li><span class="en">the practical implication is cheap</span><span class="zh">实践启示成本很低</span></li>
+          <li><span class="en">adolescent mental-health programmes</span><span class="zh">青少年心理健康项目</span></li>
+          <li><span class="en">give families something to do together</span><span class="zh">给一家人一件一起做的事</span></li>
+          <li><span class="en">keep an ear on the day</span><span class="zh">留心倾听孩子的一天</span></li>
+          <li><span class="en">pay attention</span><span class="zh">专心在意、陪伴</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">Once fourth-grade scores were added, the gaps narrowed to 4.73 and 6.61, with effects of 0.29 and 0.31, so part of the advantage was already there before the survey began; what remains is modest and a correlation, not an effect.</div>
+        <div class="row"><b>主干：</b>the gaps narrowed to 4.73 and 6.61, so part of the advantage was already there before the survey began。</div>
+        <div class="row"><b>难点：</b>① Once 引导时间状语从句，意为“一旦……”，主句是 the gaps narrowed；② with effects of 0.29 and 0.31 是 with 复合结构，补充效应量；③ so 引导结果分句；④ 分号后的 what remains 是主语从句，is 是系动词，modest 与 a correlation 并列表语；⑤ not an effect 是追加的对比否定，effect 在这里指“因果效应”。</div>
+        <div class="row tr"><b>译文：</b>四年级的基线分数一放进模型，两者的差距就缩小到 4.73 分和 6.61 分，效应量为 0.29 和 0.31，可见一部分优势在调查开始前就已存在；两年后剩下的那部分并不大，而且只是相关，不是因果效应。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">After adjusting for household income, parental education and the caregiver's mental health, children in the top quarter outscored the bottom by 8.75 points on resilience (confidence interval 7.38 to 10.1) and 9.51 on prosocial behaviour.</div>
+        <div class="row"><b>主干：</b>children in the top quarter outscored the bottom by 8.75 points on resilience and 9.51 on prosocial behaviour。</div>
+        <div class="row"><b>难点：</b>① After adjusting for ... 是介词加动名词结构作时间状语，逻辑主语与主句主语 children 一致；② household income、parental education、the caregiver's mental health 是并列宾语；③ outscore A by B 表示“比 A 高 B”；④ 两个数字共用一个谓语 outscored，9.51 后省略 points；⑤ 括号里的 confidence interval 给出置信区间，读数据时不能只看点估计。</div>
+        <div class="row tr"><b>译文：</b>在调整了家庭收入、父母教育程度和照护者自身心理健康之后，最高四分位组的孩子在心理韧性上比最低组高 8.75 分（置信区间 7.38 至 10.1），在亲社会行为上高 9.51 分。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">In October 2018, 4,605 pairs across 69 elementary schools answered questions on five cooking skills, from peeling fruit to making miso soup and stewing dishes; two years later 87 per cent replied again, leaving 3,641 to analyse.</div>
+        <div class="row"><b>主干：</b>4,605 pairs answered questions on five cooking skills, and 87 per cent replied again。</div>
+        <div class="row"><b>难点：</b>① 句首 In October 2018 是时间状语；② from peeling fruit to making miso soup and stewing dishes 用 from ... to ... 举例解释五项技能；③ 分号连接两个时点：2018 年基线调查与两年后的追访；④ 87 per cent 后省略了 of them；⑤ leaving 3,641 to analyse 是现在分词短语作结果状语，交代最终可分析的样本量。</div>
+        <div class="row tr"><b>译文：</b>2018 年 10 月，69 所小学的 4,605 对亲子回答了关于五项烹饪技能的问卷，从削水果到做味噌汤、炖菜；两年后 87% 的人再次作答，最终剩下 3,641 对可供分析。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">What counts in a home is rarely the nutrition on the plate; it is the recurring hours when somebody shows up, keeps an ear on the day and pays attention.</div>
+        <div class="row"><b>主干：</b>What counts in a home is rarely the nutrition on the plate; it is the recurring hours。</div>
+        <div class="row"><b>难点：</b>① What counts in a home 是主语从句，counts 意为“要紧、重要”，属熟词僻义；② is 后接表语 the nutrition on the plate，rarely 表示否定；③ 分号后的 it 指代前句的 what，is 后接 the recurring hours；④ when 引导定语从句修饰 hours，其中 shows up、keeps an ear on、pays attention 三个谓语并列，主语都是 somebody。</div>
+        <div class="row tr"><b>译文：</b>一个家里真正要紧的，很少是盘子里的营养；真正要紧的，是那些反复出现的时光——有人出现，留心倾听你的一天，并且专心在意。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">Tested against nine pathways, the strongest was not diet but family cohesion, at 22.4 per cent of the resilience link and 21.7 per cent of the prosocial one.</div>
+        <div class="row"><b>主干：</b>the strongest was not diet but family cohesion。</div>
+        <div class="row"><b>难点：</b>① Tested against nine pathways 是过去分词短语作状语，主语 the strongest 与 test 构成被动关系；② not ... but ... 是并列对比结构，明确排除饮食；③ at 22.4 per cent ... 是介词短语补充说明这条路径所占的比例；④ the prosocial one 中 one 指代前面的 link，避免重复。</div>
+        <div class="row tr"><b>译文：</b>对照九条可能的路径逐一检验后，最强的一条不是饮食，而是家庭凝聚力——它占韧性关联的 22.4%、亲社会关联的 21.7%。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum">文章从一间厨房开始：傍晚六点半，东京一间公寓里，照护者站在灶台前削蔬菜、给一锅味噌汤调味，同时竖起一只耳朵听餐桌旁十岁的孩子说话。由此提出一个朴素却少有人正面回答的问题：这些傍晚的时光，除了让孩子吃饱，还会在他身上留下什么？背景随即交代：青春期早期是大多数心理健康问题首次出现的窗口，发病高峰约在 15 岁，约四分之三的病例在 25 岁前开始；而心理韧性（resilience，处境变糟时仍能良好适应）与亲社会行为（prosocial behaviour，为他人福祉而行动）被视为能缓冲风险的两项能力。以往研究大多从教养方式或共同进餐入手，很少考察一个家庭真正学得会的具体技能——做饭。</p>
+      <p class="zh-sum">研究由东京科学大学的 Yukako Tani、Aya Isumi 与 Takeo Fujiwara 完成，2026 年 5 月发表在《BMC Psychology》第 14 卷，文章号 891，DOI 为 10.1186/s40359-026-04658-4，属开放获取论文。数据来自 A-CHILD 项目（Adachi Child Health Impact of Living Difficulty），项目自 2015 年起在东京都足立区评估儿童健康的影响因素。本研究使用 2018 年 10 月基线、2020 年 10 月追访的纵向数据：基线在足立区全部 69 所公立小学向 5,311 名四年级学生及其照护者发放问卷，4,605 对回复（回复率 86.7%），其中 4,290 对签署知情同意并完成基线；两年后 87% 完成追访问卷（3,733 对），排除关键变量缺失后，最终 3,641 对进入分析。</p>
+      <p class="zh-sum">测量方面，照护者的烹饪技能用一份为日本饮食习惯修改的五项量表评定：能否剥水果和蔬菜皮、能否炒肉和蔬菜、能否做味噌汤、能否做炖菜，以及是否喜欢做饭，六点计分，样本内部一致性 α=0.78，按均值分为四个四分位组。孩子的心理韧性由照护者用「儿童韧性应对量表」（CRCS，8 个条目，含积极看待未来、尽力而为、耐受打趣、主动问好、不用催促就能准备上学和做家务、寻求建议、为更好结果放弃想要之物、不懂就问）评定，按 0–4 计分并换算为 0–100 分，样本 α=0.86；亲社会行为用 SDQ（长处与困难问卷）的 5 个条目，按 0–2 计分并换算为 0–100 分，样本 α=0.71。分析采用多变量线性回归，协变量包括孩子性别、同住情况、家庭收入、作答者身份及其心理健康（K6）、母亲与父亲的年龄、教育程度和就业状况等；另以各中介变量分别建立模型，用 1,000 次自助抽样估计间接效应。</p>
+      <p class="zh-sum">主要结果出现在表 2。在调整混杂因素后，与照护者烹饪技能最低四分位组（Q1）相比，最高组（Q4）孩子的心理韧性高出 8.75 分（95% 置信区间 7.38–10.1，标准化效应量 Cohen's d=0.54），亲社会行为高出 9.51 分（7.68–11.3，d=0.45）；中间两组也呈顺梯度：韧性为 Q2 4.06 分（2.69–5.44，d=0.25）、Q3 5.89 分（4.40–7.37，d=0.36）；亲社会行为为 Q2 4.72 分（2.89–6.56，d=0.22）、Q3 6.31 分（4.32–8.29，d=0.30）；趋势检验均 P<0.001。未调整均值同样单调上升：韧性 66.7、71.5、74.0、76.5，亲社会行为 60.5、65.3、67.4、70.8。作者指出，没有公认的 CRCS 或 SDQ 最小重要差异，但方法学上约半个标准差常被视为有意义的差别；而以往用同一韧性量表的研究显示，父母社交网络多样性只对应 0.75–1.0 分，母亲有两项及以上童年不良经历对应 −2.8 分；亲社会方面，父母社会资本（最高与最低三分位）约差 3 分。因此 0.54 与 0.45 的关联幅度在观察性研究中相当可观。</p>
+      <p class="zh-sum">但文章很快给这个漂亮的数字踩了刹车。模型 2 把四年级时的基线分数也纳入后，Q4 与 Q1 的差距缩小到韧性 4.73 分（3.52–5.95，d=0.29）、亲社会行为 6.61 分（4.91–8.30，d=0.31），衰减约 30%–40%。作者对此的解读是：一部分差异属于“四年级前已经形成的发育差异”，照护者做饭的关联不只发生在随后的两年，也可能标志更早的成长过程。与此同时，交互项均不显著，说明关联在不同基线水平的孩子中大致一致；敏感性分析显示按家庭收入分层、按孩子性别分层、只保留母亲作答、改用其他协变量模型，结果都大致稳健。</p>
+      <p class="zh-sum">接下来是文章最有意思的部分：机制。研究者检验了九条可能路径，结果最强的一条不是饮食，而是家庭凝聚力（家庭社会资本，7 个条目，α=0.88）：它解释了韧性关联的 22.4%、亲社会关联的 21.7%。沟通类因素紧随其后——与孩子聊新闻分别解释 16.3% 和 11.4%，聊学校生活解释 12.6% 和 9.7%；饮食类路径中，蔬菜摄入解释韧性的 14.3%，但对亲社会行为不显著；与孩子一起做饭解释亲社会行为的 11.0%，对韧性为 5.7%；照护者在家做饭的频率只解释韧性的 4.2%，出行 5.0% 和 5.1%，聊电视节目 4.4% 和 3.4%。还有一个看似平淡却关键的零结果：孩子吃早餐的频率、是否与照护者共进晚餐，与照护者的烹饪技能水平基本无关，因为 90.4% 的孩子每天吃早餐、92.9% 的孩子与照护者共进晚餐；也就是说，九成以上家庭都做到了共餐，区分这些家庭的并非同一张餐桌本身，而是厨房里反复发生的互动。</p>
+      <p class="zh-sum">理论上，作者把结果放进社会学习理论、家庭系统理论与 Bronfenbrenner 生态系统理论的框架：会做饭的照护者不只是提供营养，也在孩子面前示范合作、解决问题、延迟满足与照料他人的行为；为孩子做饭本身就是一种亲社会行为，孩子通过观察、模仿与强化学到规范。孩子参与备餐时，也获得了自主、自理与日常决策的能力。家庭系统视角下，备餐与共餐是组织沟通、角色分工与情感联结的核心活动。作者还引用日本文化语境：日本 10–14 岁儿童工作日平均只与父母相处 2–3 小时，最常一起做的活动就是吃饭；到了六年级，上补习班的比例超过 30%，放学后与照护者相处的时间被压缩；同时也提到「おふくろの味」（ofukuro no aji，妈妈的味道）——由于父亲与祖辈也会掌厨，它如今被理解为「家的味道」。</p>
+      <p class="zh-sum">文章对边界的交代相当坦率，几乎穷尽了可能的替代解释。第一，只有一个照护者作答，且 92% 是母亲，无法评估父亲或祖辈手艺的作用。第二，没有评估饭菜本身的质量，高技能者也可能做出低质量餐食。第三，烹饪技能与孩子的心理健康都由同一照护者自评，可能有共同方法偏差与社会期许偏差；虽然匿名问卷与“技能与母亲学历无关”减轻了担忧，但仍需教师等第三方评价。第四，残留混杂无法排除：会做饭可能只是尽责性、时间充裕度、规划能力或家庭价值观的标志，也可能存在选择效应——本就重视亲密、健康与儿童发展的家庭更可能投资于烹饪。第五，追访数据收集于 2020 年 10 月，正值新冠疫情期间，家庭作息与儿童心理社会结果都可能受疫情影响。第六，样本仅来自东京足立区公立小学，外推需谨慎；此外还有五项量表本身的局限，不能穷尽厨房里发生的一切。</p>
+      <p class="zh-sum">最后是政策含义与落点。作者建议为照护者和准父母开设烹饪课程，并举出 iCook 4-H 等课后项目的经验：该类项目原本以预防儿童肥胖为目标，却能同时改善家长烹饪技能与家庭互动。文章也提醒，这只是关联而非因果，干预是否真能提升孩子的韧性与亲社会行为，仍需实验检验。从阅读角度看，本文示范了一种典型的“观察性纵向研究”写法：先给粗关联与效应量，再用基线校正压缩系数，再用中介分析拆路径，最后用零结果与局限自设边界。最值得记住的是那句被作者放在结尾的判断：一个家里真正要紧的，很少只是盘子里的营养，而是那些反复出现的时光——有人出现，竖起耳朵听你过完的一天，并且专心在意。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. What is the main point of the passage?<br>A. Caregivers who cook well can guarantee that their children will never develop mental-health problems.<br>B. A two-year study finds that children of more skilled caregivers score higher on resilience and prosocial behaviour, with family cohesion and conversation explaining part of the link.<br>C. Children in Japan eat more vegetables only when their mothers have a university degree.<br>D. Cooking classes are a proven cure for adolescent depression.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>全文围绕东京科学大学的 A-CHILD 纵向研究展开：照护者烹饪技能最高四分位组的孩子，两年后心理韧性高 8.75 分、亲社会行为高 9.51 分（调整后），而家庭凝聚力解释 22.4% 与 21.7%、聊新闻与聊学校生活等沟通因素也占相当比重；但加入基线后效应衰减，作者反复强调这是相关而非效果。A 与 D 把相关偷换成保证或疗效；C 无据，文中只说技能与母亲学历无关，蔬菜摄入仅部分解释韧性关联。</div>
+      <div class="q"><b>2. Why do the authors mention that eating breakfast and dinner with a caregiver barely varied with cooking skill?<br>A. To show that Japanese families rarely eat together.<br>B. To argue that cooking skill matters only for children who skip breakfast.<br>C. To suggest that the link is not simply about sitting at the same table, since almost all families did so, and that other interactions around food and talk may matter more.<br>D. To criticise caregivers who are too busy to cook.<br></b><br><b>答案：C</b><br>
+        <b>解析：</b>该细节位于第 6 段末尾：90.4% 的孩子每天吃早餐、92.9% 与照护者共进晚餐，因此共餐与否不能区分烹饪技能高低不同的家庭；真正占较大比例的中介是家庭凝聚力、聊新闻、聊学校生活与一起做饭。A 与原文“九成孩子都做到”相反；B、D 均无依据，作者也没有指责照护者。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 866" width="100%" role="img" aria-label="文章结构图：东京公寓的厨房场景引出问题，东京科学大学用 A-CHILD 队列 3,641 对亲子追踪两年，照护者烹饪技能最高四分位组的孩子韧性与亲社会行为更高；加入基线后效应缩小，九条路径中家庭凝聚力占比最大，共餐本身几乎无差异，落点是反复出现的互动与有人在意">
+          <rect x="0" y="0" width="660" height="866" fill="#fffdf9"/>
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">从一锅味噌汤到两年追踪：关联在哪里，边界在哪里</text>
+          <rect x="60" y="48" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">东京公寓傍晚六点半：照护者削菜、给味噌汤调味</text>
+          <text x="76" y="112" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">竖起一只耳朵，听餐桌旁十岁孩子说话</text>
+          <line x1="330" y1="122" x2="330" y2="138" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="138" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 问题（第 2 段）</text>
+          <text x="76" y="182" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">青春期早期是心理健康问题高发窗口（峰值约 15 岁）</text>
+          <text x="76" y="202" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">韧性＋亲社会行为可缓冲；研究多找教养，少看可学技能</text>
+          <line x1="330" y1="212" x2="330" y2="228" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="228" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="250" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 样本（第 3 段）</text>
+          <text x="76" y="272" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">BMC Psychology 2026-05：A-CHILD 队列（东京足立区）</text>
+          <text x="76" y="292" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">2018-10 基线 4,605 对；两年后 87% 复答；分析 3,641 对</text>
+          <line x1="330" y1="302" x2="330" y2="318" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="318" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="340" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 结果（第 4 段）</text>
+          <text x="76" y="362" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">最高 vs 最低四分位：韧性 +8.75 分、亲社会 +9.51 分</text>
+          <text x="76" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">标准化效应 0.54 / 0.45，高于父母社交网络的 1–3 分</text>
+          <line x1="330" y1="392" x2="330" y2="408" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="408" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="430" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 刹车（第 5 段）</text>
+          <text x="76" y="452" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">加入四年级基线后：+4.73 / +6.61，效应 0.29 / 0.31</text>
+          <text x="76" y="472" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">三四成差距早已存在；剩下的是相关，不是因果</text>
+          <line x1="330" y1="482" x2="330" y2="498" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="498" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="520" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 中介（第 6 段）</text>
+          <text x="76" y="542" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">九条路径里最强不是饮食，而是家庭凝聚力 22.4% / 21.7%</text>
+          <text x="76" y="562" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">聊新闻 16.3/11.4%；蔬菜 14.3%；一起做饭 11.0%</text>
+          <line x1="330" y1="572" x2="330" y2="588" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="588" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="610" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 零结果（第 6 段）</text>
+          <text x="76" y="632" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">吃早餐、共进晚餐几乎不随烹饪技能变化</text>
+          <text x="76" y="652" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">九成孩子都做到：区分家庭的是饭桌之外的互动</text>
+          <line x1="330" y1="662" x2="330" y2="678" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="678" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="700" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 限度（第 7–8 段）</text>
+          <text x="76" y="722" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">一位照护者（92% 母亲）自评；五题量表；未测饭菜质量</text>
+          <text x="76" y="742" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">足立区公立校、2020-10 追访；尽责与时间等混杂难排除</text>
+          <line x1="330" y1="752" x2="330" y2="768" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="768" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="790" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑨ 落点（第 9 段）</text>
+          <text x="76" y="812" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">启示便宜：教照护者做饭，花费低于多数干预</text>
+          <text x="76" y="832" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">要紧的不是盘里营养，而是有人出现并专心在意</text>
+        </svg>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
