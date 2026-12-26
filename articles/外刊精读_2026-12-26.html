@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外刊精读 · 价签随时能涨价了，它没有</title>
+<style>
+:root{
+  --bg:#f7f4ee; --paper:#fffcf5; --ink:#1c1a17; --muted:#6d685e;
+  --line:#e2ddd2; --accent:#9c2f16; --accent-soft:#f3e4dc;
+  --blue:#1f3a5f; --blue-soft:#eef3f8; --blue-line:#c7d6e8; --green:#2f5d3a;
+  --serif:'Iowan Old Style','Songti SC','Noto Serif SC',Georgia,serif;
+  --sans:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{color:var(--accent);text-decoration:none;}
+
+nav.top{padding:22px 26px 0;max-width:1120px;margin:0 auto;font-size:13px;}
+nav.top a{color:var(--muted);}
+nav.top a:hover{color:var(--accent);}
+
+.wrap{max-width:1120px;margin:0 auto;padding:8px 26px 90px;}
+
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:20px 0 14px;}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.6vw,42px);letter-spacing:-.015em;line-height:1.2;margin-bottom:10px;}
+.deck{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-bottom:18px;}
+.byline{font-size:13px;color:var(--muted);margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.byline b{color:var(--ink);font-weight:600;}
+
+figure.hero{margin:0 0 28px;max-width:760px;}
+figure.hero img,figure.hero svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+.lead{border:1px solid var(--blue-line);border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:6px;padding:16px 20px;margin:0 0 30px;max-width:760px;}
+.lead h3{font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;font-weight:600;}
+.lead p{font-size:14.5px;line-height:1.85;color:var(--ink);}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 44px;grid-template-areas:"mtop side" "mbot side";align-items:start;}
+.main-top{grid-area:mtop;min-width:0;}
+.main-bottom{grid-area:mbot;min-width:0;}
+.side{grid-area:side;position:sticky;top:24px;align-self:start;}
+
+h2{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;margin:36px 0 14px;padding-top:10px;border-top:1px solid var(--line);}
+.main-top h2:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.para{margin-bottom:16px;}
+.para .idx{display:inline-block;font-family:var(--sans);color:var(--blue);font-size:13px;font-weight:600;margin-right:8px;vertical-align:top;line-height:1.95;}
+.para .en{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.95;}
+.para-tr{font-size:13.5px;color:var(--muted);line-height:1.9;margin:-8px 0 20px;padding-left:12px;border-left:2px solid var(--line);}
+
+.kw{position:relative;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--blue);cursor:help;transition:background .15s;}
+.kw:hover{background:var(--blue-soft);}
+.kw::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translateX(-50%);
+  background:var(--blue);color:#fff;padding:5px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;font-family:var(--sans);
+  white-space:nowrap;opacity:0;visibility:hidden;
+  transition:opacity .15s;z-index:50;pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
+}
+.kw::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 2px);
+  transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue);
+  opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none;
+}
+.kw:hover::after,.kw:hover::before{opacity:1;visibility:visible;}
+
+.side-box{margin-bottom:26px;}
+.side-box > h3{font-size:14px;letter-spacing:.06em;color:var(--blue);font-weight:600;margin-bottom:12px;padding-left:10px;border-left:3px solid var(--blue);line-height:1.4;}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin-bottom:10px;}
+.wc .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px;}
+.wc .wc-word{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--blue);letter-spacing:-.01em;}
+.wc .lvl{font-size:10.5px;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:3px;padding:1px 6px;white-space:nowrap;}
+.wc .wc-ph{font-size:12px;color:var(--muted);margin-bottom:3px;font-family:var(--serif);}
+.wc .wc-pos{font-size:13px;color:var(--ink);margin-bottom:6px;}
+.wc .wc-pos b{color:var(--ink);font-weight:600;}
+.wc .wc-ex{font-size:13px;color:var(--ink);line-height:1.6;margin-bottom:3px;}
+.wc .wc-ex .ex-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#fff;background:var(--blue);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px;}
+.wc .wc-ex b{color:var(--blue);font-weight:600;}
+.wc .wc-tr{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:22px;}
+
+.phrases{margin:0;padding-left:0;list-style:none;}
+.phrases li{font-size:13.5px;padding:7px 2px;border-bottom:1px dashed var(--line);display:block;}
+.phrases li:last-child{border-bottom:none;}
+.phrases .en{font-family:var(--serif);color:var(--blue);font-weight:600;display:block;}
+.phrases .zh{color:var(--muted);font-size:12.5px;display:block;}
+
+.gist{margin:0;padding-left:0;list-style:none;counter-reset:g;}
+.gist li{position:relative;font-size:13.5px;line-height:1.6;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line);color:var(--ink);}
+.gist li:last-child{border-bottom:none;}
+.gist li::before{counter-increment:g;content:"[" counter(g) "]";position:absolute;left:0;top:7px;font-family:var(--sans);font-weight:600;color:var(--blue);font-size:12.5px;}
+
+.sent{border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:18px;background:var(--paper);}
+.sent .orig{font-family:var(--serif);font-size:15px;color:var(--ink);background:var(--blue-soft);border-radius:4px;padding:11px 14px;margin-bottom:12px;line-height:1.85;}
+.sent .row{margin:4px 0;font-size:13.5px;}
+.sent b{color:var(--accent);font-weight:600;}
+.sent .tr{color:var(--green);}
+
+.zh-sum{font-size:15px;line-height:1.9;}
+.q{background:var(--accent-soft);border-radius:4px;padding:12px 16px;margin:10px 0;font-size:14px;}
+.q b{color:var(--accent);}
+.muted{color:var(--muted);font-size:12.5px;}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.8;}
+footer a{color:var(--muted);text-decoration:underline;}
+
+.wc{border-left:4px solid var(--line);}
+.wc.lv-cet4{border-left-color:#2f5d3a;}
+.wc.lv-cet6{border-left-color:#1f3a5f;}
+.wc.lv-chao{border-left-color:#5b2d86;}
+.wc.lv-shuci{border-left-color:#9c2f16;}
+.wc.lv-cet4 .lvl{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.wc.lv-cet6 .lvl{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.wc.lv-chao .lvl{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.wc.lv-shuci .lvl{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+
+.legend{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+.legend .blk{width:16px;height:16px;border-radius:3px;flex:none;}
+.blk.b-cet4{background:#2f5d3a;}
+.blk.b-cet6{background:#1f3a5f;}
+.blk.b-chao{background:#5b2d86;}
+.blk.b-shuci{background:#9c2f16;}
+
+.audio-box{border:1px solid var(--line);border-left:4px solid var(--green);background:var(--paper);border-radius:6px;padding:14px 18px;margin:0 0 24px;}
+.audio-box .audio-label{font-size:13px;letter-spacing:.04em;color:var(--green);font-weight:600;margin-bottom:10px;}
+.audio-box audio{width:100%;display:block;}
+.audio-box .audio-hint{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6;}
+
+.en .s{border-radius:3px;padding:0 2px;transition:background-color .12s linear,color .12s linear;}
+.en .s.hl{background:#d63a2b;color:#fff;box-shadow:0 0 0 2px rgba(214,58,43,.18);}
+.en .s.hl .kw{color:#fff;border-bottom-color:rgba(255,255,255,.75);}
+.en .s.hl .kw:hover{background:rgba(255,255,255,.18);}
+
+@media (max-width:999px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"mtop" "side" "mbot";gap:0;}
+  .side{position:static;}
+  figure.hero{max-width:none;}
+  .lead{max-width:none;}
+  .side-box > h3{margin-top:22px;}
+  .wc .wc-ex{font-size:13px;}
+}
+
+@media print{body{background:#fff}.kw{border-bottom:none;color:inherit;font-weight:normal}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;}
+.legend .lg{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 9px;border-radius:3px;border:1px solid;}
+.legend .lg.lv-cet4{color:#2f5d3a;background:#eaf3ec;border-color:#c4dcc8;}
+.legend .lg.lv-cet6{color:#1f3a5f;background:var(--blue-soft);border-color:var(--blue-line);}
+.legend .lg.lv-chao{color:#5b2d86;background:#f3ecf9;border-color:#d8c6ea;}
+.legend .lg.lv-shuci{color:#9c2f16;background:var(--accent-soft);border-color:#e6c3b4;}
+</style>
+</head>
+<body>
+<article class="wrap">
+  <div class="eyebrow">Tag &amp; Trust · 人与社会 / 经济与商业 / 零售科技 / 公共政策</div>
+  <h1>价签随时能涨价了，它没有</h1>
+  <div class="deck">A working paper tracking 110 stores, 20,797 products and 1.38 billion product-store-day price records finds that electronic shelf labels did not bring surge pricing to groceries: temporary increases stayed at 0.0042 per cent of products before installation and rose by just 0.0006 percentage points afterwards, while the chain's price changes looked no different from those of 32 rivals.</div>
+  <div class="byline"><span><b>来源</b> SSRN 工作论文（2025-06 首发，2026-03-27 修订）：Electronic shelf labels have not led to surge pricing in US grocery retail, despite regulator concerns；并引 Kahneman, Knetsch &amp; Thaler, American Economic Review 76(4), 1986</span><span><b>作者</b> Ioannis Stamatopoulos（得州大学奥斯汀分校 McCombs 商学院）、Robert Evan Sanders（加州大学圣迭戈分校 Rady 管理学院）、Robert L. Bray（西北大学 Kellogg 管理学院）</span><span><b>日期</b> 2026-12-26</span><span><b>难度</b> 极难</span><span><b>词数</b> 约 527 词 / 9 段</span></div>
+
+  <figure class="hero">
+    <img src="../assets/images/外刊精读_2026-12-26.jpg" alt="写实摄影：一家超市的生鲜区，多层货架的金属边沿上装着一排排黑框电子价签，屏幕上亮着白色价格数字；木箱里码着红黄彩椒、番茄、紫茄子与圆白菜，地面是深灰色地砖">
+    <figcaption>配图：一家超市的生鲜区，货架边沿的电子价签显示着价格；价签可从总部随时更新，但研究没有发现它被用来临时加价（图片来源：零售设备厂商官网公开场景照片，仅供教学使用）。</figcaption>
+  </figure>
+
+  <div class="lead">
+    <h3>中文导读</h3>
+    <p>超市收银台旁，货架上那张纸质价签正在变成一块小屏幕：沃尔玛计划到 2026 年底把电子价签装进 2,300 家门店。<b>问题是：既然总部的键盘一按就能改价，它会不会跟着天气、时段和排队长度一起涨？</b></p>
+    <p>三位美国参议员致信警告 Kroger 与沃尔玛不要搞「高峰加价」，联邦法案拟禁止大店使用，十四个州在考虑限制。得州大学奥斯汀分校、加州大学圣迭戈分校与西北大学的三位学者拿到一家年营收逾 30 亿美元的连锁超市的完整记录：110 家门店、20,797 个商品、<b>13.8 亿条「商品—门店—日」观测</b>。</p>
+    <p>结论几乎是零：装价签前，平均每个门店日只有 <b>0.0042%</b> 的商品出现短暂涨价（约每 2.4 万个里 1 个）；装后只多 <b>0.0006 个百分点（p=0.90）</b>，96 个估计里只有 3 个勉强显著且可忽略。对照 NielsenIQ 的 32 家竞争连锁，它的调价频率排 33 家中的第 19 位。价签真正省下的是纸和人工：一年 3,040 万次调价，按每次 1.05 美元算约 <b>3,200 万美元</b>，占营收 0.72%。</p>
+    <p>那为什么警报还是响个不停？1986 年卡尼曼等人的调查里，82% 的人认为暴雪后把雪铲从 15 美元涨到 20 美元不公平——食品杂货让人习惯了稳定标价。先记三个<b>熟词僻义</b>：<b>till</b>（收银台）、<b>powered</b>（统计功效足够的）、<b>basket</b>（一篮子商品）。</p>
+  </div>
+
+  <div class="layout">
+
+    <section class="main-top">
+      <h2>一、原文精读</h2>
+      <p class="muted" style="margin-bottom:14px">鼠标悬停在带 <span style="color:#1f3a5f;font-weight:600;border-bottom:1.5px dashed #1f3a5f;">蓝色虚线下划线</span> 的生词上，即可查看词性和释义；每段英文下方附中文对照。</p>
+      <div class="audio-box">
+        <div class="audio-label">🔊 英音朗读 · British English</div>
+        <audio id="reader" controls src="../assets/audio/外刊精读_2026-12-26.mp3" preload="none"></audio>
+        <div class="audio-hint">点击播放，朗读到哪一句，哪一句就会高亮；建议先盲听一遍，再对照原文精读。</div>
+      </div>
+
+      <div class="para"><span class="idx">【1】</span><span class="en"><span class="s" data-t="0.0" data-e="12.8">At the supermarket <b class="kw" data-tip="n. 【熟词僻义】（英式）收银台、钱柜：at the supermarket till 指在超市收银台结账。常见义：prep./conj. 直到（wait till six 等到六点）。搭配：at the till 在收银台；till the cows come home 很久很久。提示：美式超市更常说 checkout counter 或 cash register；读到 at the supermarket till 别理解成“直到”。">till</b>, the paper price <b class="kw" data-tip="n. 贴纸、（粘贴式）价签：the paper price sticker 指贴在货架边沿的纸质价格标签。常见义：sticker shock 标价冲击（看到价格大吃一惊）。搭配：price sticker 价签；bumper sticker 车尾贴。提示：sticker 由 stick（粘）加 -er 构成；本文用 paper sticker 与 a small screen 对照，写技术替代。">sticker</b> is giving way to a small screen, and Walmart plans to fit electronic labels in 2,300 stores by the end of 2026.</span> <span class="s" data-t="12.8" data-e="24.079">Because such tags can be repriced from <b class="kw" data-tip="n. 总部、总公司（单复数同形）：repriced from headquarters 指由总部统一改价。常见义：headquarter v. 把总部设在（较罕用）。搭配：company headquarters 公司总部；headquarters staff 总部员工。提示：headquarters 永远以复数形式出现，谓语可用单数；作名词时不要写成 headquarter。">headquarters</b> in seconds, critics fear a grocery <b class="kw" data-tip="n. （货架之间的）通道、过道：a grocery aisle 指超市里两排货架之间的过道。常见义：aisle seat 靠过道的座位。搭配：walk the aisles 逛货架；aisle 与 isle（小岛）同音不同义。提示：aisle 读作 /aɪl/，字母 s 不发音。">aisle</b> could behave like an airline seat, rising with the weather, the hour or the queue.</span></span></div>
+      <p class="para-tr">在超市收银台旁，货架上那张纸质价签正在让位给一块小屏幕；沃尔玛计划在 2026 年底前为 2,300 家门店装上电子价签。由于这类价签能在几秒钟内由总部统一改价，批评者担心，超市过道会变得像飞机座位一样，跟着天气、钟点或排队的长短往上涨。</p>
+
+      <div class="para"><span class="idx">【2】</span><span class="en"><span class="s" data-t="24.079" data-e="38.263">Three US senators have warned Kroger and Walmart against '<b class="kw" data-tip="n. 激增、飙升；surge pricing 指“动态加价、高峰加价”，如网约车、机票随需求临时提价。常见义：v. 涌动、急剧上升（waves surge 海浪翻涌）。搭配：a surge in demand 需求激增；surge pricing 高峰加价。提示：本文的 surge 是论文术语，专指“短暂、无法用成本或促销解释的临时涨价”，与常规促销不同。">surge</b> pricing' on groceries; a federal bill would ban the labels in food stores over 10,000 square feet, and fourteen states weigh similar limits.</span> <span class="s" data-t="38.263" data-e="45.605">Retailers reply that the labels are for labour, accuracy and expiry <b class="kw" data-tip="n. 降价、减价（markdown 的复数）：expiry markdowns 指对临近保质期的商品降价处理。常见义：markdown 也是 Markdown 标记语言（与本义无关）。搭配：markdown price 降价；mark down 把……削价。提示：与 markup（加价、标高价格）相对；零售语境里 markdown 常指门店自主的临时降价，区别于厂家促销 promotion。">markdowns</b>, not for <b class="kw" data-tip="n. 哄抬价格、敲竹杠：price gouging 指在短缺或紧急时把必需品价格抬到不合理的水平。常见义：gouge v. 凿、挖出（gouge a hole）；n. 圆凿。搭配：price gouging 哄抬物价；gouge out 挖出。提示：常与 accuse、ban、allegations 连用，语气带有道德指责；下文 not for gouging 即“不是用来宰客的”。">gouging</b>.</span></span></div>
+      <p class="para-tr">三位美国参议员已警告 Kroger 与沃尔玛不要在食品杂货上搞「高峰加价」；一项联邦法案将禁止营业面积超过 1 万平方英尺的食品店使用这种价签，另有十四个州正在权衡类似限制。零售商的回应是：这些价签是用来省人工、提高标价准确率、给临期商品降价的，不是用来宰客的。</p>
+
+      <div class="para"><span class="idx">【3】</span><span class="en"><span class="s" data-t="45.605" data-e="61.5">A working paper by Ioannis Stamatopoulos of UT Austin, Robert Sanders of UC San Diego and Robert Bray of Northwestern, revised in March 2026, tests that claim with the full records of a US grocery <b class="kw" data-tip="n. 连锁店、连锁企业：a US grocery chain 指拥有多家门店的美国连锁超市。常见义：链条、锁链（a bike chain）；一系列（a chain of events）。搭配：chain store 连锁店；hotel chain 连锁酒店。提示：本文里 chain 与 retailer、company、firm 交替使用，读时不要理解成“锁链”。">chain</b>.</span> <span class="s" data-t="61.5" data-e="79.855">The company, with over $3 billion in annual <b class="kw" data-tip="n. 营收、营业收入：annual revenue 指一年的总销售额。常见义：政府的税收收入。搭配：revenue growth 营收增长；revenue stream 收入来源。提示：revenue 是“进账”，不等于 profit（利润）；文中 0.72 per cent of revenue 讲的是占营收的比例，不是利润率。">revenue</b>, installed the labels in 37 <b class="kw" data-tip="adj. 错开的、分批进行的：in 37 staggered waves 指不是一次性铺开，而是一批一批地安装。常见义：stagger v. 摇晃、蹒跚（stagger to his feet 踉跄站起）；使震惊。搭配：staggered rollout 分批推出；in staggered waves 分多批。提示：研究里的 staggered adoption（分批采用）常被用来做准实验：先装的门店与后装的门店互相成为对照。">staggered</b> waves across 110 stores from September 2022 to October 2024, yielding 1.38 billion product-store-day observations.</span></span></div>
+      <p class="para-tr">得州大学奥斯汀分校的 Ioannis Stamatopoulos、加州大学圣迭戈分校的 Robert Sanders 与西北大学的 Robert Bray 在一篇 2026 年 3 月修订的工作论文中，用一家美国连锁超市的完整记录检验了这一说法。这家年营收超过 30 亿美元的公司，从 2022 年 9 月到 2024 年 10 月分 37 批为 110 家门店装上了价签，留下 13.8 亿条「商品—门店—日」观测。</p>
+
+      <div class="para"><span class="idx">【4】</span><span class="en"><span class="s" data-t="79.855" data-e="91.671">Before the switch, 4.31 per cent of products changed price on a typical store-day and 26 per cent were on <b class="kw" data-tip="n. 促销、促销活动：on promotion 指正在做促销。常见义：晋升（get a promotion 升职）；促进、推广。搭配：sales promotion 促销；on promotion 正在打折。提示：超市语境里 promotion 常指厂家提前几个月排定的买一送一、季节折扣；它比 surge 常见得多，别混为一谈。">promotion</b>, most scheduled months ahead by manufacturers.</span> <span class="s" data-t="91.671" data-e="109.053">A surge — a brief, unexplained increase — was far rarer, affecting 0.0042 per cent of products, roughly one in 24,000, and the design was <b class="kw" data-tip="adj. 【熟词僻义】（统计检验）功效足够的：the design was powered to detect ... 指样本量大、精度高，足以检出某个大小的效应。常见义：power n. 电力、权力、力量；powered adj. 由……驱动的（battery-powered 电池供电的）。搭配：statistical power 统计功效；highly powered 功效很高的。提示：正因为功效足够，作者才把“没发现效应”解读为“效应很可能不存在”，而不是“只是没看出来”。">powered</b> to detect a shift of 0.0014 percentage points.</span></span></div>
+      <p class="para-tr">换签之前，平均每个门店日有 4.31% 的商品调过价，26% 的商品正在促销，其中多数是制造商提前几个月排定的活动。真正的「高峰加价」——短暂且无法解释的涨价——要少见得多，只影响 0.0042% 的商品，大约每 2.4 万个里 1 个；而这项研究的设计有足够的统计功效，能检出 0.0014 个百分点的变化。</p>
+
+      <div class="para"><span class="idx">【5】</span><span class="en"><span class="s" data-t="109.053" data-e="127.171">After the labels arrived, that share rose by 0.0006 percentage points (p=0.90) and remained negligible for up to 35 months; only three of 96 <b class="kw" data-tip="n. 估计值、估计结果（estimate 的复数）：96 个估计里只有 3 个与零有统计差异。常见义：v. 估计、估价（estimate the cost）。搭配：point estimate 点估计；conservative estimate 保守估计。提示：读实证论文要分清 estimate（算出来的系数）与 effect（真实的因果效应）；本文的 estimate 是前者。">estimates</b> differed from zero, all economically irrelevant.</span> <span class="s" data-t="127.171" data-e="139.066"><b class="kw" data-tip="v. 以……为基准进行比较：Benchmarked against 32 rival chains 指拿 32 家竞争连锁做参照。常见义：n. 基准、标杆（a benchmark for quality）。搭配：benchmark A against B 把 A 与 B 对标；benchmarking 标杆管理。提示：论文用 NielsenIQ 扫描数据做行业对标，是为检验“连锁内部没变、但整个行业一起悄悄变”的可能。">Benchmarked</b> against 32 rival chains in NielsenIQ data, the company ranked 19th of 33 on price-change rates and showed no unusual shift after the <b class="kw" data-tip="n. 推出、铺开（新产品或新系统的分阶段上线）：after the rollout 指铺开之后。常见义：roll out 铺开、推出（roll out a new policy）。搭配：product rollout 产品上市；staggered rollout 分批推广。提示：本文的 rollout 指 37 批价签安装；注意与 rollback（回滚、撤回）区分。">rollout</b>.</span></span></div>
+      <p class="para-tr">装上价签之后，这一比例只上升了 0.0006 个百分点（p=0.90），并在最长 35 个月内始终可以忽略；96 个估计中只有 3 个与零有统计差异，经济意义也都微不足道。用 NielsenIQ 的数据与 32 家竞争连锁对标，这家公司在调价频率上排 33 家中的第 19 位，铺开价签后也没有出现异常变化。</p>
+
+      <div class="para"><span class="idx">【6】</span><span class="en"><span class="s" data-t="139.066" data-e="151.855">The explanation is economic: a supermarket earns thin <b class="kw" data-tip="n. 利润空间、利润率（margin 的复数）：thin margins 形容单件商品赚头很薄。常见义：页边空白（in the margin）；余量、误差范围（margin of error）。搭配：gross margin 毛利率；thin margins 薄利。提示：超市是典型的高周转、低毛利行业；“单件薄利 + 整篮消费 + 回头客”正是它不乱涨价的原因。">margins</b> on any item and survives on the weekly <b class="kw" data-tip="n. 【熟词僻义】购物篮；一篮子商品：the weekly basket 指一家人一周买下的全部东西。常见义：篮子（a basket of fruit）；basketball 篮球。搭配：a basket of goods 一篮子商品（用于算物价）；market basket 购物篮。提示：零售与经济学里 basket 常指“一次购买的全部商品组合”，不只是手里那只篮子。">basket</b> and on returning shoppers, so a sudden increase risks driving them to a rival.</span> <span class="s" data-t="151.855" data-e="166.789">What the labels replace is the cost of paper: the chain made 30.4 million price changes, which at $1.05 each cost about $32 million, or 0.72 per cent of revenue.</span></span></div>
+      <p class="para-tr">解释是经济学的：超市在单件商品上只赚很薄的利润，靠的是一周又一周的整篮消费和回头客，所以一次突然涨价可能把顾客推向对手。价签真正取代的是纸张成本：这家连锁一年调价 3,040 万次，按每次 1.05 美元计约合 3,200 万美元，相当于营收的 0.72%。</p>
+
+      <div class="para"><span class="idx">【7】</span><span class="en"><span class="s" data-t="166.789" data-e="178.789">Earlier work by two of the authors found electronic labels raised price-updating frequency by 54 per cent in a British store, mostly for <b class="kw" data-tip="n. 到期、满期；（食品）保质期届满：expiry markdowns 指临期降价。常见义：expiry date 到期日、有效期至。搭配：expiry date 保质期；on expiry 到期时。提示：英式用 expiry date，美式常说 expiration date；动词 expire 还有“呼气、到期”的意思。">expiry</b> markdowns on <b class="kw" data-tip="n. 易腐食品（perishable 的复数）：指生鲜、肉类、乳品等保质期短的商品。常见义：perishable adj. 易腐烂的；perish v. 死亡、毁灭（书面语）。搭配：fresh perishables 生鲜易腐品；perishable goods 易腐货物。提示：超市的 markdown 多数发生在 perishables 上，这也是“动态降价能减少浪费”的逻辑起点。">perishables</b>.</span> <span class="s" data-t="178.789" data-e="189.816">Separately, Sanders estimated that selling aging stock at falling prices could cut waste by a fifth while lifting profits, yet here even the discount effect was limited.</span></span></div>
+      <p class="para-tr">两位作者更早的研究发现，英国一家门店装上电子价签后，调价频率提高了 54%，主要用于给临近保质期的易腐食品降价。另外，Sanders 曾估算，让库存随剩余保质期逐步降价，可以把浪费减少五分之一，同时提高利润；但在这家连锁超市，连降价的效果都很有限。</p>
+
+      <div class="para"><span class="idx">【8】</span><span class="en"><span class="s" data-t="189.816" data-e="202.961">That gap has a psychology: in a 1986 survey, 82 per cent called it unfair for a hardware store to raise the price of a snow shovel from $15 to $20 after a blizzard.</span> <span class="s" data-t="202.961" data-e="217.092">Groceries, unlike flights and ride-hailing, have trained shoppers to expect stable prices, and the study covers one regional chain, cannot see individually <b class="kw" data-tip="adj. 量身定制的、按个人定做的：individually tailored prices 指针对每位顾客的不同定价。常见义：tailor n. 裁缝；v. 定制、调整（tailor a course to students' needs）。搭配：tailor-made 定做的；tailored to 针对……量身打造。提示：个性化定价是本研究看不到的领域：论文用的是门店层面的公开标价，不是每个人手机 App 里看到的价格。">tailored</b> prices, and is not yet <b class="kw" data-tip="adj. 同行评审的：a peer-reviewed journal 指经过同行匿名评审的期刊。常见义：peer n. 同龄人、同行（peer pressure 同伴压力）；v. 凝视。搭配：peer review 同行评审；peer-reviewed paper 同行评审论文。提示：工作论文（working paper）通常尚未经过同行评审，其结论应视为“目前最系统的证据”而非定论。">peer-reviewed</b>.</span></span></div>
+      <p class="para-tr">证据与警报之间的落差有其心理根源：1986 年的一项调查里，82% 的受访者认为，五金店在暴风雪后把雪铲从 15 美元涨到 20 美元不公平。与机票和网约车不同，食品杂货让购物者习惯了稳定的标价；而这项研究只覆盖一家区域性连锁，看不到针对个人的定制价格，也尚未经过同行评审。</p>
+
+      <div class="para"><span class="idx">【9】</span><span class="en"><span class="s" data-t="217.092" data-e="227.868">A ban would target a practice the data have not found, while the real drivers of grocery bills, <b class="kw" data-tip="adj. 批发的：wholesale costs 指进货的批发价。常见义：adv. 大批地、整批地；n. 批发。搭配：wholesale market 批发市场；wholesale and retail 批发与零售。提示：与 retail（零售）相对；论文发现超市的基础价格主要跟着批发成本与竞争对手定价走。">wholesale</b> costs and promotions, attract far less attention.</span> <span class="s" data-t="227.868" data-e="239.355">A technology's effect depends less on what it permits than on the <b class="kw" data-tip="n. 激励、诱因（incentive 的复数）：the incentives around it 指围绕这项技术的利益与约束。常见义：incentive n. 奖励、刺激（tax incentives 税收优惠）。搭配：incentive to do sth 做某事的动机；economic incentives 经济激励。提示：incentive 不一定是“奖励”，也可以指“不这么做的代价”；本文的激励是回头客生意带来的自我约束。">incentives</b> around it; 'one price for every shopper' is easy to promise when the business depends on repeat customers.</span></span></div>
+      <p class="para-tr">因此，一项禁令瞄准的将是一种数据尚未发现的做法；而食品账单真正的推手——批发成本与促销——受到的关注少得多。一项技术的影响，取决于它被允许做什么，更取决于围绕它的激励机制；当整门生意都靠顾客回头时，「每位顾客一个价」是很容易许下的承诺。</p>
+    </section>
+    <aside class="side">
+      <div class="side-box">
+        <h3>词汇级别色块图例</h3>
+        <p class="legend"><span class="lg lv-cet4">CET4</span><span class="lg lv-cet6">CET6</span><span class="lg lv-chao">超纲</span><span class="lg lv-shuci">熟词僻义</span></p>
+      </div>
+      <div class="side-box">
+        <h3>二、重点词汇</h3>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">till</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /tɪl/ · 美 /tɪl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>At the supermarket <b>till</b>, the paper price sticker is giving way to a small screen</div>
+          <div class="wc-tr">在超市收银台，纸质价签正在让位给一块小屏幕。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">powered</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈpaʊəd/ · 美 /ˈpaʊərd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the design was <b>powered</b> to detect a shift of 0.0014 percentage points</div>
+          <div class="wc-tr">研究设计有足够的统计功效，能检出一个 0.0014 个百分点的变化。</div>
+        </div>
+        <div class="wc lv-shuci">
+          <div class="wc-top"><span class="wc-word">basket</span><span class="lvl">熟词僻义</span></div>
+          <div class="wc-ph">英 /ˈbɑːskɪt/ · 美 /ˈbæskɪt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>survives on the weekly <b>basket</b> and on returning shoppers</div>
+          <div class="wc-tr">靠的是一周又一周的整篮消费和回头客。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">sticker</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈstɪkə(r)/ · 美 /ˈstɪkər/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the paper price <b>sticker</b> is giving way to a small screen</div>
+          <div class="wc-tr">纸质价签正在让位给一块小屏幕。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">chain</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /tʃeɪn/ · 美 /tʃeɪn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>the full records of a US grocery <b>chain</b></div>
+          <div class="wc-tr">一家美国连锁超市的完整记录。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">promotion</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /prəˈməʊʃn/ · 美 /prəˈmoʊʃn/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>26 per cent were on <b>promotion</b>, most scheduled months ahead by manufacturers</div>
+          <div class="wc-tr">26% 的商品正在促销，多数是制造商提前几个月排定的。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">estimates</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈestɪməts/ · 美 /ˈestɪməts/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>only three of 96 <b>estimates</b> differed from zero</div>
+          <div class="wc-tr">96 个估计中只有 3 个与零有差异。</div>
+        </div>
+        <div class="wc lv-cet4">
+          <div class="wc-top"><span class="wc-word">margins</span><span class="lvl">CET4</span></div>
+          <div class="wc-ph">英 /ˈmɑːdʒɪnz/ · 美 /ˈmɑːrdʒɪnz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a supermarket earns thin <b>margins</b> on any item</div>
+          <div class="wc-tr">超市在单件商品上只赚很薄的利润。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">headquarters</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˌhedˈkwɔːtəz/ · 美 /ˌhedˈkwɔːrtərz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>repriced from <b>headquarters</b> in seconds</div>
+          <div class="wc-tr">几秒钟内就能从总部改价。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">aisle</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /aɪl/ · 美 /aɪl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>a grocery <b>aisle</b> could behave like an airline seat</div>
+          <div class="wc-tr">超市的货架通道会变得像飞机座位一样。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">surge</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /sɜːdʒ/ · 美 /sɜːrdʒ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>'<b>surge</b> pricing' on groceries</div>
+          <div class="wc-tr">食品杂货上的「高峰加价」。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">revenue</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈrevənjuː/ · 美 /ˈrevənuː/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>over $3 billion in annual <b>revenue</b></div>
+          <div class="wc-tr">年营收超过 30 亿美元。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">expiry</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪkˈspaɪəri/ · 美 /ɪkˈspaɪəri/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>mostly for <b>expiry</b> markdowns on perishables</div>
+          <div class="wc-tr">主要用于为易腐食品做临期降价。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">tailored</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈteɪləd/ · 美 /ˈteɪlərd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>cannot see individually <b>tailored</b> prices</div>
+          <div class="wc-tr">看不到针对个人定制的价格。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">wholesale</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈhəʊlseɪl/ · 美 /ˈhoʊlseɪl/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>wholesale</b> costs and promotions</div>
+          <div class="wc-tr">批发成本与促销。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">incentives</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ɪnˈsentɪvz/ · 美 /ɪnˈsentɪvz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>depends less on what it permits than on the <b>incentives</b> around it</div>
+          <div class="wc-tr">取决于它被允许做什么，更取决于围绕它的激励机制。</div>
+        </div>
+        <div class="wc lv-cet6">
+          <div class="wc-top"><span class="wc-word">benchmark</span><span class="lvl">CET6</span></div>
+          <div class="wc-ph">英 /ˈbentʃmɑːk/ · 美 /ˈbentʃmɑːrk/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span><b>Benchmarked</b> against 32 rival chains in NielsenIQ data</div>
+          <div class="wc-tr">用 NielsenIQ 的数据与 32 家竞争连锁对标。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">markdowns</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈmɑːkdaʊnz/ · 美 /ˈmɑːrkdaʊnz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>accuracy and expiry <b>markdowns</b>, not for gouging</div>
+          <div class="wc-tr">为了准确和临期降价，而不是为了宰客。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">gouging</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈɡaʊdʒɪŋ/ · 美 /ˈɡaʊdʒɪŋ/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>accuracy and expiry markdowns, not for <b>gouging</b></div>
+          <div class="wc-tr">为了准确和临期降价，而不是为了宰客。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">staggered</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈstæɡəd/ · 美 /ˈstæɡərd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>installed the labels in 37 <b>staggered</b> waves across 110 stores</div>
+          <div class="wc-tr">分 37 批为 110 家门店装上了价签。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">rollout</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈrəʊlaʊt/ · 美 /ˈroʊlaʊt/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>showed no unusual shift after the <b>rollout</b></div>
+          <div class="wc-tr">铺开之后也没有出现异常变化。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">perishables</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˈperɪʃəblz/ · 美 /ˈperɪʃəblz/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>mostly for expiry markdowns on <b>perishables</b></div>
+          <div class="wc-tr">主要用于给易腐食品做临期降价。</div>
+        </div>
+        <div class="wc lv-chao">
+          <div class="wc-top"><span class="wc-word">peer-reviewed</span><span class="lvl">超纲</span></div>
+          <div class="wc-ph">英 /ˌpɪə rɪˈvjuːd/ · 美 /ˌpɪr rɪˈvjuːd/</div>
+          <div class="wc-ex"><span class="ex-tag">例</span>is not yet <b>peer-reviewed</b></div>
+          <div class="wc-tr">尚未经过同行评审。</div>
+        </div>
+      </div>
+      <div class="side-box">
+        <h3>三、高频短语</h3>
+        <ul class="phrases">
+          <li><span class="en">at the supermarket till</span><span class="zh">在超市收银台</span></li>
+          <li><span class="en">the paper price sticker</span><span class="zh">纸质价签</span></li>
+          <li><span class="en">give way to</span><span class="zh">让位给、被……取代</span></li>
+          <li><span class="en">electronic labels</span><span class="zh">电子价签</span></li>
+          <li><span class="en">by the end of 2026</span><span class="zh">到 2026 年底</span></li>
+          <li><span class="en">be repriced from headquarters in seconds</span><span class="zh">几秒钟内由总部改价</span></li>
+          <li><span class="en">behave like an airline seat</span><span class="zh">像飞机座位一样（随需求浮动）</span></li>
+          <li><span class="en">rise with the weather, the hour or the queue</span><span class="zh">随天气、时段或排队长度上涨</span></li>
+          <li><span class="en">warn sb against sth</span><span class="zh">警告某人不要做某事</span></li>
+          <li><span class="en">surge pricing</span><span class="zh">高峰加价、动态加价</span></li>
+          <li><span class="en">a federal bill</span><span class="zh">一项联邦法案</span></li>
+          <li><span class="en">over 10,000 square feet</span><span class="zh">超过 1 万平方英尺</span></li>
+          <li><span class="en">weigh similar limits</span><span class="zh">权衡类似限制</span></li>
+          <li><span class="en">for labour, accuracy and expiry markdowns</span><span class="zh">为了省人工、提高准确率与临期降价</span></li>
+          <li><span class="en">not for gouging</span><span class="zh">不是为了宰客</span></li>
+          <li><span class="en">a working paper</span><span class="zh">工作论文</span></li>
+          <li><span class="en">revised in March 2026</span><span class="zh">2026 年 3 月修订</span></li>
+          <li><span class="en">the full records</span><span class="zh">完整记录</span></li>
+          <li><span class="en">over $3 billion in annual revenue</span><span class="zh">年营收超过 30 亿美元</span></li>
+          <li><span class="en">in 37 staggered waves</span><span class="zh">分 37 批错开进行</span></li>
+          <li><span class="en">across 110 stores</span><span class="zh">遍及 110 家门店</span></li>
+          <li><span class="en">yielding 1.38 billion observations</span><span class="zh">产生 13.8 亿条观测</span></li>
+          <li><span class="en">before the switch</span><span class="zh">换签之前</span></li>
+          <li><span class="en">on a typical store-day</span><span class="zh">在平均每个门店日</span></li>
+          <li><span class="en">be on promotion</span><span class="zh">正在促销</span></li>
+          <li><span class="en">scheduled months ahead by manufacturers</span><span class="zh">由制造商提前几个月排定</span></li>
+          <li><span class="en">a brief, unexplained increase</span><span class="zh">短暂且无法解释的涨价</span></li>
+          <li><span class="en">roughly one in 24,000</span><span class="zh">大约每 2.4 万个里 1 个</span></li>
+          <li><span class="en">be powered to detect</span><span class="zh">有足够统计功效检出</span></li>
+          <li><span class="en">a shift of 0.0014 percentage points</span><span class="zh">0.0014 个百分点的变化</span></li>
+          <li><span class="en">remained negligible for up to 35 months</span><span class="zh">在最长 35 个月内始终可忽略</span></li>
+          <li><span class="en">differ from zero</span><span class="zh">与零有统计差异</span></li>
+          <li><span class="en">economically irrelevant</span><span class="zh">经济上微不足道</span></li>
+          <li><span class="en">benchmark A against B</span><span class="zh">把 A 与 B 对标</span></li>
+          <li><span class="en">rival chains</span><span class="zh">竞争连锁</span></li>
+          <li><span class="en">price-change rates</span><span class="zh">调价频率</span></li>
+          <li><span class="en">earn thin margins</span><span class="zh">赚取薄利</span></li>
+          <li><span class="en">survive on the weekly basket</span><span class="zh">靠每周的整篮消费生存</span></li>
+          <li><span class="en">returning shoppers</span><span class="zh">回头客</span></li>
+          <li><span class="en">drive sb to a rival</span><span class="zh">把某人推向竞争对手</span></li>
+          <li><span class="en">the cost of paper</span><span class="zh">纸张成本</span></li>
+          <li><span class="en">at $1.05 each</span><span class="zh">每次 1.05 美元</span></li>
+          <li><span class="en">0.72 per cent of revenue</span><span class="zh">占营收的 0.72%</span></li>
+          <li><span class="en">price-updating frequency</span><span class="zh">调价频率</span></li>
+          <li><span class="en">mostly for expiry markdowns</span><span class="zh">主要用于临期降价</span></li>
+          <li><span class="en">cut waste by a fifth</span><span class="zh">把浪费减少五分之一</span></li>
+          <li><span class="en">lift profits</span><span class="zh">提高利润</span></li>
+          <li><span class="en">even the discount effect was limited</span><span class="zh">连降价的效果都很有限</span></li>
+          <li><span class="en">the gap between evidence and alarm</span><span class="zh">证据与警报之间的落差</span></li>
+          <li><span class="en">a hardware store</span><span class="zh">五金店</span></li>
+          <li><span class="en">after a blizzard</span><span class="zh">暴风雪之后</span></li>
+          <li><span class="en">flights and ride-hailing</span><span class="zh">机票与网约车</span></li>
+          <li><span class="en">expect stable prices</span><span class="zh">期待稳定的价格</span></li>
+          <li><span class="en">individually tailored prices</span><span class="zh">针对个人的定制价格</span></li>
+          <li><span class="en">not yet peer-reviewed</span><span class="zh">尚未经过同行评审</span></li>
+          <li><span class="en">the real drivers of grocery bills</span><span class="zh">食品账单的真正推手</span></li>
+          <li><span class="en">wholesale costs</span><span class="zh">批发成本</span></li>
+          <li><span class="en">attract far less attention</span><span class="zh">受到的关注少得多</span></li>
+          <li><span class="en">what it permits</span><span class="zh">它被允许做什么</span></li>
+          <li><span class="en">the incentives around it</span><span class="zh">围绕它的激励机制</span></li>
+          <li><span class="en">one price for every shopper</span><span class="zh">每位顾客一个价</span></li>
+          <li><span class="en">depend on repeat customers</span><span class="zh">依靠回头客</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-bottom">
+      <h2>五、长难句分析（三步拆解法）</h2>
+
+      <div class="sent">
+        <div class="orig">A surge — a brief, unexplained increase — was far rarer, affecting 0.0042 per cent of products, roughly one in 24,000, and the design was powered to detect a shift of 0.0014 percentage points.</div>
+        <div class="row"><b>主干：</b>A surge was far rarer, and the design was powered to detect a shift of 0.0014 percentage points。</div>
+        <div class="row"><b>难点：</b>① 两个破折号之间的 a brief, unexplained increase 是同位语，解释 surge 到底是什么；② affecting ... 是现在分词短语作结果状语，补充说明它影响的范围；③ roughly one in 24,000 把百分比换算成更直观的“每 2.4 万个里 1 个”；④ and 连接两个并列分句，was powered to detect 意为“统计功效足以检出”；⑤ 0.0014 percentage points 是 0.0014 个百分点，不是 0.0014%。</div>
+        <div class="row tr"><b>译文：</b>「高峰加价」——短暂且无法解释的涨价——要少见得多，只影响 0.0042% 的商品，大约每 2.4 万个里 1 个；而研究设计有足够的统计功效，能检出 0.0014 个百分点的变化。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">The company, with over $3 billion in annual revenue, installed the labels in 37 staggered waves across 110 stores from September 2022 to October 2024, yielding 1.38 billion product-store-day observations.</div>
+        <div class="row"><b>主干：</b>The company installed the labels in 37 staggered waves across 110 stores。</div>
+        <div class="row"><b>难点：</b>① with over $3 billion in annual revenue 是 with 复合结构，作插入语交代公司规模；② in 37 staggered waves 表示“分 37 批、错开进行”；③ across 110 stores 与 from September 2022 to October 2024 分别交代范围与时间；④ yielding ... 是现在分词短语作结果状语，说明最终得到的数据量；⑤ product-store-day 是“商品—门店—日”三层观测单位。</div>
+        <div class="row tr"><b>译文：</b>这家年营收超过 30 亿美元的公司，从 2022 年 9 月到 2024 年 10 月分 37 批为 110 家门店装上了价签，由此得到 13.8 亿条「商品—门店—日」观测。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">After the labels arrived, that share rose by 0.0006 percentage points (p=0.90) and remained negligible for up to 35 months; only three of 96 estimates differed from zero, all economically irrelevant.</div>
+        <div class="row"><b>主干：</b>that share rose by 0.0006 percentage points and remained negligible; only three of 96 estimates differed from zero。</div>
+        <div class="row"><b>难点：</b>① After the labels arrived 是时间状语从句；② rose by 0.0006 percentage points 中 by 表示上升的幅度；③ p=0.90 说明结果与零无法区分，远未达到常用的 0.05 显著线；④ 分号后是另一个独立分句，only three of 96 estimates 是主语；⑤ all economically irrelevant 是独立主格结构，补充说明这三个“显著”的估计在经济上微不足道。</div>
+        <div class="row tr"><b>译文：</b>装上价签之后，这一比例只上升了 0.0006 个百分点（p=0.90），并在最长 35 个月内始终可以忽略；96 个估计中只有 3 个与零有统计差异，经济意义也都微不足道。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">The explanation is economic: a supermarket earns thin margins on any item and survives on the weekly basket and on returning shoppers, so a sudden increase risks driving them to a rival.</div>
+        <div class="row"><b>主干：</b>a supermarket earns thin margins on any item and survives on the weekly basket and on returning shoppers, so a sudden increase risks driving them to a rival。</div>
+        <div class="row"><b>难点：</b>① 冒号后的整个分句解释 economic 的具体含义；② earns ... and survives ... 两个谓语并列，主语都是 a supermarket；③ on the weekly basket 与 on returning shoppers 是并列的介词短语，说明超市靠什么生存；④ so 引导结果分句；⑤ risk doing sth 表示“冒着……的风险”，driving them to a rival 中 them 指 shoppers。</div>
+        <div class="row tr"><b>译文：</b>解释是经济学的：超市在单件商品上只赚很薄的利润，靠的是一周又一周的整篮消费和回头客，所以一次突然涨价可能把顾客推向对手。</div>
+      </div>
+      <div class="sent">
+        <div class="orig">A technology's effect depends less on what it permits than on the incentives around it; 'one price for every shopper' is easy to promise when the business depends on repeat customers.</div>
+        <div class="row"><b>主干：</b>A technology's effect depends less on what it permits than on the incentives around it。</div>
+        <div class="row"><b>难点：</b>① depend less on A than on B 是“与其说取决于 A，不如说取决于 B”的比较结构；② what it permits 是介词 on 后的宾语从句；③ 分号后引号里的 one price for every shopper 作主语，is 是系动词，easy to promise 作表语；④ when 引导条件状语从句，说明这个承诺在什么条件下容易守住。</div>
+        <div class="row tr"><b>译文：</b>一项技术的影响，取决于它被允许做什么，更取决于围绕它的激励机制；当整门生意都靠顾客回头时，「每位顾客一个价」是很容易许下的承诺。</div>
+      </div>
+
+      <h2>六、全文大意</h2>
+      <p class="zh-sum">文章从超市货架边的一张小价签写起。沃尔玛计划在 2026 年底前把电子价签铺进 2,300 家门店，Kroger 等连锁也在跟进；技术本身不复杂，无非是把印着价格的纸片换成能随时改数字的小屏幕。麻烦出在「随时」二字：既然总部敲几下键盘就能改价，它会不会像网约车的加价和机票定价那样，跟着天气、时段、人流一起动？参议员 Warren、Casey 致信 Kroger，Brown 致信沃尔玛，警告「高峰加价」（surge pricing）；联邦众议院 H.R. 4966（配套参议院 S. 3892）拟禁止营业面积超过 1 万平方英尺的食品店使用电子价签；论文附表还列出亚利桑那、罗得岛、缅因、纽约、华盛顿、马里兰、俄克拉何马、内布拉斯加、田纳西、艾奥瓦、明尼苏达、佐治亚、伊利诺伊、新泽西等 14 个州的类似议案，有的直接禁用，有的限制「24 小时只能改价一次」。零售商的回应一贯一致：价签是为了省人工、提高标价准确率、给临期库存降价，而不是涨价。</p>
+      <p class="zh-sum">论文题为《Electronic shelf labels have not led to surge pricing in US grocery retail, despite regulator concerns》，作者是得州大学奥斯汀分校 McCombs 商学院的 Ioannis Stamatopoulos、加州大学圣迭戈分校 Rady 管理学院的 Robert Evan Sanders 与西北大学 Kellogg 管理学院的 Robert L. Bray（论文注明作者排名不分先后）。它是 SSRN 上的工作论文，2025 年 6 月首发，2026 年 3 月 27 日最新修订，尚未经过同行评审；圣迭戈分校 2025 年 7 月的新闻稿称其为「首个检验电子价签是否导致宰客的研究」。</p>
+      <p class="zh-sum">研究拿到的不是抽样，而是一家美国连锁超市的「全量账本」：公司年营收超过 30 亿美元，旗下 128 家门店分布在 5 个州、22 个价格区，在售商品 209,248 个、分属 23 个部门；数据涵盖 2019 年 6 月至 2025 年 8 月的全部标价与成交价、促销、进价与批发价、4.59 亿笔交易，以及每家门店铺开价签的具体日期。价签安装分 37 批错开进行：2022 年 9 月 6 日第一批，2024 年 10 月 18 日全部装完；作者检验后认为安装顺序「近乎随机」，为「分批采用」的准实验设计提供了基础。清洗后的核心样本包含 110 家门店、14 个价格区、13 个部门、20,797 个商品、530 个品类，共 13.8 亿条「商品—门店—日」观测，时间从 2022 年 1 月 1 日到 2025 年 8 月 6 日。</p>
+      <p class="zh-sum">方法上，作者先把「临时改价」拆成八类：价格变动、常规促销、基础价临时上调、成交价临时上调（Surge）、基础价临时下调、成交价临时下调、全连锁清仓、门店基于库存的降价（Markdown），再在「价格区—日期」内比较已装与未装的门店，用置换检验做统计推断，并校正多重比较。基线很有意思：装价签之前，平均每个门店日有 4.31% 的商品调过价（约每 1 万个商品 431 个），26.03% 的商品在促销；而「高峰加价」只占 0.0042%，约合每 2.4 万个商品里 1 个。换言之，促销是常态，临时涨价是极少数。研究者还专门计算了统计功效：在 5% 显著性水平下，这套设计能检出的最小效应是 ±0.0014 个百分点，相当于每 1 万个商品里多 0.14 个临时涨价。</p>
+      <p class="zh-sum">结果几乎是零。装上价签之后，临时加价的比例只上升 0.0006 个百分点，校正后 p 值 0.90，与「没有变化」无法区分；这一结论在安装后最长 35 个月的窗口里都成立。八项总体指标加上 88 个分部门指标共 96 个估计，只有 3 个在统计上显著：总体促销 −0.6228 个百分点（p=0.01）、冷冻食品部门促销 −0.7177（p=0.03）、生鲜部门基础价临时下调 −0.0015（p=0.05），经济上都小到可以忽略。作者还回应了一个方法上的质疑：只比较同一价格区里装与没装的门店，可能漏掉「全区、全连锁一起变」的情况（这种变化仍能让同区价格保持一致）。于是他们接入 NielsenIQ 扫描数据，与同州 32 家竞争连锁、7,710 个商品、156 周对标：这家连锁的调价频率与价格涨幅都排在第 19/33 位；在有前后两段数据的 27 家连锁里，它的前后变化幅度分别排第 22 位与第 17 位——完全处于行业中游，看不出任何异常。</p>
+      <p class="zh-sum">作者特别强调了一点统计上的底气：由于功效足够高，他们把自己「没能拒绝原假设」解读为「证据表明效应不存在（evidence of absence）」，而不只是「尚未发现证据（absence of evidence）」。这句话值得记住：几乎每一篇观察性研究都会说「不能证明因果」，但只有样本量、精度和设计都到位时，一个「零结果」才有分量。</p>
+      <p class="zh-sum">为什么超市不趁机涨价？作者的解释朴素而有力：超市在单件商品上只赚很薄的利润，真正的生意是「一周又一周的整篮消费」与长期回头客；一次突然涨价，哪怕只涨一件商品，也可能让顾客反感并永久转向对手，对一家毛利极薄、靠客流与复购活着的企业来说得不偿失。那电子价签到底省了什么？省的是纸和人工：这家连锁在未装价签时共发生 30,380,275 次调价，按 2025 年美元计的边际成本每次约 1.05 美元，合计 32,048,886 美元，约等于同期营收的 0.72%；行业估算也认为，纸质换签的人力与物料成本约相当于营收的 0.7%、净利润的 35.2%。</p>
+      <p class="zh-sum">另一条线索是浪费。两位作者更早的研究（Chehrazi、Sanders 与 Stamatopoulos，Marketing Science 2024）发现，英国一家门店为 940 个易腐商品装上电子价签后，调价频率提高了 54%，主要用于在商品临近保质期时加折扣；欧盟另一家门店同时引入电子价签与「扩展条码」，调价频率提高 853%。Sanders 2024 年的结构模型（Marketing Science 43(2): 289–316）估算，对一条手工面包品类实行随保质期递减的动态定价，可把浪费减少约 21%，同时把毛利率提高约 3%、消费者剩余提高约 0.3%；相比之下，有机垃圾填埋禁令只能减浪费约 4%，还会同时压低利润与消费者剩余。不过，在这家美国连锁的数据里，连「降价」这一项的效果都很有限，说明它引入价签后的现实用途更接近「更便宜、更准确地做原来的事」，而非一场定价革命。</p>
+      <p class="zh-sum">那为什么警报还是这么响？文章引入了卡尼曼、克内奇与泰勒 1986 年发表在《American Economic Review》（76(4): 728–741）的经典研究：暴风雪后的早晨，五金店把原本 15 美元的雪铲提到 20 美元，82%（N=107）的受访者认为这不公平。作者由此提出「双重权利」（dual entitlement）：顾客有权维持参照交易中的价格，商家也有权保住参照利润；为覆盖成本上涨而提价可以接受，趁着需求旺盛多赚一笔则不行。机票、酒店、网约车从一开始就是浮动定价，顾客早有预期；食品杂货几十年来一直是一物一签、周周可比，价格稳定本身就是一种隐含承诺。沃尔玛对顾客的承诺是「同一家店里，每个人看到的价格都一样」；当技术让「不守承诺」变得更容易时，人们自然会警觉，即便数据显示它没有被用来毁约。</p>
+      <p class="zh-sum">文章的边界也值得细读。第一，样本只有一家年营收 30 亿美元级别的区域连锁，不能直接外推到沃尔玛或 Kroger；第二，研究看的是货架标价和成交价，看不到「因人而异的个性化定价」（例如同一商品在两名顾客的手机 App 里价格不同）；第三，它处理的是「连锁内部」的增量，行业整体是否随价签普及而慢慢变化，只能靠外部对标间接回答；第四，这是一篇工作论文，尚未经过同行评审，结论应视为「目前最系统的证据」，而非定论。作者也承认，没有发现高峰加价，不代表技术上永远不可能。</p>
+      <p class="zh-sum">读完可以带走的判断有两层。政策层面，如果禁令针对的是一种在数据里近乎不存在的做法，它可能既保护不了消费者，又拿走了零售商用来减少食物浪费、降低人工与出错率的工具；正如 Sanders 所说，把电子货架标签当作宰客的源头「没有现实依据，反而分散了对食品价格上涨真正推手的注意」——基础价格跟着批发成本与竞争对手走，短期波动大多来自厂家提前数月排定的促销。思维层面，本文示范了一种很好的论证节奏：先给政策争议，再交代数据与设计，再把数字摆出来（多小才叫「小」？用 p 值和最小可检出效应来回答），然后用商业模式解释「为什么没有发生」，接着主动交代边界，最后才落点。不神话技术，也不因恐惧而立法——先看行为，再谈能力。</p>
+
+      <h2>七、主旨题</h2>
+      <div class="q"><b>1. What is the main idea of the passage?<br>A. Electronic shelf labels allow supermarkets to raise prices during bad weather and peak hours.<br>B. A detailed study of one large US grocery chain finds that digital shelf labels did not lead to surge pricing, because supermarkets depend on repeat customers rather than on any single item.<br>C. Shoppers should avoid supermarkets that replace paper price stickers with digital screens.<br>D. Working papers are more reliable than peer-reviewed articles when they use big data.<br></b><br><b>答案：B</b><br>
+        <b>解析：</b>全文由「电子价签会不会带来高峰加价」的政策争论切入，用一家年营收逾 30 亿美元连锁超市的 13.8 亿条观测说明：短暂涨价占比仅 0.0042%，装价签后只多 0.0006 个百分点（p=0.90），并与 32 家竞争连锁对标无异；作者进一步用「单件薄利、靠每周整篮与回头客」的商业模式解释为何不涨价。A 与数据相反；C、D 均非文意，文中还主动提示这是未评审的工作论文、只覆盖一家区域连锁。</div>
+      <div class="q"><b>2. Why do the authors benchmark the focal chain against 32 competing chains in NielsenIQ data?<br>A. To prove that the focal chain is the most profitable grocery retailer in its states.<br>B. To show that its prices are lower than those of its competitors.<br>C. To rule out the possibility that the chain changed its whole pricing behaviour once entire price zones were outfitted, a shift that comparing stores within a zone could miss.<br>D. To measure how much shoppers save when they use electronic coupons.<br></b><br><b>答案：C</b><br>
+        <b>解析：</b>论文第五节说明：在价格区内部比较「已装」与「未装」门店，可能漏掉整区、整连锁同步转向更频繁调价的情况（这类变化仍能让同区价格保持一致）；因此用 NielsenIQ 扫描数据与 32 家竞争连锁、7,710 个商品、156 周对标，结果该连锁调价频率与涨幅都排在第 19/33 位，没有异常。A、B、D 均与原文无关。</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 660 866" width="100%" role="img" aria-label="文章结构图：沃尔玛把电子价签铺进 2,300 家门店，引发参议员与各州对高峰加价的担忧；三位学者用一家年营收 30 亿美元连锁超市 110 家门店、13.8 亿条观测检验，发现装价签前后临时涨价都只有约 0.0042% 与 0.0006 个百分点，96 个估计仅 3 个显著且微小；超市靠单件薄利、整篮消费与回头客生存，价签真正省下的是纸张与人工；英国门店多用于临期降价，而人们对暴雪后涨价的公平判断解释了警报为何响个不停；落点是先看行为、再谈能力">
+          <rect x="0" y="0" width="660" height="866" fill="#fffdf9"/>
+          <text x="330" y="30" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#1c1a17">从一张会改价的价签说起：担忧在哪里，证据在哪里</text>
+          <rect x="60" y="48" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="70" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">① 场景（第 1 段）</text>
+          <text x="76" y="92" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">超市收银台：纸质价签变成小屏幕，沃尔玛年内铺 2,300 家</text>
+          <text x="76" y="112" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">总部几秒改价 → 货架通道会像机票一样随天气、时段涨价吗？</text>
+          <line x1="330" y1="122" x2="330" y2="138" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="138" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">② 争议（第 2 段）</text>
+          <text x="76" y="182" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">三位参议员致信 Kroger 与沃尔玛；联邦法案拟禁大店使用</text>
+          <text x="76" y="202" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">十四个州考虑限制；零售商说：只为省人工、准确、临期降价</text>
+          <line x1="330" y1="212" x2="330" y2="228" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="228" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="250" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">③ 数据（第 3 段）</text>
+          <text x="76" y="272" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">UT Austin / UC San Diego / Northwestern，2026-03 修订工作论文</text>
+          <text x="76" y="292" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">年营收 30 亿美元连锁；37 批、110 店、13.8 亿条观测</text>
+          <line x1="330" y1="302" x2="330" y2="318" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="318" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="340" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">④ 基线（第 4 段）</text>
+          <text x="76" y="362" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">每店日 4.31% 商品调价、26% 在促销；高峰加价仅 0.0042%</text>
+          <text x="76" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">约每 2.4 万个商品 1 个；功效可检出 0.0014 个百分点</text>
+          <line x1="330" y1="392" x2="330" y2="408" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="408" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="430" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑤ 结果（第 5 段）</text>
+          <text x="76" y="452" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">装价签后仅 +0.0006 个百分点（p=0.90），持续 35 个月</text>
+          <text x="76" y="472" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">96 个估计仅 3 个显著且微小；33 家中调价排第 19</text>
+          <line x1="330" y1="482" x2="330" y2="498" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="498" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="520" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑥ 解释（第 6 段）</text>
+          <text x="76" y="542" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">单件薄利，靠每周整篮与回头客：突然涨价会赶走顾客</text>
+          <text x="76" y="562" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">价签省下纸张与人工：3,040 万次调价约合 3,200 万美元</text>
+          <line x1="330" y1="572" x2="330" y2="588" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="588" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="610" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑦ 另一面（第 7 段）</text>
+          <text x="76" y="632" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">英国门店装价签后调价频率 +54%，多为临期降价</text>
+          <text x="76" y="652" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">Sanders 估算动态降价可减浪费 1/5；但这里降价效应有限</text>
+          <line x1="330" y1="662" x2="330" y2="678" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="678" width="540" height="74" rx="8" fill="#fffcf5" stroke="#1f3a5f" stroke-width="1.5"/>
+          <text x="76" y="700" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#1f3a5f">⑧ 心理与边界（第 8 段）</text>
+          <text x="76" y="722" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">1986 调查：82% 认为暴雪后雪铲 15→20 美元不公平</text>
+          <text x="76" y="742" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">仅一家区域连锁、看不见个性化定价、工作论文未评审</text>
+          <line x1="330" y1="752" x2="330" y2="768" stroke="#c9c2b4" stroke-width="1.5"/>
+          <rect x="60" y="768" width="540" height="74" rx="8" fill="#f7f3ea" stroke="#e2ddd2"/>
+          <text x="76" y="790" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12" fill="#6d685e">⑨ 落点（第 9 段）</text>
+          <text x="76" y="812" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">禁令瞄准的做法数据里没找到；真推手是批发成本与促销</text>
+          <text x="76" y="832" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#1c1a17">技术取决于激励：靠回头客时，「每位顾客一个价」最易守</text>
+        </svg>
+      </figure>
+
+    </section>
+
+  </div>
+</article>
+
+<script>
+(function(){
+  var audio = document.getElementById('reader');
+  if(!audio) return;
+  var sents = [].slice.call(document.querySelectorAll('.main-top .para .s'));
+  function update(){
+    var t = audio.currentTime;
+    sents.forEach(function(s){ s.classList.remove('hl'); });
+    for(var i=0;i<sents.length;i++){
+      var s = sents[i];
+      var st = parseFloat(s.getAttribute('data-t'));
+      var en = parseFloat(s.getAttribute('data-e'));
+      if(t >= st - 0.05 && t < en){ s.classList.add('hl'); break; }
+    }
+  }
+  audio.addEventListener('timeupdate', update);
+  audio.addEventListener('seeked', update);
+  audio.addEventListener('ended', function(){ sents.forEach(function(s){ s.classList.remove('hl'); }); });
+})();
+</script>
+
+</body>
+</html>
